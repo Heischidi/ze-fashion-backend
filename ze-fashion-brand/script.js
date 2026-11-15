@@ -440,6 +440,10 @@ function zeEscapeHtml(str) {
 function zeSafeMediaUrl(url) {
   const trimmed = String(url || '').trim();
   if (!trimmed) return '';
+  if (/^\/api\/media\/asset\/[0-9a-f-]+$/i.test(trimmed)) {
+    const base = typeof API_ROOT === 'string' ? API_ROOT.replace(/\/$/, '') : '';
+    return `${base}${trimmed}`;
+  }
   if (/^(https?:\/\/|images\/|\/images\/|Logo\.png)/i.test(trimmed)) {
     return trimmed;
   }

@@ -2,30 +2,13 @@ const express = require('express');
 const router = express.Router();
 const { getDb } = require('../db');
 const jwt = require('jsonwebtoken');
-const cloudinary = require('cloudinary').v2;
-const { CloudinaryStorage } = require('multer-storage-cloudinary');
-const multer = require('multer');
 const path = require('path');
 const { v4: uuidv4 } = require('uuid');
 const { ensureSiteMediaReady, restoreDefaultSiteMedia } = require('../utils/siteMedia');
+const { upload, storeUploadedFile, destroyStoredAsset } = require('../utils/mediaStorage');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_jwt_key_for_ze_fashion_brand_2024_production_ready';
 
-// Cloudinary Config
-cloudinary.config({
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-    api_key: process.env.CLOUDINARY_API_KEY,
-    api_secret: process.env.CLOUDINARY_API_SECRET
-});
-
-const storage = new CloudinaryStorage({
-    cloudinary: cloudinary,
-    params: {
-        folder: 'ze-fashion',
-        allowed_formats: ['jpg', 'png', 'jpeg', 'webp'],
-        public_id: (req, file) => uuidv4(),
-    },
-});
 
 const adminMiddleware = (req, res, next) => {
     const header = req.headers.authorization;
@@ -41,14 +24,25 @@ const adminMiddleware = (req, res, next) => {
     }
 };
 
-const upload = multer({ storage: storage });
+/**
+ * Persist an array of multer memory files via storeUploadedFile and return their public URLs.
+ */
+async function persistUploadedFiles(files, req) {
+    if (!files || files.length === 0) return [];
+    const db = await getDb();
+    const urls = [];
+    for (const file of files) {
+        const stored = await storeUploadedFile(db, file, req);
+        if (stored && stored.url) urls.push(stored.url);
+    }
+    return urls;
+}
 
 // Create Product
-router.post('/products', adminMiddleware, upload.array('images'), async (req, res) => {
+router.post('/products', adminMiddleware, runUploadMiddleware(upload.array('images', 10)), async (req, res) => {
     try {
         const { title, description, price, compare_at_price, category, bestseller, new_arrival } = req.body;
-        // Cloudinary returns the full URL in `file.path`
-        const images = req.files ? req.files.map(f => f.path) : [];
+        const images = await persistUploadedFiles(req.files, req);
         const slug = title.toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
 
         const db = await getDb();
@@ -72,7 +66,7 @@ router.post('/products', adminMiddleware, upload.array('images'), async (req, re
 });
 
 // Update Product
-router.put('/products/:id', adminMiddleware, upload.array('images'), async (req, res) => {
+router.put('/products/:id', adminMiddleware, runUploadMiddleware(upload.array('images', 10)), async (req, res) => {
     try {
         const { title, description, price, compare_at_price, category, bestseller, new_arrival } = req.body;
         const db = await getDb();
@@ -82,10 +76,9 @@ router.put('/products/:id', adminMiddleware, upload.array('images'), async (req,
         if (!existing) return res.status(404).json({ error: 'Product not found' });
 
         let finalImages = existing.images;
-        // If new images are uploaded, replace old ones (basic logic for now)
+        // If new images are uploaded, replace old ones
         if (req.files && req.files.length > 0) {
-            // Cloudinary URL
-            const newImages = req.files.map(f => f.path);
+            const newImages = await persistUploadedFiles(req.files, req);
             finalImages = JSON.stringify(newImages);
         }
 
@@ -240,15 +233,6 @@ function runUploadMiddleware(mw) {
     };
 }
 
-async function destroyCloudinaryAsset(publicId) {
-    if (!publicId) return;
-    try {
-        await cloudinary.uploader.destroy(publicId);
-    } catch (err) {
-        console.warn('Cloudinary cleanup warning:', err.message);
-    }
-}
-
 router.get('/media', adminMiddleware, async (req, res) => {
     try {
         const db = await getDb();
@@ -274,8 +258,9 @@ router.post('/media', adminMiddleware, runUploadMiddleware(upload.single('image'
         }
 
         const slotKey = req.body.slot_key ? String(req.body.slot_key).trim() : null;
-        const uploadedUrl = req.file ? req.file.path : '';
-        const uploadedPublicId = req.file ? req.file.filename : null;
+        const stored = req.file ? await storeUploadedFile(db, req.file, req) : null;
+        const uploadedUrl = stored ? stored.url : '';
+        const uploadedPublicId = stored ? (stored.storageId || null) : null;
         const providedUrl = String(req.body.image_url || '').trim();
         const imageUrl = uploadedUrl || providedUrl;
 
@@ -288,7 +273,7 @@ router.post('/media', adminMiddleware, runUploadMiddleware(upload.single('image'
             if (existingSlot) {
                 const nextPublicId = uploadedPublicId || (imageUrl === existingSlot.image_url ? existingSlot.cloudinary_public_id : null);
                 if (existingSlot.cloudinary_public_id && existingSlot.cloudinary_public_id !== nextPublicId) {
-                    await destroyCloudinaryAsset(existingSlot.cloudinary_public_id);
+                    await destroyStoredAsset(db, existingSlot.cloudinary_public_id);
                 }
                 await db.run(
                     `UPDATE site_media
@@ -363,6 +348,7 @@ router.post('/media/batch', adminMiddleware, runUploadMiddleware(upload.array('i
 
         for (const file of req.files) {
             nextSort += 1;
+            const stored = await storeUploadedFile(db, file, req);
             const numLabel = String(nextSort).padStart(2, '0');
             const defaultEyebrow = section === 'lookbook'
                 ? `Look ${numLabel}`
@@ -384,8 +370,8 @@ router.post('/media/batch', adminMiddleware, runUploadMiddleware(upload.array('i
                     req.body.subtitle || '',
                     req.body.cta_text || (section === 'hero_banner' ? 'Explore Collection' : 'Shop'),
                     defaultHref,
-                    file.path,
-                    file.filename || null,
+                    stored.url,
+                    stored.storageId || null,
                     req.body.alt_text || defaultTitle,
                     nextSort
                 ]
@@ -419,21 +405,22 @@ router.put('/media/:id', adminMiddleware, runUploadMiddleware(upload.single('ima
             : existing.is_active;
 
         if (req.file) {
-            if (existing.cloudinary_public_id && existing.cloudinary_public_id !== req.file.filename) {
-                await destroyCloudinaryAsset(existing.cloudinary_public_id);
+            const stored = await storeUploadedFile(db, req.file, req);
+            if (existing.cloudinary_public_id && existing.cloudinary_public_id !== stored.storageId) {
+                await destroyStoredAsset(db, existing.cloudinary_public_id);
             }
-            nextImageUrl = req.file.path;
-            nextPublicId = req.file.filename || null;
+            nextImageUrl = stored.url;
+            nextPublicId = stored.storageId || null;
             nextActive = 1;
         } else if (removeImage) {
-            await destroyCloudinaryAsset(existing.cloudinary_public_id);
+            await destroyStoredAsset(db, existing.cloudinary_public_id);
             nextImageUrl = '';
             nextPublicId = null;
             nextActive = 0;
         } else if (req.body.image_url !== undefined) {
             const cleaned = String(req.body.image_url).trim();
             if (cleaned !== existing.image_url && existing.cloudinary_public_id) {
-                await destroyCloudinaryAsset(existing.cloudinary_public_id);
+                await destroyStoredAsset(db, existing.cloudinary_public_id);
                 nextPublicId = null;
             }
             nextImageUrl = cleaned;
@@ -481,7 +468,7 @@ router.delete('/media/:id', adminMiddleware, async (req, res) => {
             return res.status(404).json({ error: 'Media item not found' });
         }
 
-        await destroyCloudinaryAsset(existing.cloudinary_public_id);
+        await destroyStoredAsset(db, existing.cloudinary_public_id);
 
         if (existing.slot_key) {
             await db.run(
@@ -503,6 +490,11 @@ router.delete('/media/:id', adminMiddleware, async (req, res) => {
 router.post('/media/restore-defaults', adminMiddleware, async (req, res) => {
     try {
         const db = await getDb();
+        await ensureSiteMediaReady(db);
+        const storedRows = await db.all('SELECT cloudinary_public_id FROM site_media WHERE cloudinary_public_id IS NOT NULL');
+        for (const row of storedRows) {
+            await destroyStoredAsset(db, row.cloudinary_public_id);
+        }
         await restoreDefaultSiteMedia(db);
         const items = await db.all('SELECT * FROM site_media ORDER BY section ASC, sort_order ASC, id ASC');
         res.json({ success: true, items });

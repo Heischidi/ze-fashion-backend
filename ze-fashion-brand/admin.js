@@ -427,12 +427,12 @@
                     modal.classList.remove('flex');
                     fetchProducts();
                 } else {
-                    const data = await res.json();
-                    showToast(data.error || 'Failed to save product');
+                    const data = await res.json().catch(() => ({}));
+                    showToast(data.error || 'Failed to save product', true);
                 }
             } catch (err) {
                 console.error(err);
-                showToast('Error saving product');
+                showToast(err.message || 'Error saving product', true);
             } finally {
                 submitBtn.textContent = originalText;
                 submitBtn.disabled = false;
@@ -901,7 +901,7 @@
                 method: 'DELETE',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
-            const data = await res.json();
+            const data = await res.json().catch(() => ({}));
             if (!res.ok) throw new Error(data.error || 'Failed to remove picture');
             invalidateStorefrontMediaCache();
             showToast(item.slot_key ? 'Picture cleared' : 'Picture removed');
@@ -981,7 +981,7 @@
                 headers: { 'Authorization': `Bearer ${token}` },
                 body: formData
             });
-            const data = await res.json();
+            const data = await res.json().catch(() => ({}));
             if (!res.ok) throw new Error(data.error || 'Failed to save picture');
 
             invalidateStorefrontMediaCache();
@@ -1024,7 +1024,7 @@
                     headers: { 'Authorization': `Bearer ${token}` },
                     body: formData
                 });
-                const data = await res.json();
+                const data = await res.json().catch(() => ({}));
                 if (!res.ok) throw new Error(data.error || 'Batch upload failed');
                 invalidateStorefrontMediaCache();
                 showToast(`Uploaded ${data.items?.length || files.length} pictures to ${MEDIA_SECTION_LABELS[targetSection] || targetSection}`);
@@ -1047,7 +1047,7 @@
                 method: 'POST',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
-            const data = await res.json();
+            const data = await res.json().catch(() => ({}));
             if (!res.ok) throw new Error(data.error || 'Restore failed');
             mediaItems = Array.isArray(data.items) ? data.items : [];
             invalidateStorefrontMediaCache();

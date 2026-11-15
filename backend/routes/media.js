@@ -2,6 +2,31 @@ const express = require('express');
 const router = express.Router();
 const { getDb } = require('../db');
 const { ensureSiteMediaReady } = require('../utils/siteMedia');
+const { ensureAssetsTable } = require('../utils/mediaStorage');
+
+// Serve persisted uploaded images stored in PostgreSQL fallback storage
+router.get('/asset/:id', async (req, res) => {
+  const id = String(req.params.id || '').trim();
+  if (!/^[0-9a-f-]{36}$/i.test(id)) {
+    return res.status(404).send('Asset not found');
+  }
+
+  try {
+    const db = await getDb();
+    await ensureAssetsTable(db);
+    const asset = await db.get('SELECT mime_type, data FROM uploaded_assets WHERE id = ?', [id]);
+    if (!asset || !asset.data) {
+      return res.status(404).send('Asset not found');
+    }
+
+    res.set('Content-Type', asset.mime_type || 'image/jpeg');
+    res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    res.send(asset.data);
+  } catch (e) {
+    console.error('Failed to serve uploaded asset:', e);
+    res.status(500).send('Failed to load image');
+  }
+});
 
 // Public endpoint consumed by storefront pages to hydrate banners, backgrounds, and lookbook
 router.get('/', async (req, res) => {
