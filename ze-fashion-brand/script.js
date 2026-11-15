@@ -174,7 +174,7 @@ window.addEventListener('scroll', () => {
   if (window.scrollY > 50) {
     nav.style.background = 'rgba(5, 5, 5, 0.95)';
     nav.style.backdropFilter = 'blur(20px)';
-    nav.style.borderBottom = '1px solid rgba(171, 125, 125, 0.3)';
+    nav.style.borderBottom = '1px solid rgba(114, 47, 55, 0.45)';
   } else {
     nav.style.background = ''; // Revert to CSS default (.glass-nav)
     nav.style.backdropFilter = '';

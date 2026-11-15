@@ -71,13 +71,13 @@ async function sendGiftNotification(to, giftMessage, senderName, items) {
                     <h1 style="margin: 0; letter-spacing: 2px;">ZË</h1>
                 </div>
                 <div style="padding: 40px 20px;">
-                    <h2 style="color: #AB7D7D; text-align: center; font-size: 24px;">A Gift For You</h2>
+                    <h2 style="color: #722F37; text-align: center; font-size: 24px;">A Gift For You</h2>
                     <p style="font-size: 16px; line-height: 1.6; text-align: center; color: #333;">
                         Hello! <span style="font-weight: bold;">${senderName}</span> has sent you a special gift from Zë Luxury Fashion.
                     </p>
                     
                     ${giftMessage ? `
-                    <div style="background-color: #f9f9f9; border-left: 4px solid #AB7D7D; padding: 20px; margin: 30px 0; font-style: italic; color: #555;">
+                    <div style="background-color: #f9f9f9; border-left: 4px solid #722F37; padding: 20px; margin: 30px 0; font-style: italic; color: #555;">
                         "${giftMessage}"
                     </div>
                     ` : ''}

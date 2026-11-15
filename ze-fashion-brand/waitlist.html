@@ -15,10 +15,12 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#AB7D7D',
-                        secondary: '#ffffff', // White for text in dark mode
-                        darkbg: '#000000',
-                        inputbg: '#1a1a1a'
+                        primary: '#722F37',
+                        primaryLight: '#8E3B45',
+                        secondary: '#F7EDE2',
+                        darkbg: '#0E0708',
+                        cardbg: '#181012',
+                        cream: '#F7EDE2'
                     },
                     fontFamily: {
                         serif: ['Playfair Display', 'serif'],
@@ -31,7 +33,8 @@
         body {
             font-family: 'Playfair Display', serif;
             overflow: hidden;
-            background-color: black;
+            background-color: #0E0708;
+            color: #F7EDE2;
         }
 
         .fontBoska {
@@ -54,14 +57,14 @@
     </style>
 </head>
 
-<body class="bg-black text-white h-screen w-screen flex flex-col items-center justify-center relative overflow-hidden">
+<body class="bg-[#0E0708] text-[#F7EDE2] h-screen w-screen flex flex-col items-center justify-center relative overflow-hidden">
 
     <!-- Success View -->
     <div id="success-view"
-        class="hidden flex-col items-center justify-center space-y-6 text-center z-30 p-8 rounded-3xl bg-zinc-900/80 backdrop-blur-sm shadow-xl border border-primary/20">
+        class="hidden flex-col items-center justify-center space-y-6 text-center z-30 p-8 rounded-3xl bg-[#181012]/90 backdrop-blur-sm shadow-xl border border-primary/40">
         <div class="text-4xl">🎟️</div>
-        <h2 class="text-2xl font-semibold text-white">You are on the list.</h2>
-        <p class="text-gray-400 max-w-xs">A confirmation email has been sent to your inbox.</p>
+        <h2 class="text-2xl font-semibold text-[#F7EDE2]">You are on the list.</h2>
+        <p class="text-[#C5B8AA] max-w-xs">A confirmation email has been sent to your inbox.</p>
         <button onclick="window.parent.postMessage('closeOverlay', '*')"
             class="text-sm text-primary hover:text-white underline cursor-pointer mt-4">
             Return to Site
@@ -73,22 +76,22 @@
         class="w-full h-full flex flex-col items-center justify-center relative max-w-md mx-auto px-4">
 
         <!-- Logo -->
-        <div class="w-12 h-12 rounded-md bg-primary z-20 relative logo mb-6 shadow-lg overflow-hidden">
+        <div class="w-12 h-12 rounded-md bg-primary z-20 relative logo mb-6 shadow-lg overflow-hidden border border-primaryLight/50">
             <img src="Logo.png" alt="Zë Logo" class="object-cover w-full h-full transform scale-150">
         </div>
 
         <!-- Texts -->
         <div class="text-center z-20 mb-8">
-            <span class="block text-xl italic text-gray-300 text1 mb-2">A New</span>
-            <h1 class="text-5xl md:text-6xl font-bold text-white text2 mb-2">
+            <span class="block text-xl italic text-[#C5B8AA] text1 mb-2">A New</span>
+            <h1 class="text-5xl md:text-6xl font-bold text-[#F7EDE2] text2 mb-2">
                 Era of
-                <span class="text-black bg-primary px-3 py-1 rounded-2xl text2sub">Style</span>
+                <span class="text-[#F7EDE2] bg-primary px-3 py-1 rounded-2xl text2sub shadow-md">Style</span>
             </h1>
-            <span class="block text-2xl italic text-gray-300 text3 mt-3">Begins Soon..</span>
+            <span class="block text-2xl italic text-[#C5B8AA] text3 mt-3">Begins Soon..</span>
         </div>
 
         <!-- Subtext -->
-        <p class="text-gray-400 text-center text-sm mb-10 z-20 subtext max-w-xs">
+        <p class="text-[#C5B8AA] text-center text-sm mb-10 z-20 subtext max-w-xs">
             Get your ticket and be among the first to experience the launch of our exclusive fashion brand.
         </p>
 
@@ -96,18 +99,18 @@
         <div class="flex flex-col gap-4 w-full items-center z-20 input container-input">
             <form id="waitlist-form" class="w-full relative flex flex-col gap-3">
                 <input type="text" id="name" required placeholder="Full Name"
-                    class="w-full px-6 py-4 rounded-full bg-gray-100 shadow-inner outline-none focus:ring-2 focus:ring-primary/50 transition-all text-black placeholder-gray-500">
+                    class="w-full px-6 py-4 rounded-full bg-[#F7EDE2] shadow-inner outline-none focus:ring-2 focus:ring-primary/60 transition-all text-[#111111] placeholder-neutral-500">
 
                 <div class="relative w-full">
                     <input type="email" id="email" required placeholder="Your Email"
-                        class="w-full px-6 py-4 rounded-full bg-gray-100 shadow-inner outline-none focus:ring-2 focus:ring-primary/50 transition-all text-black placeholder-gray-500 pr-36">
+                        class="w-full px-6 py-4 rounded-full bg-[#F7EDE2] shadow-inner outline-none focus:ring-2 focus:ring-primary/60 transition-all text-[#111111] placeholder-neutral-500 pr-36">
                     <button type="submit" id="submit-btn"
-                        class="absolute top-1.5 right-1.5 bottom-1.5 bg-primary text-white px-6 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-black hover:scale-95 transition-all duration-300 shadow-md">
+                        class="absolute top-1.5 right-1.5 bottom-1.5 bg-primary text-[#F7EDE2] px-6 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-[#8E3B45] hover:text-white hover:scale-95 transition-all duration-300 shadow-md">
                         Get Ticket
                     </button>
                 </div>
             </form>
-            <p id="error-msg" class="text-red-500 text-xs h-4"></p>
+            <p id="error-msg" class="text-red-400 text-xs h-4"></p>
         </div>
 
         <!-- Background Elements -->
