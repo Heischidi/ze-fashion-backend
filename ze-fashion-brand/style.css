@@ -1234,6 +1234,27 @@ a {
 
 .page-hero .crumbs a:hover { color: var(--cream); }
 
+.page-hero.has-media-bg {
+  background:
+    linear-gradient(180deg, rgba(14, 7, 8, 0.58) 0%, rgba(14, 7, 8, 0.86) 100%),
+    var(--hero-bg-image) center / cover no-repeat !important;
+}
+
+body.has-site-bg {
+  background-image:
+    linear-gradient(180deg, rgba(14, 7, 8, 0.86) 0%, rgba(14, 7, 8, 0.92) 100%),
+    var(--site-bg-image) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-attachment: fixed !important;
+}
+
+.theme-burgundy.has-section-bg {
+  background:
+    linear-gradient(180deg, rgba(74, 28, 34, 0.8) 0%, rgba(14, 7, 8, 0.88) 100%),
+    var(--section-bg-image) center / cover no-repeat !important;
+}
+
 /* Offset for pages whose first section uses pt-32 under the taller header */
 main.pt-32, section.pt-32, div.pt-32 { padding-top: calc(var(--header-h) + 2.5rem) !important; }
 main.pt-24, section.pt-24, div.pt-24 { padding-top: calc(var(--header-h) + 1.5rem) !important; }

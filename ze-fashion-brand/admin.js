@@ -4,8 +4,8 @@
     const user = JSON.parse(sessionStorage.getItem('ze_user') || '{}');
 
     // Auth Check
-    if (!token) {
-        window.location.href = 'signin.html';
+    if (!token || user.role !== 'admin') {
+        window.location.href = 'signin.html?redirect=admin.html';
         return;
     }
 
@@ -32,14 +32,16 @@
 
     // Navigation
     const navProducts = document.getElementById('navProducts');
+    const navMedia = document.getElementById('navMedia');
     const navOrders = document.getElementById('navOrders');
     const navUsers = document.getElementById('navUsers');
     const productsSection = document.getElementById('productsSection');
+    const mediaSection = document.getElementById('mediaSection');
     const ordersSection = document.getElementById('ordersSection');
     const usersSection = document.getElementById('usersSection');
 
     function setActiveNav(activeEl) {
-        [navProducts, navOrders, navUsers].forEach(el => {
+        [navProducts, navMedia, navOrders, navUsers].forEach(el => {
             if (!el) return;
             const isActive = el === activeEl;
             el.classList.toggle('bg-[#722F37]', isActive);
@@ -51,31 +53,43 @@
         });
     }
 
-    navProducts.addEventListener('click', (e) => {
-        e.preventDefault();
-        productsSection.classList.remove('hidden');
-        ordersSection.classList.add('hidden');
-        usersSection.classList.add('hidden');
-        setActiveNav(navProducts);
-    });
+    function showSection(sectionEl, navEl) {
+        [productsSection, mediaSection, ordersSection, usersSection].forEach(sec => {
+            if (sec) sec.classList.toggle('hidden', sec !== sectionEl);
+        });
+        setActiveNav(navEl);
+    }
 
-    navOrders.addEventListener('click', (e) => {
-        e.preventDefault();
-        productsSection.classList.add('hidden');
-        ordersSection.classList.remove('hidden');
-        usersSection.classList.add('hidden');
-        setActiveNav(navOrders);
-        fetchOrders();
-    });
+    if (navProducts) {
+        navProducts.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection(productsSection, navProducts);
+        });
+    }
 
-    navUsers.addEventListener('click', (e) => {
-        e.preventDefault();
-        productsSection.classList.add('hidden');
-        ordersSection.classList.add('hidden');
-        usersSection.classList.remove('hidden');
-        setActiveNav(navUsers);
-        fetchUsers();
-    });
+    if (navMedia) {
+        navMedia.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection(mediaSection, navMedia);
+            fetchAdminMedia();
+        });
+    }
+
+    if (navOrders) {
+        navOrders.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection(ordersSection, navOrders);
+            fetchOrders();
+        });
+    }
+
+    if (navUsers) {
+        navUsers.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSection(usersSection, navUsers);
+            fetchUsers();
+        });
+    }
 
     // Product Management
     let products = [];
@@ -677,12 +691,381 @@
         }
     };
 
+    // ---------------------------------------------------------------------
+    // Site Media & Lookbook Management
+    // ---------------------------------------------------------------------
+    let mediaItems = [];
+    let activeMediaTab = 'all';
+
+    const MEDIA_SECTION_LABELS = {
+        hero_banner: 'Hero Banner',
+        lookbook: 'Lookbook Reel',
+        lookbook_still: 'Lookbook Still Life',
+        background: 'Background / Banner',
+        editorial: 'Editorial Feature'
+    };
+
+    function escMediaHtml(val) {
+        return String(val ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function invalidateStorefrontMediaCache() {
+        try { localStorage.removeItem('ze_site_media_v1'); } catch (e) { /* ignore */ }
+    }
+
+    async function fetchAdminMedia() {
+        const grid = document.getElementById('mediaGrid');
+        if (grid) {
+            grid.innerHTML = '<p class="col-span-full text-center text-[#F7EDE2]/60 py-12 text-xs uppercase tracking-[0.2em]">Loading site media...</p>';
+        }
+        try {
+            const res = await fetch(`${API_ROOT}/api/admin/media`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (!res.ok) throw new Error('Failed to load site media');
+            const data = await res.json();
+            mediaItems = Array.isArray(data.items) ? data.items : [];
+            renderMediaGrid();
+        } catch (err) {
+            console.error('Admin media error:', err);
+            showToast('Failed to load site media', true);
+        }
+    }
+
+    function renderMediaGrid() {
+        const grid = document.getElementById('mediaGrid');
+        if (!grid) return;
+
+        const filtered = activeMediaTab === 'all'
+            ? mediaItems
+            : mediaItems.filter(item => item.section === activeMediaTab);
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `
+                <div class="col-span-full text-center py-16 border border-[#F7EDE2]/15 bg-[#14090B]">
+                    <p class="font-serif italic text-2xl text-[#F7EDE2]/75">No pictures in this section yet.</p>
+                    <p class="text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/50 mt-2">Click "Add Banner / Picture" above to upload one.</p>
+                </div>
+            `;
+            return;
+        }
+
+        grid.innerHTML = filtered.map(item => {
+            const hasImage = Boolean(item.image_url) && Number(item.is_active) === 1;
+            const sectionLabel = MEDIA_SECTION_LABELS[item.section] || item.section;
+            const isSlot = Boolean(item.slot_key);
+            const displayTitle = item.title || item.eyebrow || item.slot_key || 'Site Visual';
+            const displaySub = item.subtitle || item.eyebrow || '';
+
+            return `
+                <div class="bg-[#14090B] border border-[#F7EDE2]/15 flex flex-col overflow-hidden">
+                    <div class="relative aspect-4/3 bg-[#0E0708] border-b border-[#F7EDE2]/12 overflow-hidden flex items-center justify-center">
+                        ${hasImage
+                            ? `<img src="${escMediaHtml(item.image_url)}" alt="${escMediaHtml(item.alt_text || displayTitle)}" class="w-full h-full object-cover" loading="lazy">`
+                            : `<div class="text-center px-6 py-8">
+                                   <p class="font-serif italic text-lg text-[#F7EDE2]/50">No Picture Set</p>
+                                   <p class="text-[10px] uppercase tracking-[0.2em] text-[#F7EDE2]/35 mt-1">Using Solid Contrast 03</p>
+                               </div>`
+                        }
+                        <span class="absolute top-3 left-3 px-2.5 py-1 bg-[#0E0708]/85 border border-[#F7EDE2]/20 text-[10px] uppercase tracking-[0.18em] text-[#F7EDE2]">
+                            ${escMediaHtml(sectionLabel)}
+                        </span>
+                        <span class="absolute top-3 right-3 px-2 py-1 bg-[#722F37] text-[10px] uppercase tracking-[0.16em] text-[#F7EDE2]">
+                            #${Number(item.sort_order) || 0}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <h3 class="font-serif text-xl text-[#F7EDE2] leading-snug">${escMediaHtml(displayTitle.replace(/\*/g, ''))}</h3>
+                            ${displaySub ? `<p class="text-xs text-[#F7EDE2]/65 mt-1 line-clamp-2">${escMediaHtml(displaySub)}</p>` : ''}
+                            ${item.slot_key ? `<p class="text-[10px] uppercase tracking-[0.18em] text-[#D99B9F] mt-2">Slot: ${escMediaHtml(item.slot_key)}</p>` : ''}
+                        </div>
+                        <div class="flex items-center gap-3 pt-2 border-t border-[#F7EDE2]/10">
+                            <button type="button" onclick="editMediaItem(${item.id})"
+                                class="flex-1 py-2 text-xs uppercase tracking-[0.16em] border border-[#F7EDE2]/25 text-[#F7EDE2] hover:bg-[#722F37] hover:border-[#722F37] transition-colors">
+                                ${isSlot ? (hasImage ? 'Replace Photo' : 'Set Photo') : 'Edit / Replace'}
+                            </button>
+                            <button type="button" onclick="removeMediaItem(${item.id})" ${isSlot && !hasImage ? 'disabled' : ''}
+                                class="px-4 py-2 text-xs uppercase tracking-[0.16em] border border-[#722F37]/60 text-[#D99B9F] hover:bg-[#722F37] hover:text-[#F7EDE2] transition-colors ${isSlot && !hasImage ? 'opacity-40 cursor-not-allowed' : ''}">
+                                ${isSlot ? 'Clear' : 'Remove'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // Filter tabs
+    document.querySelectorAll('.media-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+            activeMediaTab = btn.getAttribute('data-media-tab') || 'all';
+            document.querySelectorAll('.media-tab').forEach(tab => {
+                const isSelected = tab === btn;
+                tab.classList.toggle('bg-[#722F37]', isSelected);
+                tab.classList.toggle('border-[#722F37]', isSelected);
+                tab.classList.toggle('text-[#F7EDE2]', isSelected);
+                tab.classList.toggle('border-[#F7EDE2]/20', !isSelected);
+                tab.classList.toggle('text-[#F7EDE2]/75', !isSelected);
+            });
+            renderMediaGrid();
+        });
+    });
+
+    const mediaModal = document.getElementById('mediaModal');
+    const mediaForm = document.getElementById('mediaForm');
+    const mediaImageFile = document.getElementById('mediaImageFile');
+    const mediaImageUrl = document.getElementById('mediaImageUrl');
+    const mediaPreviewContainer = document.getElementById('mediaPreviewContainer');
+    const mediaPreviewImg = document.getElementById('mediaPreviewImg');
+
+    function setMediaPreview(src) {
+        if (!mediaPreviewContainer || !mediaPreviewImg) return;
+        if (src) {
+            mediaPreviewImg.src = src;
+            mediaPreviewContainer.classList.remove('hidden');
+        } else {
+            mediaPreviewImg.src = '';
+            mediaPreviewContainer.classList.add('hidden');
+        }
+    }
+
+    function openMediaModal(item = null) {
+        if (!mediaModal || !mediaForm) return;
+        mediaForm.reset();
+
+        const isEdit = Boolean(item);
+        const isSlot = Boolean(item && item.slot_key);
+        const sectionField = document.getElementById('mediaSectionField');
+        const sectionSelect = document.getElementById('mediaSectionSelect');
+        const eyebrowRow = document.getElementById('mediaEyebrowRow');
+        const ctaRow = document.getElementById('mediaCtaRow');
+
+        document.getElementById('mediaId').value = item ? item.id : '';
+        document.getElementById('mediaSlotKey').value = item && item.slot_key ? item.slot_key : '';
+        document.getElementById('mediaModalTitle').textContent = isEdit
+            ? (isSlot ? `Update Visual — ${item.title || item.slot_key}` : `Edit ${MEDIA_SECTION_LABELS[item.section] || 'Media'}`)
+            : 'Add Banner / Lookbook Picture';
+
+        if (sectionField) sectionField.classList.toggle('hidden', isSlot || isEdit);
+        if (sectionSelect) {
+            sectionSelect.value = item
+                ? item.section
+                : (['hero_banner', 'lookbook', 'lookbook_still'].includes(activeMediaTab) ? activeMediaTab : 'lookbook');
+        }
+        if (eyebrowRow) eyebrowRow.classList.toggle('hidden', isSlot);
+        if (ctaRow) ctaRow.classList.toggle('hidden', isSlot);
+
+        document.getElementById('mediaEyebrow').value = item ? (item.eyebrow || '') : '';
+        document.getElementById('mediaTitle').value = item ? (item.title || '') : '';
+        document.getElementById('mediaSubtitle').value = item ? (item.subtitle || '') : '';
+        document.getElementById('mediaCtaText').value = item ? (item.cta_text || '') : '';
+        document.getElementById('mediaCtaHref').value = item ? (item.cta_href || '') : '';
+        document.getElementById('mediaAlt').value = item ? (item.alt_text || '') : '';
+        document.getElementById('mediaSortOrder').value = item ? (item.sort_order ?? 1) : '';
+        document.getElementById('mediaImageUrl').value = item ? (item.image_url || '') : '';
+
+        setMediaPreview(item && item.image_url ? item.image_url : '');
+        mediaModal.classList.remove('hidden');
+        mediaModal.classList.add('flex');
+    }
+
+    function closeMediaModal() {
+        if (!mediaModal) return;
+        mediaModal.classList.add('hidden');
+        mediaModal.classList.remove('flex');
+        setMediaPreview('');
+    }
+
+    window.editMediaItem = function (id) {
+        const item = mediaItems.find(m => Number(m.id) === Number(id));
+        if (!item) return;
+        openMediaModal(item);
+    };
+
+    window.removeMediaItem = async function (id) {
+        const item = mediaItems.find(m => Number(m.id) === Number(id));
+        if (!item) return;
+        const msg = item.slot_key
+            ? `Clear the picture for "${item.title || item.slot_key}"?`
+            : `Remove "${item.title || item.eyebrow || 'this picture'}" from the site?`;
+        if (!confirm(msg)) return;
+
+        try {
+            const res = await fetch(`${API_ROOT}/api/admin/media/${id}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Failed to remove picture');
+            invalidateStorefrontMediaCache();
+            showToast(item.slot_key ? 'Picture cleared' : 'Picture removed');
+            fetchAdminMedia();
+        } catch (err) {
+            console.error(err);
+            showToast(err.message || 'Error removing picture', true);
+        }
+    };
+
+    document.getElementById('addMediaBtn')?.addEventListener('click', () => openMediaModal(null));
+    document.getElementById('cancelMediaModal')?.addEventListener('click', closeMediaModal);
+
+    mediaImageFile?.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = ev => setMediaPreview(ev.target.result);
+            reader.readAsDataURL(file);
+        } else {
+            setMediaPreview(mediaImageUrl?.value.trim() || '');
+        }
+    });
+
+    mediaImageUrl?.addEventListener('input', (e) => {
+        if (!mediaImageFile?.files[0]) {
+            setMediaPreview(e.target.value.trim());
+        }
+    });
+
+    mediaForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const saveBtn = document.getElementById('saveMediaBtn');
+        const originalText = saveBtn ? saveBtn.textContent : 'Save Picture';
+        if (saveBtn) {
+            saveBtn.textContent = 'Saving...';
+            saveBtn.disabled = true;
+        }
+
+        try {
+            const id = document.getElementById('mediaId').value.trim();
+            const slotKey = document.getElementById('mediaSlotKey').value.trim();
+            const file = mediaImageFile?.files[0];
+            const imageUrlVal = mediaImageUrl?.value.trim() || '';
+
+            if (!id && !file && !imageUrlVal) {
+                showToast('Please choose an image file or enter an image URL', true);
+                return;
+            }
+
+            const formData = new FormData();
+            if (!id) {
+                formData.append('section', document.getElementById('mediaSectionSelect').value);
+            }
+            if (slotKey) formData.append('slot_key', slotKey);
+            formData.append('eyebrow', document.getElementById('mediaEyebrow').value.trim());
+            formData.append('title', document.getElementById('mediaTitle').value.trim());
+            formData.append('subtitle', document.getElementById('mediaSubtitle').value.trim());
+            formData.append('cta_text', document.getElementById('mediaCtaText').value.trim());
+            formData.append('cta_href', document.getElementById('mediaCtaHref').value.trim());
+            formData.append('alt_text', document.getElementById('mediaAlt').value.trim());
+            const sortVal = document.getElementById('mediaSortOrder').value.trim();
+            if (sortVal !== '') formData.append('sort_order', sortVal);
+
+            if (file) {
+                formData.append('image', file);
+            } else {
+                formData.append('image_url', imageUrlVal);
+                if (id && !imageUrlVal) formData.append('remove_image', 'true');
+            }
+
+            const url = id ? `${API_ROOT}/api/admin/media/${id}` : `${API_ROOT}/api/admin/media`;
+            const method = id ? 'PUT' : 'POST';
+
+            const res = await fetch(url, {
+                method,
+                headers: { 'Authorization': `Bearer ${token}` },
+                body: formData
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Failed to save picture');
+
+            invalidateStorefrontMediaCache();
+            showToast(id ? 'Picture updated' : 'Picture added');
+            closeMediaModal();
+            fetchAdminMedia();
+        } catch (err) {
+            console.error(err);
+            showToast(err.message || 'Error saving picture', true);
+        } finally {
+            if (saveBtn) {
+                saveBtn.textContent = originalText;
+                saveBtn.disabled = false;
+            }
+        }
+    });
+
+    const bulkMediaBtn = document.getElementById('bulkMediaUploadBtn');
+    const bulkMediaInput = document.getElementById('bulkMediaInput');
+    if (bulkMediaBtn && bulkMediaInput) {
+        bulkMediaBtn.addEventListener('click', () => bulkMediaInput.click());
+        bulkMediaInput.addEventListener('change', async (e) => {
+            const files = Array.from(e.target.files || []);
+            if (files.length === 0) return;
+            const targetSection = ['hero_banner', 'lookbook', 'lookbook_still'].includes(activeMediaTab)
+                ? activeMediaTab
+                : 'lookbook';
+
+            const originalText = bulkMediaBtn.textContent;
+            bulkMediaBtn.textContent = `Uploading (${files.length})...`;
+            bulkMediaBtn.disabled = true;
+
+            try {
+                const formData = new FormData();
+                formData.append('section', targetSection);
+                files.forEach(f => formData.append('images', f));
+
+                const res = await fetch(`${API_ROOT}/api/admin/media/batch`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Batch upload failed');
+                invalidateStorefrontMediaCache();
+                showToast(`Uploaded ${data.items?.length || files.length} pictures to ${MEDIA_SECTION_LABELS[targetSection] || targetSection}`);
+                fetchAdminMedia();
+            } catch (err) {
+                console.error(err);
+                showToast(err.message || 'Error uploading pictures', true);
+            } finally {
+                bulkMediaBtn.textContent = originalText;
+                bulkMediaBtn.disabled = false;
+                bulkMediaInput.value = '';
+            }
+        });
+    }
+
+    document.getElementById('restoreMediaDefaultsBtn')?.addEventListener('click', async () => {
+        if (!confirm('Restore all default Hero Banners, Lookbook items, and Editorial pictures?')) return;
+        try {
+            const res = await fetch(`${API_ROOT}/api/admin/media/restore-defaults`, {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'Restore failed');
+            mediaItems = Array.isArray(data.items) ? data.items : [];
+            invalidateStorefrontMediaCache();
+            renderMediaGrid();
+            showToast('Default media restored');
+        } catch (err) {
+            console.error(err);
+            showToast(err.message || 'Failed to restore defaults', true);
+        }
+    });
+
     // Mobile Menu Logic
     function initMobileMenu() {
         const mobileMenuBtn = document.getElementById('adminMobileMenuBtn');
         const mobileMenu = document.getElementById('adminMobileMenu');
         const closeMenuBtn = document.getElementById('adminCloseMenuBtn');
         const mobileNavProducts = document.getElementById('mobileNavProducts');
+        const mobileNavMedia = document.getElementById('mobileNavMedia');
         const mobileNavOrders = document.getElementById('mobileNavOrders');
         const mobileNavUsers = document.getElementById('mobileNavUsers');
         const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
@@ -710,6 +1093,15 @@
                 e.preventDefault();
                 const navProducts = document.getElementById('navProducts');
                 if (navProducts) navProducts.click();
+                toggleMobileMenu();
+            });
+        }
+
+        if (mobileNavMedia) {
+            mobileNavMedia.addEventListener('click', (e) => {
+                e.preventDefault();
+                const navMediaEl = document.getElementById('navMedia');
+                if (navMediaEl) navMediaEl.click();
                 toggleMobileMenu();
             });
         }

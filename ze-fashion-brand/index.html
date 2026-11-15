@@ -194,8 +194,8 @@
 
       <div class="hero-controls">
         <div class="flex items-center gap-6">
-          <div class="hero-counter"><b id="heroCurrent">01</b> / 03</div>
-          <div class="hero-dots">
+          <div class="hero-counter"><b id="heroCurrent">01</b> / <span id="heroTotal">03</span></div>
+          <div id="heroDots" class="hero-dots">
             <button class="slider-dot active" data-index="0" aria-label="Slide 1"></button>
             <button class="slider-dot" data-index="1" aria-label="Slide 2"></button>
             <button class="slider-dot" data-index="2" aria-label="Slide 3"></button>
@@ -240,7 +240,7 @@
 
         <div class="grid md:grid-cols-3 gap-4 md:gap-6">
           <a href="collections.html?category=wardrobe" class="tile aspect-3/4 reveal">
-            <img src="images/greenoxgirlstandingplaceholder.jpeg" alt="The Wardrobe — leather corset and wide-leg trousers" loading="lazy">
+            <img src="images/greenoxgirlstandingplaceholder.jpeg" data-media-slot="edit_wardrobe" alt="The Wardrobe — leather corset and wide-leg trousers" loading="lazy">
             <div class="tile__shade"></div>
             <div class="tile__label">
               <div>
@@ -251,7 +251,7 @@
             </div>
           </a>
           <a href="collections.html?category=curations" class="tile aspect-3/4 reveal reveal-d1 md:mt-16">
-            <img src="images/girlblackandwhitesuitplaceholder.jpeg" alt="Curations — sculpted black tailoring" loading="lazy">
+            <img src="images/girlblackandwhitesuitplaceholder.jpeg" data-media-slot="edit_curations" alt="Curations — sculpted black tailoring" loading="lazy">
             <div class="tile__shade"></div>
             <div class="tile__label">
               <div>
@@ -262,7 +262,7 @@
             </div>
           </a>
           <a href="collections.html?category=accents" class="tile aspect-3/4 reveal reveal-d2">
-            <img src="images/leatherbagdisplayplaceholder.jpeg" alt="Accents — croc-embossed top-handle bag" loading="lazy">
+            <img src="images/leatherbagdisplayplaceholder.jpeg" data-media-slot="edit_accents" alt="Accents — croc-embossed top-handle bag" loading="lazy">
             <div class="tile__shade"></div>
             <div class="tile__label">
               <div>
@@ -281,7 +281,7 @@
       <div class="container-wide grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div class="lg:col-span-6 img-reveal reveal">
           <div class="aspect-4/5 overflow-hidden">
-            <img src="images/specialcollectionaigenplaceholdergirl.jpeg" alt="Sage tailored two-piece from the Zë atelier" class="w-full h-full object-cover" loading="lazy">
+            <img src="images/specialcollectionaigenplaceholdergirl.jpeg" data-media-slot="home_maison" alt="Sage tailored two-piece from the Zë atelier" class="w-full h-full object-cover" loading="lazy">
           </div>
         </div>
         <div class="lg:col-span-5 lg:col-start-8">
@@ -327,7 +327,7 @@
     </section>
 
     <!-- ============ MANIFESTO ============ -->
-    <section class="theme-burgundy relative overflow-hidden">
+    <section class="theme-burgundy relative overflow-hidden" data-media-bg="home_philosophy_bg">
       <div class="container-wide py-28 lg:py-40 text-center relative z-10">
         <span class="eyebrow reveal">The Zë Philosophy</span>
         <blockquote class="mt-10 reveal reveal-d1">
@@ -356,7 +356,7 @@
 
         <div class="grid grid-cols-2 lg:grid-cols-12 gap-4 md:gap-6">
           <a href="collections.html?category=accents" class="tile col-span-2 lg:col-span-7 aspect-4/3 lg:aspect-auto lg:row-span-2 reveal">
-            <img src="images/jewelrycloseupgoldplaceholder.jpeg" alt="Gold jewellery close-up" loading="lazy">
+            <img src="images/jewelrycloseupgoldplaceholder.jpeg" data-media-slot="accent_jewellery" alt="Gold jewellery close-up" loading="lazy">
             <div class="tile__shade"></div>
             <div class="tile__label">
               <div><span class="tile__index">Jewellery</span><h3 class="mt-2">Gilded details</h3></div>
@@ -364,14 +364,14 @@
             </div>
           </a>
           <a href="collections.html?category=accents" class="tile lg:col-span-5 aspect-square reveal reveal-d1">
-            <img src="images/stackedperfumesplaceholder.jpeg" alt="Stacked fragrance bottles" loading="lazy">
+            <img src="images/stackedperfumesplaceholder.jpeg" data-media-slot="accent_fragrance" alt="Stacked fragrance bottles" loading="lazy">
             <div class="tile__shade"></div>
             <div class="tile__label">
               <div><span class="tile__index">Fragrance</span><h3 class="mt-2">Scent</h3></div>
             </div>
           </a>
           <a href="collections.html?category=accents" class="tile lg:col-span-5 aspect-square reveal reveal-d2">
-            <img src="images/scarfsinboxcloseupplaceholder.jpeg" alt="Silk scarves in a gift box" loading="lazy">
+            <img src="images/scarfsinboxcloseupplaceholder.jpeg" data-media-slot="accent_silk" alt="Silk scarves in a gift box" loading="lazy">
             <div class="tile__shade"></div>
             <div class="tile__label">
               <div><span class="tile__index">Silk</span><h3 class="mt-2">Scarves</h3></div>
@@ -394,7 +394,7 @@
             <a href="lookbook.html" class="link-line">Enter the Lookbook <span class="arrow">→</span></a>
           </div>
         </div>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        <div id="homeLookbookGrid" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
           <a href="lookbook.html" class="tile aspect-3/4 reveal"><img src="images/runwaygirlbwplaceholder.jpeg" alt="Runway look in black and white" loading="lazy"><div class="tile__shade" style="opacity:.5"></div></a>
           <a href="lookbook.html" class="tile aspect-3/4 md:mt-20 reveal reveal-d1"><img src="images/blackandoxgirlplaceholder.jpeg" alt="Oxblood and black evening look" loading="lazy"><div class="tile__shade" style="opacity:.5"></div></a>
           <a href="lookbook.html" class="tile aspect-3/4 reveal reveal-d2"><img src="images/closeuobrownskirtgirlplaceholder.jpeg" alt="Close-up of a brown skirt look" loading="lazy"><div class="tile__shade" style="opacity:.5"></div></a>

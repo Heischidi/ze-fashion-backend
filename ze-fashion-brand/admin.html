@@ -53,6 +53,8 @@
         <nav class="flex-1 flex flex-col justify-center items-center space-y-8 p-8 text-center">
             <a href="#" id="mobileNavProducts"
                 class="text-3xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Products</a>
+            <a href="#" id="mobileNavMedia"
+                class="text-3xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Site Media &amp; Lookbook</a>
             <a href="#" id="mobileNavOrders"
                 class="text-3xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Orders</a>
             <a href="#" id="mobileNavUsers"
@@ -72,6 +74,9 @@
                     <a href="#"
                         class="block px-4 py-3 bg-[#722F37] text-[#F7EDE2] text-xs uppercase tracking-[0.2em] font-medium transition-all"
                         id="navProducts">Products</a>
+                    <a href="#"
+                        class="block px-4 py-3 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
+                        id="navMedia">Site Media &amp; Lookbook</a>
                     <a href="#"
                         class="block px-4 py-3 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
                         id="navOrders">Orders</a>
@@ -222,6 +227,58 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Site Media & Lookbook Section (Hidden by default) -->
+            <div id="mediaSection" class="hidden fade-in">
+                <div
+                    class="bg-[#0E0708] py-6 border-b border-[#F7EDE2]/15 mb-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                    <div>
+                        <h1 class="text-3xl font-serif text-[#F7EDE2]">Site Media &amp; Lookbook</h1>
+                        <p class="text-xs text-[#F7EDE2]/65 tracking-[0.12em] uppercase mt-1">
+                            Manage hero banners, page &amp; site backgrounds, lookbook gallery, and homepage visuals
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <input type="file" id="bulkMediaInput" accept="image/*" multiple class="hidden">
+                        <button type="button" id="restoreMediaDefaultsBtn"
+                            class="px-4 py-2.5 border border-[#F7EDE2]/25 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/80 hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors">
+                            Restore Defaults
+                        </button>
+                        <button type="button" id="bulkMediaUploadBtn"
+                            class="px-4 py-2.5 border border-[#722F37] text-xs uppercase tracking-[0.18em] text-[#F7EDE2] hover:bg-[#722F37]/30 transition-colors">
+                            + Bulk Upload Lookbook
+                        </button>
+                        <button type="button" id="addMediaBtn"
+                            class="btn-primary flex items-center space-x-2 whitespace-nowrap">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4"></path>
+                            </svg>
+                            <span>Add Banner / Picture</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Media Filter Tabs -->
+                <div id="mediaTabs" class="flex flex-wrap gap-2 mb-8">
+                    <button type="button" data-media-tab="all"
+                        class="media-tab px-4 py-2 text-xs uppercase tracking-[0.18em] border border-[#722F37] bg-[#722F37] text-[#F7EDE2] transition-colors">All Media</button>
+                    <button type="button" data-media-tab="hero_banner"
+                        class="media-tab px-4 py-2 text-xs uppercase tracking-[0.18em] border border-[#F7EDE2]/20 text-[#F7EDE2]/75 hover:border-[#722F37] transition-colors">Hero Banners</button>
+                    <button type="button" data-media-tab="lookbook"
+                        class="media-tab px-4 py-2 text-xs uppercase tracking-[0.18em] border border-[#F7EDE2]/20 text-[#F7EDE2]/75 hover:border-[#722F37] transition-colors">Lookbook Reel</button>
+                    <button type="button" data-media-tab="lookbook_still"
+                        class="media-tab px-4 py-2 text-xs uppercase tracking-[0.18em] border border-[#F7EDE2]/20 text-[#F7EDE2]/75 hover:border-[#722F37] transition-colors">Still Life Grid</button>
+                    <button type="button" data-media-tab="background"
+                        class="media-tab px-4 py-2 text-xs uppercase tracking-[0.18em] border border-[#F7EDE2]/20 text-[#F7EDE2]/75 hover:border-[#722F37] transition-colors">Backgrounds &amp; Page Banners</button>
+                    <button type="button" data-media-tab="editorial"
+                        class="media-tab px-4 py-2 text-xs uppercase tracking-[0.18em] border border-[#F7EDE2]/20 text-[#F7EDE2]/75 hover:border-[#722F37] transition-colors">Editorial Showcase</button>
+                </div>
+
+                <div id="mediaGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated by admin.js -->
+                </div>
+            </div>
         </main>
     </div>
 
@@ -358,6 +415,96 @@
                     onclick="document.getElementById('orderModal').classList.add('hidden'); document.getElementById('orderModal').classList.remove('flex');"
                     class="px-6 py-2.5 border border-[#F7EDE2]/25 text-[#F7EDE2] hover:bg-[#722F37]/25 transition-colors">Close</button>
             </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Site Media Modal -->
+    <div id="mediaModal"
+        class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
+        <div
+            class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-xl w-full mx-auto shadow-2xl max-h-[92vh] overflow-y-auto">
+            <h2 id="mediaModalTitle" class="text-2xl font-serif mb-6 text-[#F7EDE2]">Add Site Picture</h2>
+            <form id="mediaForm" class="space-y-4">
+                <input type="hidden" id="mediaId" value="">
+                <input type="hidden" id="mediaSlotKey" value="">
+
+                <div id="mediaSectionField">
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Placement</label>
+                    <select id="mediaSectionSelect"
+                        class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                        <option value="hero_banner">Homepage Hero Banner Slide</option>
+                        <option value="lookbook">Lookbook Runway Reel (Looks Gallery)</option>
+                        <option value="lookbook_still">Lookbook Still Life Grid</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Upload New Photo</label>
+                    <input type="file" id="mediaImageFile" accept="image/*"
+                        class="w-full px-4 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] file:mr-4 file:py-2 file:px-4 file:border-0 file:text-xs file:uppercase file:tracking-[0.16em] file:bg-[#722F37] file:text-[#F7EDE2] hover:file:bg-[#722F37]/85 file:cursor-pointer">
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Or Image URL / Asset Path</label>
+                    <input type="text" id="mediaImageUrl" placeholder="https://... or images/runwaygirlbwplaceholder.jpeg"
+                        class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                </div>
+
+                <div id="mediaPreviewContainer" class="hidden">
+                    <img id="mediaPreviewImg" src="" alt="Media Preview"
+                        class="w-full h-48 object-cover border border-[#F7EDE2]/20 bg-[#0E0708]">
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4" id="mediaEyebrowRow">
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Eyebrow / Label</label>
+                        <input type="text" id="mediaEyebrow" placeholder="Look 09 or Autumn — Winter 2026"
+                            class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Display Order</label>
+                        <input type="number" id="mediaSortOrder" placeholder="1"
+                            class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Title (use *word* for italic)</label>
+                    <input type="text" id="mediaTitle" placeholder="Timeless, *quietly* bold."
+                        class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                </div>
+
+                <div id="mediaSubtitleRow">
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Subtitle / Description</label>
+                    <textarea id="mediaSubtitle" rows="2" placeholder="Optional caption or description..."
+                        class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none"></textarea>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4" id="mediaCtaRow">
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Button Label</label>
+                        <input type="text" id="mediaCtaText" placeholder="Shop"
+                            class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Button Link</label>
+                        <input type="text" id="mediaCtaHref" placeholder="collections.html"
+                            class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Alt Text</label>
+                    <input type="text" id="mediaAlt" placeholder="Accessible photo description"
+                        class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                </div>
+
+                <div class="flex space-x-4 pt-4">
+                    <button type="button" id="cancelMediaModal"
+                        class="flex-1 px-4 py-2.5 border border-[#F7EDE2]/25 text-[#F7EDE2] hover:bg-[#722F37]/25 transition-colors">Cancel</button>
+                    <button type="submit" id="saveMediaBtn" class="flex-1 btn-primary">Save Picture</button>
+                </div>
+            </form>
         </div>
     </div>
 

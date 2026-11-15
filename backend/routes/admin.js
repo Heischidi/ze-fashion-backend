@@ -7,6 +7,7 @@ const { CloudinaryStorage } = require('multer-storage-cloudinary');
 const multer = require('multer');
 const path = require('path');
 const { v4: uuidv4 } = require('uuid');
+const { ensureSiteMediaReady, restoreDefaultSiteMedia } = require('../utils/siteMedia');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_jwt_key_for_ze_fashion_brand_2024_production_ready';
 
@@ -219,6 +220,295 @@ router.post('/products/bulk-delete', adminMiddleware, async (req, res) => {
     } catch (e) {
         console.error(e);
         res.status(500).json({ error: 'Failed to delete products' });
+    }
+});
+
+// ---------------------------------------------------------------------
+// Site Media Management (Hero Banners, Lookbook, Backgrounds, Editorial)
+// ---------------------------------------------------------------------
+const ALLOWED_MEDIA_SECTIONS = new Set(['hero_banner', 'lookbook', 'lookbook_still', 'background', 'editorial']);
+
+function runUploadMiddleware(mw) {
+    return (req, res, next) => {
+        mw(req, res, (err) => {
+            if (err) {
+                console.error('Media upload error:', err);
+                return res.status(400).json({ error: err.message || 'Image upload failed' });
+            }
+            next();
+        });
+    };
+}
+
+async function destroyCloudinaryAsset(publicId) {
+    if (!publicId) return;
+    try {
+        await cloudinary.uploader.destroy(publicId);
+    } catch (err) {
+        console.warn('Cloudinary cleanup warning:', err.message);
+    }
+}
+
+router.get('/media', adminMiddleware, async (req, res) => {
+    try {
+        const db = await getDb();
+        await ensureSiteMediaReady(db);
+        const items = await db.all(
+            'SELECT * FROM site_media ORDER BY section ASC, sort_order ASC, id ASC'
+        );
+        res.json({ items });
+    } catch (e) {
+        console.error('Admin fetch media error:', e);
+        res.status(500).json({ error: 'Failed to load site media' });
+    }
+});
+
+router.post('/media', adminMiddleware, runUploadMiddleware(upload.single('image')), async (req, res) => {
+    try {
+        const db = await getDb();
+        await ensureSiteMediaReady(db);
+
+        const section = String(req.body.section || '').trim();
+        if (!ALLOWED_MEDIA_SECTIONS.has(section)) {
+            return res.status(400).json({ error: 'Invalid media section' });
+        }
+
+        const slotKey = req.body.slot_key ? String(req.body.slot_key).trim() : null;
+        const uploadedUrl = req.file ? req.file.path : '';
+        const uploadedPublicId = req.file ? req.file.filename : null;
+        const providedUrl = String(req.body.image_url || '').trim();
+        const imageUrl = uploadedUrl || providedUrl;
+
+        if (!imageUrl) {
+            return res.status(400).json({ error: 'Please upload an image file or provide an image URL' });
+        }
+
+        if (slotKey) {
+            const existingSlot = await db.get('SELECT * FROM site_media WHERE slot_key = ?', [slotKey]);
+            if (existingSlot) {
+                const nextPublicId = uploadedPublicId || (imageUrl === existingSlot.image_url ? existingSlot.cloudinary_public_id : null);
+                if (existingSlot.cloudinary_public_id && existingSlot.cloudinary_public_id !== nextPublicId) {
+                    await destroyCloudinaryAsset(existingSlot.cloudinary_public_id);
+                }
+                await db.run(
+                    `UPDATE site_media
+                     SET title = ?, subtitle = ?, alt_text = ?, image_url = ?, cloudinary_public_id = ?, is_active = 1
+                     WHERE id = ?`,
+                    [
+                        req.body.title !== undefined ? req.body.title : existingSlot.title,
+                        req.body.subtitle !== undefined ? req.body.subtitle : existingSlot.subtitle,
+                        req.body.alt_text !== undefined ? req.body.alt_text : (req.body.title || existingSlot.alt_text),
+                        imageUrl,
+                        nextPublicId,
+                        existingSlot.id
+                    ]
+                );
+                const updated = await db.get('SELECT * FROM site_media WHERE id = ?', [existingSlot.id]);
+                return res.json({ success: true, item: updated });
+            }
+        }
+
+        const maxSortRow = await db.get('SELECT COALESCE(MAX(sort_order), 0) as max_sort FROM site_media WHERE section = ?', [section]);
+        const sortOrder = req.body.sort_order !== undefined && req.body.sort_order !== ''
+            ? Number(req.body.sort_order)
+            : Number(maxSortRow?.max_sort || 0) + 1;
+
+        const insertRes = await db.run(
+            `INSERT INTO site_media (
+                section, slot_key, title, eyebrow, subtitle,
+                cta_text, cta_href, secondary_cta_text, secondary_cta_href,
+                image_url, cloudinary_public_id, alt_text, sort_order, is_active
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1) RETURNING id`,
+            [
+                section,
+                slotKey,
+                req.body.title || '',
+                req.body.eyebrow || '',
+                req.body.subtitle || '',
+                req.body.cta_text || '',
+                req.body.cta_href || '',
+                req.body.secondary_cta_text || '',
+                req.body.secondary_cta_href || '',
+                imageUrl,
+                uploadedPublicId,
+                req.body.alt_text || req.body.title || '',
+                sortOrder
+            ]
+        );
+
+        const created = await db.get('SELECT * FROM site_media WHERE id = ?', [insertRes.lastID]);
+        res.json({ success: true, item: created });
+    } catch (e) {
+        console.error('Admin create media error:', e);
+        res.status(500).json({ error: 'Failed to save media item' });
+    }
+});
+
+router.post('/media/batch', adminMiddleware, runUploadMiddleware(upload.array('images', 10)), async (req, res) => {
+    try {
+        const db = await getDb();
+        await ensureSiteMediaReady(db);
+
+        const section = String(req.body.section || 'lookbook').trim();
+        if (!['hero_banner', 'lookbook', 'lookbook_still'].includes(section)) {
+            return res.status(400).json({ error: 'Batch upload supports hero_banner, lookbook, or lookbook_still' });
+        }
+        if (!req.files || req.files.length === 0) {
+            return res.status(400).json({ error: 'Select at least one image file to upload' });
+        }
+
+        const maxSortRow = await db.get('SELECT COALESCE(MAX(sort_order), 0) as max_sort FROM site_media WHERE section = ?', [section]);
+        let nextSort = Number(maxSortRow?.max_sort || 0);
+        const createdItems = [];
+
+        for (const file of req.files) {
+            nextSort += 1;
+            const numLabel = String(nextSort).padStart(2, '0');
+            const defaultEyebrow = section === 'lookbook'
+                ? `Look ${numLabel}`
+                : section === 'lookbook_still'
+                    ? `Still Life ${numLabel}`
+                    : `Editorial ${numLabel}`;
+            const defaultTitle = req.body.title || (section === 'hero_banner' ? 'New *Season* Edit' : `Archive Study ${numLabel}`);
+            const defaultHref = req.body.cta_href || (section === 'lookbook' ? 'collections.html' : 'collections.html');
+
+            const insertRes = await db.run(
+                `INSERT INTO site_media (
+                    section, title, eyebrow, subtitle, cta_text, cta_href,
+                    image_url, cloudinary_public_id, alt_text, sort_order, is_active
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1) RETURNING id`,
+                [
+                    section,
+                    defaultTitle,
+                    req.body.eyebrow || defaultEyebrow,
+                    req.body.subtitle || '',
+                    req.body.cta_text || (section === 'hero_banner' ? 'Explore Collection' : 'Shop'),
+                    defaultHref,
+                    file.path,
+                    file.filename || null,
+                    req.body.alt_text || defaultTitle,
+                    nextSort
+                ]
+            );
+            const row = await db.get('SELECT * FROM site_media WHERE id = ?', [insertRes.lastID]);
+            if (row) createdItems.push(row);
+        }
+
+        res.json({ success: true, items: createdItems });
+    } catch (e) {
+        console.error('Admin batch upload media error:', e);
+        res.status(500).json({ error: 'Failed to batch upload images' });
+    }
+});
+
+router.put('/media/:id', adminMiddleware, runUploadMiddleware(upload.single('image')), async (req, res) => {
+    try {
+        const db = await getDb();
+        await ensureSiteMediaReady(db);
+
+        const existing = await db.get('SELECT * FROM site_media WHERE id = ?', [req.params.id]);
+        if (!existing) {
+            return res.status(404).json({ error: 'Media item not found' });
+        }
+
+        const removeImage = req.body.remove_image === 'true' || req.body.remove_image === true;
+        let nextImageUrl = existing.image_url;
+        let nextPublicId = existing.cloudinary_public_id;
+        let nextActive = req.body.is_active !== undefined
+            ? (req.body.is_active === '1' || req.body.is_active === 'true' || req.body.is_active === 1 || req.body.is_active === true ? 1 : 0)
+            : existing.is_active;
+
+        if (req.file) {
+            if (existing.cloudinary_public_id && existing.cloudinary_public_id !== req.file.filename) {
+                await destroyCloudinaryAsset(existing.cloudinary_public_id);
+            }
+            nextImageUrl = req.file.path;
+            nextPublicId = req.file.filename || null;
+            nextActive = 1;
+        } else if (removeImage) {
+            await destroyCloudinaryAsset(existing.cloudinary_public_id);
+            nextImageUrl = '';
+            nextPublicId = null;
+            nextActive = 0;
+        } else if (req.body.image_url !== undefined) {
+            const cleaned = String(req.body.image_url).trim();
+            if (cleaned !== existing.image_url && existing.cloudinary_public_id) {
+                await destroyCloudinaryAsset(existing.cloudinary_public_id);
+                nextPublicId = null;
+            }
+            nextImageUrl = cleaned;
+            if (cleaned) nextActive = 1;
+        }
+
+        await db.run(
+            `UPDATE site_media
+             SET title = ?, eyebrow = ?, subtitle = ?, cta_text = ?, cta_href = ?,
+                 secondary_cta_text = ?, secondary_cta_href = ?, image_url = ?,
+                 cloudinary_public_id = ?, alt_text = ?, sort_order = ?, is_active = ?
+             WHERE id = ?`,
+            [
+                req.body.title !== undefined ? req.body.title : existing.title,
+                req.body.eyebrow !== undefined ? req.body.eyebrow : existing.eyebrow,
+                req.body.subtitle !== undefined ? req.body.subtitle : existing.subtitle,
+                req.body.cta_text !== undefined ? req.body.cta_text : existing.cta_text,
+                req.body.cta_href !== undefined ? req.body.cta_href : existing.cta_href,
+                req.body.secondary_cta_text !== undefined ? req.body.secondary_cta_text : existing.secondary_cta_text,
+                req.body.secondary_cta_href !== undefined ? req.body.secondary_cta_href : existing.secondary_cta_href,
+                nextImageUrl,
+                nextPublicId,
+                req.body.alt_text !== undefined ? req.body.alt_text : existing.alt_text,
+                req.body.sort_order !== undefined && req.body.sort_order !== '' ? Number(req.body.sort_order) : existing.sort_order,
+                nextActive,
+                existing.id
+            ]
+        );
+
+        const updated = await db.get('SELECT * FROM site_media WHERE id = ?', [existing.id]);
+        res.json({ success: true, item: updated });
+    } catch (e) {
+        console.error('Admin update media error:', e);
+        res.status(500).json({ error: 'Failed to update media item' });
+    }
+});
+
+router.delete('/media/:id', adminMiddleware, async (req, res) => {
+    try {
+        const db = await getDb();
+        await ensureSiteMediaReady(db);
+
+        const existing = await db.get('SELECT * FROM site_media WHERE id = ?', [req.params.id]);
+        if (!existing) {
+            return res.status(404).json({ error: 'Media item not found' });
+        }
+
+        await destroyCloudinaryAsset(existing.cloudinary_public_id);
+
+        if (existing.slot_key) {
+            await db.run(
+                "UPDATE site_media SET image_url = '', cloudinary_public_id = NULL, is_active = 0 WHERE id = ?",
+                [existing.id]
+            );
+            const cleared = await db.get('SELECT * FROM site_media WHERE id = ?', [existing.id]);
+            return res.json({ success: true, cleared: true, item: cleared });
+        }
+
+        await db.run('DELETE FROM site_media WHERE id = ?', [existing.id]);
+        res.json({ success: true, deleted: true });
+    } catch (e) {
+        console.error('Admin delete media error:', e);
+        res.status(500).json({ error: 'Failed to remove media item' });
+    }
+});
+
+router.post('/media/restore-defaults', adminMiddleware, async (req, res) => {
+    try {
+        const db = await getDb();
+        await restoreDefaultSiteMedia(db);
+        const items = await db.all('SELECT * FROM site_media ORDER BY section ASC, sort_order ASC, id ASC');
+        res.json({ success: true, items });
+    } catch (e) {
+        console.error('Admin restore media error:', e);
+        res.status(500).json({ error: 'Failed to restore default media' });
     }
 });
 

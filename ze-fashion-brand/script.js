@@ -222,66 +222,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Hero Slider Logic
-  const slides = document.querySelectorAll('.hero-slide');
-  const dots = document.querySelectorAll('.slider-dot');
-  const prevBtn = document.getElementById('prev-slide');
-  const nextBtn = document.getElementById('next-slide');
-  const heroCurrent = document.getElementById('heroCurrent');
-  let currentSlide = 0;
-  let slideInterval;
-
-  function showSlide(index) {
-    if (!slides.length) return;
-    slides.forEach(slide => slide.classList.remove('active'));
-    dots.forEach(dot => {
-      dot.classList.remove('active');
-      void dot.offsetWidth; // reset CSS dot progress animation
-    });
-
-    slides[index].classList.add('active');
-    if (dots[index]) dots[index].classList.add('active');
-    if (heroCurrent) heroCurrent.textContent = String(index + 1).padStart(2, '0');
-    currentSlide = index;
-  }
-
-  function nextSlide() {
-    showSlide((currentSlide + 1) % slides.length);
-  }
-
-  function prevSlide() {
-    showSlide((currentSlide - 1 + slides.length) % slides.length);
-  }
-
-  function startSlideShow() {
-    slideInterval = setInterval(nextSlide, 6000);
-  }
-
-  function resetSlideShow() {
-    clearInterval(slideInterval);
-    startSlideShow();
-  }
-
-  if (slides.length > 0) {
-    nextBtn?.addEventListener('click', () => {
-      nextSlide();
-      resetSlideShow();
-    });
-
-    prevBtn?.addEventListener('click', () => {
-      prevSlide();
-      resetSlideShow();
-    });
-
-    dots.forEach((dot, index) => {
-      dot.addEventListener('click', () => {
-        showSlide(index);
-        resetSlideShow();
-      });
-    });
-
-    startSlideShow();
-  }
+  // Hero Slider Logic (supports dynamic slide hydration)
+  window.initHeroSlider();
 
   // Lookbook Scroll Arrows
   const scrollLeftBtn = document.getElementById('scrollLeft');
@@ -297,6 +239,94 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+let zeHeroSlideInterval = null;
+let zeHeroControlsBound = false;
+
+window.initHeroSlider = function () {
+  const sliderEl = document.getElementById('hero-slider');
+  if (!sliderEl) return;
+
+  const slides = sliderEl.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.slider-dot');
+  const prevBtn = document.getElementById('prev-slide');
+  const nextBtn = document.getElementById('next-slide');
+  const heroCurrent = document.getElementById('heroCurrent');
+  const heroTotal = document.getElementById('heroTotal');
+  let currentSlide = 0;
+
+  if (zeHeroSlideInterval) {
+    clearInterval(zeHeroSlideInterval);
+    zeHeroSlideInterval = null;
+  }
+
+  if (heroTotal) {
+    heroTotal.textContent = String(Math.max(slides.length, 1)).padStart(2, '0');
+  }
+
+  function showSlide(index) {
+    const currentSlides = sliderEl.querySelectorAll('.hero-slide');
+    const currentDots = document.querySelectorAll('.slider-dot');
+    if (!currentSlides.length) return;
+    const safeIdx = ((index % currentSlides.length) + currentSlides.length) % currentSlides.length;
+
+    currentSlides.forEach(slide => slide.classList.remove('active'));
+    currentDots.forEach(dot => {
+      dot.classList.remove('active');
+      void dot.offsetWidth;
+    });
+
+    currentSlides[safeIdx].classList.add('active');
+    if (currentDots[safeIdx]) currentDots[safeIdx].classList.add('active');
+    if (heroCurrent) heroCurrent.textContent = String(safeIdx + 1).padStart(2, '0');
+    currentSlide = safeIdx;
+  }
+
+  function nextSlide() {
+    const count = sliderEl.querySelectorAll('.hero-slide').length || 1;
+    showSlide((currentSlide + 1) % count);
+  }
+
+  function prevSlide() {
+    const count = sliderEl.querySelectorAll('.hero-slide').length || 1;
+    showSlide((currentSlide - 1 + count) % count);
+  }
+
+  function startSlideShow() {
+    if (zeHeroSlideInterval) clearInterval(zeHeroSlideInterval);
+    const count = sliderEl.querySelectorAll('.hero-slide').length;
+    if (count > 1) {
+      zeHeroSlideInterval = setInterval(nextSlide, 6000);
+    }
+  }
+
+  function resetSlideShow() {
+    clearInterval(zeHeroSlideInterval);
+    startSlideShow();
+  }
+
+  if (!zeHeroControlsBound) {
+    zeHeroControlsBound = true;
+    nextBtn?.addEventListener('click', () => {
+      nextSlide();
+      resetSlideShow();
+    });
+    prevBtn?.addEventListener('click', () => {
+      prevSlide();
+      resetSlideShow();
+    });
+  }
+
+  dots.forEach((dot, index) => {
+    dot.onclick = () => {
+      showSlide(index);
+      resetSlideShow();
+    };
+  });
+
+  showSlide(0);
+  startSlideShow();
+};
 
 // Smooth scrolling for in-page hash anchors
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -398,8 +428,244 @@ if (googleToken && userStr) {
   }
 }
 
+function zeEscapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function zeSafeMediaUrl(url) {
+  const trimmed = String(url || '').trim();
+  if (!trimmed) return '';
+  if (/^(https?:\/\/|images\/|\/images\/|Logo\.png)/i.test(trimmed)) {
+    return trimmed;
+  }
+  return '';
+}
+
+function zeFormatEditorialTitle(text) {
+  const escaped = zeEscapeHtml(text || '');
+  return escaped
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\r?\n/g, '<br>');
+}
+
+function applySiteMedia(media) {
+  if (!media || typeof media !== 'object') return;
+  const slots = media.slots || {};
+  const isAdminOrWaitlist = /(admin|waitlist)\.html/i.test(window.location.pathname);
+
+  // 1. Optional global site background
+  if (!isAdminOrWaitlist && document.body) {
+    const globalBg = slots.site_global_bg;
+    const globalUrl = globalBg && Number(globalBg.is_active) === 1 ? zeSafeMediaUrl(globalBg.image_url) : '';
+    if (globalUrl) {
+      document.body.style.setProperty('--site-bg-image', `url("${globalUrl.replace(/"/g, '%22')}")`);
+      document.body.classList.add('has-site-bg');
+    } else {
+      document.body.classList.remove('has-site-bg');
+      document.body.style.removeProperty('--site-bg-image');
+    }
+  }
+
+  // 2. Named background banners (.page-hero & manifesto)
+  document.querySelectorAll('[data-media-bg]').forEach(el => {
+    const key = el.getAttribute('data-media-bg');
+    let slot = key ? slots[key] : null;
+    if ((!slot || Number(slot.is_active) !== 1 || !zeSafeMediaUrl(slot.image_url)) && el.classList.contains('page-hero')) {
+      slot = slots.all_banners_bg;
+    }
+    const safeUrl = slot && Number(slot.is_active) === 1 ? zeSafeMediaUrl(slot.image_url) : '';
+    if (el.classList.contains('theme-burgundy')) {
+      if (safeUrl) {
+        el.style.setProperty('--section-bg-image', `url("${safeUrl.replace(/"/g, '%22')}")`);
+        el.classList.add('has-section-bg');
+      } else {
+        el.classList.remove('has-section-bg');
+        el.style.removeProperty('--section-bg-image');
+      }
+      return;
+    }
+    if (safeUrl) {
+      el.style.setProperty('--hero-bg-image', `url("${safeUrl.replace(/"/g, '%22')}")`);
+      el.classList.add('has-media-bg');
+    } else {
+      el.classList.remove('has-media-bg');
+      el.style.removeProperty('--hero-bg-image');
+    }
+  });
+
+  // 3. Named editorial / split-panel <img> slots
+  document.querySelectorAll('img[data-media-slot]').forEach(img => {
+    const key = img.getAttribute('data-media-slot');
+    const slot = key ? slots[key] : null;
+    if (!slot) return;
+    const safeUrl = Number(slot.is_active) === 1 ? zeSafeMediaUrl(slot.image_url) : '';
+    if (safeUrl) {
+      img.src = safeUrl;
+      if (slot.alt_text) img.alt = slot.alt_text;
+      img.classList.remove('hidden');
+    } else {
+      img.classList.add('hidden');
+    }
+  });
+
+  // 4. Homepage Hero Banner Slider
+  const heroSlider = document.getElementById('hero-slider');
+  const heroDots = document.getElementById('heroDots');
+  if (heroSlider && Array.isArray(media.hero_banner)) {
+    const slides = media.hero_banner;
+    if (slides.length > 0) {
+      heroSlider.innerHTML = slides.map((s, idx) => {
+        const bgUrl = zeSafeMediaUrl(s.image_url);
+        const mediaStyle = bgUrl ? `background-image:url('${bgUrl.replace(/'/g, '%27')}')` : 'background: radial-gradient(circle at 75% 30%, rgba(114,47,55,0.45), #0E0708 70%)';
+        const cta1 = s.cta_text && s.cta_href
+          ? `<a href="${zeEscapeHtml(s.cta_href)}" class="btn-light">${zeEscapeHtml(s.cta_text)}</a>`
+          : '';
+        const cta2 = s.secondary_cta_text && s.secondary_cta_href
+          ? `<a href="${zeEscapeHtml(s.secondary_cta_href)}" class="btn-outline">${zeEscapeHtml(s.secondary_cta_text)}</a>`
+          : '';
+        return `
+          <div class="hero-slide ${idx === 0 ? 'active' : ''}">
+            <div class="hero-slide__media" style="${mediaStyle}"></div>
+            <div class="hero-slide__shade"></div>
+            <div class="hero-slide__content">
+              <div class="slide-content max-w-3xl">
+                ${s.eyebrow ? `<span class="eyebrow eyebrow--line">${zeEscapeHtml(s.eyebrow)}</span>` : ''}
+                <h1 class="hero-title mt-6">${zeFormatEditorialTitle(s.title || 'ZË Maison')}</h1>
+                ${s.subtitle ? `<p class="lede mt-6 max-w-md">${zeEscapeHtml(s.subtitle)}</p>` : ''}
+                ${(cta1 || cta2) ? `<div class="flex flex-wrap gap-4 mt-10">${cta1}${cta2}</div>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (heroDots) {
+        heroDots.innerHTML = slides.map((_, idx) =>
+          `<button class="slider-dot ${idx === 0 ? 'active' : ''}" data-index="${idx}" aria-label="Slide ${idx + 1}"></button>`
+        ).join('');
+      }
+    } else {
+      heroSlider.innerHTML = `
+        <div class="hero-slide active">
+          <div class="hero-slide__media" style="background: radial-gradient(ellipse at 70% 25%, rgba(114,47,55,0.55), #0E0708 72%)"></div>
+          <div class="hero-slide__shade"></div>
+          <div class="hero-slide__content">
+            <div class="slide-content max-w-3xl">
+              <span class="eyebrow eyebrow--line">Zë Maison</span>
+              <h1 class="hero-title mt-6">Timeless,<br><em>quietly</em> bold.</h1>
+              <div class="flex flex-wrap gap-4 mt-10">
+                <a href="collections.html" class="btn-light">Discover the Collection</a>
+                <a href="lookbook.html" class="btn-outline">View Lookbook</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      if (heroDots) heroDots.innerHTML = '<button class="slider-dot active" data-index="0" aria-label="Slide 1"></button>';
+    }
+    if (typeof window.initHeroSlider === 'function') {
+      window.initHeroSlider();
+    }
+  }
+
+  // 5. Homepage Lookbook Teaser Grid (first 4 lookbook items)
+  const homeLookbookGrid = document.getElementById('homeLookbookGrid');
+  if (homeLookbookGrid && Array.isArray(media.lookbook)) {
+    const previewLooks = media.lookbook.slice(0, 4);
+    if (previewLooks.length > 0) {
+      homeLookbookGrid.innerHTML = previewLooks.map((item, i) => {
+        const url = zeSafeMediaUrl(item.image_url) || ZE_FALLBACK_IMG;
+        const offsetCls = i % 2 === 1 ? ' md:mt-20' : '';
+        return `
+          <a href="${zeEscapeHtml(item.cta_href || 'lookbook.html')}" class="tile aspect-3/4${offsetCls} reveal is-visible">
+            <img src="${url}" alt="${zeEscapeHtml(item.alt_text || item.title || 'Lookbook image')}" loading="lazy">
+            <div class="tile__shade" style="opacity:.5"></div>
+          </a>
+        `;
+      }).join('');
+    } else {
+      homeLookbookGrid.innerHTML = '<p class="col-span-full text-center text-[#F7EDE2]/60 py-12 font-serif italic text-xl">Lookbook curation in preparation.</p>';
+    }
+  }
+
+  // 6. Lookbook Page Runway Reel & Heading
+  const lookbookContainer = document.getElementById('lookbookContainer');
+  if (lookbookContainer && Array.isArray(media.lookbook)) {
+    const looks = media.lookbook;
+    const heading = document.getElementById('lookbookHeading');
+    if (heading) {
+      heading.textContent = looks.length > 0
+        ? `Looks 01 — ${String(looks.length).padStart(2, '0')}`
+        : 'Looks Archive';
+    }
+    if (looks.length > 0) {
+      lookbookContainer.innerHTML = looks.map((item, idx) => {
+        const url = zeSafeMediaUrl(item.image_url) || ZE_FALLBACK_IMG;
+        const href = item.cta_href || 'collections.html';
+        const eyebrow = item.eyebrow || `Look ${String(idx + 1).padStart(2, '0')}`;
+        const title = item.title || 'Editorial Study';
+        const cta = item.cta_text || 'Shop';
+        return `
+          <div class="lookbook-item">
+            <a href="${zeEscapeHtml(href)}" class="tile block">
+              <img src="${url}" alt="${zeEscapeHtml(item.alt_text || title)}" class="w-full h-[64vh] object-cover" loading="lazy" />
+              <div class="tile__shade"></div>
+              <div class="tile__label">
+                <div><span class="tile__index">${zeEscapeHtml(eyebrow)}</span><h3 class="mt-1">${zeEscapeHtml(title)}</h3></div>
+                <span class="tile__cta">${zeEscapeHtml(cta)}</span>
+              </div>
+            </a>
+          </div>
+        `;
+      }).join('');
+    } else {
+      lookbookContainer.innerHTML = '<div class="w-full text-center py-20 border border-[#F7EDE2]/15"><p class="font-serif italic text-2xl text-[#F7EDE2]/70">No lookbook studies currently published.</p></div>';
+    }
+  }
+
+  // 7. Lookbook Page Still Life Grid
+  const lookbookStillGrid = document.getElementById('lookbookStillGrid');
+  if (lookbookStillGrid && Array.isArray(media.lookbook_still)) {
+    const stills = media.lookbook_still;
+    if (stills.length > 0) {
+      lookbookStillGrid.innerHTML = stills.map((item, idx) => {
+        const url = zeSafeMediaUrl(item.image_url) || ZE_FALLBACK_IMG;
+        const staggerCls = idx % 2 === 1 ? ' md:mt-14' : '';
+        return `<div class="tile aspect-3/4${staggerCls} reveal is-visible"><img src="${url}" alt="${zeEscapeHtml(item.alt_text || item.title || 'Still life detail')}" loading="lazy"></div>`;
+      }).join('');
+    } else {
+      lookbookStillGrid.innerHTML = '<p class="col-span-full text-center text-[#722F37]/70 py-10 font-serif italic text-xl">Still life selection is empty.</p>';
+    }
+  }
+}
+
+async function hydrateSiteMedia() {
+  if (/admin\.html/i.test(window.location.pathname)) return;
+  try {
+    const cached = localStorage.getItem('ze_site_media_v1');
+    if (cached) {
+      applySiteMedia(JSON.parse(cached));
+    }
+  } catch (e) { /* ignore malformed cache */ }
+
+  try {
+    const res = await fetch(`${API_ROOT}/api/media`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    localStorage.setItem('ze_site_media_v1', JSON.stringify(data));
+    applySiteMedia(data);
+  } catch (err) {
+    console.warn('Site media sync skipped:', err.message);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   updateCartCount();
+  hydrateSiteMedia();
   syncCart();
 });
 

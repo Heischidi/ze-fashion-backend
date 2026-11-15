@@ -4,6 +4,7 @@ const { getDb } = require("./db");
 const fs = require("fs");
 const path = require("path");
 const bcrypt = require("bcryptjs");
+const { ensureSiteMediaReady } = require("./utils/siteMedia");
 
 const IMAGES_DIR = path.join(__dirname, "images");
 
@@ -192,6 +193,9 @@ async function seed() {
   } else {
     console.log("Products already exist, skipping seed");
   }
+
+  await ensureSiteMediaReady(db);
+  console.log("Site media ready");
 
   // db.close() isn't strictly necessary if process exits, but good practice
   // However, db wrapper might be singular. Backend runs persistently.
