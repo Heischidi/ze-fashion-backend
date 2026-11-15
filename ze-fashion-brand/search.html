@@ -2,214 +2,526 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Search - Zë Luxury Fashion</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search the Archive — ZË Maison</title>
+  <meta name="description" content="Search ZË garments, leather goods, silk scarves, fine objects, and fragrances.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .search-bar-wrap {
+      position: relative;
+      max-width: 720px;
+    }
+
+    .search-bar-input {
+      width: 100%;
+      background: rgba(247, 237, 226, 0.05);
+      border: 1px solid rgba(247, 237, 226, 0.25);
+      color: #F7EDE2;
+      padding: 1.05rem 3.5rem 1.05rem 1.25rem;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .search-bar-input::placeholder {
+      color: rgba(247, 237, 226, 0.42);
+    }
+
+    .search-bar-input:focus {
+      border-color: #F7EDE2;
+      background: rgba(247, 237, 226, 0.08);
+    }
+
+    .search-submit-btn {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #F7EDE2;
+      transition: background-color 0.2s ease;
+    }
+
+    .search-submit-btn:hover {
+      background: #722F37;
+    }
+
+    .autocomplete-panel {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      background: #14090B;
+      border: 1px solid rgba(247, 237, 226, 0.18);
+      z-index: 40;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .filter-pill {
+      border: 1px solid rgba(247, 237, 226, 0.22);
+      color: rgba(247, 237, 226, 0.78);
+      padding: 0.5rem 1.15rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .filter-pill:hover,
+    .filter-pill.is-active {
+      background: #722F37;
+      border-color: #722F37;
+      color: #F7EDE2;
+    }
+  </style>
 </head>
 
-<body class="font-sans">
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 glass-nav">
-        <div class="max-w-7xl mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <div class="text-3xl font-serif font-bold tracking-wider">Zë</div>
-
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex space-x-8">
-                    <a href="index.html" class="nav-link text-gray-800 hover:text-black font-medium">Home</a>
-                    <a href="men.html" class="nav-link text-gray-800 hover:text-black font-medium">Men</a>
-                    <a href="women.html" class="nav-link text-gray-800 hover:text-black font-medium">Women</a>
-                    <a href="kids.html" class="nav-link text-gray-800 hover:text-black font-medium">Kids</a>
-                    <a href="collections.html"
-                        class="nav-link text-gray-800 hover:text-black font-medium">Collections</a>
-                    <a href="about.html" class="nav-link text-gray-800 hover:text-black font-medium">About</a>
-                    <a href="lookbook.html" class="nav-link text-gray-800 hover:text-black font-medium">Lookbook</a>
-                    <a href="contact.html" class="nav-link text-gray-800 hover:text-black font-medium">Contact</a>
-                </div>
-
-                <!-- Shopping & Menu Icons -->
-                <div class="flex items-center space-x-4">
-                    <a href="search.html" class="hidden md:block hover:scale-110 transition-transform" title="Search">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
-                    </a>
-                    <a href="cart.html" class="hidden md:block hover:scale-110 transition-transform" title="View Cart">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m0 0h8m-8 0a2 2 0 100 4 2 2 0 000-4zm8 0a2 2 0 100 4 2 2 0 000-4z">
-                            </path>
-                        </svg>
-                        <span
-                            class="cart-count hidden absolute -top-1 -right-1 bg-gold text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">0</span>
-                    </a>
-                    <a href="signin.html" class="hidden md:block hover:scale-110 transition-transform" title="Sign In">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                        </svg>
-                    </a>
-                    <button id="mobileMenuBtn" class="md:hidden">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 6h16M4 12h16M4 18h16"></path>
-                        </svg>
-                        Search
-                        </h1>
-                        <div class="max-w-2xl mx-auto relative">
-                            <input type="text" id="mainSearchInput" placeholder="Search for products..."
-                                class="w-full px-6 py-4 text-lg text-black rounded-lg focus:outline-none focus:ring-2 focus:ring-gold"
-                                autofocus autocomplete="off">
-                            <button id="mainSearchBtn"
-                                class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-black p-2">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                                </svg>
-                            </button>
-                            <!-- Autocomplete Dropdown -->
-                            <div id="autocompleteDropdown"
-                                class="absolute w-full bg-white mt-2 rounded-lg shadow-xl z-50 hidden max-h-60 overflow-y-auto">
-                            </div>
-                        </div>
-                </div>
-                <div class="max-w-7xl mx-auto">
-                    <div id="searchResultsGrid" class="grid md:grid-cols-3 lg:grid-cols-4 gap-8">
-                        <!-- Results will appear here -->
-                        <p class="col-span-full text-center text-gray-500">Start typing to search...</p>
-                    </div>
-                </div>
-                </section>
-
-                <!-- Footer -->
-                <footer class="bg-black text-white py-16 px-6 border-t border-white/10">
-                    <div class="max-w-6xl mx-auto">
-                        <div class="grid md:grid-cols-4 gap-8 mb-12">
-                            <div>
-                                <div class="text-3xl font-serif font-bold mb-6 tracking-wider">NOIR</div>
-                                <p class="leading-relaxed text-muted">Timeless elegance meets contemporary design in
-                                    every piece we create.</p>
-                            </div>
-
-                            <div>
-                                <h4 class="font-serif text-lg mb-4">Customer Care</h4>
-                                <div class="space-y-2 text-muted">
-                                    <div class="hover:text-white cursor-pointer transition-colors">Order Status</div>
-                                    <div class="hover:text-white cursor-pointer transition-colors">Shipping & Returns
-                                    </div>
-                                    <div class="hover:text-white cursor-pointer transition-colors">Size Guide</div>
-                                    <div class="hover:text-white cursor-pointer transition-colors">Contact Us</div>
-                                </div>
-                            </div>
-
-                            <div>
-                                <h4 class="font-serif text-lg mb-4">Shopping</h4>
-                                <div class="space-y-2 text-muted">
-                                    <div class="hover:text-white cursor-pointer transition-colors">New Arrivals</div>
-                                    <div class="hover:text-white cursor-pointer transition-colors">Best Sellers</div>
-                                    <div class="hover:text-white cursor-pointer transition-colors">Sale Items</div>
-                                    <div class="hover:text-white cursor-pointer transition-colors">Gift Cards</div>
-                                </div>
-                            </div>
-                </footer>
-
-                <script src="script.js"></script>
-                <script>
-                    const products = [
-                        { id: 1, title: "Silk Midi Dress", price: 65000, category: "Dresses", image: "images/silk-midi-dress.jpg" },
-                        { id: 2, title: "Leather Handbag", price: 89000, category: "Bags", image: "images/leather-handbag.jpg" },
-                        { id: 3, title: "Cashmere Sweater", price: 42000, category: "Tops", image: "images/cashmere-sweater.jpg" },
-                        { id: 4, title: "Pearl Necklace", price: 32000, category: "Accessories", image: "images/pearl-necklace.jpg" },
-                        { id: 5, title: "Silk Blouse", price: 38000, category: "Tops", image: "images/silk-blouse.jpg" },
-                        { id: 6, title: "Evening Gown", price: 120000, category: "Dresses", image: "images/evening-gown.jpg" },
-                        { id: 7, title: "Designer Heels", price: 65000, category: "Shoes", image: "images/designer-heels.jpg" },
-                        { id: 8, title: "Wool Coat", price: 98000, category: "Outerwear", image: "images/wool-coat.jpg" }
-                    ];
-
-                    const searchInput = document.getElementById('mainSearchInput');
-                    const resultsGrid = document.getElementById('searchResultsGrid');
-                    const autocompleteDropdown = document.getElementById('autocompleteDropdown');
-
-                    function performSearch(query) {
-                        if (!query) {
-                            resultsGrid.innerHTML = '<p class="col-span-full text-center text-gray-500">Start typing to search...</p>';
-                            return;
-                        }
-
-                        const filtered = products.filter(p =>
-                            p.title.toLowerCase().includes(query.toLowerCase()) ||
-                            p.category.toLowerCase().includes(query.toLowerCase())
-                        );
-
-                        if (filtered.length === 0) {
-                            resultsGrid.innerHTML = '<p class="col-span-full text-center text-gray-500">No results found.</p>';
-                            return;
-                        }
-
-                        resultsGrid.innerHTML = filtered.map(p => `
-        <div class="product-card group cursor-pointer" onclick="window.location.href='product.html?id=${p.id}'">
-          <div class="h-80 bg-gray-100 mb-4 overflow-hidden relative">
-            <img src="${p.image}" onerror="this.src='/images/placeholder.png'" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-            <button onclick="event.stopPropagation(); addToCart(${p.id}, '${p.title.replace(/'/g, "\\'")}', '${p.image}', ${p.price})" class="absolute bottom-4 right-4 bg-white text-black px-4 py-2 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-all transform translate-y-2 group-hover:translate-y-0 hover:bg-black hover:text-white">
-              Add to Cart
-            </button>
+<body class="bg-[#0E0708] text-[#F7EDE2] antialiased selection:bg-[#722F37] selection:text-[#F7EDE2]">
+  <!-- ZE:HEADER START -->
+  <header id="siteHeader" class="site-header">
+    <div class="announce-bar">
+      <span class="hidden sm:inline">Complimentary delivery across Abuja on orders over ₦100,000</span>
+      <span class="sep hidden sm:inline">◆</span>
+      <a href="waitlist.html">Join the Zë list</a>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <button id="mobileMenuBtn" class="nav-burger lg:hidden" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+          <div class="nav-group hidden lg:flex">
+            <a href="women.html" class="nav-link">Women</a>
+            <a href="men.html" class="nav-link">Men</a>
+            <a href="kids.html" class="nav-link">Kids</a>
+            <div class="nav-dropdown">
+              <a href="collections.html" class="nav-link">Collections</a>
+              <div class="nav-dropdown__panel">
+                <span class="panel-label">The Edit</span>
+                <a href="collections.html?category=wardrobe">Wardrobe</a>
+                <a href="collections.html?category=curations">Curations</a>
+                <a href="collections.html?category=accents">Accents</a>
+              </div>
+            </div>
           </div>
-          <h3 class="text-lg font-serif group-hover:text-gold transition-colors">${p.title}</h3>
-          <p class="text-gray-500">₦${(p.price).toLocaleString()}</p>
         </div>
-      `).join('');
-                    }
 
-                    function updateAutocomplete(query) {
-                        if (!query) {
-                            autocompleteDropdown.classList.add('hidden');
-                            return;
-                        }
+        <a href="index.html" class="nav-logo" aria-label="Zë home">ZË</a>
 
-                        const matches = products.filter(p => p.title.toLowerCase().includes(query.toLowerCase())).slice(0, 5);
+        <div class="nav-right">
+          <div class="nav-group hidden lg:flex">
+            <a href="lookbook.html" class="nav-link">Lookbook</a>
+            <a href="about.html" class="nav-link">Maison</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+          </div>
+          <div class="flex items-center space-x-4 nav-icons" style="gap:1.15rem">
+            <a href="search.html" class="nav-icon" title="Search">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+              </svg>
+            </a>
+            <a href="signin.html" class="nav-icon hidden sm:inline-flex" title="Sign In">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path stroke-linecap="round" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+              </svg>
+            </a>
+            <a href="cart.html" class="nav-icon" title="Shopping Bag">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linejoin="round" d="M5 8h14l-1.2 12.2a1 1 0 01-1 .8H7.2a1 1 0 01-1-.8L5 8z"></path>
+                <path stroke-linecap="round" d="M9 8V6.5a3 3 0 016 0V8"></path>
+              </svg>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
 
-                        if (matches.length === 0) {
-                            autocompleteDropdown.classList.add('hidden');
-                            return;
-                        }
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu hidden" role="dialog" aria-label="Menu">
+    <div class="mobile-menu__top">
+      <a href="index.html" class="nav-logo" style="font-size:1.6rem">ZË</a>
+      <button id="closeMenu" class="mobile-menu__close" aria-label="Close menu">
+        Close
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-width="1.4" d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-menu__links">
+      <a href="women.html"><small>01</small>Women</a>
+      <a href="men.html"><small>02</small>Men</a>
+      <a href="kids.html"><small>03</small>Kids</a>
+      <a href="collections.html"><small>04</small>Collections</a>
+      <a href="lookbook.html"><small>05</small>Lookbook</a>
+      <a href="about.html"><small>06</small>The Maison</a>
+      <a href="contact.html"><small>07</small>Contact</a>
+    </div>
+    <div class="mobile-menu__sub">
+      <a href="collections.html?category=wardrobe">Wardrobe</a>
+      <a href="collections.html?category=curations">Curations</a>
+      <a href="collections.html?category=accents">Accents</a>
+    </div>
+    <div class="mobile-menu__foot">
+      <a href="signin.html">Sign In</a>
+      <a href="cart.html">Shopping Bag</a>
+      <a href="track-order.html">Track Order</a>
+      <button id="mobileSignOutBtn" class="hidden text-left">Sign Out</button>
+    </div>
+  </div>
+  <!-- ZE:HEADER END -->
 
-                        autocompleteDropdown.innerHTML = matches.map(p => `
-                <div class="px-4 py-3 hover:bg-gray-50 cursor-pointer flex items-center gap-3 border-b last:border-0" onclick="window.location.href='product.html?id=${p.id}'">
-                    <img src="${p.image}" class="w-10 h-10 object-cover rounded">
-                    <div>
-                        <div class="font-medium text-sm text-black">${p.title}</div>
-                        <div class="text-xs text-gray-500">₦${(p.price).toLocaleString()}</div>
-                    </div>
-                </div>
-            `).join('');
-                        autocompleteDropdown.classList.remove('hidden');
-                    }
+  <main>
+    <section class="page-hero">
+      <div class="container-wide">
+        <div class="breadcrumb">
+          <a href="index.html">Maison</a>
+          <span>/</span>
+          <span>Search</span>
+        </div>
+        <span class="eyebrow">Atelier Index</span>
+        <h1 class="section-title">Search the Archive</h1>
+        <p class="lede mb-8">Locate ready-to-wear silhouettes, structured leather pieces, silks, fine objects, and
+          signature fragrances.</p>
 
-                    function setSearch(term) {
-                        if (searchInput) {
-                            searchInput.value = term;
-                            performSearch(term);
-                            autocompleteDropdown.classList.add('hidden');
-                        }
-                    }
+        <form id="searchForm" class="search-bar-wrap">
+          <input type="search" id="mainSearchInput" class="search-bar-input"
+            placeholder="Search by garment, fabric, shade, or object..." autocomplete="off">
+          <button type="submit" class="search-submit-btn" aria-label="Execute search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5"></path>
+            </svg>
+          </button>
+          <div id="autocompleteDropdown" class="autocomplete-panel hidden"></div>
+        </form>
 
-                    if (searchInput) {
-                        searchInput.addEventListener('input', (e) => {
-                            performSearch(e.target.value);
-                            updateAutocomplete(e.target.value);
-                        });
+        <div class="flex flex-wrap gap-3 mt-6" id="quickFilterPills">
+          <button type="button" class="filter-pill is-active" data-query="">All Archive</button>
+          <button type="button" class="filter-pill" data-query="Tailoring">Tailoring</button>
+          <button type="button" class="filter-pill" data-query="Leather">Leather Goods</button>
+          <button type="button" class="filter-pill" data-query="Silk">Silk &amp; Scarves</button>
+          <button type="button" class="filter-pill" data-query="Jewelry">Fine Objects</button>
+          <button type="button" class="filter-pill" data-query="Parfum">Parfum</button>
+        </div>
+      </div>
+    </section>
 
-                        // Close autocomplete when clicking outside
-                        document.addEventListener('click', (e) => {
-                            if (!searchInput.contains(e.target) && !autocompleteDropdown.contains(e.target)) {
-                                autocompleteDropdown.classList.add('hidden');
-                            }
-                        });
-                    }
-                </script>
+    <section class="section">
+      <div class="container-wide">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-10 border-b border-[#F7EDE2]/12">
+          <p id="searchMeta" class="text-xs uppercase tracking-[0.22em] text-[#F7EDE2]/65">Loading Maison pieces...</p>
+          <a href="collections.html"
+            class="text-xs uppercase tracking-[0.2em] text-[#F7EDE2]/80 hover:text-[#F7EDE2] underline underline-offset-4">Browse
+            Full Collections</a>
+        </div>
+
+        <div id="searchResultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+        <div id="searchEmptyState" class="hidden text-center py-20 border border-[#F7EDE2]/12 bg-[#722F37]/10">
+          <span class="eyebrow">No Match Found</span>
+          <h2 class="font-serif text-3xl text-[#F7EDE2] mt-2 mb-3">We could not locate that piece in the archive</h2>
+          <p class="text-sm text-[#F7EDE2]/70 max-w-md mx-auto mb-7">
+            Try another keyword such as Burgundy, Silk, Tote, Extrait, or return to the full Maison edit.
+          </p>
+          <button type="button" id="resetSearchBtn" class="btn-light">Show Full Archive</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ZE:FOOTER START -->
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div class="footer-top">
+        <div class="footer-newsletter">
+          <span class="eyebrow eyebrow--line">The Zë Letter</span>
+          <h3>Private previews,<br><em>first access.</em></h3>
+          <p>New collections, atelier stories and invitations to our Abuja salons — delivered sparingly, never noisily.
+          </p>
+          <form class="newsletter-form field-line mt-8" novalidate>
+            <input type="email" name="newsletter-email" placeholder="Your email address" aria-label="Email address"
+              required>
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <h4>Shop</h4>
+            <ul>
+              <li><a href="women.html">Women</a></li>
+              <li><a href="men.html">Men</a></li>
+              <li><a href="kids.html">Kids</a></li>
+              <li><a href="collections.html?category=accents">Accents</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>The Maison</h4>
+            <ul>
+              <li><a href="about.html">Our Story</a></li>
+              <li><a href="lookbook.html">Lookbook</a></li>
+              <li><a href="collections.html">Collections</a></li>
+              <li><a href="waitlist.html">The Zë List</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Client Care</h4>
+            <ul>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="track-order.html">Track an Order</a></li>
+              <li><a href="account.html">My Account</a></li>
+              <li><a href="cart.html">Shopping Bag</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">ZË</div>
+    <div class="container-wide">
+      <div class="footer-bottom">
+        <span>&copy; 2026 Zë Luxury Fashion &nbsp;·&nbsp; Abuja, Nigeria</span>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank" rel="noopener"
+            title="Instagram">
+            <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle>
+            </svg>
+          </a>
+          <a href="https://www.tiktok.com/@ze.thebrand?_r=1&_t=ZS-9214fvB0fdk" target="_blank" rel="noopener"
+            title="TikTok">
+            <svg fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.16c0 2.52-1.12 4.88-2.91 6.31-1.36 1.09-3.08 1.7-4.81 1.68-4.41-.03-8.03-3.64-8-8.06.03-4.42 3.65-8.01 8.07-8 .04 0 .08 0 .12 0v4.06c-2.18-.01-3.99 1.78-4 3.96-.01 2.18 1.77 3.97 3.95 3.99 2.18.02 3.97-1.59 4-3.77.02-1.39 0-2.8 0-4.19-2.2-.01-4.01-1.79-4.02-3.99V.02h3.52z">
+              </path>
+            </svg>
+          </a>
+          <a href="https://x.com/ze_thebrand?s=21" target="_blank" rel="noopener" title="X">
+            <svg fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z">
+              </path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- ZE:FOOTER END -->
+
+  <script src="script.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const RESOLVE_API = () => (
+        typeof API_ROOT !== 'undefined'
+          ? API_ROOT
+          : (window.API_ROOT || ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:4000' : 'https://ze-fashion-backend.onrender.com'))
+      );
+
+      const FALLBACK_IMG = 'images/greenoxgirlstandingplaceholder.jpeg';
+      const CURATED_ARCHIVE = [
+        { id: 'oxblood-column-coat', title: 'Burgundy Wool Column Overcoat', category: 'Women · Tailoring', price: 320000, image: 'images/greenoxgirlstandingplaceholder.jpeg', tags: 'burgundy oxblood coat wool tailoring women' },
+        { id: 'noir-architectural-suit', title: 'Monochrome Tailored Ensemble', category: 'Women · Suiting', price: 285000, image: 'images/girlblackandwhitesuitplaceholder.jpeg', tags: 'black white monochrome suit tailoring women' },
+        { id: 'heritage-drape-gown', title: 'Atelier Draped Evening Dress', category: 'Special Collection', price: 390000, image: 'images/specialcollectionaigenplaceholdergirl.jpeg', tags: 'evening dress special collection women' },
+        { id: 'maison-leather-tote', title: 'Structured Atelier Leather Tote', category: 'Leather Goods', price: 185000, image: 'images/leatherbagdisplayplaceholder.jpeg', tags: 'leather bag tote handbag burgundy noir' },
+        { id: 'runway-monolith-coat', title: 'Runway Contrast Trenches', category: 'Men · Tailoring', price: 340000, image: 'images/runwaygirlbwplaceholder.jpeg', tags: 'runway monochrome trench tailoring' },
+        { id: 'noir-oxblood-layered-look', title: 'Velvet Noir & Burgundy Look', category: 'Atelier Edit', price: 265000, image: 'images/blackandoxgirlplaceholder.jpeg', tags: 'noir burgundy oxblood look' },
+        { id: 'pleated-espresso-skirt', title: 'Sculpted Knit & Skirt Set', category: 'Women · Ready to Wear', price: 195000, image: 'images/closeuobrownskirtgirlplaceholder.jpeg', tags: 'skirt brown knit ready to wear women' },
+        { id: 'duo-monolith-clutch', title: 'Monochrome Mini Top-Handle Set', category: 'Leather Goods', price: 175000, image: 'images/bnwpursesdisplayplaceholder.jpeg', tags: 'leather purse bag monochrome' },
+        { id: 'saddle-leather-crossbody', title: 'Saddle Box Crossbody Bag', category: 'Leather Goods', price: 162000, image: 'images/brownsmlbagdisplayplaceholder.jpeg', tags: 'leather bag crossbody saddle' },
+        { id: 'gilded-signet-drop', title: 'Sculpted Gold Architectural Drop', category: 'Fine Objects · Jewelry', price: 94000, image: 'images/jewelrycloseupgoldplaceholder.jpeg', tags: 'jewelry gold earrings objects' },
+        { id: 'silk-twill-coffret', title: 'Printed Silk Scarf in Archival Box', category: 'Silk & Scarves', price: 68000, image: 'images/scarfsinboxcloseupplaceholder.jpeg', tags: 'silk scarf gift box' },
+        { id: 'velvet-noir-extrait', title: 'Contrast 03 Island Parfum Extrait', category: 'Parfum · Fragrance', price: 145000, image: 'images/islandperfumeplaceholder.jpeg', tags: 'parfum perfume fragrance' },
+        { id: 'atelier-scented-candle', title: 'Fig & Smoked Cedar Candle', category: 'Parfum · Home', price: 54000, image: 'images/scentedcandlesplaceholder.jpeg', tags: 'candle parfum home scent' }
+      ];
+
+      const input = document.getElementById('mainSearchInput');
+      const form = document.getElementById('searchForm');
+      const dropdown = document.getElementById('autocompleteDropdown');
+      const grid = document.getElementById('searchResultsGrid');
+      const meta = document.getElementById('searchMeta');
+      const emptyState = document.getElementById('searchEmptyState');
+      const resetBtn = document.getElementById('resetSearchBtn');
+      const pills = document.querySelectorAll('#quickFilterPills .filter-pill');
+
+      let liveCatalogue = [];
+
+      async function loadCatalogue() {
+        try {
+          const res = await fetch(`${RESOLVE_API()}/api/products?limit=60`);
+          if (res.ok) {
+            const payload = await res.json();
+            const rows = Array.isArray(payload) ? payload : (payload.items || payload.products || payload.data || []);
+            if (rows.length > 0) {
+              liveCatalogue = rows;
+            }
+          }
+        } catch (err) {
+          console.warn('Using curated local archive for search fallback');
+        }
+        const params = new URLSearchParams(window.location.search);
+        const initialQ = params.get('q') || '';
+        if (input && initialQ) {
+          input.value = initialQ;
+          syncActivePill(initialQ);
+        }
+        executeSearch(initialQ);
+      }
+
+      function getDataset() {
+        return liveCatalogue.length ? liveCatalogue : CURATED_ARCHIVE;
+      }
+
+      function syncActivePill(query) {
+        const lower = (query || '').trim().toLowerCase();
+        pills.forEach((pill) => {
+          const pq = (pill.dataset.query || '').toLowerCase();
+          pill.classList.toggle('is-active', pq === lower || (!lower && pq === ''));
+        });
+      }
+
+      function filterDataset(query) {
+        const q = (query || '').trim().toLowerCase();
+        const source = getDataset();
+        if (!q) return source;
+        return source.filter((item) => {
+          const hay = `${item.title || ''} ${item.name || ''} ${item.category || ''} ${item.description || ''} ${item.tags || ''}`.toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderCard(item) {
+        if (typeof window.zeProductCard === 'function') {
+          return window.zeProductCard(item);
+        }
+        const img = (Array.isArray(item.images) && item.images[0]) || item.image || item.image_url || FALLBACK_IMG;
+        const displayTitle = item.title || item.name || 'Archive Silhouette';
+        const price = Number(item.price || 0).toLocaleString('en-NG');
+        return `
+                    <article class="zp-card">
+                        <a href="product.html?id=${encodeURIComponent(item.id)}" class="zp-card__media">
+                            <img src="${img}" alt="${displayTitle}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
+                        </a>
+                        <div class="zp-card__info">
+                            <div class="min-w-0">
+                                <a href="product.html?id=${encodeURIComponent(item.id)}" class="block">
+                                    <h3 class="zp-card__title">${displayTitle}</h3>
+                                </a>
+                                <span class="zp-card__cat">${item.category || 'Maison'}</span>
+                            </div>
+                            <div class="zp-card__price">₦${price}</div>
+                        </div>
+                    </article>
+                `;
+      }
+
+      function executeSearch(query) {
+        const matches = filterDataset(query);
+        const cleanQ = (query || '').trim();
+
+        if (meta) {
+          meta.textContent = cleanQ
+            ? `${matches.length} ${matches.length === 1 ? 'piece' : 'pieces'} matching "${cleanQ}"`
+            : `Showing ${matches.length} Maison pieces`;
+        }
+
+        if (!matches.length) {
+          grid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+          grid.innerHTML = matches.map(renderCard).join('');
+        }
+        if (dropdown) dropdown.classList.add('hidden');
+      }
+
+      function renderAutocomplete(query) {
+        if (!dropdown) return;
+        const q = (query || '').trim();
+        if (q.length < 2) {
+          dropdown.classList.add('hidden');
+          return;
+        }
+        const matches = filterDataset(q).slice(0, 6);
+        if (!matches.length) {
+          dropdown.classList.add('hidden');
+          return;
+        }
+        dropdown.innerHTML = matches.map((m) => {
+          const mTitle = m.title || m.name || 'Maison Piece';
+          const mImg = (Array.isArray(m.images) && m.images[0]) || m.image || m.image_url || FALLBACK_IMG;
+          return `
+                        <a href="product.html?id=${encodeURIComponent(m.id)}" class="flex items-center gap-3 px-4 py-3 hover:bg-[#722F37]/30 border-b border-[#F7EDE2]/10 last:border-b-0 transition">
+                            <img src="${mImg}" alt="${mTitle}" class="w-10 h-12 object-cover bg-[#1B0D10]" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
+                            <div class="flex-1 min-w-0">
+                                <p class="font-serif text-base text-[#F7EDE2] truncate">${mTitle}</p>
+                                <p class="text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/55">${m.category || 'Maison'}</p>
+                            </div>
+                            <span class="text-xs text-[#F7EDE2]/80">₦${Number(m.price || 0).toLocaleString('en-NG')}</span>
+                        </a>
+                    `;
+        }).join('');
+        dropdown.classList.remove('hidden');
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const q = input.value.trim();
+          syncActivePill(q);
+          executeSearch(q);
+        });
+      }
+
+      if (input) {
+        input.addEventListener('input', () => {
+          renderAutocomplete(input.value);
+        });
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const q = pill.dataset.query || '';
+          if (input) input.value = q;
+          syncActivePill(q);
+          executeSearch(q);
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (input) input.value = '';
+          syncActivePill('');
+          executeSearch('');
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (dropdown && !form.contains(e.target)) {
+          dropdown.classList.add('hidden');
+        }
+      });
+
+      loadCatalogue();
+    });
+  </script>
 </body>
 
 </html>

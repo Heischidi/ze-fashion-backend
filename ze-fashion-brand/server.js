@@ -16,13 +16,13 @@ const PRODUCTS = [
     { id: 1, title: "Silk Midi Dress", category: "women", price: 65000, image: "images/runwaygirlbwplaceholder.jpeg", description: "Luxurious silk dress." },
     { id: 2, title: "Leather Handbag", category: "accessory", price: 89000, image: "images/blackandoxgirlplaceholder.jpeg", description: "Premium leather bag." },
     { id: 3, title: "Cashmere Sweater", category: "women", price: 42000, image: "images/jewelryincardsdisplayplaceholder.jpeg", description: "Soft cashmere blend." },
-    { id: 4, title: "Gold Statement Earrings", category: "accessory", price: 15000, image: "images/placeholder.png", description: "Bold gold earrings." },
-    { id: 5, title: "Velvet Blazer", category: "women", price: 55000, image: "images/placeholder.png", description: "Classic velvet blazer." },
-    { id: 6, title: "Tailored Trousers", category: "women", price: 35000, image: "images/placeholder.png", description: "Perfectly tailored trousers." },
-    { id: 7, title: "Classic Oxford Shirt", category: "men", price: 25000, image: "images/placeholder.png", description: "Crisp cotton oxford shirt." },
-    { id: 8, title: "Slim Fit Chinos", category: "men", price: 30000, image: "images/placeholder.png", description: "Versatile chinos for any occasion." },
-    { id: 9, title: "Kids Denim Jacket", category: "kids", price: 18000, image: "images/placeholder.png", description: "Durable and stylish denim jacket." },
-    { id: 10, title: "Floral Summer Dress", category: "kids", price: 15000, image: "images/placeholder.png", description: "Lightweight cotton dress." }
+    { id: 4, title: "Gold Statement Earrings", category: "accessory", price: 15000, image: "images/jewelrycloseupgoldplaceholder.jpeg", description: "Bold gold earrings." },
+    { id: 5, title: "Velvet Blazer", category: "women", price: 55000, image: "images/girlblackandwhitesuitplaceholder.jpeg", description: "Classic velvet blazer." },
+    { id: 6, title: "Tailored Trousers", category: "women", price: 35000, image: "images/greenoxgirlstandingplaceholder.jpeg", description: "Perfectly tailored trousers." },
+    { id: 7, title: "Classic Oxford Shirt", category: "men", price: 25000, image: "images/runwaygirlbwplaceholder.jpeg", description: "Crisp cotton oxford shirt." },
+    { id: 8, title: "Slim Fit Chinos", category: "men", price: 30000, image: "images/blackandoxgirlplaceholder.jpeg", description: "Versatile chinos for any occasion." },
+    { id: 9, title: "Kids Denim Jacket", category: "kids", price: 18000, image: "images/specialcollectionaigenplaceholdergirl.jpeg", description: "Durable and stylish denim jacket." },
+    { id: 10, title: "Floral Summer Dress", category: "kids", price: 15000, image: "images/closeuobrownskirtgirlplaceholder.jpeg", description: "Lightweight cotton dress." }
 ];
 
 const ORDERS = [

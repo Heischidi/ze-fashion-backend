@@ -4,56 +4,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zë Luxury Fashion</title>
+  <title>Zë — Maison of Modern Elegance | Abuja</title>
+  <meta name="description" content="Zë is an Abuja fashion maison crafting considered wardrobes, curated objects and quiet luxury for the modern connoisseur." />
+  <meta name="theme-color" content="#0E0708" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
   <style>
-    .hero-slide {
-      transition: opacity 2s ease-in-out;
-    }
-
-    .hero-slide.active {
-      opacity: 1;
-      z-index: 10;
-    }
-
-    /* Content Transition Logic */
-    .slide-content {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    /* When active, delay the text appearance so it shows AFTER the background crossfade is mostly done */
-    .hero-slide.active .slide-content {
-      opacity: 1;
-      transform: translateY(0);
-      transition-delay: 1.2s;
-      /* Wait for previous slide to fade out */
-    }
-
-    /* Staggered children if needed, or just let them move together for clarity */
-    .slide-content>* {
-      transition: inherit;
-    }
-
-    /* Waitlist Overlay */
     #waitlist-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100vw;
       height: 100vh;
       z-index: 9999;
-      background-color: black;
+      background-color: #0E0708;
     }
   </style>
 </head>
 
-<body class="font-sans bg-black text-white">
+<body class="page-home font-sans bg-black text-white">
   <!-- Waitlist Overlay -->
   <div id="waitlist-overlay">
-    <iframe src="waitlist.html" style="width:100%; height:100%; border:none;"></iframe>
+    <iframe src="waitlist.html" title="Zë waitlist" style="width:100%; height:100%; border:none;"></iframe>
   </div>
   <script>
     (function () {
@@ -77,329 +50,496 @@
       }
     })();
   </script>
-  <!-- Navigation -->
-  <nav class="fixed top-0 w-full z-50 glass-nav transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-6 py-4">
-      <div class="flex justify-between items-center">
-        <a href="index.html" class="text-3xl font-serif font-bold tracking-wider text-white">Zë</a>
-        <div class="hidden md:flex space-x-8">
-          <a href="index.html" class="nav-link text-white font-medium">Home</a>
-          <a href="men.html" class="nav-link text-gray-300 hover:text-white font-medium">Men</a>
-          <a href="women.html" class="nav-link text-gray-300 hover:text-white font-medium">Women</a>
-          <a href="kids.html" class="nav-link text-gray-300 hover:text-white font-medium">Kids</a>
-          <div class="relative group">
-            <a href="collections.html" class="nav-link text-gray-300 hover:text-white font-medium flex items-center">
-              Collections
-              <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
-            </a>
-            <div
-              class="absolute left-0 mt-2 w-48 bg-zinc-900 border border-zinc-800 rounded shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2 z-50">
-              <a href="collections.html?category=wardrobe"
-                class="block px-4 py-3 text-sm text-gray-300 hover:bg-zinc-800 hover:text-white">Wardrobe</a>
-              <a href="collections.html?category=curations"
-                class="block px-4 py-3 text-sm text-gray-300 hover:bg-zinc-800 hover:text-white">Curations</a>
-              <a href="collections.html?category=accents"
-                class="block px-4 py-3 text-sm text-gray-300 hover:bg-zinc-800 hover:text-white">Accents</a>
+
+<!-- ZE:HEADER START -->
+<header id="siteHeader" class="site-header">
+  <div class="announce-bar">
+    <span class="hidden sm:inline">Complimentary delivery across Abuja on orders over ₦100,000</span>
+    <span class="sep hidden sm:inline">◆</span>
+    <a href="waitlist.html">Join the Zë list</a>
+  </div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <button id="mobileMenuBtn" class="nav-burger lg:hidden" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+        <div class="nav-group hidden lg:flex">
+          <a href="women.html" class="nav-link">Women</a>
+          <a href="men.html" class="nav-link">Men</a>
+          <a href="kids.html" class="nav-link">Kids</a>
+          <div class="nav-dropdown">
+            <a href="collections.html" class="nav-link">Collections</a>
+            <div class="nav-dropdown__panel">
+              <span class="panel-label">The Edit</span>
+              <a href="collections.html?category=wardrobe">Wardrobe</a>
+              <a href="collections.html?category=curations">Curations</a>
+              <a href="collections.html?category=accents">Accents</a>
             </div>
           </div>
-          <a href="about.html" class="nav-link text-gray-300 hover:text-white font-medium">About</a>
-          <a href="lookbook.html" class="nav-link text-gray-300 hover:text-white font-medium">Lookbook</a>
-          <a href="contact.html" class="nav-link text-gray-300 hover:text-white font-medium">Contact</a>
         </div>
-        <div class="flex items-center space-x-4 text-white">
-          <a href="search.html" class="hidden md:block hover:scale-110 transition-transform" title="Search">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-            </svg>
+      </div>
+
+      <a href="index.html" class="nav-logo" aria-label="Zë home">ZË</a>
+
+      <div class="nav-right">
+        <div class="nav-group hidden lg:flex">
+          <a href="lookbook.html" class="nav-link">Lookbook</a>
+          <a href="about.html" class="nav-link">Maison</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <div class="flex items-center space-x-4 nav-icons" style="gap:1.15rem">
+          <a href="search.html" class="nav-icon" title="Search">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path stroke-linecap="round" d="M20 20l-3.5-3.5"></path></svg>
           </a>
-          <a href="cart.html" class="hidden md:block hover:scale-110 transition-transform relative" title="View Cart">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m0 0h8m-8 0a2 2 0 100 4 2 2 0 000-4zm8 0a2 2 0 100 4 2 2 0 000-4z">
-              </path>
-            </svg>
-            <span
-              class="cart-count hidden absolute -top-1 -right-1 bg-yellow-600 text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">0</span>
+          <a href="signin.html" class="nav-icon hidden sm:inline-flex" title="Sign In">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path stroke-linecap="round" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>
           </a>
-          <a href="signin.html" class="hidden md:block hover:scale-110 transition-transform" title="Sign In">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-            </svg>
+          <a href="cart.html" class="nav-icon" title="Shopping Bag">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M5 8h14l-1.2 12.2a1 1 0 01-1 .8H7.2a1 1 0 01-1-.8L5 8z"></path><path stroke-linecap="round" d="M9 8V6.5a3 3 0 016 0V8"></path></svg>
+            <span class="cart-count">0</span>
           </a>
-          <button id="mobileMenuBtn" class="md:hidden">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-          </button>
         </div>
       </div>
     </div>
   </nav>
+</header>
 
-  <!-- Mobile Menu -->
-  <div id="mobileMenu"
-    class="mobile-menu fixed top-0 right-0 h-full w-80 shadow-2xl md:hidden z-50 bg-zinc-900 border-l border-zinc-800 hidden">
-    <div class="p-6">
-      <button id="closeMenu" class="float-right text-gray-400 hover:text-white">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
-      <div class="mt-16 space-y-8">
-        <a href="index.html"
-          class="block text-2xl font-serif text-white hover:text-yellow-500 transition-colors">Home</a>
-        <a href="men.html" class="block text-2xl font-serif text-white hover:text-yellow-500 transition-colors">Men</a>
-        <a href="women.html"
-          class="block text-2xl font-serif text-white hover:text-yellow-500 transition-colors">Women</a>
-        <a href="kids.html"
-          class="block text-2xl font-serif text-white hover:text-yellow-500 transition-colors">Kids</a>
-        <div class="space-y-4">
-          <a href="collections.html"
-            class="block text-2xl font-serif text-white hover:text-yellow-500 transition-colors">Collections</a>
-          <div class="pl-4 space-y-4 border-l border-zinc-800">
-            <a href="collections.html?category=wardrobe"
-              class="block text-lg text-gray-400 hover:text-white">Wardrobe</a>
-            <a href="collections.html?category=curations"
-              class="block text-lg text-gray-400 hover:text-white">Curations</a>
-            <a href="collections.html?category=accents" class="block text-lg text-gray-400 hover:text-white">Accents</a>
+<!-- Mobile Menu -->
+<div id="mobileMenu" class="mobile-menu hidden" role="dialog" aria-label="Menu">
+  <div class="mobile-menu__top">
+    <a href="index.html" class="nav-logo" style="font-size:1.6rem">ZË</a>
+    <button id="closeMenu" class="mobile-menu__close" aria-label="Close menu">
+      Close
+      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.4" d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+  <div class="mobile-menu__links">
+    <a href="women.html"><small>01</small>Women</a>
+    <a href="men.html"><small>02</small>Men</a>
+    <a href="kids.html"><small>03</small>Kids</a>
+    <a href="collections.html"><small>04</small>Collections</a>
+    <a href="lookbook.html"><small>05</small>Lookbook</a>
+    <a href="about.html"><small>06</small>The Maison</a>
+    <a href="contact.html"><small>07</small>Contact</a>
+  </div>
+  <div class="mobile-menu__sub">
+    <a href="collections.html?category=wardrobe">Wardrobe</a>
+    <a href="collections.html?category=curations">Curations</a>
+    <a href="collections.html?category=accents">Accents</a>
+  </div>
+  <div class="mobile-menu__foot">
+    <a href="signin.html">Sign In</a>
+    <a href="cart.html">Shopping Bag</a>
+    <a href="track-order.html">Track Order</a>
+    <button id="mobileSignOutBtn" class="hidden text-left">Sign Out</button>
+  </div>
+</div>
+<!-- ZE:HEADER END -->
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-label="Featured collections">
+      <div id="hero-slider" class="relative h-full w-full">
+
+        <div class="hero-slide active">
+          <div class="hero-slide__media" style="background-image:url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070&auto=format&fit=crop')"></div>
+          <div class="hero-slide__shade"></div>
+          <div class="hero-slide__content">
+            <div class="slide-content max-w-3xl">
+              <span class="eyebrow eyebrow--line">Autumn — Winter 2026</span>
+              <h1 class="hero-title mt-6">Timeless,<br><em>quietly</em> bold.</h1>
+              <p class="lede mt-6 max-w-md">A wardrobe of considered silhouettes, cut in Abuja and made to be lived in for years.</p>
+              <div class="flex flex-wrap gap-4 mt-10">
+                <a href="collections.html" class="btn-light">Discover the Collection</a>
+                <a href="lookbook.html" class="btn-outline">View Lookbook</a>
+              </div>
+            </div>
           </div>
         </div>
-        <a href="about.html"
-          class="block text-2xl font-serif text-white hover:text-yellow-500 transition-colors">About</a>
-        <a href="lookbook.html"
-          class="block text-2xl font-serif text-white hover:text-yellow-500 transition-colors">Lookbook</a>
-        <a href="contact.html"
-          class="block text-2xl font-serif text-white hover:text-yellow-500 transition-colors">Contact</a>
-        <a href="cart.html"
-          class="block text-2xl font-serif text-white hover:text-yellow-500 transition-colors">Cart</a>
-        <a href="signin.html" class="block text-2xl font-serif text-white hover:text-yellow-500 transition-colors">Sign
-          In</a>
+
+        <div class="hero-slide">
+          <div class="hero-slide__media" style="background-image:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop')"></div>
+          <div class="hero-slide__shade"></div>
+          <div class="hero-slide__content">
+            <div class="slide-content max-w-3xl">
+              <span class="eyebrow eyebrow--line">The Women's Edit</span>
+              <h1 class="hero-title mt-6">Modern<br><em>luxury</em>, redefined.</h1>
+              <p class="lede mt-6 max-w-md">Fluid tailoring, sculpted leather and the softest knits — designed for the woman who edits.</p>
+              <div class="flex flex-wrap gap-4 mt-10">
+                <a href="women.html" class="btn-light">Shop Women</a>
+                <a href="collections.html?category=curations" class="btn-outline">Curations</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-slide">
+          <div class="hero-slide__media" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop')"></div>
+          <div class="hero-slide__shade"></div>
+          <div class="hero-slide__content">
+            <div class="slide-content max-w-3xl">
+              <span class="eyebrow eyebrow--line">The Men's Edit</span>
+              <h1 class="hero-title mt-6">Urban<br><em>sophistication</em>.</h1>
+              <p class="lede mt-6 max-w-md">Sharp lines, rich textures and an unhurried confidence for every hour of the city.</p>
+              <div class="flex flex-wrap gap-4 mt-10">
+                <a href="men.html" class="btn-light">Shop Men</a>
+                <a href="collections.html?category=wardrobe" class="btn-outline">The Wardrobe</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero-controls">
+        <div class="flex items-center gap-6">
+          <div class="hero-counter"><b id="heroCurrent">01</b> / 03</div>
+          <div class="hero-dots">
+            <button class="slider-dot active" data-index="0" aria-label="Slide 1"></button>
+            <button class="slider-dot" data-index="1" aria-label="Slide 2"></button>
+            <button class="slider-dot" data-index="2" aria-label="Slide 3"></button>
+          </div>
+        </div>
+        <div class="hero-arrows">
+          <button id="prev-slide" class="hero-arrow" aria-label="Previous slide">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.3" d="M15 5l-7 7 7 7"></path></svg>
+          </button>
+          <button id="next-slide" class="hero-arrow" aria-label="Next slide">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.3" d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+      <span class="scroll-cue hidden lg:block">Scroll</span>
+    </section>
+
+    <!-- ============ TICKER ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Maison of modern elegance</span><i>◆</i>
+        <span>Designed in Abuja</span><i>◆</i>
+        <span>Made with intention</span><i>◆</i>
+        <span>Quiet luxury, worn loudly</span><i>◆</i>
+        <span>Maison of modern elegance</span><i>◆</i>
+        <span>Designed in Abuja</span><i>◆</i>
+        <span>Made with intention</span><i>◆</i>
+        <span>Quiet luxury, worn loudly</span><i>◆</i>
+      </div>
+    </div>
+
+    <!-- ============ THE EDIT (categories) ============ -->
+    <section class="section">
+      <div class="container-wide">
+        <div class="section-head">
+          <div class="reveal">
+            <span class="eyebrow eyebrow--line">The Edit</span>
+            <h2 class="section-title mt-5">Three ways to <em>wear</em> Zë</h2>
+          </div>
+          <a href="collections.html" class="link-line reveal reveal-d1">All Collections <span class="arrow">→</span></a>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4 md:gap-6">
+          <a href="collections.html?category=wardrobe" class="tile aspect-3/4 reveal">
+            <img src="images/greenoxgirlstandingplaceholder.jpeg" alt="The Wardrobe — leather corset and wide-leg trousers" loading="lazy">
+            <div class="tile__shade"></div>
+            <div class="tile__label">
+              <div>
+                <span class="tile__index">i.</span>
+                <h3 class="mt-2">The Wardrobe</h3>
+              </div>
+              <span class="tile__cta">Shop</span>
+            </div>
+          </a>
+          <a href="collections.html?category=curations" class="tile aspect-3/4 reveal reveal-d1 md:mt-16">
+            <img src="images/girlblackandwhitesuitplaceholder.jpeg" alt="Curations — sculpted black tailoring" loading="lazy">
+            <div class="tile__shade"></div>
+            <div class="tile__label">
+              <div>
+                <span class="tile__index">ii.</span>
+                <h3 class="mt-2">Curations</h3>
+              </div>
+              <span class="tile__cta">Shop</span>
+            </div>
+          </a>
+          <a href="collections.html?category=accents" class="tile aspect-3/4 reveal reveal-d2">
+            <img src="images/leatherbagdisplayplaceholder.jpeg" alt="Accents — croc-embossed top-handle bag" loading="lazy">
+            <div class="tile__shade"></div>
+            <div class="tile__label">
+              <div>
+                <span class="tile__index">iii.</span>
+                <h3 class="mt-2">Accents</h3>
+              </div>
+              <span class="tile__cta">Shop</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE MAISON (cream editorial) ============ -->
+    <section class="theme-cream section">
+      <div class="container-wide grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-6 img-reveal reveal">
+          <div class="aspect-4/5 overflow-hidden">
+            <img src="images/specialcollectionaigenplaceholdergirl.jpeg" alt="Sage tailored two-piece from the Zë atelier" class="w-full h-full object-cover" loading="lazy">
+          </div>
+        </div>
+        <div class="lg:col-span-5 lg:col-start-8">
+          <span class="eyebrow eyebrow--line reveal">The Maison</span>
+          <h2 class="section-title mt-6 reveal reveal-d1">Dressed in <em>intention</em>, never in haste.</h2>
+          <p class="lede mt-8 reveal reveal-d2">Zë was born in Abuja from a simple conviction: that true luxury is felt before it is seen. Every piece begins with fabric chosen by hand, a silhouette refined over many fittings, and a finish that rewards a closer look.</p>
+          <p class="lede mt-5 reveal reveal-d2">We make fewer things, better — so that what you choose stays with you.</p>
+          <div class="grid grid-cols-3 gap-6 mt-12 pt-10 reveal reveal-d3" style="border-top:1px solid rgba(114,47,55,.18)">
+            <div>
+              <div class="font-serif text-4xl" style="color:#722F37">01</div>
+              <p class="text-xs uppercase tracking-[0.22em] mt-2">Hand-chosen fabrics</p>
+            </div>
+            <div>
+              <div class="font-serif text-4xl" style="color:#722F37">02</div>
+              <p class="text-xs uppercase tracking-[0.22em] mt-2">Limited runs</p>
+            </div>
+            <div>
+              <div class="font-serif text-4xl" style="color:#722F37">03</div>
+              <p class="text-xs uppercase tracking-[0.22em] mt-2">Finished by hand</p>
+            </div>
+          </div>
+          <div class="mt-12 reveal reveal-d3">
+            <a href="about.html" class="btn-primary">Our Story</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEW ARRIVALS ============ -->
+    <section class="section">
+      <div class="container-wide">
+        <div class="section-head">
+          <div class="reveal">
+            <span class="eyebrow eyebrow--line">Just In</span>
+            <h2 class="section-title mt-5">New <em>Arrivals</em></h2>
+          </div>
+          <a href="collections.html?category=new-arrivals" class="link-line reveal reveal-d1">Shop New In <span class="arrow">→</span></a>
+        </div>
+        <div id="featured-products" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-12 md:gap-x-6">
+          <!-- Loaded via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MANIFESTO ============ -->
+    <section class="theme-burgundy relative overflow-hidden">
+      <div class="container-wide py-28 lg:py-40 text-center relative z-10">
+        <span class="eyebrow reveal">The Zë Philosophy</span>
+        <blockquote class="mt-10 reveal reveal-d1">
+          <p class="font-serif italic font-light leading-[1.05] mx-auto max-w-5xl" style="font-size:clamp(2.2rem,5.4vw,4.8rem); color:#F7EDE2 !important; line-height:1.08">
+            &ldquo;Elegance is not about being noticed — it is about being <span style="font-style:normal">remembered</span>.&rdquo;
+          </p>
+        </blockquote>
+        <div class="mt-12 reveal reveal-d2">
+          <span class="eyebrow">— The Atelier, Abuja</span>
+        </div>
+      </div>
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true"
+        style="background: radial-gradient(ellipse at 20% 0%, rgba(247,237,226,.10), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(14,7,8,.45), transparent 60%);"></div>
+    </section>
+
+    <!-- ============ OBJECTS / CURATIONS ============ -->
+    <section class="section">
+      <div class="container-wide">
+        <div class="section-head">
+          <div class="reveal">
+            <span class="eyebrow eyebrow--line">Accents &amp; Objects</span>
+            <h2 class="section-title mt-5">The finishing <em>touch</em></h2>
+          </div>
+          <p class="lede max-w-sm reveal reveal-d1">Fragrance, jewellery and silk — the small rituals that complete a look and linger long after.</p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-12 gap-4 md:gap-6">
+          <a href="collections.html?category=accents" class="tile col-span-2 lg:col-span-7 aspect-4/3 lg:aspect-auto lg:row-span-2 reveal">
+            <img src="images/jewelrycloseupgoldplaceholder.jpeg" alt="Gold jewellery close-up" loading="lazy">
+            <div class="tile__shade"></div>
+            <div class="tile__label">
+              <div><span class="tile__index">Jewellery</span><h3 class="mt-2">Gilded details</h3></div>
+              <span class="tile__cta">Explore</span>
+            </div>
+          </a>
+          <a href="collections.html?category=accents" class="tile lg:col-span-5 aspect-square reveal reveal-d1">
+            <img src="images/stackedperfumesplaceholder.jpeg" alt="Stacked fragrance bottles" loading="lazy">
+            <div class="tile__shade"></div>
+            <div class="tile__label">
+              <div><span class="tile__index">Fragrance</span><h3 class="mt-2">Scent</h3></div>
+            </div>
+          </a>
+          <a href="collections.html?category=accents" class="tile lg:col-span-5 aspect-square reveal reveal-d2">
+            <img src="images/scarfsinboxcloseupplaceholder.jpeg" alt="Silk scarves in a gift box" loading="lazy">
+            <div class="tile__shade"></div>
+            <div class="tile__label">
+              <div><span class="tile__index">Silk</span><h3 class="mt-2">Scarves</h3></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOOKBOOK TEASER ============ -->
+    <section class="pb-24 lg:pb-32">
+      <div class="container-wide">
+        <div class="hairline mb-16"></div>
+        <div class="grid lg:grid-cols-12 gap-10 items-end mb-12">
+          <div class="lg:col-span-7 reveal">
+            <span class="eyebrow eyebrow--line">Lookbook</span>
+            <h2 class="section-title mt-5">Stories in <em>motion</em></h2>
+          </div>
+          <div class="lg:col-span-5 lg:text-right reveal reveal-d1">
+            <a href="lookbook.html" class="link-line">Enter the Lookbook <span class="arrow">→</span></a>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          <a href="lookbook.html" class="tile aspect-3/4 reveal"><img src="images/runwaygirlbwplaceholder.jpeg" alt="Runway look in black and white" loading="lazy"><div class="tile__shade" style="opacity:.5"></div></a>
+          <a href="lookbook.html" class="tile aspect-3/4 md:mt-20 reveal reveal-d1"><img src="images/blackandoxgirlplaceholder.jpeg" alt="Oxblood and black evening look" loading="lazy"><div class="tile__shade" style="opacity:.5"></div></a>
+          <a href="lookbook.html" class="tile aspect-3/4 reveal reveal-d2"><img src="images/closeuobrownskirtgirlplaceholder.jpeg" alt="Close-up of a brown skirt look" loading="lazy"><div class="tile__shade" style="opacity:.5"></div></a>
+          <a href="lookbook.html" class="tile aspect-3/4 md:mt-20 reveal reveal-d3"><img src="images/bnwpursesdisplayplaceholder.jpeg" alt="Black and white purses on display" loading="lazy"><div class="tile__shade" style="opacity:.5"></div></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="theme-cream">
+      <div class="container-wide py-20 grid grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-8">
+        <div class="reveal">
+          <svg width="30" height="30" fill="none" stroke="#722F37" stroke-width="1.1" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>
+          <h3 class="font-serif text-2xl mt-5">Complimentary Delivery</h3>
+          <p class="text-sm mt-2">Across Abuja on orders over ₦100,000.</p>
+        </div>
+        <div class="reveal reveal-d1">
+          <svg width="30" height="30" fill="none" stroke="#722F37" stroke-width="1.1" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3 class="font-serif text-2xl mt-5">Authenticity</h3>
+          <p class="text-sm mt-2">Every piece verified and finished by our atelier.</p>
+        </div>
+        <div class="reveal reveal-d2">
+          <svg width="30" height="30" fill="none" stroke="#722F37" stroke-width="1.1" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          <h3 class="font-serif text-2xl mt-5">Private Styling</h3>
+          <p class="text-sm mt-2">One-to-one appointments with our stylists.</p>
+        </div>
+        <div class="reveal reveal-d3">
+          <svg width="30" height="30" fill="none" stroke="#722F37" stroke-width="1.1" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13"/><path d="M3 12h18M12 8v13M12 8c-1.5-3-5-3.5-5-1s3 1 5 1c2 0 5 1.5 5-1s-3.5-2-5 1z"/></svg>
+          <h3 class="font-serif text-2xl mt-5">Signature Gifting</h3>
+          <p class="text-sm mt-2">Hand-wrapped with a personal note, sent with care.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- ZE:FOOTER START -->
+<footer class="site-footer">
+  <div class="container-wide">
+    <div class="footer-top">
+      <div class="footer-newsletter">
+        <span class="eyebrow eyebrow--line">The Zë Letter</span>
+        <h3>Private previews,<br><em>first access.</em></h3>
+        <p>New collections, atelier stories and invitations to our Abuja salons — delivered sparingly, never noisily.</p>
+        <form class="newsletter-form field-line mt-8" novalidate>
+          <input type="email" name="newsletter-email" placeholder="Your email address" aria-label="Email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="women.html">Women</a></li>
+            <li><a href="men.html">Men</a></li>
+            <li><a href="kids.html">Kids</a></li>
+            <li><a href="collections.html?category=accents">Accents</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>The Maison</h4>
+          <ul>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="lookbook.html">Lookbook</a></li>
+            <li><a href="collections.html">Collections</a></li>
+            <li><a href="waitlist.html">The Zë List</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Client Care</h4>
+          <ul>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="track-order.html">Track an Order</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="cart.html">Shopping Bag</a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
-
-  <!-- Hero Section (Slider) -->
-  <section class="relative h-screen overflow-hidden">
-    <!-- Slides Container -->
-    <div id="hero-slider" class="relative h-full w-full">
-
-      <!-- Slide 1 -->
-      <div class="absolute inset-0 hero-slide active"
-        style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070&auto=format&fit=crop') center/cover;">
-        <div class="absolute inset-0 flex items-center justify-center text-center px-6">
-          <div class="max-w-4xl slide-content">
-            <h1 class="text-4xl md:text-8xl font-serif font-light mb-6 tracking-wide text-white drop-shadow-lg">Timeless
-              Elegance</h1>
-            <p class="text-xl md:text-2xl mb-10 font-light tracking-widest uppercase text-gray-200 drop-shadow-md">
-              The New Collection</p>
-            <button onclick="window.location.href='collections.html'" class="btn-primary shadow-lg">Explore
-              Collection</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Slide 2 -->
-      <div class="absolute inset-0 hero-slide"
-        style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop') center/cover;">
-        <div class="absolute inset-0 flex items-center justify-center text-center px-6">
-          <div class="max-w-4xl slide-content">
-            <h1 class="text-4xl md:text-8xl font-serif font-light mb-6 tracking-wide text-white">Modern Luxury
-            </h1>
-            <p class="text-xl md:text-2xl mb-10 font-light tracking-widest uppercase text-gray-200">
-              Redefining Style</p>
-            <button onclick="window.location.href='collections.html?category=women'" class="btn-primary">Shop
-              Women</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Slide 3 -->
-      <div class="absolute inset-0 hero-slide"
-        style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop') center/cover;">
-        <div class="absolute inset-0 flex items-center justify-center text-center px-6">
-          <div class="max-w-4xl slide-content">
-            <h1 class="text-4xl md:text-8xl font-serif font-bold mb-6 tracking-wide text-white drop-shadow-lg">Urban
-              Sophistication</h1>
-            <p class="text-xl md:text-2xl mb-10 font-bold tracking-widest uppercase text-gray-200 drop-shadow-md">
-              For the Bold</p>
-            <button onclick="window.location.href='collections.html?category=men'" class="btn-primary shadow-lg">Shop
-              Men</button>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Slider Controls -->
-    <button id="prev-slide"
-      class="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2 text-white/50 hover:text-white transition-colors">
-      <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 19l-7-7 7-7"></path>
-      </svg>
-    </button>
-    <button id="next-slide"
-      class="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2 text-white/50 hover:text-white transition-colors">
-      <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 5l7 7-7 7"></path>
-      </svg>
-    </button>
-
-    <!-- Dots -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex space-x-3">
-      <button class="w-3 h-3 rounded-full bg-white slider-dot active" data-index="0"></button>
-      <button class="w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors slider-dot"
-        data-index="1"></button>
-      <button class="w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors slider-dot"
-        data-index="2"></button>
-    </div>
-  </section>
-
-  <!-- New Arrivals Section -->
-  <section class="py-20 px-6 bg-black">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-16">
-        <h2 class="text-4xl md:text-5xl font-serif font-light mb-6 text-white">New Arrivals</h2>
-      </div>
-      <div id="featured-products" class="grid md:grid-cols-3 gap-8">
-        <!-- Loaded via JS -->
+  <div class="footer-wordmark" aria-hidden="true">ZË</div>
+  <div class="container-wide">
+    <div class="footer-bottom">
+      <span>&copy; 2026 Zë Luxury Fashion &nbsp;·&nbsp; Abuja, Nigeria</span>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank" rel="noopener" title="Instagram">
+          <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg>
+        </a>
+        <a href="https://www.tiktok.com/@ze.thebrand?_r=1&_t=ZS-9214fvB0fdk" target="_blank" rel="noopener" title="TikTok">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.16c0 2.52-1.12 4.88-2.91 6.31-1.36 1.09-3.08 1.7-4.81 1.68-4.41-.03-8.03-3.64-8-8.06.03-4.42 3.65-8.01 8.07-8 .04 0 .08 0 .12 0v4.06c-2.18-.01-3.99 1.78-4 3.96-.01 2.18 1.77 3.97 3.95 3.99 2.18.02 3.97-1.59 4-3.77.02-1.39 0-2.8 0-4.19-2.2-.01-4.01-1.79-4.02-3.99V.02h3.52z"></path></svg>
+        </a>
+        <a href="https://x.com/ze_thebrand?s=21" target="_blank" rel="noopener" title="X">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+        </a>
       </div>
     </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-black text-white py-16 px-6 border-t border-zinc-800">
-    <div class="max-w-6xl mx-auto">
-      <div class="flex flex-col md:flex-row justify-between gap-8 mb-12">
-        <div>
-          <div class="text-3xl font-serif font-bold mb-6 tracking-wider">Zë</div>
-          <p class="leading-relaxed text-gray-400">Timeless elegance meets contemporary design.</p>
-        </div>
-
-        <div>
-          <h4 class="font-serif text-lg mb-4 text-white">Connect</h4>
-          <div class="flex space-x-4">
-            <a href="https://x.com/ze_thebrand?s=21" target="_blank" title="X"
-              class="social-icon w-10 h-10 border rounded-full flex items-center justify-center hover:bg-white hover:text-black transition-all cursor-pointer border-gray-600 text-gray-400 hover:border-white">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-            </a>
-            <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank" title="Instagram"
-              class="social-icon w-10 h-10 border rounded-full flex items-center justify-center hover:bg-white hover:text-black transition-all cursor-pointer border-gray-600 text-gray-400 hover:border-white">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.90-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.40s-.644-1.44-1.439-1.44z" />
-              </svg>
-            </a>
-            <a href="https://www.tiktok.com/@ze.thebrand?_r=1&_t=ZS-9214fvB0fdk" target="_blank" title="TikTok"
-              class="social-icon w-10 h-10 border rounded-full flex items-center justify-center hover:bg-white hover:text-black transition-all cursor-pointer border-gray-600 text-gray-400 hover:border-white">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.16c0 2.52-1.12 4.88-2.91 6.31-1.36 1.09-3.08 1.7-4.81 1.68-4.41-.03-8.03-3.64-8-8.06.03-4.42 3.65-8.01 8.07-8 .04 0 .08 0 .12 0v4.06c-2.18-.01-3.99 1.78-4 3.96-.01 2.18 1.77 3.97 3.95 3.99 2.18.02 3.97-1.59 4-3.77.02-1.39 0-2.8 0-4.19-2.2-.01-4.01-1.79-4.02-3.99V.02h3.52z" />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="border-t border-zinc-800 pt-8 text-center text-gray-500">
-        <p>&copy; 2025 Zë Luxury Fashion. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
+  </div>
+</footer>
+<!-- ZE:FOOTER END -->
 
   <script src="script.js"></script>
   <script>
     // Use the global API_ROOT defined in script.js (or fallback to Render URL)
     const API_BASE = window.API_ROOT || 'https://ze-fashion-backend.onrender.com';
+
+    const CURATED_FALLBACK = [
+      { title: 'The Corset Set', category: 'Wardrobe', href: 'collections.html?category=wardrobe', image: 'images/greenoxgirlstandingplaceholder.jpeg' },
+      { title: 'Sculpted Tailoring', category: 'Curations', href: 'collections.html?category=curations', image: 'images/girlblackandwhitesuitplaceholder.jpeg' },
+      { title: 'Croc Top-Handle', category: 'Accents', href: 'collections.html?category=accents', image: 'images/leatherbagdisplayplaceholder.jpeg' },
+      { title: 'Sage Two-Piece', category: 'Women', href: 'women.html', image: 'images/specialcollectionaigenplaceholdergirl.jpeg' }
+    ];
+
+    function renderCuratedFallback(container) {
+      container.innerHTML = CURATED_FALLBACK.map(item => `
+        <a href="${item.href}" class="zp-card">
+          <span class="zp-card__media"><img src="${item.image}" alt="${item.title}" loading="lazy"></span>
+          <div class="zp-card__info">
+            <div class="min-w-0"><h3 class="zp-card__title">${item.title}</h3><span class="zp-card__cat">${item.category}</span></div>
+            <span class="zp-card__price">Discover →</span>
+          </div>
+        </a>`).join('');
+    }
+
     async function loadFeaturedProducts() {
+      const featuredDiv = document.getElementById('featured-products');
+      featuredDiv.innerHTML = window.zeSkeletons ? window.zeSkeletons(4) : '';
+
       try {
-        // Try to fetch new arrivals first
-        let response = await fetch(`${API_BASE}/api/products?new_arrival=true`);
-        let products = await response.json();
-        let isMarquee = false;
-
-        const featuredDiv = document.getElementById("featured-products");
-
-        // If no new arrivals, fallback to recent products (grid view)
-        if (!products.items || products.items.length === 0) {
-          // No new arrivals found
-          featuredDiv.innerHTML = '<p class="text-center col-span-full text-gray-400">No new arrivals at the moment.</p>';
-          return;
-        } else {
-          isMarquee = true;
-          // products is { items: [...] }
-        }
-
-        // Handle API wrapper { items: [...] } vs array
+        const response = await fetch(`${API_BASE}/api/products?new_arrival=true`);
+        const products = await response.json();
         const items = products.items ? products.items : (Array.isArray(products) ? products : []);
 
-        if (items.length === 0) {
-          featuredDiv.innerHTML = '<p class="text-center col-span-full text-gray-400">No products available</p>';
+        if (!items.length) {
+          renderCuratedFallback(featuredDiv);
           return;
         }
 
-        if (isMarquee) {
-          // Setup Marquee Layout
-          featuredDiv.className = "marquee-container";
-          featuredDiv.innerHTML = `<div class="marquee-track" id="marquee-track"></div>`;
-          const track = document.getElementById('marquee-track');
-
-          // Duplicate items for seamless scrolling
-          const displayItems = [...items, ...items, ...items]; // Triple to ensure enough width
-
-          track.innerHTML = displayItems.map(product => {
-            const img = product.images && product.images.length > 0 ? product.images[0] : (product.image || 'images/placeholder.png');
-            return `
-                <div class="feature-product-card bg-zinc-900 border border-zinc-800 group relative">
-                    <div class="product-image relative overflow-hidden aspect-[3/4]">
-                        <img src="${img}" alt="${product.title}" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                         <div class="absolute top-2 left-2 bg-gold text-black text-xs font-bold px-2 py-1 uppercase">New Arrival</div>
-                    </div>
-                    <div class="p-4">
-                        <h3 class="text-lg font-serif mb-1 text-white truncate">${product.title}</h3>
-                        <div class="flex justify-between items-center">
-                            <span class="text-lg font-light text-white">₦${(product.price).toLocaleString()}</span>
-                            <button class="text-gold hover:text-white transition-colors text-sm" onclick="addToCart(${product.id}, '${product.title.replace(/'/g, "\\'")}', '${img}', ${product.price})">Add</button>
-                        </div>
-                    </div>
-                </div>
-            `;
-          }).join("");
-
-        } else {
-          // Standard Grid Layout
-          featuredDiv.className = "grid md:grid-cols-3 gap-8";
-          const featuredProducts = items.slice(0, Math.min(items.length, 6));
-          featuredDiv.innerHTML = featuredProducts.map(product => {
-            const img = product.images && product.images.length > 0 ? product.images[0] : (product.image || 'images/placeholder.png');
-            return `
-                    <div class="product-card bg-zinc-900 border border-zinc-800 group">
-                        <div class="product-image relative overflow-hidden aspect-[3/4]">
-                            <img src="${img}" alt="${product.title}" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-serif mb-2 text-white">${product.title}</h3>
-                            <p class="text-gray-400 mb-4 text-sm">${product.description || "Premium fashion piece"}</p>
-                            <div class="flex justify-between items-center">
-                                <span class="text-xl font-light text-white">₦${(product.price).toLocaleString()}</span>
-                                <button class="btn-primary text-sm px-4 py-2" onclick="addToCart(${product.id}, '${product.title.replace(/'/g, "\\'")}', '${img}', ${product.price})">Add to Cart</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-          }).join("");
-        }
+        featuredDiv.innerHTML = items.slice(0, 8)
+          .map(p => window.zeProductCard(p, { badge: 'New' }))
+          .join('');
       } catch (error) {
-        console.error("Failed to load products:", error);
-        const featuredDiv = document.getElementById("featured-products");
-        if (featuredDiv) featuredDiv.innerHTML = '<p class="text-center col-span-full text-red-500">Failed to load products</p>';
+        console.error('Failed to load products:', error);
+        renderCuratedFallback(featuredDiv);
       }
     }
+
     loadFeaturedProducts();
   </script>
 </body>

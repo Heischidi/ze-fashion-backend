@@ -16,8 +16,17 @@ const IMAGES_DIR = path.join(__dirname, "images");
 const session = require('express-session');
 const passport = require('./config/passport');
 
+const allowedOrigins = [
+  'https://ze-fashion-backend.vercel.app',
+  'http://localhost:5500',
+  'http://127.0.0.1:5500',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+  process.env.FRONTEND_URL
+].filter(Boolean);
+
 app.use(cors({
-  origin: ['https://ze-fashion-backend.vercel.app', 'http://localhost:5500', 'http://127.0.0.1:5500'],
+  origin: allowedOrigins,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
@@ -27,7 +36,7 @@ app.use(express.urlencoded({ extended: true }));
 
 // Session config
 app.use(session({
-  secret: process.env.JWT_SECRET,
+  secret: process.env.JWT_SECRET || 'super_secret_jwt_key_for_ze_fashion_brand_2024_production_ready',
   resave: false,
   saveUninitialized: false
 }));

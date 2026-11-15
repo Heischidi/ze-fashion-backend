@@ -5,6 +5,7 @@ const jwt = require('jsonwebtoken');
 const { getDb } = require('../db');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_jwt_key_for_ze_fashion_brand_2024_production_ready';
+const FRONTEND_URL = (process.env.FRONTEND_URL || 'https://ze-fashion-backend.vercel.app').replace(/\/$/, '');
 
 const { sendVerificationEmail } = require('../utils/email');
 const crypto = require('crypto');
@@ -84,15 +85,13 @@ router.get('/verify', async (req, res) => {
         const user = await db.get('SELECT * FROM users WHERE verification_token = ?', [token]);
 
         if (!user) {
-            return res.redirect('http://localhost:3000/verify-email.html?status=error&message=Invalid token');
+            return res.redirect(`${FRONTEND_URL}/verify-email.html?status=error&message=Invalid token`);
         }
 
         await db.run('UPDATE users SET is_verified = 1, verification_token = NULL WHERE id = ?', [user.id]);
 
         // Redirect to frontend success page
-        // Assuming frontend is running on same host/port or configured URL
-        // Since we serve static files from root, we can redirect relatively or absolute
-        res.redirect('/verify-email.html?status=success');
+        res.redirect(`${FRONTEND_URL}/verify-email.html?status=success`);
     } catch (e) {
         console.error(e);
         res.status(500).send('Server error');
@@ -103,14 +102,14 @@ router.get('/verify', async (req, res) => {
 router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
 
 router.get('/google/callback',
-    passport.authenticate('google', { failureRedirect: '/signin.html' }),
+    passport.authenticate('google', { failureRedirect: `${FRONTEND_URL}/signin.html` }),
     (req, res) => {
         // Successful authentication
         const user = req.user;
         const token = jwt.sign({ id: user.id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '7d' });
 
         // Redirect to frontend with token
-        res.redirect(`/index.html?token=${token}&user=${encodeURIComponent(JSON.stringify(user))}`);
+        res.redirect(`${FRONTEND_URL}/index.html?token=${token}&user=${encodeURIComponent(JSON.stringify(user))}`);
     }
 );
 

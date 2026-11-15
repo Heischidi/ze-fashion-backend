@@ -1,32 +1,182 @@
-// Global API URL - Change this to your live backend URL
-window.API_ROOT = 'https://ze-fashion-backend.onrender.com';
+// =====================================================================
+// ZË — Maison Storefront Scripts
+// =====================================================================
+window.API_ROOT = window.API_ROOT || 'https://ze-fashion-backend.onrender.com';
+const API_ROOT = window.API_ROOT;
 
+// Fallback image helper (safe relative path that always exists)
+const ZE_FALLBACK_IMG = 'images/greenoxgirlstandingplaceholder.jpeg';
+
+function zeSafeImg(src) {
+  if (!src || src === '/images/placeholder.png' || src === 'images/placeholder.png') {
+    return ZE_FALLBACK_IMG;
+  }
+  return src;
+}
+
+// ---------------------------------------------------------------------
 // Global Toast Notification
-function showToast(message) {
+// ---------------------------------------------------------------------
+function showToast(message, isError = false) {
+  document.querySelectorAll('.ze-toast').forEach(t => t.remove());
   const el = document.createElement('div');
-  el.className = 'fixed top-4 right-4 bg-black text-white border border-gold px-6 py-3 rounded-lg shadow-lg z-50 transition-all duration-300 font-medium transform translate-y-0 opacity-100';
+  el.className = isError ? 'ze-toast ze-toast--error' : 'ze-toast';
+  el.setAttribute('role', 'status');
+  if (isError) {
+    el.style.borderColor = '#B0646D';
+    el.style.background = '#4A1C22';
+  }
   el.textContent = message;
   document.body.appendChild(el);
 
   setTimeout(() => {
     el.style.opacity = '0';
-    el.style.transform = 'translateY(-20px)';
-    setTimeout(() => el.remove(), 300);
-  }, 3000);
+    el.style.transform = 'translateY(12px)';
+    setTimeout(() => el.remove(), 400);
+  }, 3200);
+}
+window.showToast = showToast;
+
+// ---------------------------------------------------------------------
+// Product Card & Skeleton Builders
+// ---------------------------------------------------------------------
+window.zeProductCard = function (p, opts = {}) {
+  const images = Array.isArray(p.images) && p.images.length > 0
+    ? p.images
+    : [p.image || p.image_url || ZE_FALLBACK_IMG];
+  const img1 = zeSafeImg(images[0]);
+  const img2 = images[1] ? zeSafeImg(images[1]) : null;
+  const displayTitle = p.title || p.name || 'Atelier Piece';
+  const title = displayTitle.replace(/"/g, '&quot;');
+  const safeTitleJS = displayTitle.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const idLiteral = typeof p.id === 'number'
+    ? p.id
+    : `'${String(p.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+  const price = Number(p.price) || 0;
+  const compareAt = Number(p.compare_at_price) || 0;
+  const category = (p.category || opts.category || 'Maison Edit');
+
+  let badgeHTML = '';
+  if (compareAt > price) {
+    badgeHTML = `<span class="zp-badge zp-badge--sale">Sale</span>`;
+  } else if (opts.badge) {
+    badgeHTML = `<span class="zp-badge">${opts.badge}</span>`;
+  } else if (p.new_arrival) {
+    badgeHTML = `<span class="zp-badge">New</span>`;
+  }
+
+  return `
+    <article class="zp-card">
+      <a href="product.html?id=${encodeURIComponent(p.id)}" class="zp-card__media">
+        ${badgeHTML}
+        <img src="${img1}" alt="${title}" loading="lazy" onerror="this.src='${ZE_FALLBACK_IMG}'">
+        ${img2 ? `<img src="${img2}" alt="${title}" class="zp-card__alt" loading="lazy" onerror="this.style.display='none'">` : ''}
+        <button type="button"
+          class="zp-card__quick"
+          onclick="event.preventDefault(); event.stopPropagation(); addToCart(${idLiteral}, '${safeTitleJS}', '${img1}', ${price})"
+          aria-label="Add ${title} to bag">
+          <span class="label">Quick Add</span>
+          <span class="plus">+</span>
+        </button>
+      </a>
+      <div class="zp-card__info">
+        <div class="min-w-0">
+          <a href="product.html?id=${encodeURIComponent(p.id)}" class="block">
+            <h3 class="zp-card__title">${displayTitle}</h3>
+          </a>
+          <span class="zp-card__cat">${category}</span>
+        </div>
+        <div class="zp-card__price">
+          ₦${price.toLocaleString()}
+          ${compareAt > price ? `<s>₦${compareAt.toLocaleString()}</s>` : ''}
+        </div>
+      </div>
+    </article>
+  `;
+};
+
+window.zeSkeletons = function (count = 4) {
+  return Array.from({ length: count }).map(() => `
+    <div class="zp-card zp-skeleton" aria-hidden="true">
+      <div class="zp-card__media"></div>
+      <div class="sk-line"></div>
+      <div class="sk-line short"></div>
+    </div>
+  `).join('');
+};
+
+// ---------------------------------------------------------------------
+// Scroll Reveal Observer & Header / Navigation Interactions
+// ---------------------------------------------------------------------
+function initReveal() {
+  const targets = document.querySelectorAll('.reveal, .img-reveal');
+  if (!targets.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  targets.forEach(el => observer.observe(el));
+}
+
+function initActiveNav() {
+  const path = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.site-nav .nav-link, .mobile-menu__links a').forEach(link => {
+    const href = link.getAttribute('href');
+    if (href === path || (path === '' && href === 'index.html')) {
+      link.classList.add('is-active');
+    }
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initReveal();
+  initActiveNav();
+
+  // Header scroll behaviour
+  const siteHeader = document.getElementById('siteHeader');
+  const legacyNav = !siteHeader ? document.querySelector('nav') : null;
+
+  function onScroll() {
+    const scrolled = window.scrollY > 40;
+    if (siteHeader) {
+      siteHeader.classList.toggle('is-scrolled', scrolled);
+    } else if (legacyNav) {
+      if (scrolled) {
+        legacyNav.style.background = 'rgba(14, 7, 8, 0.96)';
+        legacyNav.style.borderBottom = '1px solid rgba(114, 47, 55, 0.45)';
+      } else {
+        legacyNav.style.background = '';
+        legacyNav.style.borderBottom = '';
+      }
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
   // Mobile menu functionality
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
   const closeMenu = document.getElementById('closeMenu');
 
   function toggleMenu() {
+    if (!mobileMenu) return;
     mobileMenu.classList.toggle('hidden');
     document.body.classList.toggle('no-scroll');
   }
 
   function closeMobileMenu() {
+    if (!mobileMenu) return;
     mobileMenu.classList.add('hidden');
     document.body.classList.remove('no-scroll');
   }
@@ -34,109 +184,77 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener('click', toggleMenu);
   }
-
   if (closeMenu && mobileMenu) {
     closeMenu.addEventListener('click', closeMobileMenu);
   }
-
-  // Close menu when clicking any link
   if (mobileMenu) {
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', closeMobileMenu);
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+        closeMobileMenu();
+      }
+    });
   }
-});
 
-// Smooth scrolling for navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
+  // Waitlist overlay dismiss listener
+  window.addEventListener('message', (event) => {
+    if (event.data === 'closeOverlay') {
+      const overlay = document.getElementById('waitlist-overlay');
+      if (overlay) overlay.style.display = 'none';
+      localStorage.setItem('devMode', 'true');
     }
   });
-});
 
-// Interactive buttons with fashion-specific feedback
-document.querySelectorAll('button').forEach(button => {
-  button.addEventListener('click', function () {
-    // Add click animation
-    this.style.transform = 'scale(0.95)';
-    setTimeout(() => {
-      this.style.transform = '';
-    }, 150);
-
-    // Show fashion-specific demo messages
-    let message = '';
-    if (this.textContent.includes('Shop Collection') || this.textContent.includes('Add to Cart')) {
-      message = 'Item added to your wishlist! This is a demo boutique.';
-    } else if (this.textContent.includes('Subscribe')) {
-      message = 'Thank you for subscribing to Zë updates!';
-    } else if (this.textContent.includes('Explore') || this.textContent.includes('View')) {
-      message = 'Opening collection... This is a demo experience.';
-    } else if (this.textContent.includes('Learn More')) {
-      message = "Discover more about Zë's heritage and craftsmanship.";
-    }
-
-    if (message) {
-      showToast(message);
-    }
-  });
-});
-
-// Enhanced hover effects for fashion elements
-document.querySelectorAll('.hover-scale').forEach(element => {
-  element.addEventListener('mouseenter', function () {
-    this.style.transform = 'scale(1.05)';
+  // Newsletter forms
+  document.querySelectorAll('.newsletter-form').forEach(form => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = form.querySelector('input[type="email"]');
+      const val = input ? input.value.trim() : '';
+      if (!val || !val.includes('@')) {
+        showToast('Please enter a valid email address.');
+        return;
+      }
+      showToast('Welcome to The Zë Letter.');
+      if (input) input.value = '';
+    });
   });
 
-  element.addEventListener('mouseleave', function () {
-    this.style.transform = '';
-  });
-});
-
-// Collection card interactions
-document.querySelectorAll('.collection-card').forEach(card => {
-  card.addEventListener('click', function () {
-    const title = this.querySelector('h3').textContent;
-    showToast(`Exploring ${title} collection...`);
-  });
-});
-
-// Hero Slider Logic
-document.addEventListener('DOMContentLoaded', () => {
+  // Hero Slider Logic
   const slides = document.querySelectorAll('.hero-slide');
   const dots = document.querySelectorAll('.slider-dot');
   const prevBtn = document.getElementById('prev-slide');
   const nextBtn = document.getElementById('next-slide');
+  const heroCurrent = document.getElementById('heroCurrent');
   let currentSlide = 0;
   let slideInterval;
 
   function showSlide(index) {
+    if (!slides.length) return;
     slides.forEach(slide => slide.classList.remove('active'));
-    dots.forEach(dot => dot.classList.remove('active'));
+    dots.forEach(dot => {
+      dot.classList.remove('active');
+      void dot.offsetWidth; // reset CSS dot progress animation
+    });
 
     slides[index].classList.add('active');
-    dots[index].classList.add('active');
+    if (dots[index]) dots[index].classList.add('active');
+    if (heroCurrent) heroCurrent.textContent = String(index + 1).padStart(2, '0');
     currentSlide = index;
   }
 
   function nextSlide() {
-    let next = (currentSlide + 1) % slides.length;
-    showSlide(next);
+    showSlide((currentSlide + 1) % slides.length);
   }
 
   function prevSlide() {
-    let prev = (currentSlide - 1 + slides.length) % slides.length;
-    showSlide(prev);
+    showSlide((currentSlide - 1 + slides.length) % slides.length);
   }
 
   function startSlideShow() {
-    slideInterval = setInterval(nextSlide, 5000);
+    slideInterval = setInterval(nextSlide, 6000);
   }
 
   function resetSlideShow() {
@@ -145,7 +263,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (slides.length > 0) {
-    // Event Listeners
     nextBtn?.addEventListener('click', () => {
       nextSlide();
       resetSlideShow();
@@ -163,49 +280,46 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Start auto-play
     startSlideShow();
   }
-});
 
-// Navbar background on scroll
-window.addEventListener('scroll', () => {
-  const nav = document.querySelector('nav');
-  if (window.scrollY > 50) {
-    nav.style.background = 'rgba(5, 5, 5, 0.95)';
-    nav.style.backdropFilter = 'blur(20px)';
-    nav.style.borderBottom = '1px solid rgba(114, 47, 55, 0.45)';
-  } else {
-    nav.style.background = ''; // Revert to CSS default (.glass-nav)
-    nav.style.backdropFilter = '';
-    nav.style.borderBottom = '';
+  // Lookbook Scroll Arrows
+  const scrollLeftBtn = document.getElementById('scrollLeft');
+  const scrollRightBtn = document.getElementById('scrollRight');
+  const scrollContainer = document.getElementById('lookbookContainer');
+
+  if (scrollLeftBtn && scrollRightBtn && scrollContainer) {
+    scrollLeftBtn.addEventListener('click', () => {
+      scrollContainer.scrollBy({ left: -420, behavior: 'smooth' });
+    });
+    scrollRightBtn.addEventListener('click', () => {
+      scrollContainer.scrollBy({ left: 420, behavior: 'smooth' });
+    });
   }
 });
 
-// Newsletter subscription
-const emailInput = document.querySelector('input[type="email"]');
-if (emailInput) {
-  emailInput.addEventListener('keypress', function (e) {
-    if (e.key === 'Enter') {
-      const subscribeBtn = this.parentElement.querySelector('button');
-      subscribeBtn.click();
+// Smooth scrolling for in-page hash anchors
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const href = this.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   });
-}
+});
 
-
-
-// Cart functionality
-window.API_ROOT = window.API_ROOT || 'http://localhost:4000';
-const API_ROOT = window.API_ROOT;
-
-async function syncCart() {
+// ---------------------------------------------------------------------
+// Cart Functionality
+// ---------------------------------------------------------------------
+async function syncCart(pushEmpty = false) {
   const token = sessionStorage.getItem('ze_token');
   if (!token) return;
 
-  const localCart = JSON.parse(localStorage.getItem("ze_cart_v2") || "[]");
-  if (localCart.length > 0) {
-    // Push local items to server
+  const localCart = JSON.parse(localStorage.getItem('ze_cart_v2') || '[]');
+  if (localCart.length > 0 || pushEmpty) {
     try {
       await fetch(API_ROOT + '/api/cart', {
         method: 'POST',
@@ -216,96 +330,105 @@ async function syncCart() {
         body: JSON.stringify({ items: localCart })
       });
     } catch (e) { console.error(e); }
+    if (pushEmpty && localCart.length === 0) return;
   }
 
-  // Fetch server cart
   try {
     const res = await fetch(API_ROOT + '/api/cart', {
       headers: { 'Authorization': `Bearer ${token}` }
     });
     const data = await res.json();
     if (data.items) {
-      localStorage.setItem("ze_cart_v2", JSON.stringify(data.items));
+      localStorage.setItem('ze_cart_v2', JSON.stringify(data.items));
       updateCartCount();
+      window.dispatchEvent(new CustomEvent('ze:cart-updated'));
     }
   } catch (e) { console.error(e); }
 }
+window.syncCart = syncCart;
 
 window.addToCart = async function (id, title, image, price) {
-  let cart = JSON.parse(localStorage.getItem("ze_cart_v2") || "[]");
-  const existing = cart.find(item => item.id === id);
+  let cart = JSON.parse(localStorage.getItem('ze_cart_v2') || '[]');
+  const safeImage = zeSafeImg(image);
+  const safeTitle = title || 'Atelier Piece';
+  const existing = cart.find(item => String(item.id) === String(id));
   if (existing) {
-    existing.quantity += 1;
+    existing.quantity = (existing.quantity || 1) + 1;
   } else {
     cart.push({
       id: id,
-      title: title,
-      image: image,
+      title: safeTitle,
+      name: safeTitle,
+      image: safeImage,
       price: price,
-      quantity: 1,
+      quantity: 1
     });
   }
-  localStorage.setItem("ze_cart_v2", JSON.stringify(cart));
-  showToast("Added to cart!");
+  localStorage.setItem('ze_cart_v2', JSON.stringify(cart));
+  showToast(`Added "${safeTitle}" to your bag`);
   updateCartCount();
+  window.dispatchEvent(new CustomEvent('ze:cart-updated'));
   await syncCart();
 };
 
 function updateCartCount() {
-  const cart = JSON.parse(localStorage.getItem("ze_cart_v2") || "[]");
-  const count = cart.reduce((acc, item) => acc + item.quantity, 0);
+  const cart = JSON.parse(localStorage.getItem('ze_cart_v2') || '[]');
+  const count = cart.reduce((acc, item) => acc + (item.quantity || 1), 0);
   document.querySelectorAll('.cart-count').forEach(el => {
     el.textContent = count;
-    el.style.display = count > 0 ? 'flex' : 'none';
+    el.style.display = count > 0 ? 'inline-flex' : 'none';
   });
 }
+window.updateCartCount = updateCartCount;
 
 // Check for Google Login Token
 const urlParams = new URLSearchParams(window.location.search);
-const token = urlParams.get('token');
+const googleToken = urlParams.get('token');
 const userStr = urlParams.get('user');
 
-if (token && userStr) {
+if (googleToken && userStr) {
   try {
     const user = JSON.parse(decodeURIComponent(userStr));
-    sessionStorage.setItem('ze_token', token);
+    sessionStorage.setItem('ze_token', googleToken);
     sessionStorage.setItem('ze_user', JSON.stringify(user));
-
-    // Clean URL
     window.history.replaceState({}, document.title, window.location.pathname);
-
-    // Redirect or update UI
     window.location.href = 'index.html';
   } catch (e) {
     console.error('Error parsing user data', e);
   }
 }
 
-// Initialize cart count on load
 document.addEventListener('DOMContentLoaded', async () => {
   updateCartCount();
   syncCart();
 });
 
-/* --- PLP Logic (Collections Page) --- */
+// ---------------------------------------------------------------------
+// PLP Logic (Collections / Men / Women / Kids Pages)
+// ---------------------------------------------------------------------
 if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
   let currentPage = 1;
   let loading = false;
   let hasMore = true;
-  // Select grid that includes grid-cols-2 (for mobile)
-  const productGrid = document.querySelector('.grid.grid-cols-2.md\\:grid-cols-3') || document.querySelector('.grid.grid-cols-1.md\\:grid-cols-3');
+
+  function getProductGrid() {
+    return document.getElementById('plpProductGrid')
+      || document.querySelector('.grid.grid-cols-2.md\\:grid-cols-3')
+      || document.querySelector('.grid.grid-cols-2.lg\\:grid-cols-4');
+  }
 
   async function loadProducts(reset = false) {
-    const params = new URLSearchParams(window.location.search);
+    const productGrid = getProductGrid();
+    if (!productGrid) return;
 
-    // Determine category from filename if not in params
+    const params = new URLSearchParams(window.location.search);
     const path = window.location.pathname;
     if (path.includes('women.html')) params.set('category', 'women');
     else if (path.includes('men.html')) params.set('category', 'men');
     else if (path.includes('kids.html')) params.set('category', 'kids');
 
-    // Only load products if a category is selected (for collections.html) or implied (for specific pages)
-    if (!params.has('category') && path.includes('collections.html')) return;
+    const cat = params.get('category');
+    if (!cat && path.includes('collections.html')) return;
 
     if (loading || (!hasMore && !reset)) return;
     loading = true;
@@ -313,122 +436,119 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
     if (reset) {
       currentPage = 1;
       hasMore = true;
-      if (productGrid) productGrid.innerHTML = '';
+      productGrid.innerHTML = window.zeSkeletons(6);
     }
 
-    params.set('page', currentPage);
-    params.set('limit', 12);
+    const queryParams = new URLSearchParams();
+    if (cat === 'new-arrivals') {
+      queryParams.set('new_arrival', 'true');
+    } else if (cat) {
+      queryParams.set('category', cat);
+    }
+    queryParams.set('page', currentPage);
+    queryParams.set('limit', 12);
 
     try {
-      const res = await fetch(`${API_ROOT}/api/products?${params.toString()}`);
+      const res = await fetch(`${API_ROOT}/api/products?${queryParams.toString()}`);
       const data = await res.json();
+      const items = data.items || (Array.isArray(data) ? data : []);
 
-      if (data.items.length === 0) {
+      if (reset) productGrid.innerHTML = '';
+
+      if (items.length === 0) {
         hasMore = false;
-        if (currentPage === 1 && productGrid) productGrid.innerHTML = '<p class="col-span-full text-center py-10">No products found.</p>';
+        if (currentPage === 1) {
+          productGrid.innerHTML = `
+            <div class="col-span-full text-center py-20 border border-[#F7EDE2]/15">
+              <span class="eyebrow">Coming Soon</span>
+              <h3 class="font-serif text-3xl mt-4 mb-3">Pieces in preparation</h3>
+              <p class="lede max-w-md mx-auto mb-8">Our Abuja atelier is preparing new silhouettes for this edit. Explore all collections or join The Zë List for private previews.</p>
+              <a href="collections.html" class="btn-outline">Explore Collections</a>
+            </div>
+          `;
+        }
       } else {
-        renderProducts(data.items);
+        productGrid.insertAdjacentHTML('beforeend', items.map(p => window.zeProductCard(p, { category: cat })).join(''));
         currentPage++;
+        if (items.length < 12) hasMore = false;
       }
     } catch (e) {
       console.error(e);
-      showToast('Failed to load products');
+      if (reset) {
+        productGrid.innerHTML = '<p class="col-span-full text-center text-gray-400 py-12">Unable to reach the atelier catalog right now. Please try again shortly.</p>';
+      }
+      showToast('Unable to load collection pieces');
     } finally {
       loading = false;
     }
   }
 
-  function renderProducts(products) {
-    if (!productGrid) return;
-    products.forEach(p => {
-      const img = p.images && p.images.length > 0 ? p.images[0] : '/images/placeholder.png';
-      const el = document.createElement('div');
-      el.className = 'group cursor-pointer';
-      el.innerHTML = `
-        <div class="relative overflow-hidden mb-2 md:mb-4">
-          <img src="${img}" alt="${p.title}" class="w-full h-[250px] md:h-[400px] object-cover transition-transform duration-700 group-hover:scale-105">
-          <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-             <button onclick="event.stopPropagation(); addToCart(${p.id}, '${p.title.replace(/'/g, "\\'")}', '${img}', ${p.price})" class="hidden md:block bg-white text-black px-6 py-3 uppercase tracking-wider hover:bg-gold hover:text-white transition-colors">
-               Quick Add
-             </button>
-             <button onclick="event.stopPropagation(); addToCart(${p.id}, '${p.title.replace(/'/g, "\\'")}', '${img}', ${p.price})" class="md:hidden bg-white text-black p-2 rounded-full hover:bg-gold hover:text-white transition-colors shadow-lg">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
-             </button>
-          </div>
-          ${p.compare_at_price ? `<div class="absolute top-2 left-2 md:top-4 md:left-4 bg-red-600 text-white text-[10px] md:text-xs px-2 py-1">SALE</div>` : ''}
-        </div>
-        <h3 class="font-serif text-sm md:text-lg mb-1 truncate">${p.title}</h3>
-        <div class="flex gap-2 items-center flex-wrap">
-          <p class="text-gray-600 text-sm md:text-base">₦${(p.price).toLocaleString()}</p>
-          ${p.compare_at_price ? `<p class="text-gray-400 line-through text-xs md:text-sm">₦${(p.compare_at_price).toLocaleString()}</p>` : ''}
-        </div>
-      `;
-      el.addEventListener('click', () => window.location.href = `product.html?id=${p.id}`);
-      productGrid.appendChild(el);
-    });
-  }
-
-  // Highlight active category
   function highlightActiveCategory() {
     const params = new URLSearchParams(window.location.search);
     const category = params.get('category');
 
-    document.querySelectorAll('.collection-card').forEach(card => {
-      card.classList.remove('ring-4', 'ring-gold');
-      if (category && card.getAttribute('href').includes(`category=${category}`)) {
-        card.classList.add('ring-4', 'ring-gold');
+    document.querySelectorAll('.collection-card, .filter-pill').forEach(el => {
+      el.classList.remove('ring-4', 'ring-gold', 'is-active');
+      const href = el.getAttribute('href') || '';
+      if (category && href.includes(`category=${category}`)) {
+        el.classList.add('is-active');
+      } else if (!category && (href === 'collections.html' || href === '?')) {
+        el.classList.add('is-active');
       }
     });
   }
 
-  // Infinite Scroll
   window.addEventListener('scroll', () => {
-    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 1000) {
+    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 800) {
       loadProducts();
     }
-  });
+  }, { passive: true });
 
-  // Initial Load
   document.addEventListener('DOMContentLoaded', () => {
     highlightActiveCategory();
     const params = new URLSearchParams(window.location.search);
     const categoryCards = document.getElementById('categoryCards');
-    const pageTitle = document.querySelector('h1');
-    const pageSubtitle = document.querySelector('.text-xl.text-gray-400');
+    const pageTitle = document.querySelector('.page-hero h1') || document.querySelector('h1');
+    const pageSubtitle = document.querySelector('.page-hero p') || document.querySelector('.text-xl.text-gray-400');
 
-    // Determine category from filename or params
     let category = params.get('category');
     const path = window.location.pathname;
     if (path.includes('women.html')) category = 'women';
     else if (path.includes('men.html')) category = 'men';
     else if (path.includes('kids.html')) category = 'kids';
 
+    const copyMap = {
+      men: { title: 'Men', sub: 'Sharp tailoring, rich textures, and quiet confidence for the modern man.' },
+      women: { title: 'Women', sub: 'Fluid silhouettes and sculpted pieces crafted for effortless grace.' },
+      kids: { title: 'Kids', sub: 'Considered comfort and enduring craftsmanship for the next generation.' },
+      wardrobe: { title: 'The Wardrobe', sub: 'Architectural staples and everyday couture designed to endure.' },
+      curations: { title: 'Curations', sub: 'Limited capsule edits shaped around silhouette, mood, and form.' },
+      accents: { title: 'Accents', sub: 'Leather goods, gilded jewellery, fragrance, and silk finishing touches.' },
+      'new-arrivals': { title: 'New Arrivals', sub: 'Fresh from our Abuja atelier — the season’s latest releases.' }
+    };
+
     if (category) {
-      // Specific Category View
       if (categoryCards) categoryCards.classList.add('hidden');
-
-      // Update Title
-      if (pageTitle) pageTitle.textContent = category.charAt(0).toUpperCase() + category.slice(1);
-      if (pageSubtitle) {
-        if (category === 'men') pageSubtitle.textContent = 'Sophisticated style for the modern man.';
-        else if (category === 'women') pageSubtitle.textContent = 'Elegance and grace for every occasion.';
-        else if (category === 'kids') pageSubtitle.textContent = 'Playful comfort meets luxury.';
-        else pageSubtitle.textContent = `Explore our exclusive ${category} collection.`;
-      }
-
+      const info = copyMap[category] || {
+        title: category.charAt(0).toUpperCase() + category.slice(1).replace(/-/g, ' '),
+        sub: `Explore our exclusive ${category.replace(/-/g, ' ')} edit.`
+      };
+      if (pageTitle) pageTitle.textContent = info.title;
+      if (pageSubtitle) pageSubtitle.textContent = info.sub;
       loadProducts(true);
     } else {
-      // Main Collections View
       if (categoryCards) categoryCards.classList.remove('hidden');
       if (pageTitle) pageTitle.textContent = 'Our Collections';
-      if (pageSubtitle) pageSubtitle.textContent = 'Curated pieces for the modern connoisseur.';
-
-      if (productGrid) productGrid.innerHTML = ''; // Clear products
+      if (pageSubtitle) pageSubtitle.textContent = 'Curated edits crafted in Abuja for the modern connoisseur.';
+      const productGrid = getProductGrid();
+      if (productGrid) productGrid.innerHTML = '';
     }
   });
 }
 
-/* --- Authentication handlers --- */
+// ---------------------------------------------------------------------
+// Authentication Handlers & User Menu
+// ---------------------------------------------------------------------
 (function () {
   const signInForm = document.getElementById('signInForm');
   if (signInForm) {
@@ -440,16 +560,13 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
 
       try {
         const res = await fetch(API_ROOT + '/api/auth/login', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password })
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
         });
         const data = await res.json();
 
         if (!res.ok) {
-          // Handle verification error specifically
-          if (res.status === 403 && data.error.includes('verify')) {
-            showToast(data.error);
-            return;
-          }
           showToast(data.error || 'Sign in failed');
           return;
         }
@@ -459,9 +576,18 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
         showToast('Signed in successfully');
         await syncCart();
 
-        if (data.user?.role === 'admin') setTimeout(() => window.location.href = 'admin.html', 1000);
-        else setTimeout(() => window.location.href = 'index.html', 1000);
-      } catch (err) { console.error(err); showToast('Login error'); }
+        const redirectTarget = new URLSearchParams(window.location.search).get('redirect');
+        if (redirectTarget) {
+          setTimeout(() => window.location.href = redirectTarget, 800);
+        } else if (data.user?.role === 'admin') {
+          setTimeout(() => window.location.href = 'admin.html', 800);
+        } else {
+          setTimeout(() => window.location.href = 'index.html', 800);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Login error');
+      }
     });
   }
 
@@ -475,41 +601,36 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
 
       try {
         const res = await fetch(API_ROOT + '/api/auth/register', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, email, password })
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password })
         });
         const data = await res.json();
         if (!res.ok) { showToast(data.error || 'Sign up failed'); return; }
 
-        // Registration successful, but wait for verification
         showToast(data.message || 'Account created. Please verify your email.');
 
         if (data.devLink) {
-          console.log('Verification Link:', data.devLink);
-          // Show link directly in UI for reliability
           const linkContainer = document.createElement('div');
-          linkContainer.className = 'mt-4 p-4 bg-zinc-800 rounded border border-yellow-500/30 text-center';
+          linkContainer.className = 'mt-4 p-5 bg-[#150C0E] border border-[#722F37] text-center';
           linkContainer.innerHTML = `
-            <p class="text-white mb-2">Verification Link (Demo Mode):</p>
-            <a href="${data.devLink}" target="_blank" class="block w-full break-all text-yellow-500 hover:text-white underline p-2 bg-black/50 rounded text-sm">
-              Click to Verify
+            <p class="text-[#F7EDE2] font-serif text-lg mb-2">Verification Link (Demo Mode)</p>
+            <a href="${data.devLink}" target="_blank" class="block w-full break-all text-[#D99B9F] hover:text-[#F7EDE2] underline p-3 bg-[#0E0708]/70 text-sm">
+              Click to Verify Account
             </a>
-            <p class="text-xs text-gray-400 mt-2">Open this link to verify your account.</p>
+            <p class="text-xs text-gray-400 mt-3">Open this link to activate your account.</p>
           `;
 
-          // Clear form and show message
           signUpForm.innerHTML = '';
           signUpForm.appendChild(linkContainer);
 
-          // Add a "Back to Sign In" button
           const backBtn = document.createElement('button');
-          backBtn.className = 'mt-4 w-full text-center text-gray-400 hover:text-white text-sm underline';
+          backBtn.type = 'button';
+          backBtn.className = 'mt-4 w-full text-center text-gray-400 hover:text-white text-xs uppercase tracking-[0.2em] underline';
           backBtn.textContent = 'Back to Sign In';
-          backBtn.onclick = () => {
-            location.reload();
-          };
+          backBtn.onclick = () => location.reload();
           signUpForm.appendChild(backBtn);
         } else {
-          // Normal flow (with working email)
           const signInContainer = document.getElementById('signInContainer');
           const signUpContainer = document.getElementById('signUpContainer');
           if (signInContainer && signUpContainer) {
@@ -517,12 +638,13 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
             signInContainer.classList.remove('hidden');
           }
         }
-
-      } catch (err) { console.error(err); showToast('Sign up error'); }
+      } catch (err) {
+        console.error(err);
+        showToast('Sign up error');
+      }
     });
   }
 
-  // Handle Sign Out Button (Delegation)
   document.addEventListener('click', (e) => {
     if (e.target.id === 'signOutBtn' || e.target.closest('#signOutBtn') || e.target.classList.contains('signout')) {
       e.preventDefault();
@@ -542,75 +664,41 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
       const user = JSON.parse(sessionStorage.getItem('ze_user') || '{}');
       if (!token) return;
 
-      // Handle ALL sign in links (Desktop & Mobile)
       const signInLinks = document.querySelectorAll('a[href="signin.html"]');
-
       signInLinks.forEach(link => {
         link.href = 'account.html';
-        // For desktop icon, show "Hi Name", for mobile text, show "My Account"
-        const name = user.name ? user.name.split(' ')[0] : 'User';
-
+        const name = user.name ? user.name.split(' ')[0] : 'Account';
         if (link.querySelector('svg')) {
-          // Desktop Icon style - Keep icon but change title
           link.title = `My Account (${name})`;
-          // Optional: Change icon to user icon if desired, but keeping existing is fine
         } else {
-          // Mobile/Text style
           link.textContent = `My Account (${name})`;
         }
-
-        // Remove old listeners by cloning (already done by the loop structure in original code if we replace)
         const newLink = link.cloneNode(true);
         link.parentNode.replaceChild(newLink, link);
       });
 
-      // Add Admin link if admin
       if (user.role === 'admin') {
-        const navContainer = document.querySelector('nav .flex.items-center.space-x-4') || document.querySelector('nav .flex.items-center');
+        const navContainer = document.querySelector('.nav-icons') || document.querySelector('nav .flex.items-center.space-x-4');
         if (navContainer && !document.querySelector('a[href="admin.html"]')) {
           const adminLink = document.createElement('a');
           adminLink.href = 'admin.html';
-          adminLink.className = 'text-white hover:text-gold transition-colors text-sm font-medium border border-white/20 px-3 py-1 rounded hover:border-gold ml-4';
+          adminLink.className = 'text-[#F7EDE2] hover:text-[#D99B9F] transition-colors text-xs uppercase tracking-widest border border-[#F7EDE2]/25 px-3 py-1 hover:border-[#722F37]';
           adminLink.textContent = 'Admin';
           navContainer.insertBefore(adminLink, navContainer.firstChild);
         }
       }
-      // Show mobile logout button
+
       const mobileSignOutBtn = document.getElementById('mobileSignOutBtn');
       if (mobileSignOutBtn) {
-        console.log('Mobile Sign Out button found, showing it.');
         mobileSignOutBtn.classList.remove('hidden');
-        mobileSignOutBtn.classList.add('signout'); // Add this class to trigger the global click listener
-      } else {
-        console.warn('Mobile Sign Out button NOT found.');
+        mobileSignOutBtn.classList.add('signout');
       }
-
     } catch (e) { console.error('User menu setup error:', e); }
   }
 
-  // Run setup on load
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      setupUserMenu();
-    });
+    document.addEventListener('DOMContentLoaded', setupUserMenu);
   } else {
     setupUserMenu();
   }
 })();
-
-// Lookbook Scroll Arrows
-document.addEventListener('DOMContentLoaded', () => {
-  const scrollLeftBtn = document.getElementById('scrollLeft');
-  const scrollRightBtn = document.getElementById('scrollRight');
-  const scrollContainer = document.getElementById('lookbookContainer');
-
-  if (scrollLeftBtn && scrollRightBtn && scrollContainer) {
-    scrollLeftBtn.addEventListener('click', () => {
-      scrollContainer.scrollBy({ left: -400, behavior: 'smooth' });
-    });
-
-    scrollRightBtn.addEventListener('click', () => {
-      scrollContainer.scrollBy({ left: 400, behavior: 'smooth' });
-    });
-  }
-});

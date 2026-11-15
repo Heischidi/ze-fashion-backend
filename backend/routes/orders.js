@@ -108,6 +108,25 @@ router.get('/', authMiddleware, async (req, res) => {
     }
 });
 
+// Get Received Gifts (defined before /:id to preserve specific route clarity)
+router.get('/received/gifts', authMiddleware, async (req, res) => {
+    try {
+        const db = await getDb();
+        // Find orders where recipient_email matches current user's email
+        const orders = await db.all('SELECT * FROM orders WHERE recipient_email = ? ORDER BY created_at DESC', [req.user.email]);
+
+        const parsed = orders.map(o => ({
+            ...o,
+            items: JSON.parse(o.items || '[]'),
+            shipping_address: JSON.parse(o.shipping_address || '{}')
+        }));
+        res.json(parsed);
+    } catch (e) {
+        console.error(e);
+        res.status(500).json({ error: 'Failed to fetch gifts' });
+    }
+});
+
 // Get Order by ID
 router.get('/:id', authMiddleware, async (req, res) => {
     try {
@@ -125,26 +144,6 @@ router.get('/:id', authMiddleware, async (req, res) => {
     } catch (e) {
         console.error(e);
         res.status(500).json({ error: 'Failed to fetch order' });
-    }
-});
-
-// Get Received Gifts
-router.get('/received/gifts', authMiddleware, async (req, res) => {
-    try {
-        const db = await getDb();
-        // Find orders where recipient_email matches current user's email
-        // Logic assumes req.user.email is available in token payload
-        const orders = await db.all('SELECT * FROM orders WHERE recipient_email = ? ORDER BY created_at DESC', [req.user.email]);
-
-        const parsed = orders.map(o => ({
-            ...o,
-            items: JSON.parse(o.items || '[]'),
-            shipping_address: JSON.parse(o.shipping_address || '{}')
-        }));
-        res.json(parsed);
-    } catch (e) {
-        console.error(e);
-        res.status(500).json({ error: 'Failed to fetch gifts' });
     }
 });
 

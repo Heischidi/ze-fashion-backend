@@ -38,17 +38,25 @@
     const ordersSection = document.getElementById('ordersSection');
     const usersSection = document.getElementById('usersSection');
 
+    function setActiveNav(activeEl) {
+        [navProducts, navOrders, navUsers].forEach(el => {
+            if (!el) return;
+            const isActive = el === activeEl;
+            el.classList.toggle('bg-[#722F37]', isActive);
+            el.classList.toggle('text-[#F7EDE2]', isActive);
+            el.classList.toggle('font-medium', isActive);
+            el.classList.toggle('text-[#F7EDE2]/70', !isActive);
+            el.classList.toggle('hover:bg-[#722F37]/25', !isActive);
+            el.classList.toggle('hover:text-[#F7EDE2]', !isActive);
+        });
+    }
+
     navProducts.addEventListener('click', (e) => {
         e.preventDefault();
         productsSection.classList.remove('hidden');
         ordersSection.classList.add('hidden');
         usersSection.classList.add('hidden');
-        navProducts.classList.add('bg-black', 'text-white');
-        navProducts.classList.remove('text-gray-600', 'hover:bg-gray-100');
-        navOrders.classList.remove('bg-black', 'text-white');
-        navOrders.classList.add('text-gray-600', 'hover:bg-gray-100');
-        navUsers.classList.remove('bg-black', 'text-white');
-        navUsers.classList.add('text-gray-600', 'hover:bg-gray-100');
+        setActiveNav(navProducts);
     });
 
     navOrders.addEventListener('click', (e) => {
@@ -56,12 +64,7 @@
         productsSection.classList.add('hidden');
         ordersSection.classList.remove('hidden');
         usersSection.classList.add('hidden');
-        navOrders.classList.add('bg-black', 'text-white');
-        navOrders.classList.remove('text-gray-600', 'hover:bg-gray-100');
-        navProducts.classList.remove('bg-black', 'text-white');
-        navProducts.classList.add('text-gray-600', 'hover:bg-gray-100');
-        navUsers.classList.remove('bg-black', 'text-white');
-        navUsers.classList.add('text-gray-600', 'hover:bg-gray-100');
+        setActiveNav(navOrders);
         fetchOrders();
     });
 
@@ -70,12 +73,7 @@
         productsSection.classList.add('hidden');
         ordersSection.classList.add('hidden');
         usersSection.classList.remove('hidden');
-        navUsers.classList.add('bg-black', 'text-white');
-        navUsers.classList.remove('text-gray-600', 'hover:bg-gray-100');
-        navProducts.classList.remove('bg-black', 'text-white');
-        navProducts.classList.add('text-gray-600', 'hover:bg-gray-100');
-        navOrders.classList.remove('bg-black', 'text-white');
-        navOrders.classList.add('text-gray-600', 'hover:bg-gray-100');
+        setActiveNav(navUsers);
         fetchUsers();
     });
 
@@ -158,24 +156,24 @@
         }
 
         tbody.innerHTML = displayProducts.map(p => {
-            const img = p.images && p.images.length > 0 ? p.images[0] : (p.image || 'images/placeholder.png');
+            const img = p.images && p.images.length > 0 ? p.images[0] : (p.image || 'images/greenoxgirlstandingplaceholder.jpeg');
             // Use the map to find the category name, fallback to 'Uncategorized' if ID not found
             const categoryName = categoryMap[p.category_id] || p.category || 'Uncategorized';
 
             return `
-            <tr class="hover:bg-white/5 transition-colors border-b border-white/5">
+            <tr class="hover:bg-[#722F37]/15 transition-colors border-b border-[#F7EDE2]/10">
                 <td class="px-6 py-4">
-                    <input type="checkbox" class="product-checkbox rounded border-gray-700 bg-black/50 text-gold focus:ring-gold" value="${p.id}">
+                    <input type="checkbox" class="product-checkbox border-[#F7EDE2]/25 bg-[#0E0708] accent-[#722F37]" value="${p.id}">
                 </td>
                 <td class="px-6 py-4">
-                    <img src="${img}" alt="${p.title}" class="w-12 h-12 object-cover rounded-md border border-gray-700">
+                    <img src="${img}" alt="${p.title || p.name || 'Product'}" class="w-12 h-12 object-cover border border-[#F7EDE2]/15">
                 </td>
-                <td class="px-6 py-4 font-medium text-white">${p.title}</td>
-                <td class="px-6 py-4 capitalize text-muted">${categoryName}</td>
-                <td class="px-6 py-4 font-medium text-gold">₦${(p.price).toLocaleString()}</td>
+                <td class="px-6 py-4 font-medium text-[#F7EDE2]">${p.title || p.name || 'Atelier Piece'}</td>
+                <td class="px-6 py-4 capitalize text-[#F7EDE2]/70">${categoryName}</td>
+                <td class="px-6 py-4 font-medium text-[#F7EDE2]">₦${(Number(p.price) || 0).toLocaleString()}</td>
                 <td class="px-6 py-4 space-x-3">
-                    <button onclick="editProduct(${p.id})" class="text-gold hover:text-yellow-400 transition-colors text-sm font-medium">Edit</button>
-                    <button onclick="deleteProduct(${p.id})" class="text-red-400 hover:text-red-300 transition-colors text-sm font-medium">Delete</button>
+                    <button onclick="editProduct(${p.id})" class="text-[#F7EDE2] hover:text-[#B0646D] underline underline-offset-4 transition-colors text-xs uppercase tracking-[0.16em]">Edit</button>
+                    <button onclick="deleteProduct(${p.id})" class="text-[#B0646D] hover:text-[#F7EDE2] transition-colors text-xs uppercase tracking-[0.16em]">Delete</button>
                 </td>
             </tr>
         `}).join('');
@@ -442,11 +440,16 @@
             if (!res.ok) throw new Error('Failed to fetch orders');
             const rawOrders = await res.json();
 
-            // Parse JSON fields
+            const safeParse = (val, fallback) => {
+                if (typeof val !== 'string') return val ?? fallback;
+                try { return JSON.parse(val); } catch (e) { return fallback === '{}' ? val : fallback; }
+            };
+
+            // Parse JSON fields safely (supports both structured and plain-string addresses)
             orders = rawOrders.map(o => ({
                 ...o,
-                items: typeof o.items === 'string' ? JSON.parse(o.items) : o.items,
-                shipping_address: typeof o.shipping_address === 'string' ? JSON.parse(o.shipping_address) : o.shipping_address
+                items: safeParse(o.items, []),
+                shipping_address: safeParse(o.shipping_address, '{}')
             }));
 
             renderOrders();
@@ -462,21 +465,23 @@
 
         tbody.innerHTML = orders.map(order => {
             const date = new Date(order.created_at).toLocaleDateString();
-            const customerName = order.shipping_address ?
-                `${order.shipping_address.firstName || ''} ${order.shipping_address.lastName || ''}`.trim() || 'Guest'
-                : 'Guest';
+            const addr = order.shipping_address;
+            const customerName = typeof addr === 'string'
+                ? (addr.split(',')[0] || 'Client')
+                : (addr ? (`${addr.firstName || ''} ${addr.lastName || ''}`.trim() || 'Guest') : 'Guest');
+            const customerPhone = typeof addr === 'object' && addr ? (addr.phone || '') : '';
 
             return `
-            <tr class="hover:bg-white/5 transition-colors border-b border-white/5">
-                <td class="px-6 py-4 font-medium text-white">#${order.id}</td>
-                <td class="px-6 py-4 text-gray-300">
+            <tr class="hover:bg-[#722F37]/15 transition-colors border-b border-[#F7EDE2]/10">
+                <td class="px-6 py-4 font-medium text-[#F7EDE2]">#${order.id}</td>
+                <td class="px-6 py-4 text-[#F7EDE2]/80">
                     <div>${customerName}</div>
-                    <div class="text-xs text-gray-500">${order.shipping_address?.phone || ''}</div>
+                    <div class="text-xs text-[#F7EDE2]/55">${customerPhone}</div>
                 </td>
-                <td class="px-6 py-4 text-gray-400 text-sm">${date}</td>
+                <td class="px-6 py-4 text-[#F7EDE2]/65 text-sm">${date}</td>
                 <td class="px-6 py-4">
                     <select onchange="updateOrderStatus(${order.id}, this.value)" 
-                        class="bg-black/50 border border-gray-700 text-sm rounded px-3 py-1 text-white focus:border-gold focus:outline-none ${getStatusColorClass(order.status)}">
+                        class="bg-[#0E0708] border border-[#F7EDE2]/20 text-xs uppercase tracking-[0.14em] px-3 py-1.5 text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none ${getStatusColorClass(order.status)}">
                         <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>Pending</option>
                         <option value="processing" ${order.status === 'processing' ? 'selected' : ''}>Processing</option>
                         <option value="shipped" ${order.status === 'shipped' ? 'selected' : ''}>Shipped</option>
@@ -484,9 +489,9 @@
                         <option value="cancelled" ${order.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
                     </select>
                 </td>
-                <td class="px-6 py-4 font-medium text-gold">₦${(order.total).toLocaleString()}</td>
+                <td class="px-6 py-4 font-medium text-[#F7EDE2]">₦${(Number(order.total) || 0).toLocaleString()}</td>
                 <td class="px-6 py-4">
-                    <button onclick="viewOrder(${order.id})" class="text-sm border border-white/20 hover:bg-white/10 text-white px-3 py-1 rounded transition-colors">View</button>
+                    <button onclick="viewOrder(${order.id})" class="text-xs uppercase tracking-[0.16em] border border-[#F7EDE2]/25 hover:bg-[#722F37] text-[#F7EDE2] px-3 py-1.5 transition-colors">View</button>
                 </td>
             </tr>
         `}).join('');
@@ -494,12 +499,12 @@
 
     function getStatusColorClass(status) {
         switch (status) {
-            case 'pending': return 'text-yellow-500';
-            case 'processing': return 'text-blue-400';
-            case 'shipped': return 'text-purple-400';
-            case 'delivered': return 'text-green-500';
-            case 'cancelled': return 'text-red-500';
-            default: return 'text-gray-400';
+            case 'pending': return 'text-[#F7EDE2]';
+            case 'processing': return 'text-[#EFE2D3]';
+            case 'shipped': return 'text-[#B0646D]';
+            case 'delivered': return 'text-emerald-300';
+            case 'cancelled': return 'text-red-400';
+            default: return 'text-[#F7EDE2]/70';
         }
     }
 
@@ -543,10 +548,17 @@
 
         // Customer & Shipping
         const addr = order.shipping_address || {};
-        document.getElementById('modalCustomerName').textContent = (addr.firstName + ' ' + addr.lastName) || 'Guest';
-        document.getElementById('modalCustomerPhone').textContent = addr.phone || 'N/A';
-        document.getElementById('modalShippingAddress').textContent =
-            `${addr.address || ''}\n${addr.city || ''}, ${addr.postalCode || ''}`;
+        if (typeof addr === 'string') {
+            document.getElementById('modalCustomerName').textContent = addr.split(',')[0] || 'Client';
+            document.getElementById('modalCustomerPhone').textContent = 'See address';
+            document.getElementById('modalShippingAddress').textContent = addr;
+        } else {
+            document.getElementById('modalCustomerName').textContent =
+                [addr.firstName, addr.lastName].filter(Boolean).join(' ') || 'Guest';
+            document.getElementById('modalCustomerPhone').textContent = addr.phone || 'N/A';
+            document.getElementById('modalShippingAddress').textContent =
+                `${addr.address || ''}\n${addr.city || ''}${addr.city && addr.postalCode ? ', ' : ''}${addr.postalCode || ''}`.trim() || 'N/A';
+        }
 
         // Gift Section logic
         const giftSection = document.getElementById('modalGiftSection');
@@ -560,13 +572,13 @@
         // Items
         const itemsContainer = document.getElementById('modalOrderItems');
         itemsContainer.innerHTML = (order.items || []).map(item => `
-            <div class="flex items-center gap-4 bg-white/5 p-2 rounded">
-                <img src="${item.image || 'images/placeholder.png'}" class="w-12 h-12 object-cover rounded">
+            <div class="flex items-center gap-4 bg-[#0E0708] border border-[#F7EDE2]/12 p-3">
+                <img src="${item.image || item.image_url || 'images/greenoxgirlstandingplaceholder.jpeg'}" class="w-12 h-12 object-cover">
                 <div class="flex-1">
-                    <p class="text-white text-sm font-medium">${item.title}</p>
-                    <p class="text-gray-400 text-xs">Qty: ${item.quantity}</p>
+                    <p class="text-[#F7EDE2] text-sm font-medium">${item.title || item.name || 'Maison Piece'}</p>
+                    <p class="text-[#F7EDE2]/60 text-xs">Qty: ${item.quantity || 1}</p>
                 </div>
-                <div class="text-gold text-sm">₦${(item.price * item.quantity).toLocaleString()}</div>
+                <div class="text-[#F7EDE2] text-sm">₦${((Number(item.price) || 0) * (Number(item.quantity) || 1)).toLocaleString()}</div>
             </div>
         `).join('');
 
@@ -598,12 +610,12 @@
             const isSelf = user.id === parseInt(JSON.parse(sessionStorage.getItem('ze_user') || '{}').id);
 
             return `
-            <tr class="hover:bg-white/5 transition-colors border-b border-white/5">
-                <td class="px-6 py-4 font-medium text-white">${user.name || 'N/A'}</td>
-                <td class="px-6 py-4 text-gray-300">${user.email}</td>
+            <tr class="hover:bg-[#722F37]/15 transition-colors border-b border-[#F7EDE2]/10">
+                <td class="px-6 py-4 font-medium text-[#F7EDE2]">${user.name || 'N/A'}</td>
+                <td class="px-6 py-4 text-[#F7EDE2]/80">${user.email}</td>
                 <td class="px-6 py-4">
                     <select onchange="updateUserRole(${user.id}, this.value)" ${isSelf ? 'disabled' : ''}
-                        class="bg-black/50 border border-gray-700 text-sm rounded px-3 py-1 text-white focus:border-gold focus:outline-none">
+                        class="bg-[#0E0708] border border-[#F7EDE2]/20 text-xs uppercase tracking-[0.14em] px-3 py-1.5 text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
                         <option value="customer" ${user.role === 'customer' ? 'selected' : ''}>Customer</option>
                         <option value="admin" ${user.role === 'admin' ? 'selected' : ''}>Admin</option>
                     </select>
