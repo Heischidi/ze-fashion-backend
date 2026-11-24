@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Piece Details — Zë Luxury Fashion</title>
-  <meta name="theme-color" content="#0E0708" />
+  <title>Piece Details — ZĒ Maison</title>
+  <meta name="theme-color" content="#060607" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -13,120 +13,125 @@
 </head>
 
 <body class="font-sans bg-black text-white">
-<!-- ZE:HEADER START -->
-<header id="siteHeader" class="site-header">
-  <div class="announce-bar">
-    <span class="hidden sm:inline">Complimentary delivery across Abuja on orders over ₦100,000</span>
-    <span class="sep hidden sm:inline">◆</span>
-    <a href="waitlist.html">Join the Zë list</a>
+  <div class="ze-grain" aria-hidden="true"></div>
+  <div class="ze-scroll-progress" aria-hidden="true">
+    <div class="ze-scroll-progress__bar"></div>
   </div>
-  <nav class="site-nav" aria-label="Main navigation">
-    <div class="nav-inner">
-      <div class="nav-left">
-        <button id="mobileMenuBtn" class="nav-burger lg:hidden" aria-label="Open menu">
-          <span></span><span></span>
-        </button>
-        <div class="nav-group hidden lg:flex">
-          <a href="women.html" class="nav-link">Women</a>
-          <a href="men.html" class="nav-link">Men</a>
-          <a href="kids.html" class="nav-link">Kids</a>
-          <div class="nav-dropdown">
-            <a href="collections.html" class="nav-link">Collections</a>
-            <div class="nav-dropdown__panel">
-              <span class="panel-label">The Edit</span>
-              <a href="collections.html?category=wardrobe">Wardrobe</a>
-              <a href="collections.html?category=curations">Curations</a>
-              <a href="collections.html?category=accents">Accents</a>
+
+  <!-- ZE:HEADER START -->
+  <header id="siteHeader" class="site-header">
+    <div class="announce-bar">
+      <span class="hidden sm:inline">Complimentary Abuja courier on orders over ₦100,000</span>
+      <span class="sep hidden sm:inline">◆</span>
+      <a href="waitlist.html">Join the ZĒ Private List</a>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <button id="mobileMenuBtn" class="nav-burger lg:hidden" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+          <div class="nav-group hidden lg:flex">
+            <a href="women.html" class="nav-link">Women</a>
+            <a href="men.html" class="nav-link">Men</a>
+            <a href="kids.html" class="nav-link">Kids</a>
+            <div class="nav-dropdown">
+              <a href="collections.html" class="nav-link">Collections</a>
+              <div class="nav-dropdown__panel">
+                <span class="panel-label">The Edit</span>
+                <a href="collections.html?category=wardrobe">Wardrobe</a>
+                <a href="collections.html?category=curations">Curations</a>
+                <a href="collections.html?category=accents">Accents</a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <a href="index.html" class="nav-logo" aria-label="Zë home">ZË</a>
+        <a href="index.html" class="nav-logo" aria-label="ZĒ home">ZĒ</a>
 
-      <div class="nav-right">
-        <div class="nav-group hidden lg:flex">
-          <a href="lookbook.html" class="nav-link">Lookbook</a>
-          <a href="about.html" class="nav-link">Maison</a>
-          <a href="contact.html" class="nav-link">Contact</a>
-        </div>
-        <div class="flex items-center space-x-4 nav-icons" style="gap:1.15rem">
-          <a href="search.html" class="nav-icon" title="Search">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path stroke-linecap="round" d="M20 20l-3.5-3.5"></path></svg>
-          </a>
-          <a href="signin.html" class="nav-icon hidden sm:inline-flex" title="Sign In">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path stroke-linecap="round" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>
-          </a>
-          <a href="cart.html" class="nav-icon" title="Shopping Bag">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M5 8h14l-1.2 12.2a1 1 0 01-1 .8H7.2a1 1 0 01-1-.8L5 8z"></path><path stroke-linecap="round" d="M9 8V6.5a3 3 0 016 0V8"></path></svg>
-            <span class="cart-count">0</span>
-          </a>
+        <div class="nav-right">
+          <div class="nav-group hidden lg:flex">
+            <a href="lookbook.html" class="nav-link">Lookbook</a>
+            <a href="about.html" class="nav-link">Maison</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+          </div>
+          <div class="flex items-center space-x-4 nav-icons" style="gap:1.15rem">
+            <a href="search.html" class="nav-icon" title="Search">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path stroke-linecap="round" d="M20 20l-3.5-3.5"></path></svg>
+            </a>
+            <a href="signin.html" class="nav-icon hidden sm:inline-flex" title="Sign In">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path stroke-linecap="round" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>
+            </a>
+            <a href="cart.html" class="nav-icon" title="Shopping Bag">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M5 8h14l-1.2 12.2a1 1 0 01-1 .8H7.2a1 1 0 01-1-.8L5 8z"></path><path stroke-linecap="round" d="M9 8V6.5a3 3 0 016 0V8"></path></svg>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
         </div>
       </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu hidden" role="dialog" aria-label="Menu">
+    <div class="mobile-menu__top">
+      <a href="index.html" class="nav-logo" style="font-size:1.6rem">ZĒ</a>
+      <button id="closeMenu" class="mobile-menu__close" aria-label="Close menu">
+        Close
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.4" d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
     </div>
-  </nav>
-</header>
+    <div class="mobile-menu__links">
+      <a href="women.html"><small>01</small>Women</a>
+      <a href="men.html"><small>02</small>Men</a>
+      <a href="kids.html"><small>03</small>Kids</a>
+      <a href="collections.html"><small>04</small>Collections</a>
+      <a href="lookbook.html"><small>05</small>Lookbook</a>
+      <a href="about.html"><small>06</small>The Maison</a>
+      <a href="contact.html"><small>07</small>Contact</a>
+    </div>
+    <div class="mobile-menu__sub">
+      <a href="collections.html?category=wardrobe">Wardrobe</a>
+      <a href="collections.html?category=curations">Curations</a>
+      <a href="collections.html?category=accents">Accents</a>
+    </div>
+    <div class="mobile-menu__foot">
+      <a href="signin.html">Sign In</a>
+      <a href="cart.html">Shopping Bag</a>
+      <a href="track-order.html">Track Order</a>
+      <button id="mobileSignOutBtn" class="hidden text-left">Sign Out</button>
+    </div>
+  </div>
+  <!-- ZE:HEADER END -->
 
-<!-- Mobile Menu -->
-<div id="mobileMenu" class="mobile-menu hidden" role="dialog" aria-label="Menu">
-  <div class="mobile-menu__top">
-    <a href="index.html" class="nav-logo" style="font-size:1.6rem">ZË</a>
-    <button id="closeMenu" class="mobile-menu__close" aria-label="Close menu">
-      Close
-      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.4" d="M6 6l12 12M18 6L6 18"></path></svg>
-    </button>
-  </div>
-  <div class="mobile-menu__links">
-    <a href="women.html"><small>01</small>Women</a>
-    <a href="men.html"><small>02</small>Men</a>
-    <a href="kids.html"><small>03</small>Kids</a>
-    <a href="collections.html"><small>04</small>Collections</a>
-    <a href="lookbook.html"><small>05</small>Lookbook</a>
-    <a href="about.html"><small>06</small>The Maison</a>
-    <a href="contact.html"><small>07</small>Contact</a>
-  </div>
-  <div class="mobile-menu__sub">
-    <a href="collections.html?category=wardrobe">Wardrobe</a>
-    <a href="collections.html?category=curations">Curations</a>
-    <a href="collections.html?category=accents">Accents</a>
-  </div>
-  <div class="mobile-menu__foot">
-    <a href="signin.html">Sign In</a>
-    <a href="cart.html">Shopping Bag</a>
-    <a href="track-order.html">Track Order</a>
-    <button id="mobileSignOutBtn" class="hidden text-left">Sign Out</button>
-  </div>
-</div>
-<!-- ZE:HEADER END -->
-
-  <main class="container-wide pt-32 pb-24">
-    <div class="mb-10 flex items-center gap-3 eyebrow">
+  <main class="container-wide pt-32 pb-28">
+    <div class="mb-10 flex items-center gap-3 mono-meta">
       <a href="index.html" class="hover:text-white">Home</a>
       <span>/</span>
       <a href="collections.html" class="hover:text-white">Collections</a>
       <span>/</span>
-      <span id="breadcrumbTitle">Piece</span>
+      <span id="breadcrumbTitle" class="text-[#D6C3A5]">Piece</span>
     </div>
 
     <div id="productDetail" class="min-h-[60vh]">
       <div class="grid md:grid-cols-2 gap-12 animate-pulse">
-        <div class="aspect-3/4 bg-[#150C0E]"></div>
+        <div class="aspect-3/4 bg-[#131317]"></div>
         <div class="space-y-6 pt-4">
-          <div class="h-10 bg-[#150C0E] w-3/4"></div>
-          <div class="h-6 bg-[#150C0E] w-1/4"></div>
-          <div class="h-24 bg-[#150C0E] w-full"></div>
+          <div class="h-10 bg-[#131317] w-3/4"></div>
+          <div class="h-6 bg-[#131317] w-1/4"></div>
+          <div class="h-24 bg-[#131317] w-full"></div>
         </div>
       </div>
     </div>
 
     <!-- Recommendations -->
-    <div class="mt-28 border-t border-[#F7EDE2]/15 pt-16">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow eyebrow--line">Complete the Look</span>
-          <h2 class="section-title mt-4">You May Also <em>Like</em></h2>
+    <div class="mt-28 border-t border-[#F3EFE6]/12 pt-16">
+      <div class="section-head ze-stagger-group">
+        <div class="ze-stagger-item">
+          <span class="eyebrow eyebrow--line">Complete the Silhouette</span>
+          <h2 class="section-title mt-4">You May Also <em>Consider</em></h2>
         </div>
-        <a href="collections.html" class="link-line">All Pieces <span class="arrow">→</span></a>
+        <a href="collections.html" class="link-line ze-stagger-item">All Pieces <span class="arrow">→</span></a>
       </div>
       <div class="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-12 md:gap-x-8" id="recommendedProducts">
         <!-- Loaded via JS -->
@@ -134,110 +139,171 @@
     </div>
   </main>
 
-<!-- ZE:FOOTER START -->
-<footer class="site-footer">
-  <div class="container-wide">
-    <div class="footer-top">
-      <div class="footer-newsletter">
-        <span class="eyebrow eyebrow--line">The Zë Letter</span>
-        <h3>Private previews,<br><em>first access.</em></h3>
-        <p>New collections, atelier stories and invitations to our Abuja salons — delivered sparingly, never noisily.</p>
-        <form class="newsletter-form field-line mt-8" novalidate>
-          <input type="email" name="newsletter-email" placeholder="Your email address" aria-label="Email address" required>
-          <button type="submit">Subscribe</button>
-        </form>
-      </div>
-      <div class="footer-cols">
-        <div>
-          <h4>Shop</h4>
-          <ul>
-            <li><a href="women.html">Women</a></li>
-            <li><a href="men.html">Men</a></li>
-            <li><a href="kids.html">Kids</a></li>
-            <li><a href="collections.html?category=accents">Accents</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>The Maison</h4>
-          <ul>
-            <li><a href="about.html">Our Story</a></li>
-            <li><a href="lookbook.html">Lookbook</a></li>
-            <li><a href="collections.html">Collections</a></li>
-            <li><a href="waitlist.html">The Zë List</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Client Care</h4>
-          <ul>
-            <li><a href="contact.html">Contact Us</a></li>
-            <li><a href="track-order.html">Track an Order</a></li>
-            <li><a href="account.html">My Account</a></li>
-            <li><a href="cart.html">Shopping Bag</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
+  <!-- Image Zoom Lightbox -->
+  <div id="pdpLightbox" class="fixed inset-0 z-90 hidden items-center justify-center bg-[#060607]/95 backdrop-blur-md p-6">
+    <button type="button" id="closeLightboxBtn" aria-label="Close zoom"
+      class="absolute top-6 right-6 px-4 py-2 border border-[#F3EFE6]/25 mono-meta text-[#F3EFE6] hover:border-[#BFA582]">
+      Close [ESC]
+    </button>
+    <img id="pdpLightboxImg" src="" alt="Enlarged silhouette" class="max-h-[88vh] max-w-[92vw] object-contain border border-[#F3EFE6]/15" />
   </div>
-  <div class="footer-wordmark" aria-hidden="true">ZË</div>
-  <div class="container-wide">
-    <div class="footer-bottom">
-      <span>&copy; 2026 Zë Luxury Fashion &nbsp;·&nbsp; Abuja, Nigeria</span>
-      <div class="footer-social">
-        <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank" rel="noopener" title="Instagram">
-          <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg>
-        </a>
-        <a href="https://www.tiktok.com/@ze.thebrand?_r=1&_t=ZS-9214fvB0fdk" target="_blank" rel="noopener" title="TikTok">
-          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.16c0 2.52-1.12 4.88-2.91 6.31-1.36 1.09-3.08 1.7-4.81 1.68-4.41-.03-8.03-3.64-8-8.06.03-4.42 3.65-8.01 8.07-8 .04 0 .08 0 .12 0v4.06c-2.18-.01-3.99 1.78-4 3.96-.01 2.18 1.77 3.97 3.95 3.99 2.18.02 3.97-1.59 4-3.77.02-1.39 0-2.8 0-4.19-2.2-.01-4.01-1.79-4.02-3.99V.02h3.52z"></path></svg>
-        </a>
-        <a href="https://x.com/ze_thebrand?s=21" target="_blank" rel="noopener" title="X">
-          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
-        </a>
-      </div>
-    </div>
-  </div>
-</footer>
-<!-- ZE:FOOTER END -->
 
+  <!-- ZE:FOOTER START -->
+  <footer class="site-footer">
+    <div class="container-wide">
+      <div class="footer-top">
+        <div class="footer-newsletter">
+          <span class="eyebrow eyebrow--line">The ZĒ Letter</span>
+          <h3>Private previews,<br><em>first access.</em></h3>
+          <p>Seasonal runway notes, numbered drops and private salon invitations in Abuja — sent sparingly.</p>
+          <form class="newsletter-form field-line mt-8" novalidate>
+            <input type="email" name="newsletter-email" placeholder="Your email address" aria-label="Email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <h4>Shop</h4>
+            <ul>
+              <li><a href="women.html">Women</a></li>
+              <li><a href="men.html">Men</a></li>
+              <li><a href="kids.html">Kids</a></li>
+              <li><a href="collections.html?category=accents">Accents</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>The Maison</h4>
+            <ul>
+              <li><a href="about.html">Our Story</a></li>
+              <li><a href="lookbook.html">Lookbook</a></li>
+              <li><a href="collections.html">Collections</a></li>
+              <li><a href="waitlist.html">The ZĒ List</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Client Care</h4>
+            <ul>
+              <li><a href="contact.html">Contact Us</a></li>
+              <li><a href="track-order.html">Track an Order</a></li>
+              <li><a href="account.html">My Account</a></li>
+              <li><a href="cart.html">Shopping Bag</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">ZĒ</div>
+    <div class="container-wide">
+      <div class="footer-bottom">
+        <span>&copy; 2026 ZĒ Luxury Fashion &nbsp;·&nbsp; Abuja, Nigeria</span>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank" rel="noopener" title="Instagram">
+            <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg>
+          </a>
+          <a href="https://www.tiktok.com/@ze.thebrand?_r=1&_t=ZS-9214fvB0fdk" target="_blank" rel="noopener" title="TikTok">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.16c0 2.52-1.12 4.88-2.91 6.31-1.36 1.09-3.08 1.7-4.81 1.68-4.41-.03-8.03-3.64-8-8.06.03-4.42 3.65-8.01 8.07-8 .04 0 .08 0 .12 0v4.06c-2.18-.01-3.99 1.78-4 3.96-.01 2.18 1.77 3.97 3.95 3.99 2.18.02 3.97-1.59 4-3.77.02-1.39 0-2.8 0-4.19-2.2-.01-4.01-1.79-4.02-3.99V.02h3.52z"></path></svg>
+          </a>
+          <a href="https://x.com/ze_thebrand?s=21" target="_blank" rel="noopener" title="X">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- ZE:FOOTER END -->
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="script.js"></script>
+  <script src="cinematic.js"></script>
   <script>
+    let currentMainImageSrc = '';
+
+    function switchPdpImage(btn, src) {
+      const mainImgEl = document.getElementById('mainImage');
+      if (!mainImgEl || !src) return;
+      currentMainImageSrc = src;
+      mainImgEl.style.opacity = '0.4';
+      setTimeout(() => {
+        mainImgEl.src = src;
+        mainImgEl.style.opacity = '1';
+      }, 150);
+      document.querySelectorAll('.ze-pdp-thumb').forEach(b => b.classList.remove('is-active'));
+      if (btn) btn.classList.add('is-active');
+    }
+
+    function openLightbox(src) {
+      const lb = document.getElementById('pdpLightbox');
+      const img = document.getElementById('pdpLightboxImg');
+      if (!lb || !img) return;
+      img.src = src || currentMainImageSrc;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('pdpLightbox');
+      if (!lb) return;
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    document.getElementById('closeLightboxBtn')?.addEventListener('click', closeLightbox);
+    document.getElementById('pdpLightbox')?.addEventListener('click', (e) => {
+      if (e.target.id === 'pdpLightbox') closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
     async function loadProduct() {
       const params = new URLSearchParams(window.location.search);
       const id = params.get('id');
       const container = document.getElementById('productDetail');
 
       if (!id) {
-        container.innerHTML = '<div class="py-20 text-center"><p class="text-red-400 mb-6">Product not found.</p><a href="collections.html" class="btn-outline">Browse Collections</a></div>';
+        container.innerHTML = '<div class="py-20 text-center"><p class="text-[#F3EFE6]/70 mb-6">Product not found.</p><a href="collections.html" class="btn-outline">Browse Collections</a></div>';
         return;
       }
 
       try {
-        const res = await fetch(`${API_ROOT}/api/products/${id}`);
+        const res = await fetch(`${API_ROOT}/api/products/${encodeURIComponent(id)}`);
         if (!res.ok) throw new Error('Product not found');
 
         const product = await res.json();
-        document.title = `${product.title} — Zë Luxury Fashion`;
+        document.title = `${product.title} — ZĒ Maison`;
         const bc = document.getElementById('breadcrumbTitle');
         if (bc) bc.textContent = product.title;
 
         const fallback = 'images/greenoxgirlstandingplaceholder.jpeg';
         const imgs = (product.images && product.images.length) ? product.images : [product.image || fallback];
         const mainImg = imgs[0] || fallback;
+        currentMainImageSrc = mainImg;
         const displayTitle = product.title || product.name || 'Atelier Piece';
         const safeTitle = displayTitle.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+        const variantSizes = Array.isArray(product.variants) && product.variants.length
+          ? [...new Set(product.variants.map(v => v.size).filter(Boolean))]
+          : [];
+        const availableSizes = variantSizes.length ? variantSizes : ['XS', 'S', 'M', 'L', 'XL'];
 
         container.innerHTML = `
           <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div class="lg:col-span-7 space-y-4">
-              <div class="aspect-3/4 bg-[#150C0E] overflow-hidden border border-[#F7EDE2]/10">
+              <div class="aspect-3/4 bg-[#131317] overflow-hidden border border-[#F3EFE6]/12 relative group cursor-zoom-in"
+                   onclick="openLightbox(currentMainImageSrc)">
                 <img id="mainImage" src="${mainImg}" onerror="this.src='${fallback}'"
-                     class="w-full h-full object-cover transition-transform duration-700" alt="${displayTitle}">
+                     class="w-full h-full object-cover transition-all duration-500 group-hover:scale-[1.02]" alt="${displayTitle}">
+                <span class="absolute bottom-4 right-4 px-3 py-1.5 bg-[#060607]/80 border border-[#F3EFE6]/20 mono-meta opacity-0 group-hover:opacity-100 transition-opacity">
+                  Click to Inspect
+                </span>
               </div>
               ${imgs.length > 1 ? `
               <div class="flex gap-4 overflow-x-auto pb-2">
-                ${imgs.map(img => `
-                  <button type="button" onclick="document.getElementById('mainImage').src='${img}'"
-                          class="w-20 h-24 flex-shrink-0 overflow-hidden border border-[#F7EDE2]/15 hover:border-[#722F37] transition-colors">
-                    <img src="${img}" onerror="this.src='${fallback}'" class="w-full h-full object-cover" alt="Thumbnail">
+                ${imgs.map((img, idx) => `
+                  <button type="button" onclick="switchPdpImage(this, '${img}')"
+                          class="ze-pdp-thumb ${idx === 0 ? 'is-active' : ''} w-20 h-24 shrink-0 overflow-hidden bg-[#131317]">
+                    <img src="${img}" onerror="this.src='${fallback}'" class="w-full h-full object-cover" alt="View ${idx + 1}">
                   </button>
                 `).join('')}
               </div>` : ''}
@@ -245,25 +311,31 @@
 
             <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-8">
               <div>
-                <span class="eyebrow">${product.category || 'Maison Edit'}</span>
-                <h1 class="font-serif text-4xl md:text-5xl font-light mt-3 mb-4 text-[#F7EDE2]">${displayTitle}</h1>
+                <div class="flex items-center justify-between gap-4">
+                  <span class="eyebrow">${product.category || 'Maison Edit'}</span>
+                  <span class="mono-meta">${Number(product.stock_level) > 0 ? `${product.stock_level} In Atelier` : 'Atelier Edition'}</span>
+                </div>
+                <h1 class="font-serif text-4xl md:text-5xl font-light mt-4 mb-4 text-[#F3EFE6]">${displayTitle}</h1>
                 <div class="flex items-baseline gap-4">
-                  <span class="text-2xl font-light text-[#F7EDE2]">₦${Number(product.price).toLocaleString()}</span>
-                  ${product.compare_at_price ? `<span class="text-base text-[#F7EDE2]/50 line-through">₦${Number(product.compare_at_price).toLocaleString()}</span>` : ''}
+                  <span class="text-2xl font-light text-[#D6C3A5]">₦${Number(product.price).toLocaleString()}</span>
+                  ${product.compare_at_price ? `<span class="text-base text-[#F3EFE6]/45 line-through">₦${Number(product.compare_at_price).toLocaleString()}</span>` : ''}
                 </div>
               </div>
 
-              <div class="lede border-t border-[#F7EDE2]/15 pt-6">
+              <div class="lede border-t border-[#F3EFE6]/12 pt-6">
                 <p>${product.description || 'Cut with precision and finished by hand in our Abuja atelier.'}</p>
               </div>
 
-              <div class="space-y-6 border-t border-[#F7EDE2]/15 pt-6">
+              <div class="space-y-6 border-t border-[#F3EFE6]/12 pt-6">
                 <div>
-                  <label class="block eyebrow mb-3">Select Size</label>
+                  <div class="flex items-center justify-between mb-3">
+                    <label class="eyebrow">Select Size</label>
+                    <span id="selectedSizeHint" class="mono-meta">Choose fit</span>
+                  </div>
                   <div class="flex flex-wrap gap-3">
-                    ${['XS', 'S', 'M', 'L', 'XL'].map(size => `
+                    ${availableSizes.map((size, i) => `
                       <button type="button" onclick="selectSize(this)"
-                        class="size-btn w-12 h-12 border border-[#F7EDE2]/25 flex items-center justify-center hover:border-[#722F37] hover:text-[#F7EDE2] transition-colors text-[#F7EDE2]/75">
+                        class="size-btn w-12 h-12 border border-[#F3EFE6]/25 flex items-center justify-center hover:border-[#BFA582] text-[#F3EFE6]/80">
                         ${size}
                       </button>
                     `).join('')}
@@ -272,10 +344,10 @@
 
                 <div>
                   <label class="block eyebrow mb-3">Quantity</label>
-                  <div class="flex items-center border border-[#F7EDE2]/25 w-36">
-                    <button type="button" onclick="updateQty(-1)" class="px-4 py-3 text-[#F7EDE2]/75 hover:text-[#F7EDE2]">−</button>
-                    <input type="number" id="qty" value="1" min="1" class="w-full text-center bg-transparent border-0 p-0 focus:ring-0 text-[#F7EDE2]" readonly>
-                    <button type="button" onclick="updateQty(1)" class="px-4 py-3 text-[#F7EDE2]/75 hover:text-[#F7EDE2]">+</button>
+                  <div class="flex items-center border border-[#F3EFE6]/25 w-36 bg-[#0C0C0E]">
+                    <button type="button" onclick="updateQty(-1)" class="px-4 py-3 text-[#F3EFE6]/75 hover:text-[#F3EFE6]" aria-label="Decrease quantity">−</button>
+                    <input type="number" id="qty" value="1" min="1" class="w-full text-center bg-transparent border-0 p-0 focus:ring-0 text-[#F3EFE6]" readonly>
+                    <button type="button" onclick="updateQty(1)" class="px-4 py-3 text-[#F3EFE6]/75 hover:text-[#F3EFE6]" aria-label="Increase quantity">+</button>
                   </div>
                 </div>
 
@@ -286,54 +358,68 @@
                   </button>
                   <button type="button" id="wishlistBtn" onclick="addToWishlist(${JSON.stringify(product.id).replace(/"/g, '&quot;')})"
                           aria-label="Save to wishlist"
-                          class="w-14 flex items-center justify-center border border-[#F7EDE2]/25 hover:border-[#722F37] text-[#F7EDE2]/75 hover:text-[#F7EDE2] transition-colors">
+                          class="w-14 flex items-center justify-center border border-[#F3EFE6]/25 hover:border-[#BFA582] text-[#F3EFE6]/75 hover:text-[#F3EFE6] transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
                     </svg>
                   </button>
                 </div>
               </div>
 
-              <div class="space-y-3 text-xs tracking-wider uppercase text-gray-400 border-t border-[#F7EDE2]/15 pt-6">
-                <div class="flex items-center gap-3">
-                  <span style="color:#B0646D">◆</span>
-                  <span>Complimentary Abuja delivery over ₦100,000</span>
-                </div>
-                <div class="flex items-center gap-3">
-                  <span style="color:#B0646D">◆</span>
-                  <span>Authenticity guaranteed by the Maison</span>
-                </div>
-                <div class="flex items-center gap-3">
-                  <span style="color:#B0646D">◆</span>
-                  <span>Signature gift wrapping available at checkout</span>
-                </div>
+              <div class="ze-pdp-details pt-2">
+                <details open>
+                  <summary>Atelier Craftsmanship</summary>
+                  <p class="text-sm text-[#F3EFE6]/65 pt-3 leading-relaxed">
+                    Tailored in small runs inside our Abuja salon using hand-selected fabrics, reinforced interior binding and signature hardware.
+                  </p>
+                </details>
+                <details>
+                  <summary>Sizing &amp; Private Alterations</summary>
+                  <p class="text-sm text-[#F3EFE6]/65 pt-3 leading-relaxed">
+                    True to architectural proportions. Complimentary sleeve and hem adjustments are available through our Abuja client concierge.
+                  </p>
+                </details>
+                <details>
+                  <summary>Dispatch &amp; Signature Gifting</summary>
+                  <p class="text-sm text-[#F3EFE6]/65 pt-3 leading-relaxed">
+                    Complimentary courier across Abuja on orders over ₦100,000. Wrapped in linen with a wax-sealed note upon request at checkout.
+                  </p>
+                </details>
               </div>
             </div>
           </div>
         `;
 
-        loadRecommendations(product.category);
+        loadRecommendations(product.recommended);
       } catch (e) {
         console.error(e);
-        container.innerHTML = '<div class="py-20 text-center"><p class="text-red-400 mb-6">Failed to load product details.</p><a href="collections.html" class="btn-outline">Return to Collections</a></div>';
+        container.innerHTML = '<div class="py-20 text-center"><p class="text-[#F3EFE6]/70 mb-6">Failed to load product details.</p><a href="collections.html" class="btn-outline">Return to Collections</a></div>';
       }
     }
 
     async function addConfiguredToCart(id, title, image, price) {
       const qtyInput = document.getElementById('qty');
       const count = qtyInput ? Math.max(1, parseInt(qtyInput.value, 10) || 1) : 1;
-      for (let i = 0; i < count; i++) {
-        await window.addToCart(id, title, image, price);
-      }
+      await window.addToCart(id, title, image, price, {
+        size: selectedSize || 'Standard',
+        quantity: count
+      });
     }
 
-    async function loadRecommendations(category) {
+    async function loadRecommendations(preloadedRecs) {
+      const container = document.getElementById('recommendedProducts');
+      if (!container) return;
+
       try {
-        const res = await fetch(`${API_ROOT}/api/products?limit=3`);
-        const data = await res.json();
-        const container = document.getElementById('recommendedProducts');
-        if (data.items && data.items.length > 0 && container) {
-          container.innerHTML = data.items.map(p => window.zeProductCard(p)).join('');
+        let items = Array.isArray(preloadedRecs) && preloadedRecs.length > 0 ? preloadedRecs : null;
+        if (!items) {
+          const res = await fetch(`${API_ROOT}/api/products?limit=3`);
+          const data = await res.json();
+          items = data.items || (Array.isArray(data) ? data : []);
+        }
+        if (items && items.length > 0) {
+          container.innerHTML = items.slice(0, 3).map(p => window.zeProductCard(p)).join('');
+          window.dispatchEvent(new CustomEvent('ze:products-rendered', { detail: { container } }));
         }
       } catch (e) { console.error(e); }
     }
@@ -363,16 +449,16 @@
       const btn = document.getElementById(wishlistBtnId);
       if (!btn) return;
       if (isWishlisted) {
-        btn.classList.remove('text-[#F7EDE2]/75', 'border-[#F7EDE2]/25');
-        btn.classList.add('text-[#F7EDE2]', 'border-[#722F37]', 'bg-[#722F37]');
+        btn.classList.remove('text-[#F3EFE6]/75', 'border-[#F3EFE6]/25');
+        btn.classList.add('text-[#060607]', 'border-[#BFA582]', 'bg-[#BFA582]');
         btn.innerHTML = `<svg class="w-5 h-5" fill="currentColor" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
         </svg>`;
       } else {
-        btn.classList.remove('text-[#F7EDE2]', 'border-[#722F37]', 'bg-[#722F37]');
-        btn.classList.add('text-[#F7EDE2]/75', 'border-[#F7EDE2]/25');
+        btn.classList.remove('text-[#060607]', 'border-[#BFA582]', 'bg-[#BFA582]');
+        btn.classList.add('text-[#F3EFE6]/75', 'border-[#F3EFE6]/25');
         btn.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
         </svg>`;
       }
     }
@@ -397,7 +483,7 @@
             showToast('Removed from wishlist');
             updateWishlistBtnUI();
           } else {
-            showToast('Failed to remove');
+            showToast('Failed to remove', true);
           }
         } else {
           const res = await fetch(API_ROOT + '/api/wishlist', {
@@ -413,12 +499,12 @@
             showToast('Saved to wishlist');
             updateWishlistBtnUI();
           } else {
-            showToast('Failed to save');
+            showToast('Failed to save', true);
           }
         }
       } catch (e) {
         console.error(e);
-        showToast('Error updating wishlist');
+        showToast('Error updating wishlist', true);
       } finally {
         if (btn) btn.style.opacity = '1';
       }
@@ -433,18 +519,16 @@
 
     let selectedSize = null;
     function selectSize(btn) {
-      document.querySelectorAll('.size-btn').forEach(b => {
-        b.classList.remove('border-[#722F37]', 'bg-[#722F37]', 'text-[#F7EDE2]');
-        b.classList.add('border-[#F7EDE2]/25', 'text-[#F7EDE2]/75');
-      });
-      btn.classList.remove('border-[#F7EDE2]/25', 'text-[#F7EDE2]/75');
-      btn.classList.add('border-[#722F37]', 'bg-[#722F37]', 'text-[#F7EDE2]');
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('is-selected'));
+      btn.classList.add('is-selected');
       selectedSize = btn.textContent.trim();
+      const hint = document.getElementById('selectedSizeHint');
+      if (hint) hint.textContent = `Size ${selectedSize}`;
     }
 
     loadProduct().then(() => {
       const id = new URLSearchParams(window.location.search).get('id');
-      if (id) checkWishlistStatus(parseInt(id, 10));
+      if (id && /^\d+$/.test(id)) checkWishlistStatus(parseInt(id, 10));
     });
   </script>
 </body>

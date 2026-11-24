@@ -22,10 +22,6 @@ function showToast(message, isError = false) {
   const el = document.createElement('div');
   el.className = isError ? 'ze-toast ze-toast--error' : 'ze-toast';
   el.setAttribute('role', 'status');
-  if (isError) {
-    el.style.borderColor = '#B0646D';
-    el.style.background = '#4A1C22';
-  }
   el.textContent = message;
   document.body.appendChild(el);
 
@@ -153,8 +149,8 @@ document.addEventListener('DOMContentLoaded', () => {
       siteHeader.classList.toggle('is-scrolled', scrolled);
     } else if (legacyNav) {
       if (scrolled) {
-        legacyNav.style.background = 'rgba(14, 7, 8, 0.96)';
-        legacyNav.style.borderBottom = '1px solid rgba(114, 47, 55, 0.45)';
+        legacyNav.style.background = 'rgba(6, 6, 7, 0.94)';
+        legacyNav.style.borderBottom = '1px solid rgba(191, 165, 130, 0.25)';
       } else {
         legacyNav.style.background = '';
         legacyNav.style.borderBottom = '';
@@ -377,13 +373,16 @@ async function syncCart(pushEmpty = false) {
 }
 window.syncCart = syncCart;
 
-window.addToCart = async function (id, title, image, price) {
+window.addToCart = async function (id, title, image, price, opts = {}) {
   let cart = JSON.parse(localStorage.getItem('ze_cart_v2') || '[]');
   const safeImage = zeSafeImg(image);
   const safeTitle = title || 'Atelier Piece';
-  const existing = cart.find(item => String(item.id) === String(id));
+  const size = opts.size || '';
+  const color = opts.color || '';
+  const qtyToAdd = Math.max(1, Number(opts.quantity) || 1);
+  const existing = cart.find(item => String(item.id) === String(id) && (item.size || '') === size);
   if (existing) {
-    existing.quantity = (existing.quantity || 1) + 1;
+    existing.quantity = (existing.quantity || 1) + qtyToAdd;
   } else {
     cart.push({
       id: id,
@@ -391,11 +390,13 @@ window.addToCart = async function (id, title, image, price) {
       name: safeTitle,
       image: safeImage,
       price: price,
-      quantity: 1
+      size: size || undefined,
+      color: color || undefined,
+      quantity: qtyToAdd
     });
   }
   localStorage.setItem('ze_cart_v2', JSON.stringify(cart));
-  showToast(`Added "${safeTitle}" to your bag`);
+  showToast(qtyToAdd > 1 ? `Added ${qtyToAdd} × "${safeTitle}" to your bag` : `Added "${safeTitle}" to your bag`);
   updateCartCount();
   window.dispatchEvent(new CustomEvent('ze:cart-updated'));
   await syncCart();
@@ -483,7 +484,7 @@ function applySiteMedia(media) {
       slot = slots.all_banners_bg;
     }
     const safeUrl = slot && Number(slot.is_active) === 1 ? zeSafeMediaUrl(slot.image_url) : '';
-    if (el.classList.contains('theme-burgundy')) {
+    if (el.classList.contains('theme-burgundy') || el.classList.contains('ze-manifesto')) {
       if (safeUrl) {
         el.style.setProperty('--section-bg-image', `url("${safeUrl.replace(/"/g, '%22')}")`);
         el.classList.add('has-section-bg');
@@ -525,7 +526,7 @@ function applySiteMedia(media) {
     if (slides.length > 0) {
       heroSlider.innerHTML = slides.map((s, idx) => {
         const bgUrl = zeSafeMediaUrl(s.image_url);
-        const mediaStyle = bgUrl ? `background-image:url('${bgUrl.replace(/'/g, '%27')}')` : 'background: radial-gradient(circle at 75% 30%, rgba(114,47,55,0.45), #0E0708 70%)';
+        const mediaStyle = bgUrl ? `background-image:url('${bgUrl.replace(/'/g, '%27')}')` : 'background: radial-gradient(circle at 75% 30%, rgba(191,165,130,0.22), #060607 70%)';
         const cta1 = s.cta_text && s.cta_href
           ? `<a href="${zeEscapeHtml(s.cta_href)}" class="btn-light">${zeEscapeHtml(s.cta_text)}</a>`
           : '';
@@ -539,7 +540,7 @@ function applySiteMedia(media) {
             <div class="hero-slide__content">
               <div class="slide-content max-w-3xl">
                 ${s.eyebrow ? `<span class="eyebrow eyebrow--line">${zeEscapeHtml(s.eyebrow)}</span>` : ''}
-                <h1 class="hero-title mt-6">${zeFormatEditorialTitle(s.title || 'ZË Maison')}</h1>
+                <h2 class="hero-title mt-6">${zeFormatEditorialTitle(s.title || 'ZĒ Maison')}</h2>
                 ${s.subtitle ? `<p class="lede mt-6 max-w-md">${zeEscapeHtml(s.subtitle)}</p>` : ''}
                 ${(cta1 || cta2) ? `<div class="flex flex-wrap gap-4 mt-10">${cta1}${cta2}</div>` : ''}
               </div>
@@ -555,12 +556,12 @@ function applySiteMedia(media) {
     } else {
       heroSlider.innerHTML = `
         <div class="hero-slide active">
-          <div class="hero-slide__media" style="background: radial-gradient(ellipse at 70% 25%, rgba(114,47,55,0.55), #0E0708 72%)"></div>
+          <div class="hero-slide__media" style="background: radial-gradient(ellipse at 70% 25%, rgba(191,165,130,0.24), #060607 72%)"></div>
           <div class="hero-slide__shade"></div>
           <div class="hero-slide__content">
             <div class="slide-content max-w-3xl">
-              <span class="eyebrow eyebrow--line">Zë Maison</span>
-              <h1 class="hero-title mt-6">Timeless,<br><em>quietly</em> bold.</h1>
+              <span class="eyebrow eyebrow--line">ZĒ Maison</span>
+              <h2 class="hero-title mt-6">Timeless,<br><em>quietly</em> bold.</h2>
               <div class="flex flex-wrap gap-4 mt-10">
                 <a href="collections.html" class="btn-light">Discover the Collection</a>
                 <a href="lookbook.html" class="btn-outline">View Lookbook</a>
@@ -584,15 +585,18 @@ function applySiteMedia(media) {
       homeLookbookGrid.innerHTML = previewLooks.map((item, i) => {
         const url = zeSafeMediaUrl(item.image_url) || ZE_FALLBACK_IMG;
         const offsetCls = i % 2 === 1 ? ' md:mt-20' : '';
+        const eyebrow = item.eyebrow || `Look ${String(i + 1).padStart(2, '0')}`;
+        const title = item.title || 'Editorial Study';
         return `
-          <a href="${zeEscapeHtml(item.cta_href || 'lookbook.html')}" class="tile aspect-3/4${offsetCls} reveal is-visible">
-            <img src="${url}" alt="${zeEscapeHtml(item.alt_text || item.title || 'Lookbook image')}" loading="lazy">
-            <div class="tile__shade" style="opacity:.5"></div>
+          <a href="${zeEscapeHtml(item.cta_href || 'lookbook.html')}" class="tile aspect-3/4${offsetCls}">
+            <img src="${url}" alt="${zeEscapeHtml(item.alt_text || title)}" loading="lazy">
+            <div class="tile__shade" style="opacity:.65"></div>
+            <div class="tile__label"><div><span class="tile__index">${zeEscapeHtml(eyebrow)}</span><h3 class="mt-1 text-xl">${zeEscapeHtml(title)}</h3></div></div>
           </a>
         `;
       }).join('');
     } else {
-      homeLookbookGrid.innerHTML = '<p class="col-span-full text-center text-[#F7EDE2]/60 py-12 font-serif italic text-xl">Lookbook curation in preparation.</p>';
+      homeLookbookGrid.innerHTML = '<p class="col-span-full text-center text-[#F3EFE6]/60 py-12 font-serif italic text-xl">Lookbook curation in preparation.</p>';
     }
   }
 
@@ -627,7 +631,7 @@ function applySiteMedia(media) {
         `;
       }).join('');
     } else {
-      lookbookContainer.innerHTML = '<div class="w-full text-center py-20 border border-[#F7EDE2]/15"><p class="font-serif italic text-2xl text-[#F7EDE2]/70">No lookbook studies currently published.</p></div>';
+      lookbookContainer.innerHTML = '<div class="w-full text-center py-20 border border-[#F3EFE6]/15"><p class="font-serif italic text-2xl text-[#F3EFE6]/70">No lookbook studies currently published.</p></div>';
     }
   }
 
@@ -642,9 +646,11 @@ function applySiteMedia(media) {
         return `<div class="tile aspect-3/4${staggerCls} reveal is-visible"><img src="${url}" alt="${zeEscapeHtml(item.alt_text || item.title || 'Still life detail')}" loading="lazy"></div>`;
       }).join('');
     } else {
-      lookbookStillGrid.innerHTML = '<p class="col-span-full text-center text-[#722F37]/70 py-10 font-serif italic text-xl">Still life selection is empty.</p>';
+      lookbookStillGrid.innerHTML = '<p class="col-span-full text-center text-[#0B0B0D]/60 py-10 font-serif italic text-xl">Still life selection is empty.</p>';
     }
   }
+
+  window.dispatchEvent(new CustomEvent('ze:media-hydrated', { detail: { media } }));
 }
 
 async function hydrateSiteMedia() {
@@ -680,6 +686,8 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
   let currentPage = 1;
   let loading = false;
   let hasMore = true;
+  let currentSort = '';
+  let loadedCount = 0;
 
   function getProductGrid() {
     return document.getElementById('plpProductGrid')
@@ -706,6 +714,7 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
     if (reset) {
       currentPage = 1;
       hasMore = true;
+      loadedCount = 0;
       productGrid.innerHTML = window.zeSkeletons(6);
     }
 
@@ -714,6 +723,9 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
       queryParams.set('new_arrival', 'true');
     } else if (cat) {
       queryParams.set('category', cat);
+    }
+    if (currentSort) {
+      queryParams.set('sort', currentSort);
     }
     queryParams.set('page', currentPage);
     queryParams.set('limit', 12);
@@ -729,25 +741,34 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
         hasMore = false;
         if (currentPage === 1) {
           productGrid.innerHTML = `
-            <div class="col-span-full text-center py-20 border border-[#F7EDE2]/15">
+            <div class="col-span-full text-center py-20 border border-[#F3EFE6]/15">
               <span class="eyebrow">Coming Soon</span>
               <h3 class="font-serif text-3xl mt-4 mb-3">Pieces in preparation</h3>
-              <p class="lede max-w-md mx-auto mb-8">Our Abuja atelier is preparing new silhouettes for this edit. Explore all collections or join The Zë List for private previews.</p>
+              <p class="lede max-w-md mx-auto mb-8">Our Abuja atelier is preparing new silhouettes for this edit. Explore all collections or join The ZĒ List for private previews.</p>
               <a href="collections.html" class="btn-outline">Explore Collections</a>
             </div>
           `;
         }
       } else {
         productGrid.insertAdjacentHTML('beforeend', items.map(p => window.zeProductCard(p, { category: cat })).join(''));
+        loadedCount += items.length;
         currentPage++;
         if (items.length < 12) hasMore = false;
+        window.dispatchEvent(new CustomEvent('ze:products-rendered', { detail: { container: productGrid } }));
+      }
+
+      const countEl = document.getElementById('plpCountLabel');
+      if (countEl) {
+        countEl.textContent = loadedCount > 0
+          ? `${loadedCount} ${loadedCount === 1 ? 'Piece' : 'Pieces'} Shown`
+          : 'Curated Selection';
       }
     } catch (e) {
       console.error(e);
       if (reset) {
         productGrid.innerHTML = '<p class="col-span-full text-center text-gray-400 py-12">Unable to reach the atelier catalog right now. Please try again shortly.</p>';
       }
-      showToast('Unable to load collection pieces');
+      showToast('Unable to load collection pieces', true);
     } finally {
       loading = false;
     }
@@ -778,8 +799,17 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
     highlightActiveCategory();
     const params = new URLSearchParams(window.location.search);
     const categoryCards = document.getElementById('categoryCards');
+    const plpToolbar = document.getElementById('plpToolbar');
+    const sortSelect = document.getElementById('plpSortSelect');
     const pageTitle = document.querySelector('.page-hero h1') || document.querySelector('h1');
     const pageSubtitle = document.querySelector('.page-hero p') || document.querySelector('.text-xl.text-gray-400');
+
+    if (sortSelect) {
+      sortSelect.addEventListener('change', (e) => {
+        currentSort = e.target.value || '';
+        loadProducts(true);
+      });
+    }
 
     let category = params.get('category');
     const path = window.location.pathname;
@@ -799,6 +829,7 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
 
     if (category) {
       if (categoryCards) categoryCards.classList.add('hidden');
+      if (plpToolbar) plpToolbar.classList.remove('hidden');
       const info = copyMap[category] || {
         title: category.charAt(0).toUpperCase() + category.slice(1).replace(/-/g, ' '),
         sub: `Explore our exclusive ${category.replace(/-/g, ' ')} edit.`
@@ -808,6 +839,7 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
       loadProducts(true);
     } else {
       if (categoryCards) categoryCards.classList.remove('hidden');
+      if (plpToolbar) plpToolbar.classList.add('hidden');
       if (pageTitle) pageTitle.textContent = 'Our Collections';
       if (pageSubtitle) pageSubtitle.textContent = 'Curated edits crafted in Abuja for the modern connoisseur.';
       const productGrid = getProductGrid();
@@ -882,10 +914,10 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
 
         if (data.devLink) {
           const linkContainer = document.createElement('div');
-          linkContainer.className = 'mt-4 p-5 bg-[#150C0E] border border-[#722F37] text-center';
+          linkContainer.className = 'mt-4 p-5 bg-[#131317] border border-[#BFA582] text-center';
           linkContainer.innerHTML = `
-            <p class="text-[#F7EDE2] font-serif text-lg mb-2">Verification Link (Demo Mode)</p>
-            <a href="${data.devLink}" target="_blank" class="block w-full break-all text-[#D99B9F] hover:text-[#F7EDE2] underline p-3 bg-[#0E0708]/70 text-sm">
+            <p class="text-[#F3EFE6] font-serif text-lg mb-2">Verification Link (Demo Mode)</p>
+            <a href="${data.devLink}" target="_blank" class="block w-full break-all text-[#BFA582] hover:text-[#F3EFE6] underline p-3 bg-[#060607]/70 text-sm">
               Click to Verify Account
             </a>
             <p class="text-xs text-gray-400 mt-3">Open this link to activate your account.</p>
@@ -952,7 +984,7 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
         if (navContainer && !document.querySelector('a[href="admin.html"]')) {
           const adminLink = document.createElement('a');
           adminLink.href = 'admin.html';
-          adminLink.className = 'text-[#F7EDE2] hover:text-[#D99B9F] transition-colors text-xs uppercase tracking-widest border border-[#F7EDE2]/25 px-3 py-1 hover:border-[#722F37]';
+          adminLink.className = 'text-[#F3EFE6] hover:text-[#BFA582] transition-colors text-xs uppercase tracking-widest border border-[#F3EFE6]/25 px-3 py-1 hover:border-[#BFA582]';
           adminLink.textContent = 'Admin';
           navContainer.insertBefore(adminLink, navContainer.firstChild);
         }

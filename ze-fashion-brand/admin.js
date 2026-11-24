@@ -44,12 +44,12 @@
         [navProducts, navMedia, navOrders, navUsers].forEach(el => {
             if (!el) return;
             const isActive = el === activeEl;
-            el.classList.toggle('bg-[#722F37]', isActive);
-            el.classList.toggle('text-[#F7EDE2]', isActive);
+            el.classList.toggle('bg-[#BFA582]', isActive);
+            el.classList.toggle('text-[#060607]', isActive);
             el.classList.toggle('font-medium', isActive);
-            el.classList.toggle('text-[#F7EDE2]/70', !isActive);
-            el.classList.toggle('hover:bg-[#722F37]/25', !isActive);
-            el.classList.toggle('hover:text-[#F7EDE2]', !isActive);
+            el.classList.toggle('text-[#F3EFE6]/70', !isActive);
+            el.classList.toggle('hover:bg-[#BFA582]/20', !isActive);
+            el.classList.toggle('hover:text-[#F3EFE6]', !isActive);
         });
     }
 
@@ -807,9 +807,9 @@
             activeMediaTab = btn.getAttribute('data-media-tab') || 'all';
             document.querySelectorAll('.media-tab').forEach(tab => {
                 const isSelected = tab === btn;
-                tab.classList.toggle('bg-[#722F37]', isSelected);
-                tab.classList.toggle('border-[#722F37]', isSelected);
-                tab.classList.toggle('text-[#F7EDE2]', isSelected);
+                tab.classList.toggle('bg-[#BFA582]', isSelected);
+                tab.classList.toggle('border-[#BFA582]', isSelected);
+                tab.classList.toggle('text-[#060607]', isSelected);
                 tab.classList.toggle('border-[#F7EDE2]/20', !isSelected);
                 tab.classList.toggle('text-[#F7EDE2]/75', !isSelected);
             });

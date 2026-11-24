@@ -21,9 +21,9 @@
 
     .search-bar-input {
       width: 100%;
-      background: rgba(247, 237, 226, 0.05);
-      border: 1px solid rgba(247, 237, 226, 0.25);
-      color: #F7EDE2;
+      background: rgba(243, 239, 230, 0.04);
+      border: 1px solid rgba(243, 239, 230, 0.22);
+      color: #F3EFE6;
       padding: 1.05rem 3.5rem 1.05rem 1.25rem;
       font-size: 0.95rem;
       outline: none;
@@ -31,12 +31,12 @@
     }
 
     .search-bar-input::placeholder {
-      color: rgba(247, 237, 226, 0.42);
+      color: rgba(243, 239, 230, 0.42);
     }
 
     .search-bar-input:focus {
-      border-color: #F7EDE2;
-      background: rgba(247, 237, 226, 0.08);
+      border-color: #BFA582;
+      background: rgba(243, 239, 230, 0.07);
     }
 
     .search-submit-btn {
@@ -49,12 +49,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #F7EDE2;
-      transition: background-color 0.2s ease;
+      color: #F3EFE6;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .search-submit-btn:hover {
-      background: #722F37;
+      background: #BFA582;
+      color: #060607;
     }
 
     .autocomplete-panel {
@@ -62,16 +63,16 @@
       top: calc(100% + 4px);
       left: 0;
       right: 0;
-      background: #14090B;
-      border: 1px solid rgba(247, 237, 226, 0.18);
+      background: #0C0C0E;
+      border: 1px solid rgba(243, 239, 230, 0.18);
       z-index: 40;
       max-height: 300px;
       overflow-y: auto;
     }
 
     .filter-pill {
-      border: 1px solid rgba(247, 237, 226, 0.22);
-      color: rgba(247, 237, 226, 0.78);
+      border: 1px solid rgba(243, 239, 230, 0.22);
+      color: rgba(243, 239, 230, 0.78);
       padding: 0.5rem 1.15rem;
       font-size: 0.7rem;
       letter-spacing: 0.2em;
@@ -81,9 +82,9 @@
 
     .filter-pill:hover,
     .filter-pill.is-active {
-      background: #722F37;
-      border-color: #722F37;
-      color: #F7EDE2;
+      background: #F3EFE6;
+      border-color: #F3EFE6;
+      color: #060607;
     }
   </style>
 </head>
