@@ -4,45 +4,45 @@ const DEFAULT_HERO_BANNERS = [
   {
     section: 'hero_banner',
     slot_key: null,
-    eyebrow: 'Autumn — Winter 2026',
-    title: 'Timeless, *quietly* bold.',
-    subtitle: 'A wardrobe of considered silhouettes, cut in Abuja and made to be lived in for years.',
-    cta_text: 'Discover the Collection',
+    eyebrow: 'Zë Fashion · Collections',
+    title: 'Art Pieces, *thoughtfully* made.',
+    subtitle: 'A wardrobe shaped with creative intent — grounded in perspective, posture and honest craft.',
+    cta_text: 'Discover Collections',
     cta_href: 'collections.html',
     secondary_cta_text: 'View Lookbook',
     secondary_cta_href: 'lookbook.html',
     image_url: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070&auto=format&fit=crop',
-    alt_text: 'Autumn Winter editorial hero',
+    alt_text: 'Zë Collections hero',
     sort_order: 1,
     is_active: 1
   },
   {
     section: 'hero_banner',
     slot_key: null,
-    eyebrow: "The Women's Edit",
-    title: 'Modern *luxury*, redefined.',
-    subtitle: 'Fluid tailoring, sculpted leather and the softest knits — designed for the woman who edits.',
+    eyebrow: 'Women',
+    title: 'Restraint and *expression.*',
+    subtitle: 'Thoughtfully made clothing moving between understated structure and expressive form.',
     cta_text: 'Shop Women',
     cta_href: 'women.html',
     secondary_cta_text: 'Curations',
     secondary_cta_href: 'collections.html?category=curations',
     image_url: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop',
-    alt_text: "The Women's Edit editorial hero",
+    alt_text: 'Zë Women hero',
     sort_order: 2,
     is_active: 1
   },
   {
     section: 'hero_banner',
     slot_key: null,
-    eyebrow: "The Men's Edit",
-    title: 'Urban *sophistication*.',
-    subtitle: 'Sharp lines, rich textures and an unhurried confidence for every hour of the city.',
+    eyebrow: 'Men',
+    title: 'Structure with *intent.*',
+    subtitle: 'Considered garments for everyday and statement wear, shaped around proportion and personal expression.',
     cta_text: 'Shop Men',
     cta_href: 'men.html',
     secondary_cta_text: 'The Wardrobe',
     secondary_cta_href: 'collections.html?category=wardrobe',
     image_url: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop',
-    alt_text: "The Men's Edit editorial hero",
+    alt_text: 'Zë Men hero',
     sort_order: 3,
     is_active: 1
   }
@@ -85,11 +85,11 @@ const DEFAULT_LOOKBOOK_ITEMS = [
   {
     section: 'lookbook',
     eyebrow: 'Look 04',
-    title: 'Atelier Two-Piece',
+    title: 'Two-Piece Study',
     cta_text: 'Shop',
     cta_href: 'collections.html?category=curations',
     image_url: 'images/specialcollectionaigenplaceholdergirl.jpeg',
-    alt_text: 'Look 04 — Sage Atelier Set',
+    alt_text: 'Look 04 — Structured Two-Piece Set',
     sort_order: 4,
     is_active: 1
   },
@@ -152,9 +152,9 @@ const DEFAULT_LOOKBOOK_STILLS = [
   {
     section: 'lookbook_still',
     eyebrow: 'Still Life 02',
-    title: 'Maison Fragrance',
+    title: 'Zë Fragrance',
     image_url: 'images/stackedperfumesplaceholder.jpeg',
-    alt_text: 'Maison Fragrance',
+    alt_text: 'Zë Fragrance',
     sort_order: 2,
     is_active: 1
   },
@@ -170,9 +170,9 @@ const DEFAULT_LOOKBOOK_STILLS = [
   {
     section: 'lookbook_still',
     eyebrow: 'Still Life 04',
-    title: 'Salon Display',
+    title: 'Clothing Display',
     image_url: 'images/viewareadisplayplaceholder.jpeg',
-    alt_text: 'Salon Display',
+    alt_text: 'Clothing Display',
     sort_order: 4,
     is_active: 1
   }
@@ -189,8 +189,8 @@ const BACKGROUND_SLOTS = [
   },
   {
     slot_key: 'home_philosophy_bg',
-    title: 'Homepage Manifesto Banner Background',
-    subtitle: 'Background behind "Elegance is not about being noticed" quote',
+    title: 'Homepage Philosophy Banner Background',
+    subtitle: 'Background behind "Look closer. Think deeper. Feel more. Create." section',
     image_url: '',
     is_active: 0,
     sort_order: 2
@@ -296,10 +296,10 @@ const EDITORIAL_SLOTS = [
   },
   {
     slot_key: 'home_maison',
-    title: 'Homepage — The Maison Feature',
-    subtitle: 'Cream editorial portrait beside Brand Manifesto',
+    title: 'Homepage — Brand Philosophy Feature',
+    subtitle: 'Editorial portrait beside the Zë Philosophy statement',
     image_url: 'images/specialcollectionaigenplaceholdergirl.jpeg',
-    alt_text: 'Sage tailored two-piece from the Zë atelier',
+    alt_text: 'Structured two-piece from Zë',
     sort_order: 4
   },
   {
@@ -336,10 +336,10 @@ const EDITORIAL_SLOTS = [
   },
   {
     slot_key: 'about_craft',
-    title: 'About Page — Considered Craft',
-    subtitle: '02 Atelier editorial image on about.html',
+    title: 'About Page — Art Pieces Feature',
+    subtitle: '03 Art Pieces & Creative Range image on about.html',
     image_url: 'images/jewelryincardsdisplayplaceholder.jpeg',
-    alt_text: 'Zë craftsmanship and gilded details',
+    alt_text: 'Zë garment and object details',
     sort_order: 9
   },
   {

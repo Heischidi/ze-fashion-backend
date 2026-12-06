@@ -1,5 +1,5 @@
 // =====================================================================
-// ZË — Maison Storefront Scripts
+// Zë — Storefront Scripts
 // =====================================================================
 window.API_ROOT = window.API_ROOT || 'https://ze-fashion-backend.onrender.com';
 const API_ROOT = window.API_ROOT;
@@ -42,7 +42,7 @@ window.zeProductCard = function (p, opts = {}) {
     : [p.image || p.image_url || ZE_FALLBACK_IMG];
   const img1 = zeSafeImg(images[0]);
   const img2 = images[1] ? zeSafeImg(images[1]) : null;
-  const displayTitle = p.title || p.name || 'Atelier Piece';
+  const displayTitle = p.title || p.name || 'Zë Art Piece';
   const title = displayTitle.replace(/"/g, '&quot;');
   const safeTitleJS = displayTitle.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
   const idLiteral = typeof p.id === 'number'
@@ -50,7 +50,7 @@ window.zeProductCard = function (p, opts = {}) {
     : `'${String(p.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
   const price = Number(p.price) || 0;
   const compareAt = Number(p.compare_at_price) || 0;
-  const category = (p.category || opts.category || 'Maison Edit');
+  const category = (p.category || opts.category || 'Zë Edit');
 
   let badgeHTML = '';
   if (compareAt > price) {
@@ -149,8 +149,8 @@ document.addEventListener('DOMContentLoaded', () => {
       siteHeader.classList.toggle('is-scrolled', scrolled);
     } else if (legacyNav) {
       if (scrolled) {
-        legacyNav.style.background = 'rgba(6, 6, 7, 0.94)';
-        legacyNav.style.borderBottom = '1px solid rgba(191, 165, 130, 0.25)';
+        legacyNav.style.background = 'rgba(244, 235, 221, 0.96)';
+        legacyNav.style.borderBottom = '1px solid rgba(36, 26, 25, 0.14)';
       } else {
         legacyNav.style.background = '';
         legacyNav.style.borderBottom = '';
@@ -213,7 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showToast('Please enter a valid email address.');
         return;
       }
-      showToast('Welcome to The Zë Letter.');
+      showToast('Welcome to the Zë list.');
       if (input) input.value = '';
     });
   });
@@ -376,7 +376,7 @@ window.syncCart = syncCart;
 window.addToCart = async function (id, title, image, price, opts = {}) {
   let cart = JSON.parse(localStorage.getItem('ze_cart_v2') || '[]');
   const safeImage = zeSafeImg(image);
-  const safeTitle = title || 'Atelier Piece';
+  const safeTitle = title || 'Zë Art Piece';
   const size = opts.size || '';
   const color = opts.color || '';
   const qtyToAdd = Math.max(1, Number(opts.quantity) || 1);
@@ -480,7 +480,7 @@ function applySiteMedia(media) {
   document.querySelectorAll('[data-media-bg]').forEach(el => {
     const key = el.getAttribute('data-media-bg');
     let slot = key ? slots[key] : null;
-    if ((!slot || Number(slot.is_active) !== 1 || !zeSafeMediaUrl(slot.image_url)) && el.classList.contains('page-hero')) {
+    if ((!slot || Number(slot.is_active) !== 1 || !zeSafeMediaUrl(slot.image_url)) && (el.classList.contains('page-hero') || el.classList.contains('ze-open-lookbook'))) {
       slot = slots.all_banners_bg;
     }
     const safeUrl = slot && Number(slot.is_active) === 1 ? zeSafeMediaUrl(slot.image_url) : '';
@@ -526,7 +526,7 @@ function applySiteMedia(media) {
     if (slides.length > 0) {
       heroSlider.innerHTML = slides.map((s, idx) => {
         const bgUrl = zeSafeMediaUrl(s.image_url);
-        const mediaStyle = bgUrl ? `background-image:url('${bgUrl.replace(/'/g, '%27')}')` : 'background: radial-gradient(circle at 75% 30%, rgba(191,165,130,0.22), #060607 70%)';
+        const mediaStyle = bgUrl ? `background-image:url('${bgUrl.replace(/'/g, '%27')}')` : 'background: radial-gradient(circle at 75% 30%, rgba(110,31,43,0.45), #241A19 72%)';
         const cta1 = s.cta_text && s.cta_href
           ? `<a href="${zeEscapeHtml(s.cta_href)}" class="btn-light">${zeEscapeHtml(s.cta_text)}</a>`
           : '';
@@ -540,7 +540,7 @@ function applySiteMedia(media) {
             <div class="hero-slide__content">
               <div class="slide-content max-w-3xl">
                 ${s.eyebrow ? `<span class="eyebrow eyebrow--line">${zeEscapeHtml(s.eyebrow)}</span>` : ''}
-                <h2 class="hero-title mt-6">${zeFormatEditorialTitle(s.title || 'ZĒ Maison')}</h2>
+                <h2 class="hero-title mt-6">${zeFormatEditorialTitle(s.title || 'Zë')}</h2>
                 ${s.subtitle ? `<p class="lede mt-6 max-w-md">${zeEscapeHtml(s.subtitle)}</p>` : ''}
                 ${(cta1 || cta2) ? `<div class="flex flex-wrap gap-4 mt-10">${cta1}${cta2}</div>` : ''}
               </div>
@@ -556,14 +556,14 @@ function applySiteMedia(media) {
     } else {
       heroSlider.innerHTML = `
         <div class="hero-slide active">
-          <div class="hero-slide__media" style="background: radial-gradient(ellipse at 70% 25%, rgba(191,165,130,0.24), #060607 72%)"></div>
+          <div class="hero-slide__media" style="background: radial-gradient(ellipse at 70% 25%, rgba(110,31,43,0.45), #241A19 72%)"></div>
           <div class="hero-slide__shade"></div>
           <div class="hero-slide__content">
             <div class="slide-content max-w-3xl">
-              <span class="eyebrow eyebrow--line">ZĒ Maison</span>
-              <h2 class="hero-title mt-6">Timeless,<br><em>quietly</em> bold.</h2>
+              <span class="eyebrow eyebrow--line">Zë Fashion · Est. 2025</span>
+              <h2 class="hero-title mt-6">Clothing with a<br><em>point of view.</em></h2>
               <div class="flex flex-wrap gap-4 mt-10">
-                <a href="collections.html" class="btn-light">Discover the Collection</a>
+                <a href="collections.html" class="btn-light">Explore Collections</a>
                 <a href="lookbook.html" class="btn-outline">View Lookbook</a>
               </div>
             </div>
@@ -596,7 +596,7 @@ function applySiteMedia(media) {
         `;
       }).join('');
     } else {
-      homeLookbookGrid.innerHTML = '<p class="col-span-full text-center text-[#F3EFE6]/60 py-12 font-serif italic text-xl">Lookbook curation in preparation.</p>';
+      homeLookbookGrid.innerHTML = '<p class="col-span-full text-center text-[#241A19]/65 py-12 font-serif italic text-xl">Lookbook curation in preparation.</p>';
     }
   }
 
@@ -631,7 +631,7 @@ function applySiteMedia(media) {
         `;
       }).join('');
     } else {
-      lookbookContainer.innerHTML = '<div class="w-full text-center py-20 border border-[#F3EFE6]/15"><p class="font-serif italic text-2xl text-[#F3EFE6]/70">No lookbook studies currently published.</p></div>';
+      lookbookContainer.innerHTML = '<div class="w-full text-center py-20 border border-[#241A19]/15 bg-[#FFFDF8]"><p class="font-serif italic text-2xl text-[#241A19]/75">No lookbook studies currently published.</p></div>';
     }
   }
 
@@ -646,7 +646,7 @@ function applySiteMedia(media) {
         return `<div class="tile aspect-3/4${staggerCls} reveal is-visible"><img src="${url}" alt="${zeEscapeHtml(item.alt_text || item.title || 'Still life detail')}" loading="lazy"></div>`;
       }).join('');
     } else {
-      lookbookStillGrid.innerHTML = '<p class="col-span-full text-center text-[#0B0B0D]/60 py-10 font-serif italic text-xl">Still life selection is empty.</p>';
+      lookbookStillGrid.innerHTML = '<p class="col-span-full text-center text-[#241A19]/65 py-10 font-serif italic text-xl">Detail studies are being updated.</p>';
     }
   }
 
@@ -741,10 +741,10 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
         hasMore = false;
         if (currentPage === 1) {
           productGrid.innerHTML = `
-            <div class="col-span-full text-center py-20 border border-[#F3EFE6]/15">
-              <span class="eyebrow">Coming Soon</span>
-              <h3 class="font-serif text-3xl mt-4 mb-3">Pieces in preparation</h3>
-              <p class="lede max-w-md mx-auto mb-8">Our Abuja atelier is preparing new silhouettes for this edit. Explore all collections or join The ZĒ List for private previews.</p>
+            <div class="col-span-full text-center py-20 border border-[#241A19]/15 bg-[#FFFDF8]">
+              <span class="eyebrow">In Preparation</span>
+              <h3 class="font-serif text-3xl text-[#241A19] mt-4 mb-3">Art Pieces arriving soon</h3>
+              <p class="lede max-w-md mx-auto mb-8">New releases for this category are currently being prepared. Explore all collections or join the Zë list for updates.</p>
               <a href="collections.html" class="btn-outline">Explore Collections</a>
             </div>
           `;
@@ -760,13 +760,13 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
       const countEl = document.getElementById('plpCountLabel');
       if (countEl) {
         countEl.textContent = loadedCount > 0
-          ? `${loadedCount} ${loadedCount === 1 ? 'Piece' : 'Pieces'} Shown`
-          : 'Curated Selection';
+          ? `${loadedCount} ${loadedCount === 1 ? 'Art Piece' : 'Art Pieces'} Shown`
+          : 'Selected Pieces';
       }
     } catch (e) {
       console.error(e);
       if (reset) {
-        productGrid.innerHTML = '<p class="col-span-full text-center text-gray-400 py-12">Unable to reach the atelier catalog right now. Please try again shortly.</p>';
+        productGrid.innerHTML = '<p class="col-span-full text-center text-[#8C8175] py-12">Unable to load the catalog right now. Please try again shortly.</p>';
       }
       showToast('Unable to load collection pieces', true);
     } finally {
@@ -801,8 +801,8 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
     const categoryCards = document.getElementById('categoryCards');
     const plpToolbar = document.getElementById('plpToolbar');
     const sortSelect = document.getElementById('plpSortSelect');
-    const pageTitle = document.querySelector('.page-hero h1') || document.querySelector('h1');
-    const pageSubtitle = document.querySelector('.page-hero p') || document.querySelector('.text-xl.text-gray-400');
+    const pageTitle = document.getElementById('plpHeroTitle') || document.querySelector('.page-hero h1, .ze-open-collections h1, .ze-open-dept h1') || document.querySelector('h1');
+    const pageSubtitle = document.getElementById('plpHeroSub') || document.querySelector('.page-hero p, .ze-open-collections p.lede, .ze-open-dept p.lede') || document.querySelector('.text-xl.text-gray-400');
 
     if (sortSelect) {
       sortSelect.addEventListener('change', (e) => {
@@ -818,13 +818,13 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
     else if (path.includes('kids.html')) category = 'kids';
 
     const copyMap = {
-      men: { title: 'Men', sub: 'Sharp tailoring, rich textures, and quiet confidence for the modern man.' },
-      women: { title: 'Women', sub: 'Fluid silhouettes and sculpted pieces crafted for effortless grace.' },
-      kids: { title: 'Kids', sub: 'Considered comfort and enduring craftsmanship for the next generation.' },
-      wardrobe: { title: 'The Wardrobe', sub: 'Architectural staples and everyday couture designed to endure.' },
-      curations: { title: 'Curations', sub: 'Limited capsule edits shaped around silhouette, mood, and form.' },
-      accents: { title: 'Accents', sub: 'Leather goods, gilded jewellery, fragrance, and silk finishing touches.' },
-      'new-arrivals': { title: 'New Arrivals', sub: 'Fresh from our Abuja atelier — the season’s latest releases.' }
+      men: { title: 'Men', sub: 'Considered garments for everyday and statement wear, made with attention to structure, fit and personal expression.' },
+      women: { title: 'Women', sub: 'Thoughtfully made clothing that moves between understated simplicity and expressive form.' },
+      kids: { title: 'Kids', sub: 'Practical, well-made clothing designed with care for comfort, movement and character.' },
+      wardrobe: { title: 'The Wardrobe', sub: 'Foundational silhouettes, versatile separates and considered daily pieces.' },
+      curations: { title: 'Curations', sub: 'Focused creative themes explored through form, texture and colour.' },
+      accents: { title: 'Accents', sub: 'Finishing details, leather pieces, fragrance and thoughtful objects.' },
+      'new-arrivals': { title: 'New Arrivals', sub: 'Recent releases from Zë, bringing together structure, warmth and intent.' }
     };
 
     if (category) {
@@ -832,7 +832,7 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
       if (plpToolbar) plpToolbar.classList.remove('hidden');
       const info = copyMap[category] || {
         title: category.charAt(0).toUpperCase() + category.slice(1).replace(/-/g, ' '),
-        sub: `Explore our exclusive ${category.replace(/-/g, ' ')} edit.`
+        sub: `Explore our ${category.replace(/-/g, ' ')} selection.`
       };
       if (pageTitle) pageTitle.textContent = info.title;
       if (pageSubtitle) pageSubtitle.textContent = info.sub;
@@ -840,8 +840,8 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
     } else {
       if (categoryCards) categoryCards.classList.remove('hidden');
       if (plpToolbar) plpToolbar.classList.add('hidden');
-      if (pageTitle) pageTitle.textContent = 'Our Collections';
-      if (pageSubtitle) pageSubtitle.textContent = 'Curated edits crafted in Abuja for the modern connoisseur.';
+      if (pageTitle) pageTitle.textContent = 'Zë Collections';
+      if (pageSubtitle) pageSubtitle.textContent = 'Clothing shaped by perspective — moving cleanly between foundational pieces and expressive statements.';
       const productGrid = getProductGrid();
       if (productGrid) productGrid.innerHTML = '';
     }
@@ -914,13 +914,13 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
 
         if (data.devLink) {
           const linkContainer = document.createElement('div');
-          linkContainer.className = 'mt-4 p-5 bg-[#131317] border border-[#BFA582] text-center';
+          linkContainer.className = 'mt-4 p-5 bg-[#FFFDF8] border border-[#6E1F2B] text-center';
           linkContainer.innerHTML = `
-            <p class="text-[#F3EFE6] font-serif text-lg mb-2">Verification Link (Demo Mode)</p>
-            <a href="${data.devLink}" target="_blank" class="block w-full break-all text-[#BFA582] hover:text-[#F3EFE6] underline p-3 bg-[#060607]/70 text-sm">
+            <p class="text-[#241A19] font-serif text-lg mb-2">Verification Link (Demo Mode)</p>
+            <a href="${data.devLink}" target="_blank" class="block w-full break-all text-[#6E1F2B] hover:text-[#241A19] underline p-3 bg-[#F4EBDD] text-sm">
               Click to Verify Account
             </a>
-            <p class="text-xs text-gray-400 mt-3">Open this link to activate your account.</p>
+            <p class="text-xs text-[#8C8175] mt-3">Open this link to activate your account.</p>
           `;
 
           signUpForm.innerHTML = '';
@@ -928,7 +928,7 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
 
           const backBtn = document.createElement('button');
           backBtn.type = 'button';
-          backBtn.className = 'mt-4 w-full text-center text-gray-400 hover:text-white text-xs uppercase tracking-[0.2em] underline';
+          backBtn.className = 'mt-4 w-full text-center text-[#8C8175] hover:text-[#6E1F2B] text-xs uppercase tracking-[0.2em] underline';
           backBtn.textContent = 'Back to Sign In';
           backBtn.onclick = () => location.reload();
           signUpForm.appendChild(backBtn);
@@ -984,7 +984,7 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
         if (navContainer && !document.querySelector('a[href="admin.html"]')) {
           const adminLink = document.createElement('a');
           adminLink.href = 'admin.html';
-          adminLink.className = 'text-[#F3EFE6] hover:text-[#BFA582] transition-colors text-xs uppercase tracking-widest border border-[#F3EFE6]/25 px-3 py-1 hover:border-[#BFA582]';
+          adminLink.className = 'text-[#241A19] hover:text-[#6E1F2B] transition-colors text-xs uppercase tracking-widest border border-[#241A19]/25 px-3 py-1 hover:border-[#6E1F2B]';
           adminLink.textContent = 'Admin';
           navContainer.insertBefore(adminLink, navContainer.firstChild);
         }

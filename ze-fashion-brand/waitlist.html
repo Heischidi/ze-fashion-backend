@@ -4,29 +4,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZĒ | Private List</title>
+    <title>Zë | Join the Zë List</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="vendor/gsap.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
         rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        primary: '#BFA582',
-                        primaryLight: '#D6C3A5',
-                        secondary: '#F3EFE6',
-                        darkbg: '#060607',
-                        cardbg: '#0C0C0E',
-                        cream: '#F3EFE6'
+                        burgundy: '#6E1F2B',
+                        brown: '#241A19',
+                        cream: '#F4EBDD',
+                        softWhite: '#FFFDF8',
+                        tan: '#DFC192'
                     },
                     fontFamily: {
                         serif: ['Cormorant Garamond', 'serif'],
-                        sans: ['Jost', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
                     }
                 }
             }
@@ -34,10 +33,10 @@
     </script>
     <style>
         body {
-            font-family: 'Jost', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             overflow: hidden;
-            background-color: #060607;
-            color: #F3EFE6;
+            background-color: #F4EBDD;
+            color: #241A19;
         }
 
         .rotateobj {
@@ -51,17 +50,17 @@
     </style>
 </head>
 
-<body class="bg-[#060607] text-[#F3EFE6] h-screen w-screen flex flex-col items-center justify-center relative overflow-hidden">
+<body class="bg-[#F4EBDD] text-[#241A19] h-screen w-screen flex flex-col items-center justify-center relative overflow-hidden">
 
     <!-- Success View -->
     <div id="success-view"
-        class="hidden flex-col items-center justify-center space-y-6 text-center z-30 p-10 bg-[#0C0C0E]/95 backdrop-blur-sm border border-[#BFA582]/40">
-        <span class="text-[10px] uppercase tracking-[0.35em] text-[#BFA582]">Private Admission Confirmed</span>
-        <h2 class="text-3xl font-serif text-[#F3EFE6]">You are on the ZĒ List.</h2>
-        <p class="text-[#8F8980] max-w-xs text-sm">A confirmation invitation has been dispatched to your inbox.</p>
+        class="hidden flex-col items-center justify-center space-y-6 text-center z-30 p-10 bg-[#FFFDF8] border border-[#6E1F2B]/35 shadow-sm">
+        <span class="text-[10px] uppercase tracking-[0.3em] text-[#6E1F2B] font-medium">Subscription Confirmed</span>
+        <h2 class="text-3xl font-serif text-[#241A19]">You are on the Zë List.</h2>
+        <p class="text-[#8C8175] max-w-xs text-sm">Thank you for joining — we&apos;ll share new releases and updates with you.</p>
         <button onclick="window.parent.postMessage('closeOverlay', '*'); if (window === window.parent) window.location.href = 'index.html';"
-            class="text-xs uppercase tracking-[0.25em] text-[#D6C3A5] hover:text-white underline underline-offset-4 cursor-pointer mt-4">
-            Enter ZĒ Maison
+            class="text-xs uppercase tracking-[0.25em] text-[#6E1F2B] hover:text-[#241A19] underline underline-offset-4 cursor-pointer mt-4">
+            Enter Zë
         </button>
     </div>
 
@@ -70,53 +69,53 @@
         class="w-full h-full flex flex-col items-center justify-center relative max-w-md mx-auto px-4">
 
         <!-- Wordmark -->
-        <div class="w-12 h-12 bg-[#0C0C0E] z-20 relative logo mb-6 overflow-hidden border border-[#BFA582]/50">
-            <img src="Logo.png" alt="ZĒ Logo" class="object-cover w-full h-full transform scale-150">
+        <div class="w-14 h-14 bg-[#241A19] z-20 relative logo mb-6 overflow-hidden border border-[#6E1F2B]/40 flex items-center justify-center">
+            <img src="Logo.png" alt="Zë Logo" class="object-cover w-full h-full transform scale-150">
         </div>
 
         <!-- Texts -->
         <div class="text-center z-20 mb-8">
-            <span class="block text-xl font-serif italic text-[#8F8980] text1 mb-2">A New</span>
-            <h1 class="text-5xl md:text-6xl font-serif font-light text-[#F3EFE6] text2 mb-2">
-                Era of
-                <span class="text-[#060607] bg-[#BFA582] px-3 py-0.5 italic text2sub">Elegance</span>
+            <span class="block text-xl font-serif italic text-[#8C8175] text1 mb-2">Updates &amp; Early Releases</span>
+            <h1 class="text-5xl md:text-6xl font-serif font-normal text-[#241A19] text2 mb-2">
+                Stay close to
+                <span class="text-[#FFFDF8] bg-[#6E1F2B] px-3 py-0.5 italic text2sub">Zë.</span>
             </h1>
-            <span class="block text-2xl font-serif italic text-[#D6C3A5] text3 mt-3">Unfolds Privately</span>
+            <span class="block text-xl font-serif italic text-[#6E1F2B] text3 mt-3">Look closer. Think deeper.</span>
         </div>
 
         <!-- Subtext -->
-        <p class="text-[#8F8980] text-center text-sm mb-10 z-20 subtext max-w-xs leading-relaxed">
-            Reserve private access to numbered Abuja releases, runway previews and bespoke salon viewings.
+        <p class="text-[#4A3B39] text-center text-sm mb-10 z-20 subtext max-w-xs leading-relaxed">
+            Receive collection updates, new releases and selected stories from the world of Zë.
         </p>
 
         <!-- Input -->
         <div class="flex flex-col gap-4 w-full items-center z-20 input container-input">
             <form id="waitlist-form" class="w-full relative flex flex-col gap-3">
                 <input type="text" id="name" required placeholder="Full Name"
-                    class="w-full px-5 py-4 bg-[#0C0C0E] border border-[#F3EFE6]/22 outline-none focus:border-[#BFA582] transition-all text-[#F3EFE6] placeholder-[#8F8980]">
+                    class="w-full px-5 py-4 bg-[#FFFDF8] border border-[#241A19]/20 outline-none focus:border-[#6E1F2B] transition-all text-[#241A19] placeholder-[#8C8175]">
 
                 <div class="relative w-full">
                     <input type="email" id="email" required placeholder="Your Email"
-                        class="w-full px-5 py-4 bg-[#0C0C0E] border border-[#F3EFE6]/22 outline-none focus:border-[#BFA582] transition-all text-[#F3EFE6] placeholder-[#8F8980] pr-36">
+                        class="w-full px-5 py-4 bg-[#FFFDF8] border border-[#241A19]/20 outline-none focus:border-[#6E1F2B] transition-all text-[#241A19] placeholder-[#8C8175] pr-36">
                     <button type="submit" id="submit-btn"
-                        class="absolute top-1.5 right-1.5 bottom-1.5 bg-[#F3EFE6] text-[#060607] px-5 text-[11px] font-medium uppercase tracking-[0.22em] hover:bg-[#BFA582] transition-all duration-300">
+                        class="absolute top-1.5 right-1.5 bottom-1.5 bg-[#6E1F2B] text-[#FFFDF8] px-5 text-[11px] font-medium uppercase tracking-[0.22em] hover:bg-[#241A19] transition-all duration-300">
                         Join List
                     </button>
                 </div>
             </form>
-            <p id="error-msg" class="text-red-400 text-xs h-4"></p>
-            <a href="index.html" class="text-[11px] uppercase tracking-[0.26em] text-[#8F8980] hover:text-[#F3EFE6] mt-2">
+            <p id="error-msg" class="text-[#6E1F2B] text-xs h-4"></p>
+            <a href="index.html" class="text-[11px] uppercase tracking-[0.26em] text-[#8C8175] hover:text-[#6E1F2B] mt-2">
                 Return to Storefront &rarr;
             </a>
         </div>
 
-        <!-- Background Rings -->
-        <div class="absolute w-[420px] h-[420px] border border-[#BFA582]/20 -top-36 -right-36 rounded-full rotateobj opacity-70 pointer-events-none">
-            <div class="w-2 h-2 rounded-full bg-[#BFA582] absolute bottom-12 right-12"></div>
+        <!-- Subtle Background Rings -->
+        <div class="absolute w-[420px] h-[420px] border border-[#6E1F2B]/15 -top-36 -right-36 rounded-full rotateobj opacity-80 pointer-events-none">
+            <div class="w-2 h-2 rounded-full bg-[#6E1F2B]/60 absolute bottom-12 right-12"></div>
         </div>
-        <div class="absolute w-[320px] h-[320px] border border-[#F3EFE6]/12 bottom-[-60px] -left-24 rounded-full rotateobj opacity-80 pointer-events-none"
+        <div class="absolute w-[320px] h-[320px] border border-[#241A19]/12 bottom-[-60px] -left-24 rounded-full rotateobj opacity-80 pointer-events-none"
             style="animation-direction: reverse; animation-duration: 30s;">
-            <div class="w-2.5 h-2.5 rounded-full bg-[#F3EFE6]/60 absolute top-0 left-8"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-[#DFC192] absolute top-0 left-8"></div>
         </div>
 
     </section>
@@ -132,7 +131,7 @@
             tl.fromTo('.logo', { opacity: 0, scale: 0.7, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.9, ease: 'power3.out' })
               .fromTo('.text1', { opacity: 0 }, { opacity: 1, duration: 0.5 }, '-=0.45')
               .fromTo('.text2', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' }, '-=0.3')
-              .fromTo('.text2sub', { backgroundColor: 'transparent', color: '#F3EFE6' }, { backgroundColor: '#BFA582', color: '#060607', duration: 0.5 }, '-=0.2')
+              .fromTo('.text2sub', { backgroundColor: 'transparent', color: '#241A19' }, { backgroundColor: '#6E1F2B', color: '#FFFDF8', duration: 0.5 }, '-=0.2')
               .fromTo('.text3', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, '-=0.3')
               .fromTo('.subtext', { opacity: 0 }, { opacity: 1, duration: 0.6 }, '-=0.2')
               .fromTo('.container-input', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.3');

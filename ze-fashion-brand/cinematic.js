@@ -69,9 +69,9 @@
             if (m.x > 1.02) m.x = -0.02;
             ctx.beginPath();
             ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
-            ctx.fillStyle = m.a > 0.38
-              ? `rgba(191, 165, 130, ${m.a})`
-              : `rgba(243, 239, 230, ${m.a * 0.85})`;
+            ctx.fillStyle = m.a > 0.36
+              ? `rgba(110, 31, 43, ${m.a * 0.42})`
+              : `rgba(36, 26, 25, ${m.a * 0.32})`;
             ctx.fill();
           }
           openRaf = requestAnimationFrame(tickDust);
@@ -93,28 +93,48 @@
 
     // Shared motion across desktop & mobile
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      // Scene 1 Entrance Choreography
-      const openingStage = document.querySelector('#scene-opening .ze-opening__stage');
-      if (openingStage) {
+      // Scene 1 Entrance Choreography (Asymmetric Editorial Exhibition Spread)
+      const openingSpread = document.querySelector('#scene-opening .ze-opening__spread');
+      if (openingSpread) {
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        tl.from('.ze-open-eyebrow', { y: 18, opacity: 0, duration: 0.85 })
-          .from('.ze-opening__mark', { y: 36, opacity: 0, letterSpacing: '0.38em', duration: 1.15 }, '-=0.55')
-          .from('.ze-opening__headline', { y: 24, opacity: 0, duration: 0.95 }, '-=0.7')
-          .from('.ze-opening__sub', { y: 18, opacity: 0, duration: 0.85 }, '-=0.65')
-          .from('.ze-opening__actions', { y: 16, opacity: 0, duration: 0.8 }, '-=0.6')
-          .from('.ze-opening__foot', { opacity: 0, duration: 0.8 }, '-=0.55');
+        tl.from('.ze-open-eyebrow', { y: 18, opacity: 0, duration: 0.8 })
+          .from('.ze-opening__headline', { y: 26, opacity: 0, duration: 0.95 }, '-=0.5')
+          .from('.ze-opening__sub', { y: 18, opacity: 0, duration: 0.8 }, '-=0.6')
+          .from('.ze-open-index__link', { y: 14, opacity: 0, stagger: 0.06, duration: 0.65 }, '-=0.5')
+          .fromTo('.ze-hero-plate--main',
+            { clipPath: 'inset(12% 0% 0% 0%)', opacity: 0 },
+            { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 1.15 },
+            0.15
+          )
+          .from('.ze-hero-plate--main img', { scale: 1.1, duration: 1.35 }, 0.15)
+          .from('.ze-hero-plate--detail', { y: 24, opacity: 0, duration: 0.9 }, 0.45)
+          .from('.ze-opening__foot', { opacity: 0, duration: 0.7 }, 0.6);
 
-        gsap.to(openingStage, {
-          yPercent: -14,
-          opacity: 0.25,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#scene-opening',
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.8
-          }
-        });
+        const copyBlock = document.querySelector('#scene-opening .ze-opening__copy');
+        const mainPlate = document.querySelector('#scene-opening .ze-hero-plate--main');
+        const detailPlate = document.querySelector('#scene-opening .ze-hero-plate--detail');
+
+        if (copyBlock) {
+          gsap.to(copyBlock, {
+            yPercent: -8,
+            ease: 'none',
+            scrollTrigger: { trigger: '#scene-opening', start: 'top top', end: 'bottom top', scrub: 0.8 }
+          });
+        }
+        if (mainPlate) {
+          gsap.to(mainPlate, {
+            yPercent: -6,
+            ease: 'none',
+            scrollTrigger: { trigger: '#scene-opening', start: 'top top', end: 'bottom top', scrub: 0.8 }
+          });
+        }
+        if (detailPlate) {
+          gsap.to(detailPlate, {
+            yPercent: -18,
+            ease: 'none',
+            scrollTrigger: { trigger: '#scene-opening', start: 'top top', end: 'bottom top', scrub: 0.8 }
+          });
+        }
       }
 
       // Scene 5 Manifesto: Word-by-word illumination on scroll
@@ -251,7 +271,7 @@
       }
 
       // Interior Page Hero entrance + [data-parallax-img]
-      const pageHero = document.querySelector('.page-hero');
+      const pageHero = document.querySelector('.page-hero, .ze-open-story, .ze-open-collections, .ze-open-dept, .ze-open-lookbook, .ze-open-utility');
       if (pageHero) {
         const heroEls = pageHero.querySelectorAll('.crumbs, .breadcrumb, .eyebrow, h1, p');
         if (heroEls.length) {
@@ -300,8 +320,8 @@
         });
 
         tlHero.fromTo(heroAperture,
-          { clipPath: 'inset(10% 11% 10% 11%)', backgroundColor: '#060607' },
-          { clipPath: 'inset(0% 0% 0% 0%)', backgroundColor: '#0E0E11', ease: 'none' },
+          { clipPath: 'inset(10% 11% 10% 11%)', backgroundColor: '#241A19' },
+          { clipPath: 'inset(0% 0% 0% 0%)', backgroundColor: '#1A1211', ease: 'none' },
           0
         );
 
@@ -460,21 +480,21 @@
   const PHASES = [
     {
       index: '01',
-      label: 'Structure',
-      title: 'Architectural <em>Form</em>',
-      sub: 'Geometric precision drawn from West African sculptural proportion — sharp seams suspended in obsidian space.'
+      label: 'Observation',
+      title: 'Look <em>Closer</em>',
+      sub: 'Paying attention to what is already there — texture, proportion, and how cloth moves on the body.'
     },
     {
       index: '02',
-      label: 'Drape',
-      title: 'Fluid <em>Silhouette</em>',
-      sub: 'Hand-selected silks and supple leathers moving with quiet gravity across every nocturnal transition.'
+      label: 'Perspective',
+      title: 'Think Deeper. <em>Feel More.</em>',
+      sub: 'Questioning first assumptions and allowing emotional awareness to guide form, colour and silhouette.'
     },
     {
       index: '03',
-      label: 'Permanence',
-      title: 'Sovereign <em>Craft</em>',
-      sub: 'Numbered Abuja atelier editions built to endure decades rather than seasons.'
+      label: 'Expression',
+      title: '<em>Create.</em>',
+      sub: 'Turning thought, feeling and observation into tangible clothing — every Art Piece made with intent.'
     }
   ];
 

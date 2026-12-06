@@ -52,9 +52,9 @@ import * as THREE from './vendor/three.module.js';
   const sizes = new Float32Array(COUNT);
   const seeds = new Float32Array(COUNT);
 
-  const ivory = new THREE.Color('#F3EFE6');
-  const bronze = new THREE.Color('#BFA582');
-  const mutedStone = new THREE.Color('#8F8980');
+  const cream = new THREE.Color('#F4EBDD');
+  const softTan = new THREE.Color('#DFC192');
+  const terracotta = new THREE.Color('#C96F50');
 
   for (let i = 0; i < COUNT; i++) {
     const i3 = i * 3;
@@ -62,9 +62,9 @@ import * as THREE from './vendor/three.module.js';
     seeds[i] = Math.random() * Math.PI * 2;
     sizes[i] = 1.6 + Math.random() * 2.8;
 
-    // Color mix: warm ivory core with brushed champagne bronze accents
+    // Color mix: Warm Cream base with Soft Tan & subtle Terracotta accents
     const mixRand = Math.random();
-    const col = mixRand > 0.65 ? bronze : (mixRand > 0.18 ? ivory : mutedStone);
+    const col = mixRand > 0.72 ? softTan : (mixRand > 0.14 ? cream : terracotta);
     colors[i3] = col.r;
     colors[i3 + 1] = col.g;
     colors[i3 + 2] = col.b;

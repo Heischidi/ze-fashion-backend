@@ -4,15 +4,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Maison — ZĒ Luxury Fashion</title>
-  <meta name="theme-color" content="#060607" />
+  <title>Our Story — Zë | Est. 2025</title>
+  <meta name="description" content="Established in 2025, Zë represents the third generation of fashion designers in the founder's family — built around the philosophy Look closer. Think deeper. Feel more. Create." />
+  <meta name="theme-color" content="#F4EBDD" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 
-<body class="font-sans bg-black text-white">
+<body class="font-sans">
   <div class="ze-grain" aria-hidden="true"></div>
   <div class="ze-scroll-progress" aria-hidden="true">
     <div class="ze-scroll-progress__bar"></div>
@@ -21,9 +22,9 @@
   <!-- ZE:HEADER START -->
   <header id="siteHeader" class="site-header">
     <div class="announce-bar">
-      <span class="hidden sm:inline">Complimentary Abuja courier on orders over ₦100,000</span>
+      <span class="hidden sm:inline">Zë Fashion · Est. 2025</span>
       <span class="sep hidden sm:inline">◆</span>
-      <a href="waitlist.html">Join the ZĒ Private List</a>
+      <a href="waitlist.html">Join the Zë List</a>
     </div>
     <nav class="site-nav" aria-label="Main navigation">
       <div class="nav-inner">
@@ -38,7 +39,7 @@
             <div class="nav-dropdown">
               <a href="collections.html" class="nav-link">Collections</a>
               <div class="nav-dropdown__panel">
-                <span class="panel-label">The Edit</span>
+                <span class="panel-label">Explore</span>
                 <a href="collections.html?category=wardrobe">Wardrobe</a>
                 <a href="collections.html?category=curations">Curations</a>
                 <a href="collections.html?category=accents">Accents</a>
@@ -47,12 +48,12 @@
           </div>
         </div>
 
-        <a href="index.html" class="nav-logo" aria-label="ZĒ home">ZĒ</a>
+        <a href="index.html" class="nav-logo" aria-label="Zë home">ZË</a>
 
         <div class="nav-right">
           <div class="nav-group hidden lg:flex">
             <a href="lookbook.html" class="nav-link">Lookbook</a>
-            <a href="about.html" class="nav-link">Maison</a>
+            <a href="about.html" class="nav-link is-active">Our Story</a>
             <a href="contact.html" class="nav-link">Contact</a>
           </div>
           <div class="flex items-center space-x-4 nav-icons" style="gap:1.15rem">
@@ -72,10 +73,9 @@
     </nav>
   </header>
 
-  <!-- Mobile Menu -->
   <div id="mobileMenu" class="mobile-menu hidden" role="dialog" aria-label="Menu">
     <div class="mobile-menu__top">
-      <a href="index.html" class="nav-logo" style="font-size:1.6rem">ZĒ</a>
+      <a href="index.html" class="nav-logo" style="font-size:1.6rem">ZË</a>
       <button id="closeMenu" class="mobile-menu__close" aria-label="Close menu">
         Close
         <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.4" d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -87,7 +87,7 @@
       <a href="kids.html"><small>03</small>Kids</a>
       <a href="collections.html"><small>04</small>Collections</a>
       <a href="lookbook.html"><small>05</small>Lookbook</a>
-      <a href="about.html"><small>06</small>The Maison</a>
+      <a href="about.html"><small>06</small>Our Story</a>
       <a href="contact.html"><small>07</small>Contact</a>
     </div>
     <div class="mobile-menu__sub">
@@ -105,92 +105,140 @@
   <!-- ZE:HEADER END -->
 
   <main>
-    <!-- Page Hero -->
-    <section class="page-hero" data-media-bg="about_banner">
+    <!-- Quiet Left-Aligned Editorial Opening (Distinct from Centered Heroes) -->
+    <section class="ze-open-story">
       <div class="container-wide">
-        <div class="crumbs"><a href="index.html">Home</a><span>/</span><span>The Maison</span></div>
-        <h1>The <em>Philosophy</em></h1>
-        <p class="max-w-xl mx-auto">Dressed in intention, never in haste — futuristic African luxury crafted in Abuja.</p>
+        <div class="crumbs"><a href="index.html">Home</a><span>/</span><span>Our Story</span></div>
+        <div class="grid lg:grid-cols-12 gap-8 items-end">
+          <div class="lg:col-span-8">
+            <span class="eyebrow eyebrow--line">Est. 2025 · Abuja, Nigeria</span>
+            <h1 class="mt-5" style="font-size:clamp(3rem,6.5vw,6rem)">Our <em class="ze-accent">Story</em></h1>
+          </div>
+          <div class="lg:col-span-4">
+            <p class="lede">
+              A creative fashion brand built on observation, thought, feeling and inherited craft — making clothing with a point of view.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Story Section -->
+    <!-- 01. Who We Are & Heritage -->
     <section class="section">
       <div class="container-wide grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div class="lg:col-span-6 ze-stagger-group">
-          <span class="eyebrow eyebrow--line ze-stagger-item">01 &nbsp;·&nbsp; Origins</span>
-          <h2 class="section-title mt-6 ze-stagger-item">Our <em>Story</em></h2>
+          <span class="eyebrow eyebrow--line ze-stagger-item">01 &nbsp;·&nbsp; Foundation</span>
+          <h2 class="section-title mt-6 ze-stagger-item">Rooted in <em class="ze-accent">creativity.</em></h2>
           <p class="lede mt-8 ze-stagger-item">
-            Founded in 2020, ZĒ began with a quiet conviction: fashion should outlive the season it was born into. True luxury reveals itself in architectural discipline — the weight of the cloth, the tension of a lapel, the finish of an interior seam.
+            Established in 2025, Zë began out of an enduring relationship with design and making. Fashion is Zë&apos;s first product-facing expression inside a wider creative business built around people, culture and the practical value of making things.
           </p>
           <p class="lede mt-5 ze-stagger-item">
-            Designed in Abuja for individuals who edit carefully, each ZĒ piece bridges sculptural modernism with timeless poise.
+            The brand represents the third generation of fashion designers in the founder&apos;s family — carrying forward a lived familiarity with pattern, fabric and garment construction while expressing it for a new generation.
           </p>
-          <div class="mt-10 pt-8 border-t border-[#F3EFE6]/12 grid grid-cols-2 gap-8 ze-stagger-item">
+          <p class="text-sm mt-5 text-[#8C8175] italic ze-stagger-item">
+            &ldquo;Zë exists because of God, and it exists because of creativity. And it lives through creativity.&rdquo;
+          </p>
+          <div class="mt-10 pt-8 border-t border-[#241A19]/12 grid grid-cols-2 gap-8 ze-stagger-item">
             <div>
-              <span class="eyebrow">Atelier</span>
-              <p class="font-serif text-2xl mt-2">Abuja, Nigeria</p>
+              <span class="eyebrow">Heritage</span>
+              <p class="font-serif text-2xl mt-2 text-[#241A19]">3rd Generation</p>
             </div>
             <div>
               <span class="eyebrow">Established</span>
-              <p class="font-serif text-2xl mt-2">2020</p>
+              <p class="font-serif text-2xl mt-2 text-[#6E1F2B]">2025</p>
             </div>
           </div>
         </div>
         <div class="lg:col-span-6">
-          <div class="ze-curtain aspect-4/5 overflow-hidden bg-[#131317] border border-[#F3EFE6]/12">
-            <img src="images/runwaygirlbwplaceholder.jpeg" data-media-slot="about_origins" alt="ZĒ runway silhouette" class="w-full h-full object-cover" loading="lazy" />
+          <div class="ze-curtain aspect-4/5 overflow-hidden bg-[#FFFDF8] border border-[#241A19]/12">
+            <img src="images/runwaygirlbwplaceholder.jpeg" data-media-slot="about_origins" alt="Zë tailored silhouette" class="w-full h-full object-cover" loading="lazy" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Craftsmanship Section (Warm Ivory) -->
-    <section class="theme-ivory section">
+    <!-- 02. Core Philosophy (Soft White) -->
+    <section class="bg-[#FFFDF8] border-y border-[#241A19]/10 section">
+      <div class="container-wide">
+        <div class="max-w-3xl ze-stagger-group mb-14">
+          <span class="eyebrow eyebrow--line ze-stagger-item">02 &nbsp;·&nbsp; Core Philosophy</span>
+          <h2 class="section-title mt-6 ze-stagger-item">Look closer. Think deeper. Feel more. <em class="ze-accent">Create.</em></h2>
+          <p class="lede mt-6 ze-stagger-item">
+            Everything we design moves through four deliberate stages before clothing reaches your hands.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 ze-stagger-group">
+          <div class="p-7 bg-[#F4EBDD] border border-[#241A19]/12 ze-stagger-item">
+            <span class="mono-meta" style="color:#6E1F2B">01</span>
+            <h3 class="font-serif text-2xl mt-3 text-[#241A19]">Look Closer</h3>
+            <p class="text-sm text-[#4A3B39] mt-3 leading-relaxed">Paying attention to what is already there — everyday proportion, texture and gesture.</p>
+          </div>
+          <div class="p-7 bg-[#F4EBDD] border border-[#241A19]/12 ze-stagger-item">
+            <span class="mono-meta" style="color:#6E1F2B">02</span>
+            <h3 class="font-serif text-2xl mt-3 text-[#241A19]">Think Deeper</h3>
+            <p class="text-sm text-[#4A3B39] mt-3 leading-relaxed">Questioning assumptions and looking beyond the first interpretation of how cloth belongs.</p>
+          </div>
+          <div class="p-7 bg-[#F4EBDD] border border-[#241A19]/12 ze-stagger-item">
+            <span class="mono-meta" style="color:#6E1F2B">03</span>
+            <h3 class="font-serif text-2xl mt-3 text-[#241A19]">Feel More</h3>
+            <p class="text-sm text-[#4A3B39] mt-3 leading-relaxed">Allowing honest emotional awareness, warmth and colour to inform every direction.</p>
+          </div>
+          <div class="p-7 bg-[#F4EBDD] border border-[#241A19]/12 ze-stagger-item">
+            <span class="mono-meta" style="color:#6E1F2B">04</span>
+            <h3 class="font-serif text-2xl mt-3 text-[#241A19]">Create</h3>
+            <p class="text-sm text-[#4A3B39] mt-3 leading-relaxed">Turning thought, feeling and observation into tangible clothing you can live in.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. Art Pieces & Range -->
+    <section class="section">
       <div class="container-wide grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div class="lg:col-span-6 order-2 lg:order-1">
-          <div class="ze-curtain aspect-4/5 overflow-hidden">
-            <img src="images/jewelryincardsdisplayplaceholder.jpeg" data-media-slot="about_craft" alt="ZĒ craftsmanship and cast details" class="w-full h-full object-cover" loading="lazy" />
+          <div class="ze-curtain aspect-4/5 overflow-hidden bg-[#FFFDF8] border border-[#241A19]/12">
+            <img src="images/jewelryincardsdisplayplaceholder.jpeg" data-media-slot="about_craft" alt="Zë garment and object details" class="w-full h-full object-cover" loading="lazy" />
           </div>
         </div>
         <div class="lg:col-span-5 lg:col-start-8 order-1 lg:order-2 ze-stagger-group">
-          <span class="eyebrow eyebrow--line ze-stagger-item">02 &nbsp;·&nbsp; Atelier</span>
-          <h2 class="section-title mt-6 ze-stagger-item">Considered <em>Craft</em></h2>
+          <span class="eyebrow eyebrow--line ze-stagger-item">03 &nbsp;·&nbsp; Creative Range</span>
+          <h2 class="section-title mt-6 ze-stagger-item">Why we say <em class="ze-accent">Art Piece</em></h2>
           <p class="lede mt-8 ze-stagger-item">
-            We partner with master tailors, leatherworkers, and textile houses to bring every pattern to life. Each silhouette undergoes multiple fittings before a single numbered run is cut.
+            Every individual Zë garment is considered an Art Piece. The phrase does not refer to exclusivity or price — it reflects the thought, discipline and personal expression put into making something well.
           </p>
           <p class="lede mt-5 ze-stagger-item">
-            From natural silks and structured wool to hand-burnished leather accents, we choose materials meant to deepen and stay with you.
+            Zë is not bound to one narrow visual mood. We move freely between minimalist clarity and bold statements, between cultural memory and contemporary ease.
           </p>
 
-          <div class="space-y-6 mt-10 pt-8 ze-stagger-item" style="border-top: 1px solid rgba(11,11,13,.15);">
+          <div class="space-y-6 mt-10 pt-8 ze-stagger-item" style="border-top: 1px solid rgba(36,26,25,.14);">
             <div class="flex items-baseline justify-between">
-              <span class="font-serif text-xl" style="color:#0B0B0D">Small-Batch Cuts</span>
-              <span class="eyebrow">Limited Production</span>
+              <span class="font-serif text-xl text-[#241A19]">Accessible Design</span>
+              <span class="eyebrow">Made to Be Worn</span>
             </div>
             <div class="flex items-baseline justify-between">
-              <span class="font-serif text-xl" style="color:#0B0B0D">Natural Textiles</span>
-              <span class="eyebrow">Curated Sourcing</span>
+              <span class="font-serif text-xl text-[#241A19]">Fluid Range</span>
+              <span class="eyebrow">Minimal to Expressive</span>
             </div>
             <div class="flex items-baseline justify-between">
-              <span class="font-serif text-xl" style="color:#0B0B0D">Bespoke Fittings</span>
-              <span class="eyebrow">By Appointment</span>
+              <span class="font-serif text-xl text-[#241A19]">Honest Identity</span>
+              <span class="eyebrow">Third-Generation Craft</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Manifesto Band -->
-    <section class="ze-manifesto relative overflow-hidden">
+    <!-- Statement Band (Deep Zë Burgundy) -->
+    <section class="ze-manifesto theme-burgundy relative overflow-hidden">
       <div class="container-wide py-24 lg:py-32 text-center relative z-10">
-        <span class="eyebrow">The Maison</span>
+        <span class="eyebrow">Every Art Piece Starts With Intent</span>
         <p class="ze-manifesto__quote mx-auto max-w-4xl mt-8">
-          &ldquo;Fewer pieces, worn <em>endlessly</em> &mdash; this is our promise.&rdquo;
+          &ldquo;Look closer. Think deeper. Feel more. <em>Create.</em>&rdquo;
         </p>
         <div class="mt-12 flex flex-wrap justify-center gap-4">
           <a href="collections.html" class="btn-light">Explore Collections</a>
-          <a href="contact.html" class="btn-outline">Book a Private Fitting</a>
+          <a href="contact.html" class="btn-outline">Contact Zë</a>
         </div>
       </div>
     </section>
@@ -201,9 +249,9 @@
     <div class="container-wide">
       <div class="footer-top">
         <div class="footer-newsletter">
-          <span class="eyebrow eyebrow--line">The ZĒ Letter</span>
-          <h3>Private previews,<br><em>first access.</em></h3>
-          <p>Seasonal runway notes, numbered drops and private salon invitations in Abuja — sent sparingly.</p>
+          <span class="eyebrow eyebrow--line">Zë Updates</span>
+          <h3>Stay close to<br><em>Zë.</em></h3>
+          <p>Receive collection updates, new releases and selected stories from the world of Zë.</p>
           <form class="newsletter-form field-line mt-8" novalidate>
             <input type="email" name="newsletter-email" placeholder="Your email address" aria-label="Email address" required>
             <button type="submit">Subscribe</button>
@@ -220,12 +268,12 @@
             </ul>
           </div>
           <div>
-            <h4>The Maison</h4>
+            <h4>About Zë</h4>
             <ul>
               <li><a href="about.html">Our Story</a></li>
               <li><a href="lookbook.html">Lookbook</a></li>
               <li><a href="collections.html">Collections</a></li>
-              <li><a href="waitlist.html">The ZĒ List</a></li>
+              <li><a href="waitlist.html">The Zë List</a></li>
             </ul>
           </div>
           <div>
@@ -240,10 +288,10 @@
         </div>
       </div>
     </div>
-    <div class="footer-wordmark" aria-hidden="true">ZĒ</div>
+    <div class="footer-wordmark" aria-hidden="true">ZË</div>
     <div class="container-wide">
       <div class="footer-bottom">
-        <span>&copy; 2026 ZĒ Luxury Fashion &nbsp;·&nbsp; Abuja, Nigeria</span>
+        <span>&copy; 2026 Zë &nbsp;·&nbsp; Abuja, Nigeria</span>
         <div class="footer-social">
           <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank" rel="noopener" title="Instagram">
             <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg>
