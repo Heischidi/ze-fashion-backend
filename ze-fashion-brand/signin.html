@@ -4,19 +4,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign In — Zë</title>
-  <meta name="description" content="Sign in or create a Zë account to track orders, manage your details and save favourites.">
-  <meta name="theme-color" content="#F4EBDD" />
+  <title>Client Access — ZË Maison</title>
+  <meta name="description"
+    content="Sign in or join ZË Maison to access your orders, saved wishlist, and private client dossier.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css">
   <style>
     .auth-split {
       display: grid;
       grid-template-columns: 1fr;
-      min-height: calc(100vh - 116px);
-      padding-top: var(--header-h);
+      min-height: calc(100vh - 140px);
     }
 
     @media (min-width: 1024px) {
@@ -30,27 +32,28 @@
       font-size: 0.68rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: #4A3B39;
+      color: rgba(247, 237, 226, 0.72);
       margin-bottom: 0.5rem;
     }
 
     .auth-input {
       width: 100%;
-      background: #FFFDF8;
-      border: 1px solid rgba(36, 26, 25, 0.22);
-      color: #241A19;
+      background: rgba(247, 237, 226, 0.04);
+      border: 1px solid rgba(247, 237, 226, 0.22);
+      color: #F7EDE2;
       padding: 0.9rem 1rem;
       font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.25s ease;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
     }
 
     .auth-input::placeholder {
-      color: #8C8175;
+      color: rgba(247, 237, 226, 0.35);
     }
 
     .auth-input:focus {
-      border-color: #6E1F2B;
+      border-color: #F7EDE2;
+      background: rgba(247, 237, 226, 0.07);
     }
 
     .oauth-btn {
@@ -60,29 +63,28 @@
       gap: 0.75rem;
       width: 100%;
       padding: 0.9rem 1.25rem;
-      border: 1px solid rgba(36, 26, 25, 0.24);
-      background: #FFFDF8;
-      color: #241A19;
+      border: 1px solid rgba(247, 237, 226, 0.28);
+      color: #F7EDE2;
       font-size: 0.75rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      transition: all 0.25s ease;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .oauth-btn:hover {
-      border-color: #6E1F2B;
-      color: #6E1F2B;
+      background: #722F37;
+      border-color: #722F37;
     }
   </style>
 </head>
 
-<body class="font-sans">
+<body class="bg-[#0E0708] text-[#F7EDE2] antialiased selection:bg-[#722F37] selection:text-[#F7EDE2]">
   <!-- ZE:HEADER START -->
   <header id="siteHeader" class="site-header">
     <div class="announce-bar">
-      <span class="hidden sm:inline">Zë Fashion · Est. 2025</span>
+      <span class="hidden sm:inline">Complimentary delivery across Abuja on orders over ₦100,000</span>
       <span class="sep hidden sm:inline">◆</span>
-      <a href="waitlist.html">Join the Zë List</a>
+      <a href="waitlist.html">Join the Zë list</a>
     </div>
     <nav class="site-nav" aria-label="Main navigation">
       <div class="nav-inner">
@@ -97,7 +99,7 @@
             <div class="nav-dropdown">
               <a href="collections.html" class="nav-link">Collections</a>
               <div class="nav-dropdown__panel">
-                <span class="panel-label">Explore</span>
+                <span class="panel-label">The Edit</span>
                 <a href="collections.html?category=wardrobe">Wardrobe</a>
                 <a href="collections.html?category=curations">Curations</a>
                 <a href="collections.html?category=accents">Accents</a>
@@ -111,7 +113,7 @@
         <div class="nav-right">
           <div class="nav-group hidden lg:flex">
             <a href="lookbook.html" class="nav-link">Lookbook</a>
-            <a href="about.html" class="nav-link">Our Story</a>
+            <a href="about.html" class="nav-link">Maison</a>
             <a href="contact.html" class="nav-link">Contact</a>
           </div>
           <div class="flex items-center space-x-4 nav-icons" style="gap:1.15rem">
@@ -140,6 +142,7 @@
     </nav>
   </header>
 
+  <!-- Mobile Menu -->
   <div id="mobileMenu" class="mobile-menu hidden" role="dialog" aria-label="Menu">
     <div class="mobile-menu__top">
       <a href="index.html" class="nav-logo" style="font-size:1.6rem">ZË</a>
@@ -156,7 +159,7 @@
       <a href="kids.html"><small>03</small>Kids</a>
       <a href="collections.html"><small>04</small>Collections</a>
       <a href="lookbook.html"><small>05</small>Lookbook</a>
-      <a href="about.html"><small>06</small>Our Story</a>
+      <a href="about.html"><small>06</small>The Maison</a>
       <a href="contact.html"><small>07</small>Contact</a>
     </div>
     <div class="mobile-menu__sub">
@@ -175,70 +178,71 @@
 
   <main>
     <section class="auth-split">
-      <div class="relative hidden lg:block overflow-hidden bg-[#241A19] border-r border-[#241A19]/12">
+      <div class="relative hidden lg:block overflow-hidden bg-[#14090B] border-r border-[#F7EDE2]/12">
         <img src="images/greenoxgirlstandingplaceholder.jpeg" data-media-slot="signin_split"
-          alt="Zë tailored clothing" class="absolute inset-0 w-full h-full object-cover opacity-80">
-        <div class="absolute inset-0 bg-gradient-to-t from-[#241A19] via-[#241A19]/35 to-[#6E1F2B]/30"></div>
+          alt="ZË Maison Contrast 03 Tailoring" class="absolute inset-0 w-full h-full object-cover opacity-80">
+        <div class="absolute inset-0 bg-linear-to-t from-[#0E0708] via-[#0E0708]/35 to-[#722F37]/30"></div>
         <div class="relative z-10 h-full flex flex-col justify-end p-14 max-w-xl">
-          <span class="mono-meta" style="color:#DFC192">Zë Account</span>
-          <h1 class="font-serif text-5xl text-[#FFFDF8] font-normal leading-tight mt-3 mb-4">
-            Welcome to <em class="ze-accent-light italic">Zë</em>
+          <span class="eyebrow">Contrast 03 · Private Client</span>
+          <h1 class="font-serif text-5xl text-[#F7EDE2] font-normal leading-tight mt-2 mb-4">
+            Enter the Maison Archive
           </h1>
-          <p class="text-sm text-[#F4EBDD]/85 leading-relaxed">
-            Follow your orders, keep track of saved Art Pieces, and check out faster across visits.
+          <p class="text-sm text-[#F7EDE2]/80 leading-relaxed">
+            Receive early access to numbered atelier drops, track bespoke dispatches, and preserve your private wishlist
+            across visits.
           </p>
         </div>
       </div>
 
-      <div class="flex items-center justify-center px-6 py-16 md:px-14 lg:px-20 bg-[#F4EBDD]">
-        <div class="w-full max-w-md bg-[#FFFDF8] border border-[#241A19]/15 p-8 md:p-10">
+      <div class="flex items-center justify-center px-6 py-16 md:px-14 lg:px-20 bg-[#0E0708]">
+        <div class="w-full max-w-md">
           <div id="signInContainer">
             <span class="eyebrow">Welcome Back</span>
-            <h2 class="font-serif text-4xl text-[#241A19] font-normal mt-1 mb-2">Sign In</h2>
-            <p class="text-sm text-[#8C8175] mb-8">Access your Zë account and orders.</p>
+            <h2 class="font-serif text-4xl text-[#F7EDE2] font-normal mt-1 mb-2">Client Sign In</h2>
+            <p class="text-sm text-[#F7EDE2]/65 mb-8">Access your ZË account and order dossier.</p>
 
             <form id="signInForm" class="space-y-5">
               <div>
                 <label for="email" class="auth-field-label">Email Address</label>
-                <input type="email" id="email" required placeholder="you@example.com" class="auth-input">
+                <input type="email" id="email" required placeholder="client@zemaison.com" class="auth-input">
               </div>
               <div>
                 <label for="password" class="auth-field-label">Password</label>
                 <input type="password" id="password" required placeholder="••••••••" class="auth-input">
               </div>
 
-              <button type="submit" class="btn-burgundy w-full justify-center mt-2">
+              <button type="submit" class="btn-light w-full justify-center mt-2">
                 Sign In
               </button>
             </form>
 
             <div class="flex items-center gap-4 my-7">
-              <span class="flex-1 h-px bg-[#241A19]/15"></span>
-              <span class="text-[11px] uppercase tracking-[0.2em] text-[#8C8175]">Or</span>
-              <span class="flex-1 h-px bg-[#241A19]/15"></span>
+              <span class="flex-1 h-px bg-[#F7EDE2]/15"></span>
+              <span class="text-[11px] uppercase tracking-[0.2em] text-[#F7EDE2]/45">Or</span>
+              <span class="flex-1 h-px bg-[#F7EDE2]/15"></span>
             </div>
 
             <a href="https://ze-fashion-backend.onrender.com/api/auth/google" class="oauth-btn google-oauth-link">
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#6E1F2B"
+                <path fill="#F7EDE2"
                   d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z" />
               </svg>
               Continue with Google
             </a>
 
-            <p class="text-sm text-[#4A3B39] text-center mt-8">
-              New to Zë?
+            <p class="text-sm text-[#F7EDE2]/70 text-center mt-8">
+              New to ZË Maison?
               <button type="button" id="showSignUp"
-                class="text-[#6E1F2B] underline underline-offset-4 ml-1 hover:text-[#241A19]">
-                Create Account
+                class="text-[#F7EDE2] underline underline-offset-4 ml-1 hover:text-[#F7EDE2]/80">
+                Create Client Account
               </button>
             </p>
           </div>
 
           <div id="signUpContainer" class="hidden">
-            <span class="eyebrow">Join Zë</span>
-            <h2 class="font-serif text-4xl text-[#241A19] font-normal mt-1 mb-2">Create Account</h2>
-            <p class="text-sm text-[#8C8175] mb-8">Save your favourites and manage your Zë orders.</p>
+            <span class="eyebrow">Atelier Membership</span>
+            <h2 class="font-serif text-4xl text-[#F7EDE2] font-normal mt-1 mb-2">Create Account</h2>
+            <p class="text-sm text-[#F7EDE2]/65 mb-8">Join ZË for private previews and streamlined checkout.</p>
 
             <form id="signUpForm" class="space-y-5">
               <div>
@@ -247,7 +251,7 @@
               </div>
               <div>
                 <label for="signup-email" class="auth-field-label">Email Address</label>
-                <input type="email" id="signup-email" required placeholder="you@example.com" class="auth-input">
+                <input type="email" id="signup-email" required placeholder="client@zemaison.com" class="auth-input">
               </div>
               <div>
                 <label for="signup-password" class="auth-field-label">Password</label>
@@ -255,29 +259,29 @@
                   class="auth-input">
               </div>
 
-              <button type="submit" class="btn-burgundy w-full justify-center mt-2">
-                Create Account
+              <button type="submit" class="btn-light w-full justify-center mt-2">
+                Join ZË Maison
               </button>
             </form>
 
             <div class="flex items-center gap-4 my-7">
-              <span class="flex-1 h-px bg-[#241A19]/15"></span>
-              <span class="text-[11px] uppercase tracking-[0.2em] text-[#8C8175]">Or</span>
-              <span class="flex-1 h-px bg-[#241A19]/15"></span>
+              <span class="flex-1 h-px bg-[#F7EDE2]/15"></span>
+              <span class="text-[11px] uppercase tracking-[0.2em] text-[#F7EDE2]/45">Or</span>
+              <span class="flex-1 h-px bg-[#F7EDE2]/15"></span>
             </div>
 
             <a href="https://ze-fashion-backend.onrender.com/api/auth/google" class="oauth-btn google-oauth-link">
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#6E1F2B"
+                <path fill="#F7EDE2"
                   d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z" />
               </svg>
               Continue with Google
             </a>
 
-            <p class="text-sm text-[#4A3B39] text-center mt-8">
+            <p class="text-sm text-[#F7EDE2]/70 text-center mt-8">
               Already registered?
               <button type="button" id="showSignIn"
-                class="text-[#6E1F2B] underline underline-offset-4 ml-1 hover:text-[#241A19]">
+                class="text-[#F7EDE2] underline underline-offset-4 ml-1 hover:text-[#F7EDE2]/80">
                 Sign In
               </button>
             </p>
@@ -292,11 +296,13 @@
     <div class="container-wide">
       <div class="footer-top">
         <div class="footer-newsletter">
-          <span class="eyebrow eyebrow--line">Zë Updates</span>
-          <h3>Stay close to<br><em>Zë.</em></h3>
-          <p>Receive collection updates, new releases and selected stories from the world of Zë.</p>
+          <span class="eyebrow eyebrow--line">The Zë Letter</span>
+          <h3>Private previews,<br><em>first access.</em></h3>
+          <p>New collections, atelier stories and invitations to our Abuja salons — delivered sparingly, never noisily.
+          </p>
           <form class="newsletter-form field-line mt-8" novalidate>
-            <input type="email" name="newsletter-email" placeholder="Your email address" aria-label="Email address" required>
+            <input type="email" name="newsletter-email" placeholder="Your email address" aria-label="Email address"
+              required>
             <button type="submit">Subscribe</button>
           </form>
         </div>
@@ -311,7 +317,7 @@
             </ul>
           </div>
           <div>
-            <h4>About Zë</h4>
+            <h4>The Maison</h4>
             <ul>
               <li><a href="about.html">Our Story</a></li>
               <li><a href="lookbook.html">Lookbook</a></li>
@@ -334,16 +340,30 @@
     <div class="footer-wordmark" aria-hidden="true">ZË</div>
     <div class="container-wide">
       <div class="footer-bottom">
-        <span>&copy; 2026 Zë &nbsp;·&nbsp; Abuja, Nigeria</span>
+        <span>&copy; 2026 Zë Luxury Fashion &nbsp;·&nbsp; Abuja, Nigeria</span>
         <div class="footer-social">
-          <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank" rel="noopener" title="Instagram">
-            <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg>
+          <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank" rel="noopener"
+            title="Instagram">
+            <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle>
+            </svg>
           </a>
-          <a href="https://www.tiktok.com/@ze.thebrand?_r=1&_t=ZS-9214fvB0fdk" target="_blank" rel="noopener" title="TikTok">
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.16c0 2.52-1.12 4.88-2.91 6.31-1.36 1.09-3.08 1.7-4.81 1.68-4.41-.03-8.03-3.64-8-8.06.03-4.42 3.65-8.01 8.07-8 .04 0 .08 0 .12 0v4.06c-2.18-.01-3.99 1.78-4 3.96-.01 2.18 1.77 3.97 3.95 3.99 2.18.02 3.97-1.59 4-3.77.02-1.39 0-2.8 0-4.19-2.2-.01-4.01-1.79-4.02-3.99V.02h3.52z"></path></svg>
+          <a href="https://www.tiktok.com/@ze.thebrand?_r=1&_t=ZS-9214fvB0fdk" target="_blank" rel="noopener"
+            title="TikTok">
+            <svg fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.16c0 2.52-1.12 4.88-2.91 6.31-1.36 1.09-3.08 1.7-4.81 1.68-4.41-.03-8.03-3.64-8-8.06.03-4.42 3.65-8.01 8.07-8 .04 0 .08 0 .12 0v4.06c-2.18-.01-3.99 1.78-4 3.96-.01 2.18 1.77 3.97 3.95 3.99 2.18.02 3.97-1.59 4-3.77.02-1.39 0-2.8 0-4.19-2.2-.01-4.01-1.79-4.02-3.99V.02h3.52z">
+              </path>
+            </svg>
           </a>
           <a href="https://x.com/ze_thebrand?s=21" target="_blank" rel="noopener" title="X">
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+            <svg fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z">
+              </path>
+            </svg>
           </a>
         </div>
       </div>

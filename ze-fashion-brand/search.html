@@ -4,11 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Search — Zë</title>
-  <meta name="description" content="Search Zë clothing, bags, scarves, jewellery and fragrance.">
-  <meta name="theme-color" content="#F4EBDD" />
+  <title>Search the Archive — ZË Maison</title>
+  <meta name="description" content="Search ZË garments, leather goods, silk scarves, fine objects, and fragrances.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css">
   <style>
@@ -19,21 +21,22 @@
 
     .search-bar-input {
       width: 100%;
-      background: #FFFDF8;
-      border: 1px solid rgba(36, 26, 25, 0.22);
-      color: #241A19;
+      background: rgba(247, 237, 226, 0.05);
+      border: 1px solid rgba(247, 237, 226, 0.25);
+      color: #F7EDE2;
       padding: 1.05rem 3.5rem 1.05rem 1.25rem;
       font-size: 0.95rem;
       outline: none;
-      transition: border-color 0.25s ease;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
     }
 
     .search-bar-input::placeholder {
-      color: #8C8175;
+      color: rgba(247, 237, 226, 0.42);
     }
 
     .search-bar-input:focus {
-      border-color: #6E1F2B;
+      border-color: #F7EDE2;
+      background: rgba(247, 237, 226, 0.08);
     }
 
     .search-submit-btn {
@@ -46,13 +49,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #241A19;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      color: #F7EDE2;
+      transition: background-color 0.2s ease;
     }
 
     .search-submit-btn:hover {
-      background: #6E1F2B;
-      color: #FFFDF8;
+      background: #722F37;
     }
 
     .autocomplete-panel {
@@ -60,23 +62,39 @@
       top: calc(100% + 4px);
       left: 0;
       right: 0;
-      background: #FFFDF8;
-      border: 1px solid rgba(36, 26, 25, 0.18);
+      background: #14090B;
+      border: 1px solid rgba(247, 237, 226, 0.18);
       z-index: 40;
       max-height: 300px;
       overflow-y: auto;
-      box-shadow: 0 12px 30px rgba(36, 26, 25, 0.08);
+    }
+
+    .filter-pill {
+      border: 1px solid rgba(247, 237, 226, 0.22);
+      color: rgba(247, 237, 226, 0.78);
+      padding: 0.5rem 1.15rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+
+    .filter-pill:hover,
+    .filter-pill.is-active {
+      background: #722F37;
+      border-color: #722F37;
+      color: #F7EDE2;
     }
   </style>
 </head>
 
-<body class="font-sans">
+<body class="bg-[#0E0708] text-[#F7EDE2] antialiased selection:bg-[#722F37] selection:text-[#F7EDE2]">
   <!-- ZE:HEADER START -->
   <header id="siteHeader" class="site-header">
     <div class="announce-bar">
-      <span class="hidden sm:inline">Zë Fashion · Est. 2025</span>
+      <span class="hidden sm:inline">Complimentary delivery across Abuja on orders over ₦100,000</span>
       <span class="sep hidden sm:inline">◆</span>
-      <a href="waitlist.html">Join the Zë List</a>
+      <a href="waitlist.html">Join the Zë list</a>
     </div>
     <nav class="site-nav" aria-label="Main navigation">
       <div class="nav-inner">
@@ -91,7 +109,7 @@
             <div class="nav-dropdown">
               <a href="collections.html" class="nav-link">Collections</a>
               <div class="nav-dropdown__panel">
-                <span class="panel-label">Explore</span>
+                <span class="panel-label">The Edit</span>
                 <a href="collections.html?category=wardrobe">Wardrobe</a>
                 <a href="collections.html?category=curations">Curations</a>
                 <a href="collections.html?category=accents">Accents</a>
@@ -105,7 +123,7 @@
         <div class="nav-right">
           <div class="nav-group hidden lg:flex">
             <a href="lookbook.html" class="nav-link">Lookbook</a>
-            <a href="about.html" class="nav-link">Our Story</a>
+            <a href="about.html" class="nav-link">Maison</a>
             <a href="contact.html" class="nav-link">Contact</a>
           </div>
           <div class="flex items-center space-x-4 nav-icons" style="gap:1.15rem">
@@ -134,6 +152,7 @@
     </nav>
   </header>
 
+  <!-- Mobile Menu -->
   <div id="mobileMenu" class="mobile-menu hidden" role="dialog" aria-label="Menu">
     <div class="mobile-menu__top">
       <a href="index.html" class="nav-logo" style="font-size:1.6rem">ZË</a>
@@ -150,7 +169,7 @@
       <a href="kids.html"><small>03</small>Kids</a>
       <a href="collections.html"><small>04</small>Collections</a>
       <a href="lookbook.html"><small>05</small>Lookbook</a>
-      <a href="about.html"><small>06</small>Our Story</a>
+      <a href="about.html"><small>06</small>The Maison</a>
       <a href="contact.html"><small>07</small>Contact</a>
     </div>
     <div class="mobile-menu__sub">
@@ -168,15 +187,21 @@
   <!-- ZE:HEADER END -->
 
   <main>
-    <section class="ze-open-utility">
+    <section class="page-hero" data-media-bg="all_banners_bg">
       <div class="container-wide">
-        <div class="crumbs"><a href="index.html">Home</a><span>/</span><span>Search</span></div>
-        <h1 style="font-size:clamp(2.8rem,5.5vw,4.6rem)">Search <em class="ze-accent">Zë</em></h1>
-        <p class="lede max-w-xl mt-4 mb-8">Find clothing, bags, scarves, jewellery and fragrance across our collections.</p>
+        <div class="breadcrumb">
+          <a href="index.html">Maison</a>
+          <span>/</span>
+          <span>Search</span>
+        </div>
+        <span class="eyebrow">Atelier Index</span>
+        <h1 class="section-title">Search the Archive</h1>
+        <p class="lede mb-8">Locate ready-to-wear silhouettes, structured leather pieces, silks, fine objects, and
+          signature fragrances.</p>
 
         <form id="searchForm" class="search-bar-wrap">
           <input type="search" id="mainSearchInput" class="search-bar-input"
-            placeholder="Search by Art Piece, fabric, colour, or category..." autocomplete="off">
+            placeholder="Search by garment, fabric, shade, or object..." autocomplete="off">
           <button type="submit" class="search-submit-btn" aria-label="Execute search">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
               <circle cx="11" cy="11" r="7"></circle>
@@ -187,34 +212,35 @@
         </form>
 
         <div class="flex flex-wrap gap-3 mt-6" id="quickFilterPills">
-          <button type="button" class="filter-pill is-active" data-query="">All Art Pieces</button>
+          <button type="button" class="filter-pill is-active" data-query="">All Archive</button>
           <button type="button" class="filter-pill" data-query="Tailoring">Tailoring</button>
-          <button type="button" class="filter-pill" data-query="Leather">Bags</button>
-          <button type="button" class="filter-pill" data-query="Silk">Scarves</button>
-          <button type="button" class="filter-pill" data-query="Jewelry">Jewellery</button>
-          <button type="button" class="filter-pill" data-query="Parfum">Fragrance</button>
+          <button type="button" class="filter-pill" data-query="Leather">Leather Goods</button>
+          <button type="button" class="filter-pill" data-query="Silk">Silk &amp; Scarves</button>
+          <button type="button" class="filter-pill" data-query="Jewelry">Fine Objects</button>
+          <button type="button" class="filter-pill" data-query="Parfum">Parfum</button>
         </div>
       </div>
     </section>
 
     <section class="section">
       <div class="container-wide">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-10 border-b border-[#241A19]/12">
-          <p id="searchMeta" class="text-xs uppercase tracking-[0.22em] text-[#8C8175]">Loading Zë catalog...</p>
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-10 border-b border-[#F7EDE2]/12">
+          <p id="searchMeta" class="text-xs uppercase tracking-[0.22em] text-[#F7EDE2]/65">Loading Maison pieces...</p>
           <a href="collections.html"
-            class="text-xs uppercase tracking-[0.2em] text-[#6E1F2B] hover:text-[#241A19] underline underline-offset-4">Browse
-            All Collections</a>
+            class="text-xs uppercase tracking-[0.2em] text-[#F7EDE2]/80 hover:text-[#F7EDE2] underline underline-offset-4">Browse
+            Full Collections</a>
         </div>
 
         <div id="searchResultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
 
-        <div id="searchEmptyState" class="hidden text-center py-20 border border-[#241A19]/15 bg-[#FFFDF8]">
+        <div id="searchEmptyState" class="hidden text-center py-20 border border-[#F7EDE2]/12 bg-[#722F37]/10">
           <span class="eyebrow">No Match Found</span>
-          <h2 class="font-serif text-3xl text-[#241A19] mt-2 mb-3">We could not locate that Art Piece</h2>
-          <p class="text-sm text-[#8C8175] max-w-md mx-auto mb-7">
-            Try another keyword such as Burgundy, Silk, Bag, or view all collections.
+          <h2 class="font-serif text-3xl text-[#F7EDE2] mt-2 mb-3">We could not locate that piece in the archive</h2>
+          <p class="text-sm text-[#F7EDE2]/70 max-w-md mx-auto mb-7">
+            Try another keyword such as Burgundy, Silk, Tote, Extrait, or return to the full Maison edit.
           </p>
-          <button type="button" id="resetSearchBtn" class="btn-burgundy">Show All Art Pieces</button>
+          <button type="button" id="resetSearchBtn" class="btn-light">Show Full Archive</button>
         </div>
       </div>
     </section>
@@ -225,11 +251,13 @@
     <div class="container-wide">
       <div class="footer-top">
         <div class="footer-newsletter">
-          <span class="eyebrow eyebrow--line">Zë Updates</span>
-          <h3>Stay close to<br><em>Zë.</em></h3>
-          <p>Receive collection updates, new releases and selected stories from the world of Zë.</p>
+          <span class="eyebrow eyebrow--line">The Zë Letter</span>
+          <h3>Private previews,<br><em>first access.</em></h3>
+          <p>New collections, atelier stories and invitations to our Abuja salons — delivered sparingly, never noisily.
+          </p>
           <form class="newsletter-form field-line mt-8" novalidate>
-            <input type="email" name="newsletter-email" placeholder="Your email address" aria-label="Email address" required>
+            <input type="email" name="newsletter-email" placeholder="Your email address" aria-label="Email address"
+              required>
             <button type="submit">Subscribe</button>
           </form>
         </div>
@@ -244,7 +272,7 @@
             </ul>
           </div>
           <div>
-            <h4>About Zë</h4>
+            <h4>The Maison</h4>
             <ul>
               <li><a href="about.html">Our Story</a></li>
               <li><a href="lookbook.html">Lookbook</a></li>
@@ -267,16 +295,30 @@
     <div class="footer-wordmark" aria-hidden="true">ZË</div>
     <div class="container-wide">
       <div class="footer-bottom">
-        <span>&copy; 2026 Zë &nbsp;·&nbsp; Abuja, Nigeria</span>
+        <span>&copy; 2026 Zë Luxury Fashion &nbsp;·&nbsp; Abuja, Nigeria</span>
         <div class="footer-social">
-          <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank" rel="noopener" title="Instagram">
-            <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg>
+          <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank" rel="noopener"
+            title="Instagram">
+            <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle>
+            </svg>
           </a>
-          <a href="https://www.tiktok.com/@ze.thebrand?_r=1&_t=ZS-9214fvB0fdk" target="_blank" rel="noopener" title="TikTok">
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.16c0 2.52-1.12 4.88-2.91 6.31-1.36 1.09-3.08 1.7-4.81 1.68-4.41-.03-8.03-3.64-8-8.06.03-4.42 3.65-8.01 8.07-8 .04 0 .08 0 .12 0v4.06c-2.18-.01-3.99 1.78-4 3.96-.01 2.18 1.77 3.97 3.95 3.99 2.18.02 3.97-1.59 4-3.77.02-1.39 0-2.8 0-4.19-2.2-.01-4.01-1.79-4.02-3.99V.02h3.52z"></path></svg>
+          <a href="https://www.tiktok.com/@ze.thebrand?_r=1&_t=ZS-9214fvB0fdk" target="_blank" rel="noopener"
+            title="TikTok">
+            <svg fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.16c0 2.52-1.12 4.88-2.91 6.31-1.36 1.09-3.08 1.7-4.81 1.68-4.41-.03-8.03-3.64-8-8.06.03-4.42 3.65-8.01 8.07-8 .04 0 .08 0 .12 0v4.06c-2.18-.01-3.99 1.78-4 3.96-.01 2.18 1.77 3.97 3.95 3.99 2.18.02 3.97-1.59 4-3.77.02-1.39 0-2.8 0-4.19-2.2-.01-4.01-1.79-4.02-3.99V.02h3.52z">
+              </path>
+            </svg>
           </a>
           <a href="https://x.com/ze_thebrand?s=21" target="_blank" rel="noopener" title="X">
-            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+            <svg fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z">
+              </path>
+            </svg>
           </a>
         </div>
       </div>
@@ -295,19 +337,19 @@
 
       const FALLBACK_IMG = 'images/greenoxgirlstandingplaceholder.jpeg';
       const CURATED_ARCHIVE = [
-        { id: 'oxblood-column-coat', title: 'Burgundy Wool Coat', category: 'Women · Wardrobe', price: 320000, image: 'images/greenoxgirlstandingplaceholder.jpeg', tags: 'burgundy coat wool tailoring women' },
-        { id: 'noir-architectural-suit', title: 'Monochrome Tailored Set', category: 'Women · Curations', price: 285000, image: 'images/girlblackandwhitesuitplaceholder.jpeg', tags: 'black white monochrome suit tailoring women' },
-        { id: 'heritage-drape-gown', title: 'Structured Two-Piece Dress', category: 'Women · Curations', price: 390000, image: 'images/specialcollectionaigenplaceholdergirl.jpeg', tags: 'dress women curations' },
-        { id: 'ze-leather-tote', title: 'Structured Leather Tote', category: 'Accents · Bags', price: 185000, image: 'images/leatherbagdisplayplaceholder.jpeg', tags: 'leather bag tote handbag burgundy' },
-        { id: 'runway-monolith-coat', title: 'Monochrome Long Trench', category: 'Men · Wardrobe', price: 340000, image: 'images/runwaygirlbwplaceholder.jpeg', tags: 'monochrome trench tailoring men' },
-        { id: 'deep-tone-layered-look', title: 'Layered Burgundy & Dark Set', category: 'Curations', price: 265000, image: 'images/blackandoxgirlplaceholder.jpeg', tags: 'burgundy look layering' },
-        { id: 'pleated-espresso-skirt', title: 'Warm Knit & Skirt Set', category: 'Women · Wardrobe', price: 195000, image: 'images/closeuobrownskirtgirlplaceholder.jpeg', tags: 'skirt brown knit women' },
-        { id: 'duo-monolith-clutch', title: 'Monochrome Mini Top-Handle Set', category: 'Accents · Bags', price: 175000, image: 'images/bnwpursesdisplayplaceholder.jpeg', tags: 'leather purse bag monochrome' },
-        { id: 'saddle-leather-crossbody', title: 'Saddle Box Crossbody Bag', category: 'Accents · Bags', price: 162000, image: 'images/brownsmlbagdisplayplaceholder.jpeg', tags: 'leather bag crossbody saddle' },
-        { id: 'gilded-signet-drop', title: 'Sculpted Gold-Toned Drop', category: 'Accents · Jewellery', price: 94000, image: 'images/jewelrycloseupgoldplaceholder.jpeg', tags: 'jewelry gold earrings objects' },
-        { id: 'silk-twill-scarf', title: 'Printed Silk Scarf', category: 'Accents · Scarves', price: 68000, image: 'images/scarfsinboxcloseupplaceholder.jpeg', tags: 'silk scarf' },
-        { id: 'ze-scent-study', title: 'Zë Warm Amber Scent', category: 'Accents · Fragrance', price: 145000, image: 'images/islandperfumeplaceholder.jpeg', tags: 'parfum perfume fragrance' },
-        { id: 'ze-scented-candle', title: 'Cedar & Fig Candle', category: 'Accents · Home', price: 54000, image: 'images/scentedcandlesplaceholder.jpeg', tags: 'candle home scent' }
+        { id: 'oxblood-column-coat', title: 'Burgundy Wool Column Overcoat', category: 'Women · Tailoring', price: 320000, image: 'images/greenoxgirlstandingplaceholder.jpeg', tags: 'burgundy oxblood coat wool tailoring women' },
+        { id: 'noir-architectural-suit', title: 'Monochrome Tailored Ensemble', category: 'Women · Suiting', price: 285000, image: 'images/girlblackandwhitesuitplaceholder.jpeg', tags: 'black white monochrome suit tailoring women' },
+        { id: 'heritage-drape-gown', title: 'Atelier Draped Evening Dress', category: 'Special Collection', price: 390000, image: 'images/specialcollectionaigenplaceholdergirl.jpeg', tags: 'evening dress special collection women' },
+        { id: 'maison-leather-tote', title: 'Structured Atelier Leather Tote', category: 'Leather Goods', price: 185000, image: 'images/leatherbagdisplayplaceholder.jpeg', tags: 'leather bag tote handbag burgundy noir' },
+        { id: 'runway-monolith-coat', title: 'Runway Contrast Trenches', category: 'Men · Tailoring', price: 340000, image: 'images/runwaygirlbwplaceholder.jpeg', tags: 'runway monochrome trench tailoring' },
+        { id: 'noir-oxblood-layered-look', title: 'Velvet Noir & Burgundy Look', category: 'Atelier Edit', price: 265000, image: 'images/blackandoxgirlplaceholder.jpeg', tags: 'noir burgundy oxblood look' },
+        { id: 'pleated-espresso-skirt', title: 'Sculpted Knit & Skirt Set', category: 'Women · Ready to Wear', price: 195000, image: 'images/closeuobrownskirtgirlplaceholder.jpeg', tags: 'skirt brown knit ready to wear women' },
+        { id: 'duo-monolith-clutch', title: 'Monochrome Mini Top-Handle Set', category: 'Leather Goods', price: 175000, image: 'images/bnwpursesdisplayplaceholder.jpeg', tags: 'leather purse bag monochrome' },
+        { id: 'saddle-leather-crossbody', title: 'Saddle Box Crossbody Bag', category: 'Leather Goods', price: 162000, image: 'images/brownsmlbagdisplayplaceholder.jpeg', tags: 'leather bag crossbody saddle' },
+        { id: 'gilded-signet-drop', title: 'Sculpted Gold Architectural Drop', category: 'Fine Objects · Jewelry', price: 94000, image: 'images/jewelrycloseupgoldplaceholder.jpeg', tags: 'jewelry gold earrings objects' },
+        { id: 'silk-twill-coffret', title: 'Printed Silk Scarf in Archival Box', category: 'Silk & Scarves', price: 68000, image: 'images/scarfsinboxcloseupplaceholder.jpeg', tags: 'silk scarf gift box' },
+        { id: 'velvet-noir-extrait', title: 'Contrast 03 Island Parfum Extrait', category: 'Parfum · Fragrance', price: 145000, image: 'images/islandperfumeplaceholder.jpeg', tags: 'parfum perfume fragrance' },
+        { id: 'atelier-scented-candle', title: 'Fig & Smoked Cedar Candle', category: 'Parfum · Home', price: 54000, image: 'images/scentedcandlesplaceholder.jpeg', tags: 'candle parfum home scent' }
       ];
 
       const input = document.getElementById('mainSearchInput');
@@ -332,7 +374,7 @@
             }
           }
         } catch (err) {
-          console.warn('Using local fallback catalog for search');
+          console.warn('Using curated local archive for search fallback');
         }
         const params = new URLSearchParams(window.location.search);
         const initialQ = params.get('q') || '';
@@ -370,24 +412,24 @@
           return window.zeProductCard(item);
         }
         const img = (Array.isArray(item.images) && item.images[0]) || item.image || item.image_url || FALLBACK_IMG;
-        const displayTitle = item.title || item.name || 'Zë Art Piece';
+        const displayTitle = item.title || item.name || 'Archive Silhouette';
         const price = Number(item.price || 0).toLocaleString('en-NG');
         return `
-          <article class="zp-card">
-            <a href="product.html?id=${encodeURIComponent(item.id)}" class="zp-card__media">
-              <img src="${img}" alt="${displayTitle}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
-            </a>
-            <div class="zp-card__info">
-              <div class="min-w-0">
-                <a href="product.html?id=${encodeURIComponent(item.id)}" class="block">
-                  <h3 class="zp-card__title">${displayTitle}</h3>
-                </a>
-                <span class="zp-card__cat">${item.category || 'Zë'}</span>
-              </div>
-              <div class="zp-card__price">₦${price}</div>
-            </div>
-          </article>
-        `;
+                    <article class="zp-card">
+                        <a href="product.html?id=${encodeURIComponent(item.id)}" class="zp-card__media">
+                            <img src="${img}" alt="${displayTitle}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
+                        </a>
+                        <div class="zp-card__info">
+                            <div class="min-w-0">
+                                <a href="product.html?id=${encodeURIComponent(item.id)}" class="block">
+                                    <h3 class="zp-card__title">${displayTitle}</h3>
+                                </a>
+                                <span class="zp-card__cat">${item.category || 'Maison'}</span>
+                            </div>
+                            <div class="zp-card__price">₦${price}</div>
+                        </div>
+                    </article>
+                `;
       }
 
       function executeSearch(query) {
@@ -396,8 +438,8 @@
 
         if (meta) {
           meta.textContent = cleanQ
-            ? `${matches.length} ${matches.length === 1 ? 'Art Piece' : 'Art Pieces'} matching "${cleanQ}"`
-            : `Showing ${matches.length} Art Pieces`;
+            ? `${matches.length} ${matches.length === 1 ? 'piece' : 'pieces'} matching "${cleanQ}"`
+            : `Showing ${matches.length} Maison pieces`;
         }
 
         if (!matches.length) {
@@ -423,18 +465,18 @@
           return;
         }
         dropdown.innerHTML = matches.map((m) => {
-          const mTitle = m.title || m.name || 'Zë Art Piece';
+          const mTitle = m.title || m.name || 'Maison Piece';
           const mImg = (Array.isArray(m.images) && m.images[0]) || m.image || m.image_url || FALLBACK_IMG;
           return `
-            <a href="product.html?id=${encodeURIComponent(m.id)}" class="flex items-center gap-3 px-4 py-3 hover:bg-[#F4EBDD] border-b border-[#241A19]/10 last:border-b-0 transition">
-              <img src="${mImg}" alt="${mTitle}" class="w-10 h-12 object-cover bg-[#F4EBDD]" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
-              <div class="flex-1 min-w-0">
-                <p class="font-serif text-base text-[#241A19] truncate">${mTitle}</p>
-                <p class="text-[11px] uppercase tracking-[0.16em] text-[#8C8175]">${m.category || 'Zë'}</p>
-              </div>
-              <span class="text-xs font-medium text-[#6E1F2B]">₦${Number(m.price || 0).toLocaleString('en-NG')}</span>
-            </a>
-          `;
+                        <a href="product.html?id=${encodeURIComponent(m.id)}" class="flex items-center gap-3 px-4 py-3 hover:bg-[#722F37]/30 border-b border-[#F7EDE2]/10 last:border-b-0 transition">
+                            <img src="${mImg}" alt="${mTitle}" class="w-10 h-12 object-cover bg-[#1B0D10]" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
+                            <div class="flex-1 min-w-0">
+                                <p class="font-serif text-base text-[#F7EDE2] truncate">${mTitle}</p>
+                                <p class="text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/55">${m.category || 'Maison'}</p>
+                            </div>
+                            <span class="text-xs text-[#F7EDE2]/80">₦${Number(m.price || 0).toLocaleString('en-NG')}</span>
+                        </a>
+                    `;
         }).join('');
         dropdown.classList.remove('hidden');
       }

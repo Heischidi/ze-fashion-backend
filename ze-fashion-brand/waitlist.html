@@ -4,28 +4,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zë | Join the Zë List</title>
+    <title>Zë | Waitlist</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="vendor/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap"
         rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        burgundy: '#6E1F2B',
-                        brown: '#241A19',
-                        cream: '#F4EBDD',
-                        softWhite: '#FFFDF8',
-                        tan: '#DFC192'
+                        primary: '#722F37',
+                        primaryLight: '#8E3B45',
+                        secondary: '#F7EDE2',
+                        darkbg: '#0E0708',
+                        cardbg: '#181012',
+                        cream: '#F7EDE2'
                     },
                     fontFamily: {
                         serif: ['Cormorant Garamond', 'serif'],
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Jost', 'sans-serif'],
                     }
                 }
             }
@@ -33,34 +34,43 @@
     </script>
     <style>
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Jost', sans-serif;
             overflow: hidden;
-            background-color: #F4EBDD;
-            color: #241A19;
+            background-color: #0E0708;
+            color: #F7EDE2;
+        }
+
+        .fontBoska {
+            font-family: 'Cormorant Garamond', serif;
         }
 
         .rotateobj {
-            animation: rotate 26s linear infinite;
+            animation: rotate 20s linear infinite;
         }
 
         @keyframes rotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
     </style>
 </head>
 
-<body class="bg-[#F4EBDD] text-[#241A19] h-screen w-screen flex flex-col items-center justify-center relative overflow-hidden">
+<body class="bg-[#0E0708] text-[#F7EDE2] h-screen w-screen flex flex-col items-center justify-center relative overflow-hidden">
 
     <!-- Success View -->
     <div id="success-view"
-        class="hidden flex-col items-center justify-center space-y-6 text-center z-30 p-10 bg-[#FFFDF8] border border-[#6E1F2B]/35 shadow-sm">
-        <span class="text-[10px] uppercase tracking-[0.3em] text-[#6E1F2B] font-medium">Subscription Confirmed</span>
-        <h2 class="text-3xl font-serif text-[#241A19]">You are on the Zë List.</h2>
-        <p class="text-[#8C8175] max-w-xs text-sm">Thank you for joining — we&apos;ll share new releases and updates with you.</p>
-        <button onclick="window.parent.postMessage('closeOverlay', '*'); if (window === window.parent) window.location.href = 'index.html';"
-            class="text-xs uppercase tracking-[0.25em] text-[#6E1F2B] hover:text-[#241A19] underline underline-offset-4 cursor-pointer mt-4">
-            Enter Zë
+        class="hidden flex-col items-center justify-center space-y-6 text-center z-30 p-8 rounded-3xl bg-[#181012]/90 backdrop-blur-sm shadow-xl border border-primary/40">
+        <div class="text-4xl">🎟️</div>
+        <h2 class="text-2xl font-semibold text-[#F7EDE2]">You are on the list.</h2>
+        <p class="text-[#C5B8AA] max-w-xs">A confirmation email has been sent to your inbox.</p>
+        <button onclick="window.parent.postMessage('closeOverlay', '*')"
+            class="text-sm text-primary hover:text-white underline cursor-pointer mt-4">
+            Return to Site
         </button>
     </div>
 
@@ -68,75 +78,110 @@
     <section id="form-view"
         class="w-full h-full flex flex-col items-center justify-center relative max-w-md mx-auto px-4">
 
-        <!-- Wordmark -->
-        <div class="w-14 h-14 bg-[#241A19] z-20 relative logo mb-6 overflow-hidden border border-[#6E1F2B]/40 flex items-center justify-center">
+        <!-- Logo -->
+        <div class="w-12 h-12 rounded-md bg-primary z-20 relative logo mb-6 shadow-lg overflow-hidden border border-primaryLight/50">
             <img src="Logo.png" alt="Zë Logo" class="object-cover w-full h-full transform scale-150">
         </div>
 
         <!-- Texts -->
         <div class="text-center z-20 mb-8">
-            <span class="block text-xl font-serif italic text-[#8C8175] text1 mb-2">Updates &amp; Early Releases</span>
-            <h1 class="text-5xl md:text-6xl font-serif font-normal text-[#241A19] text2 mb-2">
-                Stay close to
-                <span class="text-[#FFFDF8] bg-[#6E1F2B] px-3 py-0.5 italic text2sub">Zë.</span>
+            <span class="block text-xl italic text-[#C5B8AA] text1 mb-2">A New</span>
+            <h1 class="text-5xl md:text-6xl font-bold text-[#F7EDE2] text2 mb-2">
+                Era of
+                <span class="text-[#F7EDE2] bg-primary px-3 py-1 rounded-2xl text2sub shadow-md">Style</span>
             </h1>
-            <span class="block text-xl font-serif italic text-[#6E1F2B] text3 mt-3">Look closer. Think deeper.</span>
+            <span class="block text-2xl italic text-[#C5B8AA] text3 mt-3">Begins Soon..</span>
         </div>
 
         <!-- Subtext -->
-        <p class="text-[#4A3B39] text-center text-sm mb-10 z-20 subtext max-w-xs leading-relaxed">
-            Receive collection updates, new releases and selected stories from the world of Zë.
+        <p class="text-[#C5B8AA] text-center text-sm mb-10 z-20 subtext max-w-xs">
+            Get your ticket and be among the first to experience the launch of our exclusive fashion brand.
         </p>
 
         <!-- Input -->
         <div class="flex flex-col gap-4 w-full items-center z-20 input container-input">
             <form id="waitlist-form" class="w-full relative flex flex-col gap-3">
                 <input type="text" id="name" required placeholder="Full Name"
-                    class="w-full px-5 py-4 bg-[#FFFDF8] border border-[#241A19]/20 outline-none focus:border-[#6E1F2B] transition-all text-[#241A19] placeholder-[#8C8175]">
+                    class="w-full px-6 py-4 rounded-full bg-[#F7EDE2] shadow-inner outline-none focus:ring-2 focus:ring-primary/60 transition-all text-[#111111] placeholder-neutral-500">
 
                 <div class="relative w-full">
                     <input type="email" id="email" required placeholder="Your Email"
-                        class="w-full px-5 py-4 bg-[#FFFDF8] border border-[#241A19]/20 outline-none focus:border-[#6E1F2B] transition-all text-[#241A19] placeholder-[#8C8175] pr-36">
+                        class="w-full px-6 py-4 rounded-full bg-[#F7EDE2] shadow-inner outline-none focus:ring-2 focus:ring-primary/60 transition-all text-[#111111] placeholder-neutral-500 pr-36">
                     <button type="submit" id="submit-btn"
-                        class="absolute top-1.5 right-1.5 bottom-1.5 bg-[#6E1F2B] text-[#FFFDF8] px-5 text-[11px] font-medium uppercase tracking-[0.22em] hover:bg-[#241A19] transition-all duration-300">
-                        Join List
+                        class="absolute top-1.5 right-1.5 bottom-1.5 bg-primary text-[#F7EDE2] px-6 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-[#8E3B45] hover:text-white hover:scale-95 transition-all duration-300 shadow-md">
+                        Get Ticket
                     </button>
                 </div>
             </form>
-            <p id="error-msg" class="text-[#6E1F2B] text-xs h-4"></p>
-            <a href="index.html" class="text-[11px] uppercase tracking-[0.26em] text-[#8C8175] hover:text-[#6E1F2B] mt-2">
-                Return to Storefront &rarr;
-            </a>
+            <p id="error-msg" class="text-red-400 text-xs h-4"></p>
         </div>
 
-        <!-- Subtle Background Rings -->
-        <div class="absolute w-[420px] h-[420px] border border-[#6E1F2B]/15 -top-36 -right-36 rounded-full rotateobj opacity-80 pointer-events-none">
-            <div class="w-2 h-2 rounded-full bg-[#6E1F2B]/60 absolute bottom-12 right-12"></div>
+        <!-- Background Elements -->
+        <div
+            class="absolute w-[400px] h-[400px] border border-primary/40 -top-32 -right-32 rounded-full blur-[1px] rotateobj opacity-70 pointer-events-none">
+            <div class="w-3 h-3 rounded-full bg-primary/80 absolute bottom-10 right-10"></div>
         </div>
-        <div class="absolute w-[320px] h-[320px] border border-[#241A19]/12 bottom-[-60px] -left-24 rounded-full rotateobj opacity-80 pointer-events-none"
-            style="animation-direction: reverse; animation-duration: 30s;">
-            <div class="w-2.5 h-2.5 rounded-full bg-[#DFC192] absolute top-0 left-8"></div>
+        <div class="absolute w-[300px] h-[300px] border border-primary/50 bottom-[-50px] -left-20 rounded-full blur-[0px] rotateobj opacity-80 pointer-events-none"
+            style="animation-direction: reverse; animation-duration: 25s;">
+            <div class="w-4 h-4 rounded-full bg-primary absolute top-0 left-6"></div>
         </div>
 
     </section>
 
     <script>
+        // API Configuration - Detect Environment or use hardcoded
         const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
             ? 'http://localhost:4000'
             : 'https://ze-fashion-backend.onrender.com';
 
+        // GSAP Animations
         window.addEventListener('load', () => {
-            if (!window.gsap) return;
             const tl = gsap.timeline();
-            tl.fromTo('.logo', { opacity: 0, scale: 0.7, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.9, ease: 'power3.out' })
-              .fromTo('.text1', { opacity: 0 }, { opacity: 1, duration: 0.5 }, '-=0.45')
-              .fromTo('.text2', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' }, '-=0.3')
-              .fromTo('.text2sub', { backgroundColor: 'transparent', color: '#241A19' }, { backgroundColor: '#6E1F2B', color: '#FFFDF8', duration: 0.5 }, '-=0.2')
-              .fromTo('.text3', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, '-=0.3')
-              .fromTo('.subtext', { opacity: 0 }, { opacity: 1, duration: 0.6 }, '-=0.2')
-              .fromTo('.container-input', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.3');
+
+            tl.fromTo(".logo",
+                { opacity: 0, scale: 0.5, filter: "blur(4px)", y: 50 },
+                { opacity: 1, scale: 1, filter: "blur(0px)", y: 0, duration: 1, ease: "power2.out" }
+            );
+
+            tl.fromTo(".text1",
+                { opacity: 0, filter: "blur(4px)" },
+                { opacity: 1, filter: "blur(0px)", duration: 0.6 },
+                "-=0.5"
+            );
+
+            tl.fromTo(".text2",
+                { opacity: 0, scale: 0.9 },
+                { opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.7)" },
+                "-=0.4"
+            );
+
+            // Animate to Contrast 03 colors for Dark Mode
+            tl.fromTo(".text2sub",
+                { backgroundColor: "transparent", color: "#F7EDE2" },
+                { backgroundColor: "#722F37", color: "#F7EDE2", duration: 0.5 },
+                "-=0.2"
+            );
+
+            tl.fromTo(".text3",
+                { opacity: 0, y: 20 },
+                { opacity: 1, y: 0, duration: 0.6 },
+                "-=0.4"
+            );
+
+            tl.fromTo(".subtext",
+                { opacity: 0 },
+                { opacity: 1, duration: 0.8 },
+                "-=0.2"
+            );
+
+            tl.fromTo(".container-input",
+                { opacity: 0, y: 30 },
+                { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" },
+                "-=0.4"
+            );
         });
 
+        // Form Submission
         const form = document.getElementById('waitlist-form');
         const submitBtn = document.getElementById('submit-btn');
         const errorMsg = document.getElementById('error-msg');
@@ -145,14 +190,15 @@
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const email = document.getElementById('email').value.trim();
-            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value;
+            const name = document.getElementById('name').value;
             errorMsg.textContent = '';
 
             if (!email || !email.includes('@')) {
                 errorMsg.textContent = 'Please enter a valid email address.';
                 return;
             }
+
             if (!name) {
                 errorMsg.textContent = 'Please enter your name.';
                 return;
@@ -172,19 +218,21 @@
                 const data = await res.json();
 
                 if (res.ok) {
-                    const revealSuccess = () => {
-                        formView.classList.add('hidden');
-                        successView.classList.remove('hidden');
-                        successView.classList.add('flex');
-                        if (window.gsap) {
-                            gsap.fromTo(successView, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 });
+                    gsap.to(formView, {
+                        opacity: 0,
+                        y: -20,
+                        duration: 0.5,
+                        onComplete: () => {
+                            formView.classList.add('hidden');
+                            successView.classList.remove('hidden');
+                            successView.classList.add('flex');
+
+                            gsap.fromTo(successView,
+                                { opacity: 0, scale: 0.9 },
+                                { opacity: 1, scale: 1, duration: 0.5, ease: "back.out" }
+                            );
                         }
-                    };
-                    if (window.gsap) {
-                        gsap.to(formView, { opacity: 0, y: -16, duration: 0.45, onComplete: revealSuccess });
-                    } else {
-                        revealSuccess();
-                    }
+                    });
                 } else {
                     errorMsg.textContent = data.error || 'Something went wrong. Please try again.';
                     submitBtn.textContent = originalBtnText;

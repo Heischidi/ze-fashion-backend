@@ -44,11 +44,11 @@
         [navProducts, navMedia, navOrders, navUsers].forEach(el => {
             if (!el) return;
             const isActive = el === activeEl;
-            el.classList.toggle('bg-[#6E1F2B]', isActive);
-            el.classList.toggle('text-[#FFFDF8]', isActive);
+            el.classList.toggle('bg-[#722F37]', isActive);
+            el.classList.toggle('text-[#F7EDE2]', isActive);
             el.classList.toggle('font-medium', isActive);
             el.classList.toggle('text-[#F7EDE2]/70', !isActive);
-            el.classList.toggle('hover:bg-[#6E1F2B]/25', !isActive);
+            el.classList.toggle('hover:bg-[#722F37]/25', !isActive);
             el.classList.toggle('hover:text-[#F7EDE2]', !isActive);
         });
     }
@@ -182,7 +182,7 @@
                 <td class="px-6 py-4">
                     <img src="${img}" alt="${p.title || p.name || 'Product'}" class="w-12 h-12 object-cover border border-[#F7EDE2]/15">
                 </td>
-                <td class="px-6 py-4 font-medium text-[#F7EDE2]">${p.title || p.name || 'Zë Art Piece'}</td>
+                <td class="px-6 py-4 font-medium text-[#F7EDE2]">${p.title || p.name || 'Atelier Piece'}</td>
                 <td class="px-6 py-4 capitalize text-[#F7EDE2]/70">${categoryName}</td>
                 <td class="px-6 py-4 font-medium text-[#F7EDE2]">₦${(Number(p.price) || 0).toLocaleString()}</td>
                 <td class="px-6 py-4 space-x-3">
@@ -589,7 +589,7 @@
             <div class="flex items-center gap-4 bg-[#0E0708] border border-[#F7EDE2]/12 p-3">
                 <img src="${item.image || item.image_url || 'images/greenoxgirlstandingplaceholder.jpeg'}" class="w-12 h-12 object-cover">
                 <div class="flex-1">
-                    <p class="text-[#F7EDE2] text-sm font-medium">${item.title || item.name || 'Zë Art Piece'}</p>
+                    <p class="text-[#F7EDE2] text-sm font-medium">${item.title || item.name || 'Maison Piece'}</p>
                     <p class="text-[#F7EDE2]/60 text-xs">Qty: ${item.quantity || 1}</p>
                 </div>
                 <div class="text-[#F7EDE2] text-sm">₦${((Number(item.price) || 0) * (Number(item.quantity) || 1)).toLocaleString()}</div>
@@ -769,7 +769,7 @@
                             ? `<img src="${escMediaHtml(item.image_url)}" alt="${escMediaHtml(item.alt_text || displayTitle)}" class="w-full h-full object-cover" loading="lazy">`
                             : `<div class="text-center px-6 py-8">
                                    <p class="font-serif italic text-lg text-[#F7EDE2]/50">No Picture Set</p>
-                                   <p class="text-[10px] uppercase tracking-[0.2em] text-[#F7EDE2]/35 mt-1">Default Dark Ground</p>
+                                   <p class="text-[10px] uppercase tracking-[0.2em] text-[#F7EDE2]/35 mt-1">Using Solid Contrast 03</p>
                                </div>`
                         }
                         <span class="absolute top-3 left-3 px-2.5 py-1 bg-[#0E0708]/85 border border-[#F7EDE2]/20 text-[10px] uppercase tracking-[0.18em] text-[#F7EDE2]">
@@ -807,9 +807,9 @@
             activeMediaTab = btn.getAttribute('data-media-tab') || 'all';
             document.querySelectorAll('.media-tab').forEach(tab => {
                 const isSelected = tab === btn;
-                tab.classList.toggle('bg-[#6E1F2B]', isSelected);
-                tab.classList.toggle('border-[#6E1F2B]', isSelected);
-                tab.classList.toggle('text-[#FFFDF8]', isSelected);
+                tab.classList.toggle('bg-[#722F37]', isSelected);
+                tab.classList.toggle('border-[#722F37]', isSelected);
+                tab.classList.toggle('text-[#F7EDE2]', isSelected);
                 tab.classList.toggle('border-[#F7EDE2]/20', !isSelected);
                 tab.classList.toggle('text-[#F7EDE2]/75', !isSelected);
             });
