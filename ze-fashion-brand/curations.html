@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curations — Zë</title>
+  <meta name="description" content="Shop styled Zë Curations — explore full looks with interactive Art Piece pins and shop individual garments or the complete look." />
+  <meta name="theme-color" content="#0E0708" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-black text-white font-sans">
+
+<!-- ZE:HEADER START -->
+<header id="siteHeader" class="site-header ze-nav-wrap">
+  <div class="announce-bar">
+    <span class="hidden sm:inline" data-ze-preorder-window>Pre-order window: 2026-12-13 to 2027-01-13 · Expected delivery begins February 2027</span>
+    <span class="sep hidden sm:inline">◆</span>
+    <a href="palettes.html">Explore Palettes</a>
+  </div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <button id="mobileMenuBtn" class="nav-burger lg:hidden" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+        <div class="nav-group hidden lg:flex">
+          <a href="palettes.html" class="nav-link">Palettes</a>
+          <div class="nav-dropdown">
+            <a href="collections.html" class="nav-link">Art Pieces</a>
+            <div class="nav-dropdown__panel">
+              <span class="panel-label">Browse Art Pieces</span>
+              <a href="collections.html?category=all">Shop All Art Pieces</a>
+              <a href="women.html">Women</a>
+              <a href="men.html">Men</a>
+              <a href="kids.html">Kids</a>
+              <a href="collections.html?category=wardrobe">The Wardrobe</a>
+              <a href="collections.html?category=accents">Accents</a>
+            </div>
+          </div>
+          <a href="curations.html" class="nav-link">Curations</a>
+        </div>
+      </div>
+
+      <a href="index.html" class="nav-logo" aria-label="Zë home">ZË</a>
+
+      <div class="nav-right">
+        <div class="nav-group hidden lg:flex">
+          <a href="lookbook.html" class="nav-link">Lookbook</a>
+          <a href="about.html" class="nav-link">Our Story</a>
+          <a href="creative-studio.html" class="nav-link">Creative Studio</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <div class="flex items-center space-x-4 nav-icons" style="gap:1.1rem">
+          <a href="search.html" class="nav-icon" title="Search">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path stroke-linecap="round" d="M20 20l-3.5-3.5"></path></svg>
+          </a>
+          <a href="signin.html" class="nav-icon hidden sm:inline-flex" title="Account">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path stroke-linecap="round" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>
+          </a>
+          <a href="cart.html" class="nav-icon" title="Shopping Bag">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M5 8h14l-1.2 12.2a1 1 0 01-1 .8H7.2a1 1 0 01-1-.8L5 8z"></path><path stroke-linecap="round" d="M9 8V6.5a3 3 0 016 0V8"></path></svg>
+            <span class="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div id="mobileMenu" class="mobile-menu hidden" role="dialog" aria-label="Menu">
+  <div class="mobile-menu__top">
+    <a href="index.html" class="nav-logo" style="font-size:1.6rem">ZË</a>
+    <button id="closeMenu" class="mobile-menu__close" aria-label="Close menu">
+      Close
+      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.4" d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+  <div class="mobile-menu__links">
+    <a href="palettes.html"><small>01</small>Palettes</a>
+    <a href="collections.html"><small>02</small>Shop Art Pieces</a>
+    <a href="curations.html"><small>03</small>Curations</a>
+    <a href="lookbook.html"><small>04</small>Lookbook</a>
+    <a href="about.html"><small>05</small>Our Story</a>
+    <a href="creative-studio.html"><small>06</small>Creative Studio</a>
+    <a href="contact.html"><small>07</small>Contact</a>
+  </div>
+  <div class="mobile-menu__sub">
+    <a href="women.html">Women</a>
+    <a href="men.html">Men</a>
+    <a href="kids.html">Kids</a>
+    <a href="collections.html?category=wardrobe">The Wardrobe</a>
+    <a href="collections.html?category=accents">Accents</a>
+  </div>
+  <div class="mobile-menu__foot">
+    <a href="signin.html">Sign In / Account</a>
+    <a href="cart.html">Shopping Bag</a>
+    <a href="track-order.html">Track Order</a>
+    <button id="mobileSignOutBtn" class="hidden text-left">Sign Out</button>
+  </div>
+</div>
+<!-- ZE:HEADER END -->
+
+  <main>
+    <section class="page-hero" data-media-bg="collections_hero_bg">
+      <div class="container-wide">
+        <span class="eyebrow eyebrow--line fade-in">Curations</span>
+        <h1 class="mt-5 fade-in stagger-1">Styled <em>Looks</em></h1>
+        <p class="lede mt-5 fade-in stagger-2">Tap any pin on the photograph to inspect an Art Piece, select your size, or add the complete look to your bag.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container-wide">
+        <!-- Switcher pills when multiple Curations exist -->
+        <div id="curationsTabs" class="flex flex-wrap gap-3 mb-10"></div>
+
+        <!-- Active Curation Stage -->
+        <div id="curationStageContainer">
+          <div class="py-20 text-center text-[#F7EDE2]/60">Loading Curations...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- ZE:FOOTER START -->
+<footer class="site-footer">
+  <div class="container-wide">
+    <div class="footer-top">
+      <div class="footer-newsletter">
+        <span class="eyebrow eyebrow--line">The Zë Letter</span>
+        <h3>Notes on making,<br><em>new Art Pieces.</em></h3>
+        <p>Palettes as they open, styling consultations and dispatches from Zë Creative Studio — sent intentionally.</p>
+        <form class="newsletter-form field-line mt-8" novalidate>
+          <input type="email" name="newsletter-email" placeholder="Your email address" aria-label="Email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Fashion</h4>
+          <ul>
+            <li><a href="palettes.html">Palettes</a></li>
+            <li><a href="collections.html?category=all">Shop All Art Pieces</a></li>
+            <li><a href="curations.html">Curations</a></li>
+            <li><a href="women.html">Women</a></li>
+            <li><a href="men.html">Men</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Zë World</h4>
+          <ul>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="lookbook.html">Lookbook</a></li>
+            <li><a href="creative-studio.html">Zë Creative Studio</a></li>
+            <li><a href="consultations.html">Book a Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Client Care</h4>
+          <ul>
+            <li><a href="contact.html">Contact &amp; Help</a></li>
+            <li><a href="track-order.html">Track an Order</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="cart.html">Shopping Bag</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-wordmark" aria-hidden="true">ZË</div>
+  <div class="container-wide">
+    <div class="footer-bottom">
+      <span>&copy; 2026 Zë &nbsp;·&nbsp; Established 2025 &nbsp;·&nbsp; Abuja, Nigeria</span>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank" rel="noopener" title="Instagram">
+          <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg>
+        </a>
+        <a href="https://www.tiktok.com/@ze.thebrand?_r=1&_t=ZS-9214fvB0fdk" target="_blank" rel="noopener" title="TikTok">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.16c0 2.52-1.12 4.88-2.91 6.31-1.36 1.09-3.08 1.7-4.81 1.68-4.41-.03-8.03-3.64-8-8.06.03-4.42 3.65-8.01 8.07-8 .04 0 .08 0 .12 0v4.06c-2.18-.01-3.99 1.78-4 3.96-.01 2.18 1.77 3.97 3.95 3.99 2.18.02 3.97-1.59 4-3.77.02-1.39 0-2.8 0-4.19-2.2-.01-4.01-1.79-4.02-3.99V.02h3.52z"></path></svg>
+        </a>
+        <a href="https://x.com/ze_thebrand?s=21" target="_blank" rel="noopener" title="X">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- ZE:FOOTER END -->
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const API_BASE = window.API_ROOT || 'https://ze-fashion-backend.onrender.com';
+      let allCurations = [];
+      let activeCuration = null;
+      let activePinIdx = 0;
+
+      function esc(str) {
+        return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function highlightPin(idx) {
+        activePinIdx = idx;
+        document.querySelectorAll('.ze-hotspot-pin').forEach((btn, i) => {
+          btn.classList.toggle('is-active', i === idx);
+        });
+        document.querySelectorAll('.ze-curation-piece').forEach((card, i) => {
+          card.classList.toggle('is-active', i === idx);
+        });
+        const card = document.querySelector(`.ze-curation-piece[data-pin-idx="${idx}"]`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function renderActiveCuration(curation) {
+        activeCuration = curation;
+        activePinIdx = 0;
+        const container = document.getElementById('curationStageContainer');
+        const imgUrl = window.zeSafeImg ? window.zeSafeImg(curation.image_url) : curation.image_url;
+        const hotspots = Array.isArray(curation.hotspots) ? curation.hotspots : [];
+
+        const pinsHtml = hotspots.map((h, i) => `
+          <button type="button"
+            class="ze-hotspot-pin ${i === 0 ? 'is-active' : ''}"
+            style="left:${Number(h.x || 50)}%; top:${Number(h.y || 50)}%;"
+            data-pin-idx="${i}"
+            title="${esc(h.label || h.product?.title || `Art Piece ${i + 1}`)}"
+            aria-label="Inspect Art Piece ${i + 1}: ${esc(h.label || h.product?.title || '')}">
+            ${i + 1}
+          </button>
+        `).join('');
+
+        const globalPre = window.ZE_CMS_DATA?.settings?.preorder_defaults || {};
+
+        const piecesHtml = hotspots.length === 0
+          ? '<p class="text-sm text-[#F7EDE2]/60 py-8">No Art Pieces linked to this look yet.</p>'
+          : hotspots.map((h, i) => {
+              const p = h.product;
+              if (!p) {
+                return `
+                  <div class="ze-curation-piece" data-pin-idx="${i}">
+                    <p class="text-xs uppercase tracking-[0.2em] text-[#B0646D]">Pin ${i + 1}</p>
+                    <p class="font-serif text-xl mt-1">${esc(h.label || 'Art Piece')}</p>
+                    <p class="text-xs text-[#F7EDE2]/55 mt-1">Details available in catalog</p>
+                  </div>
+                `;
+              }
+              const pImg = window.zeSafeImg ? window.zeSafeImg((p.images && p.images[0]) || p.image) : (p.image || 'images/greenoxgirlstandingplaceholder.jpeg');
+              const sizes = window.zeExtractSizes ? window.zeExtractSizes(p) : ['XS', 'S', 'M', 'L', 'XL'];
+              const mode = String(p.selling_mode || 'pre_order').toLowerCase();
+              const isUnavailable = mode === 'temporarily_unavailable' || mode === 'not_for_sale';
+              const preTerms = window.zeBuildPreorderTermsText ? window.zeBuildPreorderTermsText(p, globalPre) : '';
+              const modeLabel = window.zeSellingModeLabel ? window.zeSellingModeLabel(mode) : mode;
+
+              return `
+                <div class="ze-curation-piece ${i === 0 ? 'is-active' : ''}" data-pin-idx="${i}">
+                  <div class="flex gap-4">
+                    <a href="product.html?id=${encodeURIComponent(p.id)}" class="w-20 h-24 shrink-0 overflow-hidden bg-[#1E1215]">
+                      <img src="${esc(pImg)}" alt="${esc(p.title)}" class="w-full h-full object-cover" onerror="this.src='images/greenoxgirlstandingplaceholder.jpeg'" />
+                    </a>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex items-start justify-between gap-2">
+                        <div>
+                          <span class="text-[0.65rem] uppercase tracking-[0.2em] text-[#B0646D]">0${i + 1} · ${esc(modeLabel)}</span>
+                          <h4 class="font-serif text-xl text-[#F7EDE2] mt-0.5"><a href="product.html?id=${encodeURIComponent(p.id)}" class="hover:text-[#D99B9F]">${esc(p.title)}</a></h4>
+                        </div>
+                        <span class="font-sans text-sm text-[#F7EDE2] whitespace-nowrap">₦${Number(p.price || 0).toLocaleString()}</span>
+                      </div>
+                      ${preTerms ? `<p class="text-[0.72rem] text-[#F7EDE2]/70 mt-1">${esc(preTerms)}</p>` : ''}
+                      <div class="mt-3 flex flex-wrap items-center gap-2">
+                        <select class="bg-[#0E0708] border border-[#F7EDE2]/20 text-xs text-[#F7EDE2] px-2.5 py-1.5 curation-size-select" data-pin-idx="${i}" aria-label="Select size for ${esc(p.title)}">
+                          ${sizes.map(s => `<option value="${esc(s)}">Size ${esc(s)}</option>`).join('')}
+                        </select>
+                        ${isUnavailable
+                          ? `<span class="text-xs text-[#F7EDE2]/50 italic">Currently unavailable</span>`
+                          : `<button type="button" class="btn-outline !py-1.5 !px-4 !text-[0.66rem] curation-add-one" data-pin-idx="${i}">Add Art Piece</button>`
+                        }
+                        <a href="product.html?id=${encodeURIComponent(p.id)}" class="text-[0.68rem] uppercase tracking-[0.16em] text-[#F7EDE2]/65 hover:text-[#F7EDE2] underline ml-auto">Piece Notes</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+        const availableCount = hotspots.filter(h => h.product && !['temporarily_unavailable', 'not_for_sale'].includes(h.product.selling_mode)).length;
+
+        container.innerHTML = `
+          <div class="grid lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-6">
+              <div class="ze-hotspots-stage">
+                <img src="${esc(imgUrl)}" alt="${esc(curation.title)}" onerror="this.src='images/greenoxgirlstandingplaceholder.jpeg'" />
+                ${pinsHtml}
+              </div>
+              <p class="text-xs text-[#F7EDE2]/55 mt-3">Click numbered pins on the photograph to inspect each Art Piece in the look.</p>
+            </div>
+            <div class="lg:col-span-6 space-y-5">
+              <div>
+                <span class="eyebrow eyebrow--line">Complete Look</span>
+                <h2 class="section-title mt-3">${esc(curation.title)}</h2>
+                ${curation.description ? `<p class="lede mt-3">${esc(curation.description)}</p>` : ''}
+              </div>
+              <div class="space-y-3" id="curationPiecesList">
+                ${piecesHtml}
+              </div>
+              ${availableCount > 0 ? `
+                <div class="pt-4 border-t border-[#F7EDE2]/15 flex flex-wrap items-center justify-between gap-4">
+                  <span class="text-xs text-[#F7EDE2]/70">${availableCount} shoppable Art ${availableCount === 1 ? 'Piece' : 'Pieces'} in this look</span>
+                  <button type="button" id="addFullLookBtn" class="btn-primary">Add Full Look to Bag</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+
+        container.querySelectorAll('.ze-hotspot-pin').forEach(btn => {
+          btn.addEventListener('click', () => highlightPin(Number(btn.dataset.pinIdx)));
+        });
+        container.querySelectorAll('.ze-curation-piece').forEach(card => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('a, button, select')) return;
+            highlightPin(Number(card.dataset.pinIdx));
+          });
+        });
+
+        async function addHotspotPiece(idx) {
+          const h = hotspots[idx];
+          if (!h || !h.product) return false;
+          const p = h.product;
+          if (['temporarily_unavailable', 'not_for_sale'].includes(p.selling_mode)) return false;
+          const sizeEl = container.querySelector(`.curation-size-select[data-pin-idx="${idx}"]`);
+          const size = sizeEl ? sizeEl.value : 'M';
+          const pImg = window.zeSafeImg ? window.zeSafeImg((p.images && p.images[0]) || p.image) : (p.image || 'images/greenoxgirlstandingplaceholder.jpeg');
+          const preTerms = window.zeBuildPreorderTermsText ? window.zeBuildPreorderTermsText(p, globalPre) : '';
+          await window.addToCart(p.id, p.title, pImg, Number(p.price || 0), {
+            size,
+            selling_mode: p.selling_mode || 'in_stock',
+            preorder_terms_snapshot: preTerms
+          });
+          return true;
+        }
+
+        container.querySelectorAll('.curation-add-one').forEach(btn => {
+          btn.addEventListener('click', () => addHotspotPiece(Number(btn.dataset.pinIdx)));
+        });
+
+        const fullBtn = document.getElementById('addFullLookBtn');
+        if (fullBtn) {
+          fullBtn.addEventListener('click', async () => {
+            let added = 0;
+            for (let i = 0; i < hotspots.length; i++) {
+              const ok = await addHotspotPiece(i);
+              if (ok) added++;
+            }
+            if (added > 0 && window.showToast) {
+              window.showToast(`Added ${added} Art ${added === 1 ? 'Piece' : 'Pieces'} from "${curation.title}" to your bag`);
+            }
+          });
+        }
+      }
+
+      async function loadCurations() {
+        const tabsEl = document.getElementById('curationsTabs');
+        const container = document.getElementById('curationStageContainer');
+        const targetSlug = new URLSearchParams(window.location.search).get('curation');
+
+        try {
+          const res = await fetch(`${API_BASE}/api/curations`);
+          const data = await res.json();
+          allCurations = Array.isArray(data.items) ? data.items : [];
+          if (!allCurations.length) {
+            container.innerHTML = '<div class="py-20 text-center border border-[#F7EDE2]/15"><p class="font-serif italic text-2xl text-[#F7EDE2]/70">Styled Curations are being photographed.</p><a href="collections.html?category=all" class="btn-outline mt-6 inline-flex">Shop Art Pieces</a></div>';
+            return;
+          }
+
+          let initial = allCurations[0];
+          if (targetSlug) {
+            const match = allCurations.find(c => c.slug === targetSlug);
+            if (match) initial = match;
+          }
+
+          if (allCurations.length > 1) {
+            tabsEl.innerHTML = allCurations.map(c => `
+              <button type="button" class="filter-pill ${c.id === initial.id ? 'is-active' : ''}" data-curation-slug="${esc(c.slug)}">
+                ${esc(c.title)}
+              </button>
+            `).join('');
+            tabsEl.querySelectorAll('[data-curation-slug]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const chosen = allCurations.find(c => c.slug === btn.dataset.curationSlug);
+                if (!chosen) return;
+                tabsEl.querySelectorAll('[data-curation-slug]').forEach(b => b.classList.toggle('is-active', b === btn));
+                renderActiveCuration(chosen);
+              });
+            });
+          }
+
+          renderActiveCuration(initial);
+        } catch (err) {
+          console.error(err);
+          container.innerHTML = '<p class="text-center text-[#B0646D] py-16">Unable to load Curations right now.</p>';
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', loadCurations);
+    })();
+  </script>
+</body>
+
+</html>

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Atelier Admin — ZË Maison</title>
+    <title>Zë Workspace Admin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -50,18 +50,36 @@
                 </svg>
             </button>
         </div>
-        <nav class="flex-1 flex flex-col justify-center items-center space-y-8 p-8 text-center">
+        <nav class="flex-1 flex flex-col justify-center items-center space-y-5 p-8 text-center overflow-y-auto">
             <a href="#" id="mobileNavProducts"
-                class="text-3xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Products</a>
+                class="text-2xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Art Pieces</a>
+            <a href="#" id="mobileNavPalettes"
+                class="text-2xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Palettes</a>
+            <a href="#" id="mobileNavCurations"
+                class="text-2xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Curations</a>
+            <a href="#" id="mobileNavConsultations"
+                class="text-2xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Consultations &amp; Styling</a>
+            <a href="#" id="mobileNavPromoOps"
+                class="text-2xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Discounts, Shipping &amp; Spa</a>
+            <a href="#" id="mobileNavFulfilmentOps"
+                class="text-2xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Riders &amp; Complaints</a>
+            <a href="#" id="mobileNavCampaigns"
+                class="text-2xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Campaigns</a>
+            <a href="#" id="mobileNavAnalytics"
+                class="text-2xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Base Analytics</a>
+            <a href="#" id="mobileNavFinance"
+                class="text-2xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Finance &amp; Expenses</a>
+            <a href="#" id="mobileNavCms"
+                class="text-2xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">CMS &amp; Settings</a>
             <a href="#" id="mobileNavMedia"
-                class="text-3xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Site Media &amp; Lookbook</a>
+                class="text-2xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Site Media &amp; Lookbook</a>
             <a href="#" id="mobileNavOrders"
-                class="text-3xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Orders</a>
+                class="text-2xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Orders</a>
             <a href="#" id="mobileNavUsers"
-                class="text-3xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Users</a>
-            <div class="w-12 h-px bg-[#F7EDE2]/20 my-4"></div>
-            <a href="index.html" class="text-xl text-[#F7EDE2]/70 hover:text-[#F7EDE2] transition-colors">View Store</a>
-            <button id="mobileLogoutBtn" class="text-xl text-[#B0646D] hover:text-[#F7EDE2] transition-colors mt-8">Sign
+                class="text-2xl font-serif text-[#F7EDE2] hover:text-[#B0646D] transition-colors">Users &amp; Audit</a>
+            <div class="w-12 h-px bg-[#F7EDE2]/20 my-2"></div>
+            <a href="index.html" class="text-lg text-[#F7EDE2]/70 hover:text-[#F7EDE2] transition-colors">View Store</a>
+            <button id="mobileLogoutBtn" class="text-lg text-[#B0646D] hover:text-[#F7EDE2] transition-colors mt-4">Sign
                 Out</button>
         </nav>
     </div>
@@ -70,31 +88,48 @@
         <!-- Sidebar -->
         <aside class="w-64 bg-[#14090B] border-r border-[#F7EDE2]/12 fixed h-full hidden md:block z-40 top-0 pt-32">
             <div class="p-6">
-                <nav class="space-y-2">
+                <nav class="space-y-1.5">
                     <a href="#"
-                        class="block px-4 py-3 bg-[#722F37] text-[#F7EDE2] text-xs uppercase tracking-[0.2em] font-medium transition-all"
-                        id="navProducts">Products</a>
+                        class="block px-4 py-2.5 bg-[#722F37] text-[#F7EDE2] text-xs uppercase tracking-[0.2em] font-medium transition-all"
+                        id="navProducts">Art Pieces &amp; Stock</a>
                     <a href="#"
-                        class="block px-4 py-3 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
+                        class="block px-4 py-2.5 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
+                        id="navPalettes">Palettes</a>
+                    <a href="#"
+                        class="block px-4 py-2.5 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
+                        id="navCurations">Curations (Hotspots)</a>
+                    <a href="#"
+                        class="block px-4 py-2.5 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
+                        id="navConsultations">Consultations &amp; Styling</a>
+                    <a href="#"
+                        class="block px-4 py-2.5 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
+                        id="navPromoOps">Discounts, Shipping &amp; Spa</a>
+                    <a href="#"
+                        class="block px-4 py-2.5 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
+                        id="navFulfilmentOps">Riders &amp; Complaints</a>
+                    <a href="#"
+                        class="block px-4 py-2.5 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
+                        id="navCampaigns">Campaigns</a>
+                    <a href="#"
+                        class="block px-4 py-2.5 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
+                        id="navAnalytics">Base Analytics</a>
+                    <a href="#"
+                        class="block px-4 py-2.5 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
+                        id="navFinance">Finance &amp; Expenses</a>
+                    <a href="#"
+                        class="block px-4 py-2.5 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
+                        id="navCms">CMS, Quotes &amp; Settings</a>
+                    <a href="#"
+                        class="block px-4 py-2.5 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
                         id="navMedia">Site Media &amp; Lookbook</a>
                     <a href="#"
-                        class="block px-4 py-3 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
+                        class="block px-4 py-2.5 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
                         id="navOrders">Orders</a>
                     <a href="#"
-                        class="block px-4 py-3 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
-                        id="navUsers">Users</a>
+                        class="block px-4 py-2.5 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors"
+                        id="navUsers">Users &amp; Audit</a>
                     <a href="index.html"
-                        class="block px-4 py-3 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors mt-8 border-t border-[#F7EDE2]/12 pt-5">View
-                        Store</a>
-                    <a href="men.html"
-                        class="block px-4 py-3 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors">Store:
-                        Men</a>
-                    <a href="women.html"
-                        class="block px-4 py-3 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors">Store:
-                        Women</a>
-                    <a href="kids.html"
-                        class="block px-4 py-3 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors">Store:
-                        Kids</a>
+                        class="block px-4 py-2.5 text-[#F7EDE2]/70 text-xs uppercase tracking-[0.2em] hover:bg-[#722F37]/25 hover:text-[#F7EDE2] transition-colors mt-6 border-t border-[#F7EDE2]/12 pt-4">View Storefront</a>
                 </nav>
             </div>
         </aside>
@@ -104,12 +139,15 @@
             <!-- Products Section -->
             <div id="productsSection">
                 <div
-                    class="bg-[#0E0708] py-6 border-b border-[#F7EDE2]/15 mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <h1 class="text-3xl font-serif text-[#F7EDE2]">Product Management</h1>
+                    class="bg-[#0E0708] py-6 border-b border-[#F7EDE2]/15 mb-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div>
+                        <h1 class="text-3xl font-serif text-[#F7EDE2]">Art Pieces &amp; Inventory</h1>
+                        <p class="text-xs text-[#F7EDE2]/60 uppercase tracking-[0.14em] mt-1">SKUs, Palettes, Selling Modes, Pre-order schedules, Stock &amp; Piece Notes</p>
+                    </div>
 
                     <div class="flex items-center gap-4 w-full md:w-auto">
                         <div class="relative flex-1 md:w-64">
-                            <input type="text" id="productSearch" placeholder="Search products..."
+                            <input type="text" id="productSearch" placeholder="Search Art Pieces or SKU..."
                                 class="w-full bg-[#14090B] border border-[#F7EDE2]/20 pl-10 pr-4 py-2 text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none transition-colors">
                             <svg class="w-5 h-5 text-[#F7EDE2]/55 absolute left-3 top-2.5" fill="none"
                                 stroke="currentColor" viewBox="0 0 24 24">
@@ -133,8 +171,16 @@
                                     d="M12 4v16m8-8H4">
                                 </path>
                             </svg>
-                            <span>Add Product</span>
+                            <span>Add Art Piece</span>
                         </button>
+                    </div>
+                </div>
+
+                <!-- Low Stock Alert Banner -->
+                <div id="lowStockBanner" class="hidden mb-6 p-4 border border-[#B0646D]/60 bg-[#722F37]/20">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs uppercase tracking-[0.18em] text-[#F7EDE2] font-medium">Low-Stock Alerts</span>
+                        <span id="lowStockSummary" class="text-xs text-[#F7EDE2]/80"></span>
                     </div>
                 </div>
 
@@ -143,26 +189,16 @@
                         <table class="w-full text-left">
                             <thead class="bg-[#0E0708] border-b border-[#F7EDE2]/15">
                                 <tr>
-                                    <th
-                                        class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em] w-10">
-                                        <input type="checkbox" id="selectAllProducts"
-                                            class="border-[#F7EDE2]/25 bg-[#0E0708] accent-[#722F37]">
-                                    </th>
-                                    <th class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                        Image</th>
-                                    <th class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                        Product Name</th>
-                                    <th class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                        Category</th>
-                                    <th class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                        Price</th>
-                                    <th class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                        Actions</th>
+                                    <th class="px-4 py-4 w-10"><input type="checkbox" id="selectAllProducts" class="border-[#F7EDE2]/25 bg-[#0E0708] accent-[#722F37]"></th>
+                                    <th class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Image</th>
+                                    <th class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Art Piece &amp; SKU</th>
+                                    <th class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Palette / Category</th>
+                                    <th class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Mode &amp; Stock</th>
+                                    <th class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Price</th>
+                                    <th class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="productsTableBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80">
-                                <!-- Products will be populated here -->
-                            </tbody>
+                            <tbody id="productsTableBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
                         </table>
                     </div>
                 </div>
@@ -199,30 +235,412 @@
             </div>
 
             <!-- Users Section (Hidden by default) -->
-            <div id="usersSection" class="hidden fade-in">
-                <div class="flex justify-between items-center mb-8">
-                    <h1 class="text-3xl font-serif text-[#F7EDE2]">User Management</h1>
+            <div id="usersSection" class="hidden fade-in space-y-10">
+                <div>
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h1 class="text-3xl font-serif text-[#F7EDE2]">Users &amp; Staff Roles</h1>
+                            <p class="text-xs text-[#F7EDE2]/60 uppercase tracking-[0.14em] mt-1">Assign Super Admin, Admin, Operations, Stylist, Content, Finance, or Customer roles</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead class="bg-[#0E0708] border-b border-[#F7EDE2]/15">
+                                    <tr>
+                                        <th class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Name</th>
+                                        <th class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Email</th>
+                                        <th class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Role</th>
+                                        <th class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Joined</th>
+                                        <th class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
-                <div class="bg-[#14090B] rounded-none border border-[#F7EDE2]/14 overflow-hidden">
+
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h2 class="text-2xl font-serif text-[#F7EDE2]">Staff Audit Log</h2>
+                            <p class="text-xs text-[#F7EDE2]/55 uppercase tracking-[0.14em] mt-1">Recent updates across Art Pieces, Stock, Palettes, Curations, CMS, Settings &amp; Roles</p>
+                        </div>
+                        <button type="button" id="refreshAuditLogsBtn" class="px-4 py-2 border border-[#F7EDE2]/25 text-xs uppercase tracking-[0.16em] text-[#F7EDE2] hover:bg-[#722F37]/30">Refresh Log</button>
+                    </div>
+                    <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-[#0E0708] border-b border-[#F7EDE2]/15">
+                                    <tr>
+                                        <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">When</th>
+                                        <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Actor</th>
+                                        <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Action</th>
+                                        <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Target</th>
+                                        <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="auditLogsTableBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/75"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Palettes Section -->
+            <div id="palettesSection" class="hidden fade-in">
+                <div class="bg-[#0E0708] py-6 border-b border-[#F7EDE2]/15 mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h1 class="text-3xl font-serif text-[#F7EDE2]">Palettes</h1>
+                        <p class="text-xs text-[#F7EDE2]/60 uppercase tracking-[0.14em] mt-1">Group Art Pieces into cohesive bodies of work</p>
+                    </div>
+                    <button type="button" id="addPaletteBtn" class="btn-primary">+ Add Palette</button>
+                </div>
+                <div id="palettesAdminGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+
+            <!-- Curations Section -->
+            <div id="curationsSection" class="hidden fade-in">
+                <div class="bg-[#0E0708] py-6 border-b border-[#F7EDE2]/15 mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h1 class="text-3xl font-serif text-[#F7EDE2]">Curations (Interactive Looks)</h1>
+                        <p class="text-xs text-[#F7EDE2]/60 uppercase tracking-[0.14em] mt-1">Upload styled look photography and click to pin Art Pieces</p>
+                    </div>
+                    <button type="button" id="addCurationBtn" class="btn-primary">+ Add Curation</button>
+                </div>
+                <div id="curationsAdminGrid" class="grid md:grid-cols-2 gap-6"></div>
+            </div>
+
+            <!-- CMS, Quotations & Store Settings Section -->
+            <div id="cmsSection" class="hidden fade-in space-y-12">
+                <div class="bg-[#0E0708] py-6 border-b border-[#F7EDE2]/15">
+                    <h1 class="text-3xl font-serif text-[#F7EDE2]">CMS, Quotations &amp; Store Settings</h1>
+                    <p class="text-xs text-[#F7EDE2]/60 uppercase tracking-[0.14em] mt-1">Control Our Story, Butterfly visibility, Creative Studio copy, Launch Week Consultation fee, Delivery &amp; Pre-order defaults</p>
+                </div>
+
+                <!-- Settings Cards -->
+                <div id="settingsAdminContainer" class="grid lg:grid-cols-2 gap-6"></div>
+
+                <!-- CMS Content Blocks -->
+                <div>
+                    <h2 class="text-2xl font-serif text-[#F7EDE2] mb-4">Editorial &amp; Platform Copy</h2>
+                    <div id="cmsBlocksAdminContainer" class="grid lg:grid-cols-2 gap-6"></div>
+                </div>
+
+                <!-- Quotations CRUD -->
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-2xl font-serif text-[#F7EDE2]">Quotations</h2>
+                        <button type="button" id="addQuotationBtn" class="btn-primary">+ Add Quotation</button>
+                    </div>
+                    <div id="quotationsAdminList" class="space-y-4"></div>
+                </div>
+            </div>
+
+            <!-- Consultations & Curated Selections Section (Phase 2) -->
+            <div id="consultationsSection" class="hidden fade-in space-y-10">
+                <div class="bg-[#0E0708] py-6 border-b border-[#F7EDE2]/15 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h1 class="text-3xl font-serif text-[#F7EDE2]">Consultations &amp; Curated Selections</h1>
+                        <p class="text-xs text-[#F7EDE2]/60 uppercase tracking-[0.14em] mt-1">Record client measurements, undertone / colour palette notes &amp; send personal recommendations</p>
+                    </div>
+                    <button type="button" id="addCuratedSelectionBtn" class="btn-primary">+ New Curated Selection</button>
+                </div>
+
+                <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left">
                             <thead class="bg-[#0E0708] border-b border-[#F7EDE2]/15">
                                 <tr>
-                                    <th class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                        Name</th>
-                                    <th class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                        Email</th>
-                                    <th class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                        Role</th>
-                                    <th class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                        Joined Date</th>
-                                    <th class="px-6 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                        Actions</th>
+                                    <th class="px-5 py-4 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Booking</th>
+                                    <th class="px-5 py-4 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Client</th>
+                                    <th class="px-5 py-4 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Preferred Date</th>
+                                    <th class="px-5 py-4 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Fee / Status</th>
+                                    <th class="px-5 py-4 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody id="usersTableBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80">
-                                <!-- Users will be populated here -->
-                            </tbody>
+                            <tbody id="consultationsTableBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-serif text-[#F7EDE2] mb-4">Customer Curated Selections</h2>
+                    <div id="curatedSelectionsAdminList" class="grid md:grid-cols-2 gap-6"></div>
+                </div>
+            </div>
+
+            <!-- Discounts, Shipping Rates & Spa Entitlements Section (Phase 2) -->
+            <div id="promoOpsSection" class="hidden fade-in space-y-12">
+                <div class="bg-[#0E0708] py-6 border-b border-[#F7EDE2]/15">
+                    <h1 class="text-3xl font-serif text-[#F7EDE2]">Discounts, Shipping &amp; Spa Entitlements</h1>
+                    <p class="text-xs text-[#F7EDE2]/60 uppercase tracking-[0.14em] mt-1">Manage promo codes, Nigerian state delivery zones &amp; Gwarinpa spa session redemptions</p>
+                </div>
+
+                <!-- Discount Codes -->
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-2xl font-serif text-[#F7EDE2]">Discount Codes</h2>
+                        <button type="button" id="addDiscountBtn" class="btn-primary">+ Add Discount Code</button>
+                    </div>
+                    <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-[#0E0708] border-b border-[#F7EDE2]/15">
+                                <tr>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Code</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Value</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Min Order</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Used / Max</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Status</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="discountsTableBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Shipping Rates -->
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-2xl font-serif text-[#F7EDE2]">Shipping Rates (Weight &amp; Zone)</h2>
+                        <button type="button" id="addShippingBtn" class="btn-primary">+ Add Zone Rate</button>
+                    </div>
+                    <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-[#0E0708] border-b border-[#F7EDE2]/15">
+                                <tr>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">State / Zone</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Base Fee</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Per Kg</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">ETA</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shippingTableBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Spa Entitlements -->
+                <div>
+                    <h2 class="text-2xl font-serif text-[#F7EDE2] mb-4">Gwarinpa Spa Entitlements</h2>
+                    <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-[#0E0708] border-b border-[#F7EDE2]/15">
+                                <tr>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Code</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Order</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Customer</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Expires</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Status</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="spaTableBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Riders & Post-Delivery Complaints Section (Phase 3) -->
+            <div id="fulfilmentOpsSection" class="hidden fade-in space-y-12">
+                <div class="bg-[#0E0708] py-6 border-b border-[#F7EDE2]/15">
+                    <h1 class="text-3xl font-serif text-[#F7EDE2]">Riders Directory &amp; Post-Delivery Complaints</h1>
+                    <p class="text-xs text-[#F7EDE2]/60 uppercase tracking-[0.14em] mt-1">Manage courier riders shown at dispatch and review post-delivery complaints &amp; resolutions</p>
+                </div>
+
+                <!-- Delivery Riders -->
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-2xl font-serif text-[#F7EDE2]">Delivery Riders Directory</h2>
+                        <button type="button" id="addRiderBtn" class="btn-primary">+ Add Delivery Rider</button>
+                    </div>
+                    <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-[#0E0708] border-b border-[#F7EDE2]/15">
+                                <tr>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Rider Name</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Phone</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Vehicle / Area Note</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Status</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ridersTableBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Post-Delivery Complaints -->
+                <div>
+                    <h2 class="text-2xl font-serif text-[#F7EDE2] mb-4">Post-Delivery Complaints Queue</h2>
+                    <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-[#0E0708] border-b border-[#F7EDE2]/15">
+                                <tr>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Complaint / Order</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Customer</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Issue Summary</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Status &amp; Choice</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="complaintsAdminTableBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campaigns Section (Phase 4) -->
+            <div id="campaignsSection" class="hidden fade-in space-y-8">
+                <div class="bg-[#0E0708] py-6 border-b border-[#F7EDE2]/15 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h1 class="text-3xl font-serif text-[#F7EDE2]">Campaign Management</h1>
+                        <p class="text-xs text-[#F7EDE2]/60 uppercase tracking-[0.14em] mt-1">Schedule campaign windows, featured Palettes &amp; Art Pieces, landing pages, and discount codes</p>
+                    </div>
+                    <button type="button" id="addCampaignBtn" class="btn-primary">+ Create Campaign</button>
+                </div>
+
+                <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="bg-[#0E0708] border-b border-[#F7EDE2]/15">
+                            <tr>
+                                <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Campaign</th>
+                                <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Window</th>
+                                <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Featured</th>
+                                <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Code &amp; Status</th>
+                                <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="campaignsTableBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Base Analytics Section (Phase 4) -->
+            <div id="analyticsSection" class="hidden fade-in space-y-10">
+                <div class="bg-[#0E0708] py-6 border-b border-[#F7EDE2]/15 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h1 class="text-3xl font-serif text-[#F7EDE2]">Storefront Base Analytics</h1>
+                        <p class="text-xs text-[#F7EDE2]/60 uppercase tracking-[0.14em] mt-1">Privacy-first first-party visits, UTM sources, funnel conversion, revenue &amp; AOV</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <select id="analyticsDaysSelect" class="px-4 py-2 border border-[#F7EDE2]/25 bg-[#14090B] text-[#F7EDE2] text-xs uppercase tracking-[0.16em]">
+                            <option value="7">Last 7 Days</option>
+                            <option value="30" selected>Last 30 Days</option>
+                            <option value="90">Last 90 Days</option>
+                        </select>
+                        <button type="button" id="exportAnalyticsCsvBtn" class="px-4 py-2 border border-[#F7EDE2]/25 hover:bg-[#722F37] text-xs uppercase tracking-[0.16em] text-[#F7EDE2]">Export Analytics CSV</button>
+                    </div>
+                </div>
+
+                <div id="analyticsKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-x-auto">
+                        <div class="px-5 py-3 bg-[#0E0708] border-b border-[#F7EDE2]/15 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Traffic Sources</div>
+                        <table class="w-full text-left text-xs">
+                            <tbody id="analyticsSourcesBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
+                        </table>
+                    </div>
+                    <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-x-auto">
+                        <div class="px-5 py-3 bg-[#0E0708] border-b border-[#F7EDE2]/15 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Popular Pages</div>
+                        <table class="w-full text-left text-xs">
+                            <tbody id="analyticsPagesBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
+                        </table>
+                    </div>
+                    <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-x-auto">
+                        <div class="px-5 py-3 bg-[#0E0708] border-b border-[#F7EDE2]/15 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Top Viewed Art Pieces</div>
+                        <table class="w-full text-left text-xs">
+                            <tbody id="analyticsTopProductsBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Advanced Analytics: Repeat Buyers, Funnel & Campaign Attribution -->
+                <div class="space-y-6 pt-4 border-t border-[#F7EDE2]/15">
+                    <div>
+                        <h2 class="text-2xl font-serif text-[#F7EDE2]">Advanced Analytics: Retention, Funnel &amp; Cohorts</h2>
+                        <p class="text-xs text-[#F7EDE2]/60 uppercase tracking-[0.14em] mt-1">Repeat buyer rate, funnel step conversion, campaign discount attribution &amp; monthly revenue cohorts</p>
+                    </div>
+
+                    <div id="analyticsRetentionGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                    <div id="analyticsFunnelGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-x-auto">
+                            <div class="px-5 py-3 bg-[#0E0708] border-b border-[#F7EDE2]/15 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Campaign Attribution (Discount Codes)</div>
+                            <table class="w-full text-left text-xs">
+                                <thead class="border-b border-[#F7EDE2]/10 text-[#F7EDE2]/60 uppercase tracking-[0.14em]">
+                                    <tr>
+                                        <th class="px-4 py-2.5">Code / Campaign</th>
+                                        <th class="px-4 py-2.5 text-right">Orders</th>
+                                        <th class="px-4 py-2.5 text-right">Revenue</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="analyticsCampaignAttrBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
+                            </table>
+                        </div>
+                        <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-x-auto">
+                            <div class="px-5 py-3 bg-[#0E0708] border-b border-[#F7EDE2]/15 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Monthly Revenue Cohorts</div>
+                            <table class="w-full text-left text-xs">
+                                <thead class="border-b border-[#F7EDE2]/10 text-[#F7EDE2]/60 uppercase tracking-[0.14em]">
+                                    <tr>
+                                        <th class="px-4 py-2.5">Month</th>
+                                        <th class="px-4 py-2.5 text-right">Buyers / Orders</th>
+                                        <th class="px-4 py-2.5 text-right">Revenue</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="analyticsCohortsBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Finance & Expenditure Section (Phase 4) -->
+            <div id="financeSection" class="hidden fade-in space-y-10">
+                <div class="bg-[#0E0708] py-6 border-b border-[#F7EDE2]/15 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h1 class="text-3xl font-serif text-[#F7EDE2]">Finance &amp; Expenditure</h1>
+                        <p class="text-xs text-[#F7EDE2]/60 uppercase tracking-[0.14em] mt-1">Sales, Payment Settlements, Refunds &amp; Operating Expenses kept strictly separated</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <select id="financeDaysSelect" class="px-4 py-2 border border-[#F7EDE2]/25 bg-[#14090B] text-[#F7EDE2] text-xs uppercase tracking-[0.16em]">
+                            <option value="7">Last 7 Days</option>
+                            <option value="30" selected>Last 30 Days</option>
+                            <option value="90">Last 90 Days</option>
+                            <option value="365">Last 365 Days</option>
+                        </select>
+                        <button type="button" id="exportExpensesCsvBtn" class="px-4 py-2 border border-[#F7EDE2]/25 hover:bg-[#722F37] text-xs uppercase tracking-[0.16em] text-[#F7EDE2]">Export Expenses CSV</button>
+                        <button type="button" id="addExpenditureBtn" class="btn-primary">+ Record Expense</button>
+                    </div>
+                </div>
+
+                <div id="financeSummaryGrid" class="grid md:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+
+                <div class="bg-[#14090B] border border-[#F7EDE2]/14 p-5">
+                    <h2 class="text-sm uppercase tracking-[0.18em] text-[#F7EDE2]/75 mb-3">Expenses by Category</h2>
+                    <div id="financeCategoriesList" class="flex flex-wrap gap-3 text-xs"></div>
+                </div>
+
+                <div>
+                    <h2 class="text-2xl font-serif text-[#F7EDE2] mb-4">Expenditure Ledger</h2>
+                    <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-[#0E0708] border-b border-[#F7EDE2]/15">
+                                <tr>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Date &amp; Title</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Category</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Payee</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Amount</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Receipt</th>
+                                    <th class="px-5 py-3 text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expendituresTableBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
                         </table>
                     </div>
                 </div>
@@ -282,73 +700,168 @@
         </main>
     </div>
 
-    <!-- Add/Edit Product Modal -->
+    <!-- Add/Edit Art Piece Modal -->
     <div id="productModal"
         class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
         <div
-            class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-lg w-full mx-auto shadow-2xl transform transition-all scale-100 max-h-[90vh] overflow-y-auto">
-            <h2 id="modalTitle" class="text-2xl font-serif mb-6 text-[#F7EDE2]">Add New Product</h2>
+            class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-2xl w-full mx-auto shadow-2xl transform transition-all scale-100 max-h-[92vh] overflow-y-auto">
+            <h2 id="modalTitle" class="text-2xl font-serif mb-6 text-[#F7EDE2]">Add New Art Piece</h2>
             <form id="productForm" class="space-y-4">
                 <input type="hidden" id="productId" value="">
-                <div>
-                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Product
-                        Name</label>
-                    <input type="text" id="productName" required
-                        class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none transition-colors">
-                </div>
-                <div>
-                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Category</label>
-                    <select id="productCategory" required
-                        class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none transition-colors">
-                        <option value="men">Men</option>
-                        <option value="women">Women</option>
-                        <option value="kids">Kids</option>
-                        <option value="accessory">Accessories</option>
-                        <option value="wardrobe">Wardrobe</option>
-                        <option value="curations">Curations</option>
-                        <option value="accents">Accents</option>
-                    </select>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
+
+                <div class="grid sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Price (Naira
-                            (₦))</label>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Art Piece Name</label>
+                        <input type="text" id="productName" required
+                            class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">SKU</label>
+                        <input type="text" id="productSku" placeholder="ZE-ART-001"
+                            class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Category</label>
+                        <select id="productCategory" required
+                            class="w-full px-3 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                            <option value="women">Women</option>
+                            <option value="men">Men</option>
+                            <option value="kids">Kids</option>
+                            <option value="wardrobe">The Wardrobe</option>
+                            <option value="curations">Curations</option>
+                            <option value="accents">Accents</option>
+                            <option value="accessory">Accessories</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Palette</label>
+                        <select id="productPaletteId"
+                            class="w-full px-3 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                            <option value="">None / Standalone</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Selling Mode</label>
+                        <select id="productSellingMode"
+                            class="w-full px-3 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                            <option value="pre_order">Pre-order</option>
+                            <option value="ready_to_buy">Ready to buy</option>
+                            <option value="custom_wear">Custom wear</option>
+                            <option value="temporarily_unavailable">Temporarily unavailable</option>
+                            <option value="not_for_sale">Not for sale (Archive)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Price (₦)</label>
                         <input type="number" id="productPrice" required step="0.01" placeholder="50000"
-                            class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none transition-colors">
+                            class="w-full px-3 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Compare At
-                            (Optional)</label>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Compare At</label>
                         <input type="number" id="productComparePrice" step="0.01" placeholder="60000"
-                            class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none transition-colors">
+                            class="w-full px-3 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Stock</label>
+                        <input type="number" id="productStock" min="0" value="10"
+                            class="w-full px-3 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Low Alert &le;</label>
+                        <input type="number" id="productLowStockThreshold" min="0" value="3"
+                            class="w-full px-3 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Product
-                        Image</label>
-                    <input type="file" id="productImage" accept="image/*"
-                        class="w-full px-4 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none transition-colors file:mr-4 file:py-2 file:px-4 file:border-0 file:text-xs file:uppercase file:tracking-[0.16em] file:bg-[#722F37] file:text-[#F7EDE2] hover:file:bg-[#722F37]/85 file:cursor-pointer">
-                    <div id="imagePreview" class="mt-3 hidden">
-                        <img id="previewImg" src="" alt="Preview"
-                            class="w-full h-48 object-cover border border-[#F7EDE2]/20">
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Sizes (comma-separated)</label>
+                        <input type="text" id="productSizes" value="XS, S, M, L, XL"
+                            class="w-full px-3 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Weight (kg)</label>
+                        <input type="number" id="productWeightKg" step="0.01" placeholder="0.65"
+                            class="w-full px-3 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
                     </div>
                 </div>
-                <div>
-                    <label
-                        class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Description</label>
-                    <textarea id="productDescription" rows="3"
-                        class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none transition-colors"></textarea>
+
+                <!-- Pre-order schedule -->
+                <div class="p-4 border border-[#722F37]/50 bg-[#0E0708]/70 space-y-3">
+                    <span class="text-[0.68rem] uppercase tracking-[0.2em] text-[#B0646D]">Pre-order Schedule &amp; Terms (Used when selling mode allows pre-order)</span>
+                    <div class="grid sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/65 mb-1">Open Date</label>
+                            <input type="date" id="productPreorderOpen" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/65 mb-1">Close Date</label>
+                            <input type="date" id="productPreorderClose" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/65 mb-1">Pre-order Limit</label>
+                            <input type="number" id="productPreorderLimit" min="0" placeholder="Optional" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs">
+                        </div>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/65 mb-1">Expected Delivery Text</label>
+                            <input type="text" id="productFulfilmentText" placeholder="Expected delivery begins February 2027"
+                                class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/65 mb-1">Pre-order Notes</label>
+                            <input type="text" id="productPreorderNotes" placeholder="Optional dispatch guidance"
+                                class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs">
+                        </div>
+                    </div>
                 </div>
-                <div class="flex items-center space-x-3 py-2">
+
+                <!-- Images & Reordering -->
+                <div class="space-y-3">
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70">Art Piece Photos (Upload multiple or reorder existing)</label>
+                    <div id="productImageGallery" class="flex flex-wrap gap-3"></div>
+                    <input type="file" id="productImage" accept="image/*" multiple
+                        class="w-full px-4 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] file:mr-4 file:py-2 file:px-4 file:border-0 file:text-xs file:uppercase file:tracking-[0.16em] file:bg-[#722F37] file:text-[#F7EDE2] hover:file:bg-[#722F37]/85 file:cursor-pointer">
+                    <div id="imagePreview" class="mt-2 hidden">
+                        <img id="previewImg" src="" alt="Preview" class="w-24 h-28 object-cover border border-[#F7EDE2]/20">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1.5">Overview Description</label>
+                    <textarea id="productDescription" rows="2"
+                        class="w-full px-4 py-2.5 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none"></textarea>
+                </div>
+
+                <!-- Piece Notes & Care -->
+                <div class="p-4 border border-[#F7EDE2]/15 bg-[#0E0708]/70 space-y-3">
+                    <span class="text-[0.68rem] uppercase tracking-[0.2em] text-[#B0646D]">Piece Notes &amp; Care</span>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <textarea id="pnStory" rows="2" placeholder="Story / idea behind the Art Piece..." class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs"></textarea>
+                        <textarea id="pnFit" rows="2" placeholder="Silhouette, fit & movement..." class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs"></textarea>
+                        <textarea id="pnWeather" rows="2" placeholder="Nigerian weather suitability (heat, humidity, harmattan)..." class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs"></textarea>
+                        <textarea id="pnUndertone" rows="2" placeholder="Colour & advisory undertone notes..." class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs"></textarea>
+                        <textarea id="pnCare" rows="2" placeholder="Care instructions (wash, drying, ironing, storage)..." class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs"></textarea>
+                        <textarea id="pnFabric" rows="2" placeholder="Fabric composition, lining & stretch..." class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-3 py-1">
                     <input type="checkbox" id="productNewArrival"
                         class="border-[#F7EDE2]/25 bg-[#0E0708] accent-[#722F37] w-5 h-5">
-                    <label for="productNewArrival" class="text-sm font-medium text-[#F7EDE2]/80">Mark as New
-                        Arrival</label>
+                    <label for="productNewArrival" class="text-sm font-medium text-[#F7EDE2]/80">Show in Latest Releases (New Arrival)</label>
                 </div>
-                <div class="flex space-x-4 pt-4">
+                <div class="flex space-x-4 pt-3">
                     <button type="button" id="cancelModal"
                         class="flex-1 px-4 py-2.5 border border-[#F7EDE2]/25 text-[#F7EDE2] hover:bg-[#722F37]/25 transition-colors">Cancel</button>
-                    <button type="submit" class="flex-1 btn-primary">Save Product</button>
+                    <button type="submit" class="flex-1 btn-primary">Save Art Piece</button>
                 </div>
             </form>
         </div>
@@ -508,8 +1021,550 @@
         </div>
     </div>
 
+    <!-- Stock Adjustment Modal -->
+    <div id="stockAdjustModal" class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
+        <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-md w-full mx-auto">
+            <h2 class="text-2xl font-serif text-[#F7EDE2] mb-2">Adjust Stock</h2>
+            <p id="stockAdjustTargetName" class="text-xs uppercase tracking-[0.18em] text-[#B0646D] mb-5"></p>
+            <form id="stockAdjustForm" class="space-y-4">
+                <input type="hidden" id="stockAdjustProductId">
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Adjustment Delta (e.g. +5 or -2)</label>
+                    <input type="number" id="stockAdjustDelta" required class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Reason</label>
+                    <input type="text" id="stockAdjustReason" required placeholder="Restock from production / Damage write-off" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="document.getElementById('stockAdjustModal').classList.add('hidden');document.getElementById('stockAdjustModal').classList.remove('flex');" class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Cancel</button>
+                    <button type="submit" class="flex-1 btn-primary">Apply Adjustment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Palette Modal -->
+    <div id="paletteModal" class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
+        <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-lg w-full mx-auto max-h-[90vh] overflow-y-auto">
+            <h2 id="paletteModalTitle" class="text-2xl font-serif text-[#F7EDE2] mb-5">Palette</h2>
+            <form id="paletteForm" class="space-y-4">
+                <input type="hidden" id="paletteId">
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Name</label>
+                        <input type="text" id="paletteNameInput" required class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Slug</label>
+                        <input type="text" id="paletteSlugInput" placeholder="genesis" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Tagline</label>
+                    <input type="text" id="paletteTaglineInput" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Description</label>
+                    <textarea id="paletteDescInput" rows="3" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]"></textarea>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Sort Order</label>
+                        <input type="number" id="paletteOrderInput" value="1" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Hero Image URL</label>
+                        <input type="text" id="paletteImageUrlInput" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Or Upload Hero Image</label>
+                    <input type="file" id="paletteImageFileInput" accept="image/*" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-xs">
+                </div>
+                <label class="flex items-center gap-2 text-sm text-[#F7EDE2]/80">
+                    <input type="checkbox" id="paletteActiveInput" checked class="accent-[#722F37]"> Active on Storefront
+                </label>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="document.getElementById('paletteModal').classList.add('hidden');document.getElementById('paletteModal').classList.remove('flex');" class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Cancel</button>
+                    <button type="submit" class="flex-1 btn-primary">Save Palette</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Curation & Hotspot Placer Modal -->
+    <div id="curationModal" class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
+        <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-4xl w-full mx-auto max-h-[92vh] overflow-y-auto">
+            <h2 id="curationModalTitle" class="text-2xl font-serif text-[#F7EDE2] mb-5">Curation &amp; Hotspots</h2>
+            <form id="curationForm" class="space-y-4">
+                <input type="hidden" id="curationId">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Title</label>
+                            <input type="text" id="curationTitleInput" required class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Slug</label>
+                            <input type="text" id="curationSlugInput" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Description</label>
+                            <textarea id="curationDescInput" rows="2" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Sort Order</label>
+                                <input type="number" id="curationOrderInput" value="1" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                            </div>
+                            <div class="flex items-end pb-2">
+                                <label class="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#F7EDE2]/80">
+                                    <input type="checkbox" id="curationActiveInput" checked class="accent-[#722F37]"> Published
+                                </label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Look Photo URL / Asset Path</label>
+                            <input type="text" id="curationImageUrlInput" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Or Upload New Look Photo</label>
+                            <input type="file" id="curationImageFileInput" accept="image/*" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-xs">
+                        </div>
+                        <div class="space-y-2 pt-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs uppercase tracking-[0.18em] text-[#B0646D]">Pinned Art Pieces</span>
+                                <span class="text-[11px] text-[#F7EDE2]/55">Click image to drop pin</span>
+                            </div>
+                            <div id="curationHotspotsList" class="space-y-2 max-h-56 overflow-y-auto"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-2">Interactive Hotspot Preview (Click anywhere on image to add pin)</p>
+                        <div id="curationPreviewStage" class="ze-hotspots-stage cursor-crosshair">
+                            <img id="curationPreviewImg" src="images/greenoxgirlstandingplaceholder.jpeg" alt="Curation hotspot canvas">
+                            <div id="curationPreviewPins"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-3 pt-4 border-t border-[#F7EDE2]/15">
+                    <button type="button" onclick="document.getElementById('curationModal').classList.add('hidden');document.getElementById('curationModal').classList.remove('flex');" class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Cancel</button>
+                    <button type="submit" class="flex-1 btn-primary">Save Curation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quotation Modal -->
+    <div id="quotationModal" class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
+        <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-lg w-full mx-auto">
+            <h2 id="quotationModalTitle" class="text-2xl font-serif text-[#F7EDE2] mb-4">Quotation</h2>
+            <form id="quotationForm" class="space-y-4">
+                <input type="hidden" id="quotationId">
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Quote Text</label>
+                    <textarea id="quotationTextInput" rows="3" required class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Author</label>
+                        <input type="text" id="quotationAuthorInput" placeholder="Zë" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Source</label>
+                        <input type="text" id="quotationSourceInput" placeholder="Core Philosophy" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Start Date</label>
+                        <input type="date" id="quotationStartInput" class="w-full px-2 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">End Date</label>
+                        <input type="date" id="quotationEndInput" class="w-full px-2 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Order</label>
+                        <input type="number" id="quotationOrderInput" value="1" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    </div>
+                </div>
+                <label class="flex items-center gap-2 text-sm text-[#F7EDE2]/80">
+                    <input type="checkbox" id="quotationActiveInput" checked class="accent-[#722F37]"> Active
+                </label>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="document.getElementById('quotationModal').classList.add('hidden');document.getElementById('quotationModal').classList.remove('flex');" class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Cancel</button>
+                    <button type="submit" class="flex-1 btn-primary">Save Quotation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Consultation Notes Modal -->
+    <div id="consultationModal" class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
+        <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-xl w-full mx-auto max-h-[90vh] overflow-y-auto">
+            <h2 id="conModalTitle" class="text-2xl font-serif text-[#F7EDE2] mb-4">Consultation Notes</h2>
+            <form id="consultationForm" class="space-y-4">
+                <input type="hidden" id="conEditId">
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Status</label>
+                    <select id="conStatusSelect" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                        <option value="requested">Requested</option>
+                        <option value="scheduled">Scheduled</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Fit Preferences</label>
+                    <textarea id="conFitInput" rows="2" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Undertone Notes</label>
+                    <textarea id="conUndertoneInput" rows="2" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Personal Colour Palette Notes</label>
+                    <textarea id="conColourPaletteInput" rows="2" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Body Measurements Snapshot (JSON)</label>
+                    <textarea id="conMeasInput" rows="2" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-xs"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Representative Notes</label>
+                    <textarea id="conRepNotesInput" rows="2" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm"></textarea>
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="document.getElementById('consultationModal').classList.add('hidden');document.getElementById('consultationModal').classList.remove('flex');" class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Cancel</button>
+                    <button type="submit" class="flex-1 btn-primary">Save Notes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Curated Selection Builder Modal -->
+    <div id="curatedSelectionModal" class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
+        <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-2xl w-full mx-auto max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-serif text-[#F7EDE2] mb-4">Curated Selection Builder</h2>
+            <form id="curatedSelectionForm" class="space-y-4">
+                <input type="hidden" id="csConsultationId">
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Customer Email</label>
+                        <input type="email" id="csEmailInput" required class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Selection Title</label>
+                        <input type="text" id="csTitleInput" required placeholder="Your Abuja Harmattan Edit" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/70 mb-1">Stylist Note to Customer</label>
+                    <textarea id="csNotesInput" rows="2" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm"></textarea>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-[0.18em] text-[#B0646D]">Recommended Art Pieces</span>
+                        <button type="button" id="csAddPieceRowBtn" class="text-xs underline text-[#F7EDE2]">+ Add Art Piece Row</button>
+                    </div>
+                    <div id="csItemsRows" class="space-y-2"></div>
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="document.getElementById('curatedSelectionModal').classList.add('hidden');document.getElementById('curatedSelectionModal').classList.remove('flex');" class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Cancel</button>
+                    <button type="submit" class="flex-1 btn-primary">Publish to Customer Account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Discount Code Modal -->
+    <div id="discountModal" class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
+        <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-md w-full mx-auto">
+            <h2 class="text-2xl font-serif text-[#F7EDE2] mb-4">Discount Code</h2>
+            <form id="discountForm" class="space-y-3">
+                <input type="hidden" id="dcId">
+                <input type="text" id="dcCode" required placeholder="ZEWELCOME10" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] uppercase">
+                <div class="grid grid-cols-2 gap-3">
+                    <select id="dcType" class="px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                        <option value="percent">Percent (%)</option>
+                        <option value="fixed">Fixed Naira (₦)</option>
+                    </select>
+                    <input type="number" id="dcValue" required placeholder="10" class="px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="number" id="dcMinOrder" placeholder="Min order (₦)" class="px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    <input type="number" id="dcMaxUses" placeholder="Max uses (optional)" class="px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <input type="date" id="dcStart" class="px-2 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    <input type="date" id="dcEnd" class="px-2 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                </div>
+                <label class="flex items-center gap-2 text-sm text-[#F7EDE2]/80"><input type="checkbox" id="dcActive" checked class="accent-[#722F37]"> Active</label>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="document.getElementById('discountModal').classList.add('hidden');document.getElementById('discountModal').classList.remove('flex');" class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Cancel</button>
+                    <button type="submit" class="flex-1 btn-primary">Save Code</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Shipping Rate Modal -->
+    <div id="shippingModal" class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
+        <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-md w-full mx-auto">
+            <h2 class="text-2xl font-serif text-[#F7EDE2] mb-4">Shipping Zone Rate</h2>
+            <form id="shippingForm" class="space-y-3">
+                <input type="hidden" id="srId">
+                <input type="text" id="srZone" required placeholder="Abuja (FCT)" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="number" id="srBase" required placeholder="Base Fee (₦)" class="px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    <input type="number" id="srPerKg" required placeholder="Per Kg Fee (₦)" class="px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                </div>
+                <input type="text" id="srEta" placeholder="1-2 business days" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                <label class="flex items-center gap-2 text-sm text-[#F7EDE2]/80"><input type="checkbox" id="srActive" checked class="accent-[#722F37]"> Active</label>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="document.getElementById('shippingModal').classList.add('hidden');document.getElementById('shippingModal').classList.remove('flex');" class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Cancel</button>
+                    <button type="submit" class="flex-1 btn-primary">Save Rate</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin-Only Packing, Internal Checklist & Rider Modal (Phase 3) -->
+    <div id="fulfilmentModal" class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
+        <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 sm:p-8 max-w-2xl w-full mx-auto max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-start border-b border-[#F7EDE2]/15 pb-4 mb-5">
+                <div>
+                    <h2 class="text-2xl font-serif text-[#F7EDE2]">Internal Packing &amp; Rider Assignment — Order #<span id="fulOrderIdText"></span></h2>
+                    <p class="text-[0.68rem] uppercase tracking-[0.18em] text-[#B0646D] mt-1">Staff names, checklists &amp; packing media are strictly admin-only. Assigned rider &amp; tracking reference appear to the customer.</p>
+                </div>
+                <button type="button" onclick="document.getElementById('fulfilmentModal').classList.add('hidden');document.getElementById('fulfilmentModal').classList.remove('flex');" class="text-[#F7EDE2]/60 hover:text-[#F7EDE2] text-xl">&times;</button>
+            </div>
+            <form id="fulfilmentForm" class="space-y-5">
+                <input type="hidden" id="fulOrderId">
+                <div class="grid sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">Picked By (Admin Only)</label>
+                        <input type="text" id="fulPickerName" placeholder="Staff name" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">QC Checked By (Admin Only)</label>
+                        <input type="text" id="fulCheckerName" placeholder="Staff name" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">Packed By (Admin Only)</label>
+                        <input type="text" id="fulPackerName" placeholder="Staff name" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                    </div>
+                </div>
+
+                <div class="p-4 border border-[#F7EDE2]/15 bg-[#0E0708]/70 space-y-2">
+                    <span class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-2">Internal Quality &amp; Packing Checklist (Admin Only)</span>
+                    <div class="grid sm:grid-cols-2 gap-2 text-xs text-[#F7EDE2]/85">
+                        <label class="flex items-center gap-2"><input type="checkbox" id="fulChkGarment" class="accent-[#722F37]"> Garment pressed &amp; threads checked</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" id="fulChkCare" class="accent-[#722F37]"> Piece Notes &amp; Care card enclosed</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" id="fulChkGift" class="accent-[#722F37]"> Gift packaging / price-free slip verified</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" id="fulChkSealed" class="accent-[#722F37]"> Tamper seal &amp; outer label verified</label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1.5">Packing Photos / Video Evidence (Admin Only)</label>
+                    <input type="file" id="fulPackingFiles" multiple accept="image/*,video/*" class="w-full text-xs text-[#F7EDE2]/75 file:mr-3 file:py-1.5 file:px-3 file:border file:border-[#F7EDE2]/25 file:bg-[#0E0708] file:text-[#F7EDE2]">
+                    <div id="fulPackingMediaGallery" class="flex flex-wrap gap-2 mt-3"></div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-[#F7EDE2]/15">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">Assign Delivery Rider (Shown to Customer at Dispatch)</label>
+                        <select id="fulRiderSelect" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                            <option value="">— No Rider Assigned Yet —</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">Courier Tracking Reference</label>
+                        <input type="text" id="fulTrackingRef" placeholder="e.g. ZE-ABJ-2027-041" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                    </div>
+                </div>
+
+                <div id="fulStatusHistoryWrap" class="pt-3 border-t border-[#F7EDE2]/15">
+                    <span class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-2">Status Audit Trail</span>
+                    <div id="fulStatusHistoryList" class="text-xs text-[#F7EDE2]/70 space-y-1 max-h-28 overflow-y-auto"></div>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="document.getElementById('fulfilmentModal').classList.add('hidden');document.getElementById('fulfilmentModal').classList.remove('flex');" class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Close</button>
+                    <button type="submit" class="flex-1 btn-primary">Save Packing &amp; Rider</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delivery Rider Modal (Phase 3) -->
+    <div id="riderModal" class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
+        <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-md w-full mx-auto">
+            <h2 class="text-2xl font-serif text-[#F7EDE2] mb-4">Delivery Rider</h2>
+            <form id="riderForm" class="space-y-3">
+                <input type="hidden" id="riderId">
+                <input type="text" id="riderName" required placeholder="Rider full name" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                <input type="text" id="riderPhone" required placeholder="Phone number e.g. +234 800 000 0000" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                <input type="text" id="riderVehicleNote" placeholder="Zone / bike / courier company" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                <label class="flex items-center gap-2 text-sm text-[#F7EDE2]/80"><input type="checkbox" id="riderActive" checked class="accent-[#722F37]"> Active in Dispatch Directory</label>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="document.getElementById('riderModal').classList.add('hidden');document.getElementById('riderModal').classList.remove('flex');" class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Cancel</button>
+                    <button type="submit" class="flex-1 btn-primary">Save Rider</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Complaint Review Modal (Phase 3) -->
+    <div id="complaintReviewModal" class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
+        <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-lg w-full mx-auto max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-serif text-[#F7EDE2] mb-2">Review Post-Delivery Complaint</h2>
+            <p id="crMetaText" class="text-xs text-[#F7EDE2]/65 mb-4"></p>
+            <div id="crIssueBox" class="p-3 bg-[#0E0708] border border-[#F7EDE2]/15 text-sm text-[#F7EDE2]/90 mb-3"></div>
+            <div id="crEvidenceThumbs" class="flex flex-wrap gap-2 mb-4"></div>
+            <form id="complaintReviewForm" class="space-y-3">
+                <input type="hidden" id="crId">
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">Complaint Status</label>
+                        <select id="crStatus" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                            <option value="open">Open</option>
+                            <option value="under_review">Under Review</option>
+                            <option value="resolved_refund_choice_pending">Approved — Awaiting Customer Refund Choice</option>
+                            <option value="resolved_replacement">Resolved — Replacement Approved</option>
+                            <option value="closed">Closed / Completed</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">Resolution Type</label>
+                        <select id="crResolutionType" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                            <option value="">— Pending Decision —</option>
+                            <option value="refund">Refund (Customer chooses Zë Credit or Original Method)</option>
+                            <option value="replacement">Replacement Art Piece</option>
+                            <option value="other">Other Resolution</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">Approved Refund / Credit Amount (₦)</label>
+                    <input type="number" id="crRefundAmount" min="0" step="100" placeholder="0" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">Resolution Notes (Sent to Customer via Email)</label>
+                    <textarea id="crNotes" rows="3" placeholder="Explain approved resolution or replacement timeline..." class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm"></textarea>
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="document.getElementById('complaintReviewModal').classList.add('hidden');document.getElementById('complaintReviewModal').classList.remove('flex');" class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Cancel</button>
+                    <button type="submit" class="flex-1 btn-primary">Save &amp; Email Customer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Campaign Modal (Phase 4) -->
+    <div id="campaignModal" class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
+        <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-2xl w-full mx-auto max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b border-[#F7EDE2]/15 pb-3 mb-4">
+                <h2 class="text-2xl font-serif text-[#F7EDE2]">Campaign Details</h2>
+                <button type="button" onclick="document.getElementById('campaignModal').classList.add('hidden');document.getElementById('campaignModal').classList.remove('flex');" class="text-[#F7EDE2]/60 hover:text-[#F7EDE2] text-xl">&times;</button>
+            </div>
+            <form id="campaignForm" class="space-y-4">
+                <input type="hidden" id="campId">
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">Campaign Name</label>
+                        <input type="text" id="campName" required placeholder="Genesis Pre-Order Launch" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">URL Slug</label>
+                        <input type="text" id="campSlug" placeholder="genesis-launch" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">Start Date</label>
+                        <input type="date" id="campStart" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">End Date</label>
+                        <input type="date" id="campEnd" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">Linked Discount Code</label>
+                        <input type="text" id="campDiscount" placeholder="Optional code" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm uppercase">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">Editorial Copy / Description</label>
+                    <textarea id="campDesc" rows="2" placeholder="Campaign story shown on homepage banner and landing page..." class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm"></textarea>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">Banner Image URL</label>
+                        <input type="text" id="campBannerUrl" placeholder="https://... or images/..." class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">Or Upload Banner</label>
+                        <input type="file" id="campBannerFile" accept="image/*" class="w-full text-xs text-[#F7EDE2]/75 file:mr-2 file:py-1.5 file:px-3 file:border file:border-[#F7EDE2]/25 file:bg-[#0E0708] file:text-[#F7EDE2]">
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="border border-[#F7EDE2]/15 bg-[#0E0708] p-3">
+                        <span class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-2">Featured Palettes</span>
+                        <div id="campPalettesChecklist" class="space-y-1.5 max-h-36 overflow-y-auto text-xs text-[#F7EDE2]/85"></div>
+                    </div>
+                    <div class="border border-[#F7EDE2]/15 bg-[#0E0708] p-3">
+                        <span class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-2">Featured Art Pieces</span>
+                        <div id="campProductsChecklist" class="space-y-1.5 max-h-36 overflow-y-auto text-xs text-[#F7EDE2]/85"></div>
+                    </div>
+                </div>
+                <label class="flex items-center gap-2 text-sm text-[#F7EDE2]/80"><input type="checkbox" id="campActive" checked class="accent-[#722F37]"> Campaign Active</label>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="document.getElementById('campaignModal').classList.add('hidden');document.getElementById('campaignModal').classList.remove('flex');" class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Cancel</button>
+                    <button type="submit" class="flex-1 btn-primary">Save Campaign</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Expenditure Modal (Phase 4) -->
+    <div id="expenditureModal" class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
+        <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-md w-full mx-auto">
+            <h2 class="text-2xl font-serif text-[#F7EDE2] mb-4">Record Expenditure</h2>
+            <form id="expenditureForm" class="space-y-3">
+                <input type="hidden" id="expId">
+                <input type="text" id="expTitle" required placeholder="Expense title (e.g. Aso-Oke Textile Batch)" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="text" id="expCategory" placeholder="Category (e.g. Fabrics)" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                    <input type="text" id="expPayee" placeholder="Supplier / Payee" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="number" id="expAmount" required min="1" step="0.01" placeholder="Amount (₦)" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                    <input type="date" id="expDate" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                </div>
+                <input type="text" id="expReceiptUrl" placeholder="Receipt URL (optional)" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/70 mb-1">Upload Receipt Image / PDF</label>
+                    <input type="file" id="expReceiptFile" accept="image/*,application/pdf" class="w-full text-xs text-[#F7EDE2]/75 file:mr-2 file:py-1.5 file:px-3 file:border file:border-[#F7EDE2]/25 file:bg-[#0E0708] file:text-[#F7EDE2]">
+                </div>
+                <textarea id="expNotes" rows="2" placeholder="Notes..." class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm"></textarea>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="document.getElementById('expenditureModal').classList.add('hidden');document.getElementById('expenditureModal').classList.remove('flex');" class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Cancel</button>
+                    <button type="submit" class="flex-1 btn-primary">Save Expense</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script src="script.js"></script>
     <script src="admin.js"></script>
+    <script src="admin-phase1.js"></script>
+    <script src="admin-phase2.js"></script>
+    <script src="admin-phase3.js"></script>
+    <script src="admin-phase4.js"></script>
 </body>
 
 </html>

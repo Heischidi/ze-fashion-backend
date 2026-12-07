@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Client Dossier — ZË Maison</title>
-    <meta name="description" content="Manage your ZË Maison profile, order archive, saved wishlist, and private gifts.">
+    <title>My Account — ZË</title>
+    <meta name="description" content="Manage your Zë profile, orders, consultations, and received gifts.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -79,11 +79,11 @@
 
 <body class="bg-[#0E0708] text-[#F7EDE2] antialiased selection:bg-[#722F37] selection:text-[#F7EDE2]">
     <!-- ZE:HEADER START -->
-    <header id="siteHeader" class="site-header">
+    <header id="siteHeader" class="site-header ze-nav-wrap">
         <div class="announce-bar">
-            <span class="hidden sm:inline">Complimentary delivery across Abuja on orders over ₦100,000</span>
+            <span class="hidden sm:inline" data-ze-preorder-window>Pre-order window: 2026-12-13 to 2027-01-13 · Expected delivery begins February 2027</span>
             <span class="sep hidden sm:inline">◆</span>
-            <a href="waitlist.html">Join the Zë list</a>
+            <a href="palettes.html">Explore Palettes</a>
         </div>
         <nav class="site-nav" aria-label="Main navigation">
             <div class="nav-inner">
@@ -92,18 +92,20 @@
                         <span></span><span></span>
                     </button>
                     <div class="nav-group hidden lg:flex">
-                        <a href="women.html" class="nav-link">Women</a>
-                        <a href="men.html" class="nav-link">Men</a>
-                        <a href="kids.html" class="nav-link">Kids</a>
+                        <a href="palettes.html" class="nav-link">Palettes</a>
                         <div class="nav-dropdown">
-                            <a href="collections.html" class="nav-link">Collections</a>
+                            <a href="collections.html" class="nav-link">Art Pieces</a>
                             <div class="nav-dropdown__panel">
-                                <span class="panel-label">The Edit</span>
-                                <a href="collections.html?category=wardrobe">Wardrobe</a>
-                                <a href="collections.html?category=curations">Curations</a>
+                                <span class="panel-label">Browse Art Pieces</span>
+                                <a href="collections.html?category=all">Shop All Art Pieces</a>
+                                <a href="women.html">Women</a>
+                                <a href="men.html">Men</a>
+                                <a href="kids.html">Kids</a>
+                                <a href="collections.html?category=wardrobe">The Wardrobe</a>
                                 <a href="collections.html?category=accents">Accents</a>
                             </div>
                         </div>
+                        <a href="curations.html" class="nav-link">Curations</a>
                     </div>
                 </div>
 
@@ -112,17 +114,18 @@
                 <div class="nav-right">
                     <div class="nav-group hidden lg:flex">
                         <a href="lookbook.html" class="nav-link">Lookbook</a>
-                        <a href="about.html" class="nav-link">Maison</a>
+                        <a href="about.html" class="nav-link">Our Story</a>
+                        <a href="creative-studio.html" class="nav-link">Creative Studio</a>
                         <a href="contact.html" class="nav-link">Contact</a>
                     </div>
-                    <div class="flex items-center space-x-4 nav-icons" style="gap:1.15rem">
+                    <div class="flex items-center space-x-4 nav-icons" style="gap:1.1rem">
                         <a href="search.html" class="nav-icon" title="Search">
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <circle cx="11" cy="11" r="7"></circle>
                                 <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
                             </svg>
                         </a>
-                        <a href="signin.html" class="nav-icon hidden sm:inline-flex" title="Sign In">
+                        <a href="signin.html" class="nav-icon hidden sm:inline-flex" title="Account">
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <circle cx="12" cy="8" r="4"></circle>
                                 <path stroke-linecap="round" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
@@ -154,21 +157,23 @@
             </button>
         </div>
         <div class="mobile-menu__links">
-            <a href="women.html"><small>01</small>Women</a>
-            <a href="men.html"><small>02</small>Men</a>
-            <a href="kids.html"><small>03</small>Kids</a>
-            <a href="collections.html"><small>04</small>Collections</a>
-            <a href="lookbook.html"><small>05</small>Lookbook</a>
-            <a href="about.html"><small>06</small>The Maison</a>
+            <a href="palettes.html"><small>01</small>Palettes</a>
+            <a href="collections.html"><small>02</small>Shop Art Pieces</a>
+            <a href="curations.html"><small>03</small>Curations</a>
+            <a href="lookbook.html"><small>04</small>Lookbook</a>
+            <a href="about.html"><small>05</small>Our Story</a>
+            <a href="creative-studio.html"><small>06</small>Creative Studio</a>
             <a href="contact.html"><small>07</small>Contact</a>
         </div>
         <div class="mobile-menu__sub">
-            <a href="collections.html?category=wardrobe">Wardrobe</a>
-            <a href="collections.html?category=curations">Curations</a>
+            <a href="women.html">Women</a>
+            <a href="men.html">Men</a>
+            <a href="kids.html">Kids</a>
+            <a href="collections.html?category=wardrobe">The Wardrobe</a>
             <a href="collections.html?category=accents">Accents</a>
         </div>
         <div class="mobile-menu__foot">
-            <a href="signin.html">Sign In</a>
+            <a href="signin.html">Sign In / Account</a>
             <a href="cart.html">Shopping Bag</a>
             <a href="track-order.html">Track Order</a>
             <button id="mobileSignOutBtn" class="hidden text-left">Sign Out</button>
@@ -180,14 +185,13 @@
         <section class="page-hero" data-media-bg="all_banners_bg">
             <div class="container-wide">
                 <div class="breadcrumb">
-                    <a href="index.html">Maison</a>
+                    <a href="index.html">Home</a>
                     <span>/</span>
-                    <span>Client Dossier</span>
+                    <span>My Account</span>
                 </div>
-                <span class="eyebrow">Private Account</span>
-                <h1 class="section-title">Client Dossier</h1>
-                <p class="lede">Maintain your atelier profile, follow commissioned orders, curate your wishlist, and
-                    view private gifts.</p>
+                <span class="eyebrow">Your Zë Space</span>
+                <h1 class="section-title">My Account</h1>
+                <p class="lede">Manage your profile, follow your Art Piece orders, view received gifts, or book a personal styling consultation.</p>
             </div>
         </section>
 
@@ -202,9 +206,9 @@
                             </div>
                             <div class="min-w-0">
                                 <h2 id="userNameDisplay"
-                                    class="font-serif text-2xl text-[#F7EDE2] font-normal truncate">Maison Client</h2>
-                                <p id="userEmailDisplay" class="text-xs text-[#F7EDE2]/60 truncate">Loading profile...
-                                </p>
+                                    class="font-serif text-2xl text-[#F7EDE2] font-normal truncate">Zë Client</h2>
+                                <p id="userEmailDisplay" class="text-xs text-[#F7EDE2]/60 truncate">Loading profile...</p>
+                                <p id="userCreditBadge" class="hidden text-[11px] uppercase tracking-[0.16em] text-[#B0646D] mt-1">Zë Credit: ₦0</p>
                             </div>
                         </div>
 
@@ -214,24 +218,36 @@
                                 <span>01 · Personal Profile</span>
                                 <span>&rarr;</span>
                             </button>
-                            <button type="button" id="btn-orders" onclick="showSection('orders')"
+                            <button type="button" id="btn-measurements" onclick="showSection('measurements')"
                                 class="dossier-nav-btn">
-                                <span>02 · Order Archive</span>
+                                <span>02 · Body Measurements</span>
                                 <span>&rarr;</span>
                             </button>
-                            <button type="button" id="btn-wishlist" onclick="showSection('wishlist')"
+                            <button type="button" id="btn-curated" onclick="showSection('curated')"
                                 class="dossier-nav-btn">
-                                <span>03 · Saved Wishlist</span>
+                                <span>03 · Curated Selections</span>
+                                <span>&rarr;</span>
+                            </button>
+                            <button type="button" id="btn-orders" onclick="showSection('orders')"
+                                class="dossier-nav-btn">
+                                <span>04 · Order History</span>
                                 <span>&rarr;</span>
                             </button>
                             <button type="button" id="btn-gifts" onclick="showSection('gifts')" class="dossier-nav-btn">
-                                <span>04 · Received Gifts</span>
+                                <span>05 · Received Gifts</span>
                                 <span>&rarr;</span>
                             </button>
                         </nav>
 
+                        <div class="dossier-card space-y-3 border-[#722F37]/50">
+                            <span class="eyebrow text-[#B0646D]">Styling Consultation</span>
+                            <p class="font-serif text-xl text-[#F7EDE2] consultation-cta-fee">₦25,000 Personal Styling</p>
+                            <p class="text-xs text-[#F7EDE2]/70 leading-relaxed">Book one-on-one help with fit, body measurements, personal colour palette undertones, and curated selections.</p>
+                            <a href="consultations.html" class="btn-primary w-full justify-center">Book a Consultation</a>
+                        </div>
+
                         <button type="button" id="accountSignOutBtn" class="btn-outline w-full justify-center">
-                            Sign Out of Maison
+                            Sign Out
                         </button>
                     </aside>
 
@@ -249,7 +265,7 @@
                                 <div>
                                     <label for="profileEmail" class="dossier-label">Email Address</label>
                                     <input type="email" id="profileEmail" disabled class="dossier-input"
-                                        placeholder="client@zemaison.com">
+                                        placeholder="you@example.com">
                                 </div>
                                 <div>
                                     <label for="profilePassword" class="dossier-label">New Password (Leave blank to keep
@@ -261,6 +277,65 @@
                                     <button type="submit" class="btn-light">Save Profile Changes</button>
                                 </div>
                             </form>
+                        </section>
+
+                        <section id="section-measurements" class="dossier-card hidden">
+                            <span class="eyebrow">Size Matching Profile</span>
+                            <h2 class="font-serif text-3xl text-[#F7EDE2] font-normal mt-1 mb-2">Body Measurements</h2>
+                            <p class="text-xs text-[#F7EDE2]/65 mb-6 leading-relaxed">Used solely to suggest closest garment sizes when you click “Use my measurements” on Art Piece pages and during personal styling consultations. Never shared or sold.</p>
+
+                            <form id="measurementsForm" class="space-y-5 max-w-xl">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="measUnit" class="dossier-label">Unit</label>
+                                        <select id="measUnit" class="dossier-input bg-[#0E0708]">
+                                            <option value="cm">Centimetres (cm)</option>
+                                            <option value="in">Inches (in)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="measFitPref" class="dossier-label">Fit Preference</label>
+                                        <select id="measFitPref" class="dossier-input bg-[#0E0708]">
+                                            <option value="regular">Regular</option>
+                                            <option value="fitted">Close / Fitted</option>
+                                            <option value="relaxed">Relaxed / Ease</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                                    <div><label for="measBust" class="dossier-label">Bust</label><input type="number" step="0.1" id="measBust" class="dossier-input" placeholder="92"></div>
+                                    <div><label for="measChest" class="dossier-label">Chest</label><input type="number" step="0.1" id="measChest" class="dossier-input" placeholder="94"></div>
+                                    <div><label for="measWaist" class="dossier-label">Waist</label><input type="number" step="0.1" id="measWaist" class="dossier-input" placeholder="74"></div>
+                                    <div><label for="measHips" class="dossier-label">Hips</label><input type="number" step="0.1" id="measHips" class="dossier-input" placeholder="100"></div>
+                                    <div><label for="measShoulder" class="dossier-label">Shoulder</label><input type="number" step="0.1" id="measShoulder" class="dossier-input" placeholder="41"></div>
+                                    <div><label for="measInseam" class="dossier-label">Inseam</label><input type="number" step="0.1" id="measInseam" class="dossier-input" placeholder="78"></div>
+                                </div>
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div><label for="measHeight" class="dossier-label">Height</label><input type="number" step="0.1" id="measHeight" class="dossier-input" placeholder="172"></div>
+                                    <div><label for="measNotes" class="dossier-label">Fit Notes</label><input type="text" id="measNotes" class="dossier-input" placeholder="e.g. Prefer longer sleeves"></div>
+                                </div>
+                                <button type="submit" class="btn-light">Save Measurements</button>
+                            </form>
+                        </section>
+
+                        <section id="section-curated" class="dossier-card hidden space-y-8">
+                            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#F7EDE2]/12">
+                                <div>
+                                    <span class="eyebrow">Personal Styling</span>
+                                    <h2 class="font-serif text-3xl text-[#F7EDE2] font-normal mt-1">Curated Selections &amp; Consultations</h2>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <a href="style-assistant.html" class="btn-outline !py-2 !px-4 !text-xs">Open Zë Style Assistant</a>
+                                    <a href="consultations.html" class="btn-outline !py-2 !px-4 !text-xs">Book New Consultation</a>
+                                </div>
+                            </div>
+                            <div id="curatedSelectionsList" class="space-y-6">
+                                <p class="text-sm text-[#F7EDE2]/60">Loading your Curated Selections...</p>
+                            </div>
+                            <div class="pt-6 border-t border-[#F7EDE2]/12">
+                                <span class="eyebrow text-[#B0646D]">Consultation History &amp; Personal Colour Palette Notes</span>
+                                <div id="myConsultationsList" class="space-y-4 mt-4"></div>
+                            </div>
                         </section>
 
                         <section id="section-orders" class="dossier-card hidden">
@@ -280,30 +355,13 @@
                             </div>
                         </section>
 
-                        <section id="section-wishlist" class="dossier-card hidden">
-                            <div
-                                class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-5 border-b border-[#F7EDE2]/12">
-                                <div>
-                                    <span class="eyebrow">Curated Favorites</span>
-                                    <h2 class="font-serif text-3xl text-[#F7EDE2] font-normal mt-1">Saved Wishlist</h2>
-                                </div>
-                                <a href="collections.html"
-                                    class="text-xs uppercase tracking-[0.2em] text-[#F7EDE2]/75 hover:text-[#F7EDE2] underline underline-offset-4">
-                                    Explore Archive
-                                </a>
-                            </div>
-                            <div id="wishlistGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                <p class="text-sm text-[#F7EDE2]/60">Retrieving your saved pieces...</p>
-                            </div>
-                        </section>
-
                         <section id="section-gifts" class="dossier-card hidden">
                             <div class="mb-6 pb-5 border-b border-[#F7EDE2]/12">
-                                <span class="eyebrow">Atelier Gifting</span>
+                                <span class="eyebrow">Zë Gifting</span>
                                 <h2 class="font-serif text-3xl text-[#F7EDE2] font-normal mt-1">Received Gifts</h2>
                             </div>
                             <div id="giftsList" class="space-y-4">
-                                <p class="text-sm text-[#F7EDE2]/60">Checking for Maison gifts addressed to you...</p>
+                                <p class="text-sm text-[#F7EDE2]/60">Checking for Zë gifts addressed to you...</p>
                             </div>
                         </section>
                     </div>
@@ -318,9 +376,8 @@
             <div class="footer-top">
                 <div class="footer-newsletter">
                     <span class="eyebrow eyebrow--line">The Zë Letter</span>
-                    <h3>Private previews,<br><em>first access.</em></h3>
-                    <p>New collections, atelier stories and invitations to our Abuja salons — delivered sparingly, never
-                        noisily.</p>
+                    <h3>Notes on making,<br><em>new Art Pieces.</em></h3>
+                    <p>Palettes as they open, styling consultations and dispatches from Zë Creative Studio — sent intentionally.</p>
                     <form class="newsletter-form field-line mt-8" novalidate>
                         <input type="email" name="newsletter-email" placeholder="Your email address"
                             aria-label="Email address" required>
@@ -329,27 +386,28 @@
                 </div>
                 <div class="footer-cols">
                     <div>
-                        <h4>Shop</h4>
+                        <h4>Fashion</h4>
                         <ul>
+                            <li><a href="palettes.html">Palettes</a></li>
+                            <li><a href="collections.html?category=all">Shop All Art Pieces</a></li>
+                            <li><a href="curations.html">Curations</a></li>
                             <li><a href="women.html">Women</a></li>
                             <li><a href="men.html">Men</a></li>
-                            <li><a href="kids.html">Kids</a></li>
-                            <li><a href="collections.html?category=accents">Accents</a></li>
                         </ul>
                     </div>
                     <div>
-                        <h4>The Maison</h4>
+                        <h4>Zë World</h4>
                         <ul>
                             <li><a href="about.html">Our Story</a></li>
                             <li><a href="lookbook.html">Lookbook</a></li>
-                            <li><a href="collections.html">Collections</a></li>
-                            <li><a href="waitlist.html">The Zë List</a></li>
+                            <li><a href="creative-studio.html">Zë Creative Studio</a></li>
+                            <li><a href="consultations.html">Book a Consultation</a></li>
                         </ul>
                     </div>
                     <div>
                         <h4>Client Care</h4>
                         <ul>
-                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="contact.html">Contact &amp; Help</a></li>
                             <li><a href="track-order.html">Track an Order</a></li>
                             <li><a href="account.html">My Account</a></li>
                             <li><a href="cart.html">Shopping Bag</a></li>
@@ -361,7 +419,7 @@
         <div class="footer-wordmark" aria-hidden="true">ZË</div>
         <div class="container-wide">
             <div class="footer-bottom">
-                <span>&copy; 2026 Zë Luxury Fashion &nbsp;·&nbsp; Abuja, Nigeria</span>
+                <span>&copy; 2026 Zë &nbsp;·&nbsp; Established 2025 &nbsp;·&nbsp; Abuja, Nigeria</span>
                 <div class="footer-social">
                     <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank"
                         rel="noopener" title="Instagram">
@@ -410,7 +468,7 @@
         }
 
         function showSection(sectionName) {
-            const sections = ['profile', 'orders', 'wishlist', 'gifts'];
+            const sections = ['profile', 'measurements', 'curated', 'orders', 'gifts'];
             sections.forEach((sec) => {
                 const panel = document.getElementById(`section-${sec}`);
                 const btn = document.getElementById(`btn-${sec}`);
@@ -418,8 +476,9 @@
                 if (btn) btn.classList.toggle('is-active', sec === sectionName);
             });
 
+            if (sectionName === 'measurements') loadMeasurements();
+            if (sectionName === 'curated') loadCuratedAndConsultations();
             if (sectionName === 'orders') loadOrders();
-            if (sectionName === 'wishlist') loadWishlist();
             if (sectionName === 'gifts') loadGifts();
         }
         window.showSection = showSection;
@@ -434,7 +493,7 @@
                 if (!res.ok) throw new Error('Unable to load profile');
                 const user = await res.json();
 
-                const name = user.name || 'Maison Client';
+                const name = user.name || 'Zë Client';
                 const email = user.email || '';
                 const initials = name
                     .split(' ')
@@ -448,14 +507,160 @@
                 document.getElementById('userEmailDisplay').textContent = email;
                 document.getElementById('profileName').value = name;
                 document.getElementById('profileEmail').value = email;
+
+                const creditEl = document.getElementById('userCreditBadge');
+                const bal = Number(user.ze_credit_balance || 0);
+                if (creditEl) {
+                    creditEl.textContent = `Zë Credit Balance: ₦${bal.toLocaleString('en-NG')}`;
+                    creditEl.classList.toggle('hidden', bal <= 0);
+                }
+                if (user.measurements) populateMeasurementsForm(user.measurements);
             } catch (err) {
                 console.error('Profile load error:', err);
                 notify('Could not fetch client profile.', true);
             }
         }
 
+        function populateMeasurementsForm(m) {
+            if (!m || typeof m !== 'object') return;
+            if (m.unit) document.getElementById('measUnit').value = m.unit;
+            if (m.fit_preference) document.getElementById('measFitPref').value = m.fit_preference;
+            if (m.bust !== null && m.bust !== undefined) document.getElementById('measBust').value = m.bust;
+            if (m.chest !== null && m.chest !== undefined) document.getElementById('measChest').value = m.chest;
+            if (m.waist !== null && m.waist !== undefined) document.getElementById('measWaist').value = m.waist;
+            if (m.hips !== null && m.hips !== undefined) document.getElementById('measHips').value = m.hips;
+            if (m.shoulder !== null && m.shoulder !== undefined) document.getElementById('measShoulder').value = m.shoulder;
+            if (m.inseam !== null && m.inseam !== undefined) document.getElementById('measInseam').value = m.inseam;
+            if (m.height !== null && m.height !== undefined) document.getElementById('measHeight').value = m.height;
+            if (m.notes) document.getElementById('measNotes').value = m.notes;
+        }
+
+        async function loadMeasurements() {
+            const token = getToken();
+            try {
+                const res = await fetch(`${BASE_URL}/api/profile/measurements`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (data.measurements) populateMeasurementsForm(data.measurements);
+            } catch (e) { /* ignore */ }
+        }
+
+        let loadedSelectionsCache = [];
+
+        async function loadCuratedAndConsultations() {
+            const selList = document.getElementById('curatedSelectionsList');
+            const conList = document.getElementById('myConsultationsList');
+            const token = getToken();
+            if (!selList || !conList) return;
+
+            selList.innerHTML = '<p class="text-sm text-[#F7EDE2]/60">Loading your Curated Selections...</p>';
+            try {
+                const res = await fetch(`${BASE_URL}/api/consultations/my`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                const selections = Array.isArray(data.curated_selections) ? data.curated_selections : [];
+                const bookings = Array.isArray(data.bookings) ? data.bookings : [];
+                loadedSelectionsCache = selections;
+
+                if (!selections.length) {
+                    selList.innerHTML = `
+                        <div class="p-6 border border-[#F7EDE2]/12 bg-[#722F37]/10">
+                            <p class="font-serif text-2xl text-[#F7EDE2]">No Curated Selections yet</p>
+                            <p class="text-sm text-[#F7EDE2]/70 mt-1 mb-4">Book a styling consultation and your representative will compose a tailored Curated Selection right here.</p>
+                            <a href="consultations.html" class="btn-outline !py-2 !px-4 !text-xs">Book a Consultation</a>
+                        </div>
+                    `;
+                } else {
+                    selList.innerHTML = selections.map((sel, sIdx) => {
+                        const items = Array.isArray(sel.items) ? sel.items : [];
+                        return `
+                            <article class="p-5 border border-[#722F37]/45 bg-[#0E0708] space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#F7EDE2]/12">
+                                    <div>
+                                        <span class="eyebrow text-[#B0646D]">Curated Selection</span>
+                                        <h3 class="font-serif text-2xl text-[#F7EDE2] mt-0.5">${sel.title}</h3>
+                                        ${sel.notes ? `<p class="text-xs text-[#F7EDE2]/70 mt-1">${sel.notes}</p>` : ''}
+                                    </div>
+                                    ${items.length ? `<button type="button" onclick="addFullSelectionToBag(${sIdx})" class="btn-primary !py-2 !px-4 !text-xs">Add Full Selection to Bag</button>` : ''}
+                                </div>
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    ${items.map((it, iIdx) => {
+                                        const p = it.product || {};
+                                        const title = p.title || it.title || 'Art Piece';
+                                        const img = (Array.isArray(p.images) && p.images[0]) || FALLBACK_IMG;
+                                        const sizes = window.zeExtractSizes ? window.zeExtractSizes(p) : ['XS', 'S', 'M', 'L', 'XL'];
+                                        return `
+                                            <div class="p-3 border border-[#F7EDE2]/15 bg-[#14090B] flex gap-3">
+                                                <a href="product.html?id=${encodeURIComponent(p.id || it.product_id)}" class="w-16 h-20 shrink-0 overflow-hidden bg-[#1E1215]">
+                                                    <img src="${img}" alt="${title}" class="w-full h-full object-cover" onerror="this.src='${FALLBACK_IMG}'">
+                                                </a>
+                                                <div class="flex-1 min-w-0 space-y-1.5">
+                                                    <h4 class="font-serif text-lg text-[#F7EDE2] truncate"><a href="product.html?id=${encodeURIComponent(p.id || it.product_id)}">${title}</a></h4>
+                                                    <p class="text-xs text-[#F7EDE2]/75">₦${Number(p.price || 0).toLocaleString()}</p>
+                                                    ${it.note ? `<p class="text-[11px] text-[#B0646D]">${it.note}</p>` : ''}
+                                                    <div class="flex items-center gap-2 pt-1">
+                                                        <select id="selSize_${sIdx}_${iIdx}" class="bg-[#0E0708] border border-[#F7EDE2]/20 text-[11px] text-[#F7EDE2] px-2 py-1">
+                                                            ${sizes.map(sz => `<option value="${sz}" ${it.recommended_size === sz ? 'selected' : ''}>Size ${sz}</option>`).join('')}
+                                                        </select>
+                                                        <button type="button" onclick="addOneCuratedPiece(${sIdx}, ${iIdx})" class="btn-outline !py-1 !px-2.5 !text-[10px]">Add</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </article>
+                        `;
+                    }).join('');
+                }
+
+                conList.innerHTML = bookings.length === 0
+                    ? '<p class="text-sm text-[#F7EDE2]/55">No consultation bookings recorded yet.</p>'
+                    : bookings.map(b => `
+                        <div class="p-4 border border-[#F7EDE2]/12 bg-[#0E0708] space-y-2">
+                            <div class="flex flex-wrap justify-between gap-2 text-xs">
+                                <span class="uppercase tracking-[0.16em] text-[#F7EDE2]">#CON-${b.id} · Date: ${b.preferred_date || 'Pending'}</span>
+                                <span class="px-2.5 py-0.5 bg-[#722F37] text-[#F7EDE2] uppercase text-[10px]">${b.status || 'requested'}</span>
+                            </div>
+                            ${b.colour_palette_notes ? `<p class="text-xs text-[#EFE2D3]"><strong>Colour palette notes:</strong> ${b.colour_palette_notes}</p>` : ''}
+                            ${b.undertone_notes ? `<p class="text-xs text-[#F7EDE2]/75"><strong>Undertone guidance:</strong> ${b.undertone_notes}</p>` : ''}
+                            ${b.rep_notes ? `<p class="text-xs text-[#F7EDE2]/65"><strong>Stylist summary:</strong> ${b.rep_notes}</p>` : ''}
+                        </div>
+                    `).join('');
+            } catch (err) {
+                console.error(err);
+                selList.innerHTML = '<p class="text-sm text-red-300">Unable to load curated selections.</p>';
+            }
+        }
+
+        window.addOneCuratedPiece = async function (sIdx, iIdx) {
+            const sel = loadedSelectionsCache[sIdx];
+            const it = sel?.items?.[iIdx];
+            if (!it?.product) return;
+            const p = it.product;
+            const szEl = document.getElementById(`selSize_${sIdx}_${iIdx}`);
+            const size = szEl ? szEl.value : 'M';
+            const img = (Array.isArray(p.images) && p.images[0]) || FALLBACK_IMG;
+            const preTerms = window.zeBuildPreorderTermsText ? window.zeBuildPreorderTermsText(p, window.ZE_CMS_DATA?.settings?.preorder_defaults) : '';
+            await window.addToCart(p.id, p.title, img, Number(p.price || 0), {
+                size,
+                selling_mode: p.selling_mode || 'pre_order',
+                preorder_terms_snapshot: preTerms
+            });
+        };
+
+        window.addFullSelectionToBag = async function (sIdx) {
+            const sel = loadedSelectionsCache[sIdx];
+            if (!sel?.items?.length) return;
+            for (let i = 0; i < sel.items.length; i++) {
+                await window.addOneCuratedPiece(sIdx, i);
+            }
+        };
+
         function formatAddress(addr) {
-            if (!addr) return 'Abuja Atelier Dispatch';
+            if (!addr) return 'Abuja Dispatch';
             if (typeof addr === 'string') {
                 const trimmed = addr.trim();
                 if (trimmed.startsWith('{')) {
@@ -467,7 +672,7 @@
             if (typeof addr === 'object') {
                 const namePart = [addr.firstName, addr.lastName].filter(Boolean).join(' ');
                 const locPart = [addr.address, addr.city, addr.postalCode].filter(Boolean).join(', ');
-                return [namePart, locPart, addr.phone].filter(Boolean).join(' · ') || 'Abuja Atelier Dispatch';
+                return [namePart, locPart, addr.phone].filter(Boolean).join(' · ') || 'Abuja Dispatch';
             }
             return String(addr);
         }
@@ -513,6 +718,14 @@
                                 </span>
                             </div>
                             <p class="text-xs text-[#F7EDE2]/65 mt-3">Destination: ${formatAddress(order.shipping_address)}</p>
+                            ${order.tracking_token ? `
+                                <div class="mt-3 flex flex-wrap items-center gap-4 text-xs">
+                                    <a href="track-order.html?token=${encodeURIComponent(order.tracking_token)}" class="text-[#B0646D] hover:text-[#F7EDE2] underline">
+                                        Track Order (${order.tracking_token})
+                                    </a>
+                                    ${String(order.status || '').toLowerCase() === 'delivered' ? `<a href="track-order.html?token=${encodeURIComponent(order.tracking_token)}" class="text-[#F7EDE2] border border-[#F7EDE2]/25 px-2.5 py-1 hover:bg-[#722F37]">Report an Issue</a>` : ''}
+                                </div>
+                            ` : ''}
                             ${items.length ? `
                                 <div class="mt-4 space-y-2">
                                     ${items.map((it) => `
@@ -532,77 +745,6 @@
             }
         }
 
-        async function loadWishlist() {
-            const grid = document.getElementById('wishlistGrid');
-            if (!grid) return;
-            const token = getToken();
-            grid.innerHTML = '<p class="text-sm text-[#F7EDE2]/60 col-span-full">Retrieving saved pieces...</p>';
-
-            try {
-                const res = await fetch(`${BASE_URL}/api/wishlist`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                if (!res.ok) throw new Error('Failed to load wishlist');
-                const raw = await res.json();
-                const items = Array.isArray(raw) ? raw : (raw.items || []);
-
-                if (!Array.isArray(items) || items.length === 0) {
-                    grid.innerHTML = `
-                        <div class="col-span-full p-8 border border-[#F7EDE2]/12 bg-[#722F37]/10 text-center">
-                            <p class="font-serif text-2xl text-[#F7EDE2] mb-2">Your wishlist is empty</p>
-                            <p class="text-sm text-[#F7EDE2]/65 mb-5">Save silhouettes while browsing any collection to revisit them here.</p>
-                            <a href="collections.html" class="btn-outline">Discover Archive</a>
-                        </div>
-                    `;
-                    return;
-                }
-
-                grid.innerHTML = items.map((item) => {
-                    const pid = item.product_id || item.id;
-                    const displayTitle = item.title || item.name || 'Maison Piece';
-                    const img = (Array.isArray(item.images) && item.images[0]) || item.image || item.image_url || FALLBACK_IMG;
-                    return `
-                        <article class="zp-card">
-                            <a href="product.html?id=${encodeURIComponent(pid)}" class="zp-card__media">
-                                <img src="${img}" alt="${displayTitle}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
-                            </a>
-                            <div class="zp-card__info">
-                                <div class="min-w-0">
-                                    <a href="product.html?id=${encodeURIComponent(pid)}" class="block">
-                                        <h3 class="zp-card__title">${displayTitle}</h3>
-                                    </a>
-                                    <span class="zp-card__cat">${item.category || 'Saved Selection'}</span>
-                                    <button type="button" onclick="removeWishlistItem('${pid}')" class="mt-2 text-[11px] uppercase tracking-[0.18em] text-[#F7EDE2]/65 hover:text-[#F7EDE2] underline underline-offset-4">
-                                        Remove
-                                    </button>
-                                </div>
-                                <div class="zp-card__price">₦${Number(item.price || 0).toLocaleString('en-NG')}</div>
-                            </div>
-                        </article>
-                    `;
-                }).join('');
-            } catch (err) {
-                console.error('Wishlist load error:', err);
-                grid.innerHTML = '<p class="text-sm text-[#F7EDE2]/70 col-span-full">Unable to load wishlist right now.</p>';
-            }
-        }
-
-        async function removeWishlistItem(id) {
-            const token = getToken();
-            try {
-                const res = await fetch(`${BASE_URL}/api/wishlist/${encodeURIComponent(id)}`, {
-                    method: 'DELETE',
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                if (!res.ok) throw new Error('Could not remove item');
-                notify('Removed from wishlist.');
-                loadWishlist();
-            } catch (err) {
-                notify(err.message || 'Removal failed.', true);
-            }
-        }
-        window.removeWishlistItem = removeWishlistItem;
-
         async function loadGifts() {
             const list = document.getElementById('giftsList');
             if (!list) return;
@@ -620,7 +762,7 @@
                     list.innerHTML = `
                         <div class="p-8 border border-[#F7EDE2]/12 bg-[#722F37]/10 text-center">
                             <p class="font-serif text-2xl text-[#F7EDE2] mb-2">No received gifts yet</p>
-                            <p class="text-sm text-[#F7EDE2]/65">Maison parcels addressed to your email will appear here automatically.</p>
+                            <p class="text-sm text-[#F7EDE2]/65">Zë parcels addressed to your email will appear here automatically.</p>
                         </div>
                     `;
                     return;
@@ -633,7 +775,7 @@
                             <span class="text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 bg-[#F7EDE2] text-[#0E0708]">${gift.status || 'Dispatched'}</span>
                         </div>
                         <p class="font-serif text-xl italic text-[#F7EDE2] mt-4">
-                            "${gift.gift_message || 'Prepared with warm regards from ZË Maison.'}"
+                            "${gift.gift_message || 'Prepared with warm regards from Zë.'}"
                         </p>
                     </article>
                 `).join('');
@@ -653,8 +795,44 @@
             loadProfile();
 
             const hash = (window.location.hash || '').replace('#', '');
-            if (['orders', 'wishlist', 'gifts'].includes(hash)) {
+            if (['measurements', 'curated', 'orders', 'gifts'].includes(hash)) {
                 showSection(hash);
+            }
+            if (hash === 'consultations') {
+                showSection('curated');
+            }
+
+            const measForm = document.getElementById('measurementsForm');
+            if (measForm) {
+                measForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const payload = {
+                        unit: document.getElementById('measUnit').value,
+                        fit_preference: document.getElementById('measFitPref').value,
+                        bust: document.getElementById('measBust').value,
+                        chest: document.getElementById('measChest').value,
+                        waist: document.getElementById('measWaist').value,
+                        hips: document.getElementById('measHips').value,
+                        shoulder: document.getElementById('measShoulder').value,
+                        inseam: document.getElementById('measInseam').value,
+                        height: document.getElementById('measHeight').value,
+                        notes: document.getElementById('measNotes').value
+                    };
+                    try {
+                        const res = await fetch(`${BASE_URL}/api/profile/measurements`, {
+                            method: 'PUT',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${token}`
+                            },
+                            body: JSON.stringify(payload)
+                        });
+                        if (!res.ok) throw new Error('Could not save measurements');
+                        notify('Body measurements saved to your Zë account.');
+                    } catch (err) {
+                        notify(err.message || 'Measurement save failed.', true);
+                    }
+                });
             }
 
             const profileForm = document.getElementById('profileForm');

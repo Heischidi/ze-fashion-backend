@@ -2,9 +2,12 @@
     const API_ROOT = window.API_ROOT;
     const token = sessionStorage.getItem('ze_token');
     const user = JSON.parse(sessionStorage.getItem('ze_user') || '{}');
+    const isStaff = window.zeIsStaffRole
+        ? window.zeIsStaffRole(user.role)
+        : ['super_admin', 'admin', 'operations', 'stylist', 'content', 'finance'].includes(String(user.role || '').toLowerCase());
 
     // Auth Check
-    if (!token || user.role !== 'admin') {
+    if (!token || !isStaff) {
         window.location.href = 'signin.html?redirect=admin.html';
         return;
     }
@@ -12,7 +15,7 @@
     // Update User Name
     const adminUserSpan = document.getElementById('adminUser');
     if (adminUserSpan) {
-        adminUserSpan.textContent = `Welcome, ${user.name || 'Admin'}`;
+        adminUserSpan.textContent = `${user.name || 'Staff'} (${user.role})`;
     }
 
     // Logout
@@ -32,16 +35,37 @@
 
     // Navigation
     const navProducts = document.getElementById('navProducts');
+    const navPalettes = document.getElementById('navPalettes');
+    const navCurations = document.getElementById('navCurations');
+    const navCms = document.getElementById('navCms');
+    const navConsultations = document.getElementById('navConsultations');
+    const navPromoOps = document.getElementById('navPromoOps');
+    const navFulfilmentOps = document.getElementById('navFulfilmentOps');
+    const navCampaigns = document.getElementById('navCampaigns');
+    const navAnalytics = document.getElementById('navAnalytics');
+    const navFinance = document.getElementById('navFinance');
     const navMedia = document.getElementById('navMedia');
     const navOrders = document.getElementById('navOrders');
     const navUsers = document.getElementById('navUsers');
     const productsSection = document.getElementById('productsSection');
+    const palettesSection = document.getElementById('palettesSection');
+    const curationsSection = document.getElementById('curationsSection');
+    const cmsSection = document.getElementById('cmsSection');
+    const consultationsSection = document.getElementById('consultationsSection');
+    const promoOpsSection = document.getElementById('promoOpsSection');
+    const fulfilmentOpsSection = document.getElementById('fulfilmentOpsSection');
+    const campaignsSection = document.getElementById('campaignsSection');
+    const analyticsSection = document.getElementById('analyticsSection');
+    const financeSection = document.getElementById('financeSection');
     const mediaSection = document.getElementById('mediaSection');
     const ordersSection = document.getElementById('ordersSection');
     const usersSection = document.getElementById('usersSection');
 
+    const ALL_NAVS = [navProducts, navPalettes, navCurations, navConsultations, navPromoOps, navFulfilmentOps, navCampaigns, navAnalytics, navFinance, navCms, navMedia, navOrders, navUsers];
+    const ALL_SECTIONS = [productsSection, palettesSection, curationsSection, consultationsSection, promoOpsSection, fulfilmentOpsSection, campaignsSection, analyticsSection, financeSection, cmsSection, mediaSection, ordersSection, usersSection];
+
     function setActiveNav(activeEl) {
-        [navProducts, navMedia, navOrders, navUsers].forEach(el => {
+        ALL_NAVS.forEach(el => {
             if (!el) return;
             const isActive = el === activeEl;
             el.classList.toggle('bg-[#722F37]', isActive);
@@ -54,7 +78,7 @@
     }
 
     function showSection(sectionEl, navEl) {
-        [productsSection, mediaSection, ordersSection, usersSection].forEach(sec => {
+        ALL_SECTIONS.forEach(sec => {
             if (sec) sec.classList.toggle('hidden', sec !== sectionEl);
         });
         setActiveNav(navEl);
@@ -64,6 +88,7 @@
         navProducts.addEventListener('click', (e) => {
             e.preventDefault();
             showSection(productsSection, navProducts);
+            fetchProducts();
         });
     }
 
@@ -88,6 +113,7 @@
             e.preventDefault();
             showSection(usersSection, navUsers);
             fetchUsers();
+            if (typeof window.ZE_LOAD_AUDIT_LOGS === 'function') window.ZE_LOAD_AUDIT_LOGS();
         });
     }
 
@@ -132,21 +158,97 @@
     }
     fetchCategoriesForMap();
 
+    let adminPalettes = [];
+    let currentProductExistingImages = [];
+
+    async function fetchAdminPalettesSelect() {
+        try {
+            const res = await fetch(`${API_ROOT}/api/admin/palettes`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (!res.ok) return;
+            const data = await res.json();
+            adminPalettes = Array.isArray(data.items) ? data.items : [];
+            const sel = document.getElementById('productPaletteId');
+            if (sel) {
+                const cur = sel.value;
+                sel.innerHTML = '<option value="">None / Standalone</option>' +
+                    adminPalettes.map(p => `<option value="${p.id}">${escMediaHtml(p.name)}</option>`).join('');
+                if (cur) sel.value = cur;
+            }
+        } catch (e) { /* ignore */ }
+    }
+
+    async function fetchLowStockAlerts() {
+        try {
+            const res = await fetch(`${API_ROOT}/api/admin/inventory/low-stock`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const banner = document.getElementById('lowStockBanner');
+            const sum = document.getElementById('lowStockSummary');
+            if (!res.ok || !banner || !sum) return;
+            const data = await res.json();
+            const items = Array.isArray(data.items) ? data.items : [];
+            if (items.length === 0) {
+                banner.classList.add('hidden');
+            } else {
+                banner.classList.remove('hidden');
+                sum.textContent = `${items.length} Art ${items.length === 1 ? 'Piece' : 'Pieces'} at/below threshold: ` +
+                    items.slice(0, 4).map(i => `${i.title} (${i.stock} left)`).join(', ');
+            }
+        } catch (e) { /* ignore */ }
+    }
+
     async function fetchProducts() {
         try {
-            // Ensure categories are loaded first for mapping
             if (categories.length === 0) await fetchCategories();
+            fetchAdminPalettesSelect();
+            fetchLowStockAlerts();
 
-            const res = await fetch(`${API_ROOT}/api/products?limit=100`);
+            const res = await fetch(`${API_ROOT}/api/admin/products?limit=200`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
             if (!res.ok) throw new Error('Failed to fetch');
             const data = await res.json();
             products = data.items || [];
+            window.ZE_ADMIN_PRODUCTS = products;
             renderProducts();
         } catch (err) {
             console.error('Error fetching products:', err);
-            showToast('Failed to load products');
+            showToast('Failed to load Art Pieces');
         }
     }
+
+    function renderProductImageGallery() {
+        const gal = document.getElementById('productImageGallery');
+        if (!gal) return;
+        if (!currentProductExistingImages.length) {
+            gal.innerHTML = '<p class="text-xs text-[#F7EDE2]/45">No saved images yet.</p>';
+            return;
+        }
+        gal.innerHTML = currentProductExistingImages.map((url, idx) => `
+            <div class="border border-[#F7EDE2]/20 bg-[#0E0708] p-1.5 w-24 space-y-1">
+                <img src="${escMediaHtml(url)}" class="w-full h-24 object-cover" alt="Photo ${idx + 1}">
+                <div class="flex items-center justify-between text-[10px]">
+                    <button type="button" class="px-1 text-[#F7EDE2]/75 hover:text-[#F7EDE2]" onclick="zeMoveProductImg(${idx}, -1)" title="Move Left">←</button>
+                    <button type="button" class="px-1 text-[#B0646D] hover:text-red-300" onclick="zeRemoveProductImg(${idx})" title="Remove">×</button>
+                    <button type="button" class="px-1 text-[#F7EDE2]/75 hover:text-[#F7EDE2]" onclick="zeMoveProductImg(${idx}, 1)" title="Move Right">→</button>
+                </div>
+            </div>
+        `).join('');
+    }
+    window.zeMoveProductImg = function (idx, dir) {
+        const target = idx + dir;
+        if (target < 0 || target >= currentProductExistingImages.length) return;
+        const copy = [...currentProductExistingImages];
+        [copy[idx], copy[target]] = [copy[target], copy[idx]];
+        currentProductExistingImages = copy;
+        renderProductImageGallery();
+    };
+    window.zeRemoveProductImg = function (idx) {
+        currentProductExistingImages = currentProductExistingImages.filter((_, i) => i !== idx);
+        renderProductImageGallery();
+    };
 
     // Search Functionality
     const searchInput = document.getElementById('productSearch');
@@ -164,35 +266,51 @@
         if (searchQuery) {
             const lowerQ = searchQuery.toLowerCase();
             displayProducts = products.filter(p =>
-                p.title.toLowerCase().includes(lowerQ) ||
+                (p.title || '').toLowerCase().includes(lowerQ) ||
+                (p.sku || '').toLowerCase().includes(lowerQ) ||
+                (p.palette_name || '').toLowerCase().includes(lowerQ) ||
                 (p.category && p.category.toLowerCase().includes(lowerQ))
             );
         }
 
         tbody.innerHTML = displayProducts.map(p => {
             const img = p.images && p.images.length > 0 ? p.images[0] : (p.image || 'images/greenoxgirlstandingplaceholder.jpeg');
-            // Use the map to find the category name, fallback to 'Uncategorized' if ID not found
             const categoryName = categoryMap[p.category_id] || p.category || 'Uncategorized';
+            const modeLabel = window.zeSellingModeLabel ? window.zeSellingModeLabel(p.selling_mode) : (p.selling_mode || 'In Stock');
+            const stock = Number(p.stock || 0);
+            const reserved = Number(p.reserved_stock || 0);
+            const lowThresh = Number(p.low_stock_threshold ?? 3);
+            const isLow = stock <= lowThresh && !['custom_wear', 'not_for_sale'].includes(p.selling_mode);
 
             return `
             <tr class="hover:bg-[#722F37]/15 transition-colors border-b border-[#F7EDE2]/10">
-                <td class="px-6 py-4">
+                <td class="px-4 py-4">
                     <input type="checkbox" class="product-checkbox border-[#F7EDE2]/25 bg-[#0E0708] accent-[#722F37]" value="${p.id}">
                 </td>
-                <td class="px-6 py-4">
-                    <img src="${img}" alt="${p.title || p.name || 'Product'}" class="w-12 h-12 object-cover border border-[#F7EDE2]/15">
+                <td class="px-4 py-4">
+                    <img src="${img}" alt="${escMediaHtml(p.title || 'Art Piece')}" class="w-12 h-14 object-cover border border-[#F7EDE2]/15">
                 </td>
-                <td class="px-6 py-4 font-medium text-[#F7EDE2]">${p.title || p.name || 'Atelier Piece'}</td>
-                <td class="px-6 py-4 capitalize text-[#F7EDE2]/70">${categoryName}</td>
-                <td class="px-6 py-4 font-medium text-[#F7EDE2]">₦${(Number(p.price) || 0).toLocaleString()}</td>
-                <td class="px-6 py-4 space-x-3">
-                    <button onclick="editProduct(${p.id})" class="text-[#F7EDE2] hover:text-[#B0646D] underline underline-offset-4 transition-colors text-xs uppercase tracking-[0.16em]">Edit</button>
-                    <button onclick="deleteProduct(${p.id})" class="text-[#B0646D] hover:text-[#F7EDE2] transition-colors text-xs uppercase tracking-[0.16em]">Delete</button>
+                <td class="px-4 py-4">
+                    <div class="font-medium text-[#F7EDE2]">${escMediaHtml(p.title || 'Art Piece')}</div>
+                    <div class="text-xs text-[#F7EDE2]/50">${p.sku ? escMediaHtml(p.sku) : `ID #${p.id}`}</div>
+                </td>
+                <td class="px-4 py-4">
+                    <div class="text-xs uppercase tracking-[0.14em] text-[#B0646D]">${p.palette_name ? escMediaHtml(p.palette_name) : '—'}</div>
+                    <div class="text-xs capitalize text-[#F7EDE2]/65">${escMediaHtml(categoryName)}</div>
+                </td>
+                <td class="px-4 py-4">
+                    <div class="text-xs text-[#F7EDE2]/85">${escMediaHtml(modeLabel)}</div>
+                    <div class="text-xs mt-1 ${isLow ? 'text-red-300 font-medium' : 'text-[#F7EDE2]/60'}">Stock: ${stock} · Res: ${reserved}${isLow ? ' (Low)' : ''}</div>
+                </td>
+                <td class="px-4 py-4 font-medium text-[#F7EDE2]">₦${(Number(p.price) || 0).toLocaleString()}</td>
+                <td class="px-4 py-4 space-x-2 whitespace-nowrap">
+                    <button onclick="openStockAdjust(${p.id}, '${escMediaHtml(p.title || '').replace(/'/g, "\\'")}')" class="text-[#F7EDE2]/75 hover:text-[#F7EDE2] border border-[#F7EDE2]/20 px-2 py-1 text-[11px] uppercase tracking-[0.14em]">Stock</button>
+                    <button onclick="editProduct(${p.id})" class="text-[#F7EDE2] hover:text-[#B0646D] underline underline-offset-4 text-xs uppercase tracking-[0.16em]">Edit</button>
+                    <button onclick="deleteProduct(${p.id})" class="text-[#B0646D] hover:text-[#F7EDE2] text-xs uppercase tracking-[0.16em]">Delete</button>
                 </td>
             </tr>
         `}).join('');
 
-        // Re-attach checkbox listeners
         attachCheckboxListeners();
     }
 
@@ -274,20 +392,31 @@
         });
     }
 
+    window.openStockAdjust = function (id, title) {
+        document.getElementById('stockAdjustProductId').value = id;
+        document.getElementById('stockAdjustTargetName').textContent = title || `Art Piece #${id}`;
+        document.getElementById('stockAdjustDelta').value = '';
+        document.getElementById('stockAdjustReason').value = '';
+        const m = document.getElementById('stockAdjustModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+    };
+
     window.editProduct = async function (id) {
         try {
-            const res = await fetch(`${API_ROOT}/api/products/${id}`); // Use public ID endpoint for details
-            if (!res.ok) throw new Error('Failed to fetch product');
-            const product = await res.json();
+            await fetchAdminPalettesSelect();
+            let product = products.find(item => Number(item.id) === Number(id));
+            if (!product) {
+                const res = await fetch(`${API_ROOT}/api/products/${id}`);
+                if (!res.ok) throw new Error('Failed to fetch Art Piece');
+                product = await res.json();
+            }
 
-            // Populate Modal
             document.getElementById('productId').value = product.id;
-            document.getElementById('productName').value = product.title;
+            document.getElementById('productName').value = product.title || '';
+            document.getElementById('productSku').value = product.sku || '';
 
-            // Map category ID back to slug if possible, or use the category name
-            // Our form uses slugs (men, women, etc.)
-            // We need to find the slug for the category_id
-            let categorySlug = 'men'; // Default
+            let categorySlug = 'women';
             for (const [slug, catId] of Object.entries(categorySlugToIdMap)) {
                 if (catId === product.category_id) {
                     categorySlug = slug;
@@ -295,28 +424,41 @@
                 }
             }
             document.getElementById('productCategory').value = categorySlug;
-
+            document.getElementById('productPaletteId').value = product.palette_id ? String(product.palette_id) : '';
+            document.getElementById('productSellingMode').value = product.selling_mode || 'pre_order';
             document.getElementById('productComparePrice').value = product.compare_at_price || '';
-            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productPrice').value = product.price || '';
+            document.getElementById('productStock').value = product.stock ?? 10;
+            document.getElementById('productLowStockThreshold').value = product.low_stock_threshold ?? 3;
+            document.getElementById('productWeightKg').value = product.weight_kg ?? '';
+            const extractedSizes = window.zeExtractSizes ? window.zeExtractSizes(product) : ['XS', 'S', 'M', 'L', 'XL'];
+            document.getElementById('productSizes').value = extractedSizes.join(', ');
+            document.getElementById('productPreorderOpen').value = product.preorder_open_date || '';
+            document.getElementById('productPreorderClose').value = product.preorder_close_date || '';
+            document.getElementById('productPreorderLimit').value = product.preorder_limit ?? '';
+            document.getElementById('productFulfilmentText').value = product.expected_fulfilment_text || '';
+            document.getElementById('productPreorderNotes').value = product.preorder_notes || '';
             document.getElementById('productDescription').value = product.description || '';
-            document.getElementById('productNewArrival').checked = product.new_arrival === 1;
+            document.getElementById('productNewArrival').checked = Number(product.new_arrival) === 1;
 
-            // Image Preview
-            const img = product.images && product.images.length > 0 ? product.images[0] : (product.image || '');
-            if (img) {
-                document.getElementById('previewImg').src = img;
-                document.getElementById('imagePreview').classList.remove('hidden');
-            } else {
-                document.getElementById('imagePreview').classList.add('hidden');
-            }
+            const notes = (product.piece_notes && typeof product.piece_notes === 'object') ? product.piece_notes : {};
+            document.getElementById('pnStory').value = notes.story || '';
+            document.getElementById('pnFit').value = notes.fit_and_movement || '';
+            document.getElementById('pnWeather').value = notes.nigerian_weather || '';
+            document.getElementById('pnUndertone').value = notes.colour_undertone_notes || '';
+            document.getElementById('pnCare').value = notes.care_instructions || '';
+            document.getElementById('pnFabric').value = notes.fabric_specs || '';
 
-            document.getElementById('modalTitle').textContent = 'Edit Product';
+            currentProductExistingImages = Array.isArray(product.images) ? [...product.images] : (product.image ? [product.image] : []);
+            renderProductImageGallery();
+            document.getElementById('imagePreview').classList.add('hidden');
+
+            document.getElementById('modalTitle').textContent = 'Edit Art Piece';
             document.getElementById('productModal').classList.remove('hidden');
             document.getElementById('productModal').classList.add('flex');
-
         } catch (e) {
             console.error(e);
-            showToast('Failed to load product details');
+            showToast('Failed to load Art Piece details');
         }
     };
 
@@ -350,10 +492,16 @@
 
     if (addBtn) {
         addBtn.addEventListener('click', () => {
+            fetchAdminPalettesSelect();
             form.reset();
             document.getElementById('productId').value = '';
+            document.getElementById('productStock').value = '10';
+            document.getElementById('productLowStockThreshold').value = '3';
+            document.getElementById('productSizes').value = 'XS, S, M, L, XL';
             document.getElementById('productNewArrival').checked = false;
-            document.getElementById('modalTitle').textContent = 'Add New Product';
+            currentProductExistingImages = [];
+            renderProductImageGallery();
+            document.getElementById('modalTitle').textContent = 'Add New Art Piece';
             imagePreview.classList.add('hidden');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -395,18 +543,40 @@
             try {
                 const formData = new FormData();
                 formData.append('title', document.getElementById('productName').value);
+                formData.append('sku', document.getElementById('productSku').value.trim());
                 formData.append('category', document.getElementById('productCategory').value);
+                formData.append('palette_id', document.getElementById('productPaletteId').value);
+                formData.append('selling_mode', document.getElementById('productSellingMode').value);
                 formData.append('price', document.getElementById('productPrice').value);
                 formData.append('compare_at_price', document.getElementById('productComparePrice').value);
-                formData.append('description', document.getElementById('productDescription').value || 'Premium fashion item');
-                formData.append('stock', '10'); // Default stock
+                formData.append('stock', document.getElementById('productStock').value || '0');
+                formData.append('low_stock_threshold', document.getElementById('productLowStockThreshold').value || '3');
+                formData.append('weight_kg', document.getElementById('productWeightKg').value);
+                const sizesList = document.getElementById('productSizes').value
+                    .split(',').map(s => s.trim()).filter(Boolean);
+                const variantsJson = JSON.stringify((sizesList.length ? sizesList : ['S', 'M', 'L', 'XL']).map(sz => ({ size: sz })));
+                formData.append('variants', variantsJson);
+                formData.append('preorder_open_date', document.getElementById('productPreorderOpen').value);
+                formData.append('preorder_close_date', document.getElementById('productPreorderClose').value);
+                formData.append('preorder_limit', document.getElementById('productPreorderLimit').value);
+                formData.append('expected_fulfilment_text', document.getElementById('productFulfilmentText').value.trim());
+                formData.append('preorder_notes', document.getElementById('productPreorderNotes').value.trim());
+                formData.append('description', document.getElementById('productDescription').value || 'A considered Zë Art Piece.');
                 formData.append('bestseller', 'false');
                 formData.append('new_arrival', document.getElementById('productNewArrival').checked);
+                formData.append('piece_notes', JSON.stringify({
+                    story: document.getElementById('pnStory').value.trim(),
+                    fit_and_movement: document.getElementById('pnFit').value.trim(),
+                    nigerian_weather: document.getElementById('pnWeather').value.trim(),
+                    colour_undertone_notes: document.getElementById('pnUndertone').value.trim(),
+                    care_instructions: document.getElementById('pnCare').value.trim(),
+                    fabric_specs: document.getElementById('pnFabric').value.trim()
+                }));
+                formData.append('existing_images', JSON.stringify(currentProductExistingImages));
 
-                const imageFile = imageInput.files[0];
-                if (imageFile) {
-                    formData.append('images', imageFile);
-                }
+                Array.from(imageInput.files || []).forEach(f => {
+                    formData.append('images', f);
+                });
 
                 const productId = document.getElementById('productId').value;
                 const url = productId ? `${API_ROOT}/api/admin/products/${productId}` : `${API_ROOT}/api/admin/products`;
@@ -414,21 +584,18 @@
 
                 const res = await fetch(url, {
                     method: method,
-                    headers: {
-                        'Authorization': `Bearer ${token}`
-                        // Content-Type must strictly NOT be set for FormData, browser sets it with boundary
-                    },
+                    headers: { 'Authorization': `Bearer ${token}` },
                     body: formData
                 });
 
                 if (res.ok) {
-                    showToast(productId ? 'Product updated successfully' : 'Product saved successfully');
+                    showToast(productId ? 'Art Piece updated successfully' : 'Art Piece saved successfully');
                     modal.classList.add('hidden');
                     modal.classList.remove('flex');
                     fetchProducts();
                 } else {
                     const data = await res.json().catch(() => ({}));
-                    showToast(data.error || 'Failed to save product', true);
+                    showToast(data.error || 'Failed to save Art Piece', true);
                 }
             } catch (err) {
                 console.error(err);
@@ -497,15 +664,22 @@
                     <select onchange="updateOrderStatus(${order.id}, this.value)" 
                         class="bg-[#0E0708] border border-[#F7EDE2]/20 text-xs uppercase tracking-[0.14em] px-3 py-1.5 text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none ${getStatusColorClass(order.status)}">
                         <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>Pending</option>
-                        <option value="processing" ${order.status === 'processing' ? 'selected' : ''}>Processing</option>
-                        <option value="shipped" ${order.status === 'shipped' ? 'selected' : ''}>Shipped</option>
+                        <option value="payment_confirmed" ${order.status === 'payment_confirmed' ? 'selected' : ''}>Payment Confirmed</option>
+                        <option value="preorder_confirmed" ${order.status === 'preorder_confirmed' ? 'selected' : ''}>Pre-order Confirmed</option>
+                        <option value="processing" ${order.status === 'processing' ? 'selected' : ''}>Processing / Production</option>
+                        <option value="quality_check" ${order.status === 'quality_check' ? 'selected' : ''}>Quality Check</option>
+                        <option value="ready_for_dispatch" ${order.status === 'ready_for_dispatch' ? 'selected' : ''}>Ready for Dispatch</option>
+                        <option value="dispatched" ${order.status === 'dispatched' ? 'selected' : ''}>Dispatched</option>
                         <option value="delivered" ${order.status === 'delivered' ? 'selected' : ''}>Delivered</option>
                         <option value="cancelled" ${order.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
                     </select>
                 </td>
                 <td class="px-6 py-4 font-medium text-[#F7EDE2]">₦${(Number(order.total) || 0).toLocaleString()}</td>
                 <td class="px-6 py-4">
-                    <button onclick="viewOrder(${order.id})" class="text-xs uppercase tracking-[0.16em] border border-[#F7EDE2]/25 hover:bg-[#722F37] text-[#F7EDE2] px-3 py-1.5 transition-colors">View</button>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="viewOrder(${order.id})" class="text-xs uppercase tracking-[0.16em] border border-[#F7EDE2]/25 hover:bg-[#722F37] text-[#F7EDE2] px-3 py-1.5 transition-colors">View</button>
+                        <button onclick="window.zeOpenFulfilmentModal && window.zeOpenFulfilmentModal(${order.id})" class="text-xs uppercase tracking-[0.14em] border border-[#722F37] hover:bg-[#722F37] text-[#F7EDE2] px-3 py-1.5 transition-colors">Packing &amp; Rider</button>
+                    </div>
                 </td>
             </tr>
         `}).join('');
@@ -514,7 +688,12 @@
     function getStatusColorClass(status) {
         switch (status) {
             case 'pending': return 'text-[#F7EDE2]';
-            case 'processing': return 'text-[#EFE2D3]';
+            case 'payment_confirmed':
+            case 'preorder_confirmed': return 'text-[#EFE2D3]';
+            case 'processing':
+            case 'quality_check': return 'text-[#F2D3A8]';
+            case 'ready_for_dispatch':
+            case 'dispatched':
             case 'shipped': return 'text-[#B0646D]';
             case 'delivered': return 'text-emerald-300';
             case 'cancelled': return 'text-red-400';
@@ -631,7 +810,12 @@
                     <select onchange="updateUserRole(${user.id}, this.value)" ${isSelf ? 'disabled' : ''}
                         class="bg-[#0E0708] border border-[#F7EDE2]/20 text-xs uppercase tracking-[0.14em] px-3 py-1.5 text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none">
                         <option value="customer" ${user.role === 'customer' ? 'selected' : ''}>Customer</option>
+                        <option value="super_admin" ${user.role === 'super_admin' ? 'selected' : ''}>Super Admin</option>
                         <option value="admin" ${user.role === 'admin' ? 'selected' : ''}>Admin</option>
+                        <option value="operations" ${user.role === 'operations' ? 'selected' : ''}>Operations</option>
+                        <option value="stylist" ${user.role === 'stylist' ? 'selected' : ''}>Stylist</option>
+                        <option value="content" ${user.role === 'content' ? 'selected' : ''}>Content</option>
+                        <option value="finance" ${user.role === 'finance' ? 'selected' : ''}>Finance</option>
                     </select>
                 </td>
                 <td class="px-6 py-4 text-gray-400 text-sm">${date}</td>
@@ -1068,6 +1252,15 @@
         const mobileNavMedia = document.getElementById('mobileNavMedia');
         const mobileNavOrders = document.getElementById('mobileNavOrders');
         const mobileNavUsers = document.getElementById('mobileNavUsers');
+        const mobileNavPalettes = document.getElementById('mobileNavPalettes');
+        const mobileNavCurations = document.getElementById('mobileNavCurations');
+        const mobileNavCms = document.getElementById('mobileNavCms');
+        const mobileNavConsultations = document.getElementById('mobileNavConsultations');
+        const mobileNavPromoOps = document.getElementById('mobileNavPromoOps');
+        const mobileNavFulfilmentOps = document.getElementById('mobileNavFulfilmentOps');
+        const mobileNavCampaigns = document.getElementById('mobileNavCampaigns');
+        const mobileNavAnalytics = document.getElementById('mobileNavAnalytics');
+        const mobileNavFinance = document.getElementById('mobileNavFinance');
         const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
 
         function toggleMobileMenu() {
@@ -1131,7 +1324,28 @@
                 if (logoutBtn) logoutBtn.click();
             });
         }
+
+        [mobileNavPalettes, mobileNavCurations, mobileNavCms, mobileNavConsultations, mobileNavPromoOps, mobileNavFulfilmentOps, mobileNavCampaigns, mobileNavAnalytics, mobileNavFinance].forEach((mEl, idx) => {
+            const targets = [navPalettes, navCurations, navCms, navConsultations, navPromoOps, navFulfilmentOps, navCampaigns, navAnalytics, navFinance];
+            if (mEl && targets[idx]) {
+                mEl.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    targets[idx].click();
+                    toggleMobileMenu();
+                });
+            }
+        });
     }
+
+    window.ZE_ADMIN_CTX = {
+        API_ROOT,
+        token,
+        user,
+        showSection,
+        fetchProducts,
+        fetchOrders,
+        escHtml: escMediaHtml
+    };
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initMobileMenu);

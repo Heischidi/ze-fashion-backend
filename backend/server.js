@@ -31,7 +31,12 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
 }));
-app.use(express.json({ limit: "10mb" }));
+app.use(express.json({
+  limit: "10mb",
+  verify: (req, res, buf) => {
+    req.rawBody = buf;
+  }
+}));
 app.use(express.urlencoded({ extended: true }));
 
 // Session config
@@ -60,13 +65,22 @@ if (!fs.existsSync(IMAGES_DIR)) {
 // Routes
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/products', require('./routes/products'));
+app.use('/api/palettes', require('./routes/palettes'));
+app.use('/api/curations', require('./routes/curations'));
+app.use('/api/cms', require('./routes/cms'));
+app.use('/api/consultations', require('./routes/consultations'));
 app.use('/api/cart', require('./routes/cart'));
 app.use('/api/orders', require('./routes/orders'));
 app.use('/api/admin', require('./routes/admin'));
-app.use('/api/wishlist', require('./routes/wishlist'));
+app.use('/api/wishlist', (req, res) => {
+  res.status(410).json({ error: 'Wishlist is disabled for launch' });
+});
 app.use('/api/profile', require('./routes/profile'));
 app.use('/api/waitlist', require('./routes/waitlist'));
 app.use('/api/media', require('./routes/media'));
+app.use('/api/campaigns', require('./routes/campaigns'));
+app.use('/api/analytics', require('./routes/analytics'));
+app.use('/api/style-assistant', require('./routes/styleAssistant'));
 
 // Health check
 app.get("/api/health", (req, res) => res.json({ ok: true }));

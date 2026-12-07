@@ -5,6 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const bcrypt = require("bcryptjs");
 const { ensureSiteMediaReady } = require("./utils/siteMedia");
+const { ensureZePlatformSchema } = require("./utils/zePlatformSchema");
 
 const IMAGES_DIR = path.join(__dirname, "images");
 
@@ -178,7 +179,7 @@ async function seed() {
         [
           title,
           title.toLowerCase().replace(/\s+/g, "-") + "-" + (i + 1),
-          "Luxurious fashion item crafted for elegance.",
+          "Considered Art Piece crafted with intent.",
           price,
           comparePrice,
           cat.id,
@@ -196,6 +197,9 @@ async function seed() {
 
   await ensureSiteMediaReady(db);
   console.log("Site media ready");
+
+  await ensureZePlatformSchema(db);
+  console.log("Zë platform schema ready");
 
   // db.close() isn't strictly necessary if process exits, but good practice
   // However, db wrapper might be singular. Backend runs persistently.

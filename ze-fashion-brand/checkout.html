@@ -4,11 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout — ZË Maison</title>
-    <meta name="description" content="Complete your ZË Maison order with private dispatch and encrypted settlement.">
+    <title>Checkout — ZË</title>
+    <meta name="description" content="Complete your ZË order with private dispatch and encrypted settlement.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://js.paystack.co/v1/inline.js"></script>
     <link rel="stylesheet" href="style.css">
@@ -21,6 +23,7 @@
             color: rgba(247, 237, 226, 0.72);
             margin-bottom: 0.5rem;
         }
+
         .ze-input {
             width: 100%;
             background: rgba(247, 237, 226, 0.04);
@@ -31,13 +34,16 @@
             outline: none;
             transition: border-color 0.25s ease, background-color 0.25s ease;
         }
+
         .ze-input::placeholder {
             color: rgba(247, 237, 226, 0.35);
         }
+
         .ze-input:focus {
             border-color: #F7EDE2;
             background: rgba(247, 237, 226, 0.07);
         }
+
         .ze-panel {
             background: #14090B;
             border: 1px solid rgba(247, 237, 226, 0.14);
@@ -48,104 +54,123 @@
 
 <body class="bg-[#0E0708] text-[#F7EDE2] antialiased selection:bg-[#722F37] selection:text-[#F7EDE2]">
     <!-- ZE:HEADER START -->
-<header id="siteHeader" class="site-header">
-  <div class="announce-bar">
-    <span class="hidden sm:inline">Complimentary delivery across Abuja on orders over ₦100,000</span>
-    <span class="sep hidden sm:inline">◆</span>
-    <a href="waitlist.html">Join the Zë list</a>
-  </div>
-  <nav class="site-nav" aria-label="Main navigation">
-    <div class="nav-inner">
-      <div class="nav-left">
-        <button id="mobileMenuBtn" class="nav-burger lg:hidden" aria-label="Open menu">
-          <span></span><span></span>
-        </button>
-        <div class="nav-group hidden lg:flex">
-          <a href="women.html" class="nav-link">Women</a>
-          <a href="men.html" class="nav-link">Men</a>
-          <a href="kids.html" class="nav-link">Kids</a>
-          <div class="nav-dropdown">
-            <a href="collections.html" class="nav-link">Collections</a>
-            <div class="nav-dropdown__panel">
-              <span class="panel-label">The Edit</span>
-              <a href="collections.html?category=wardrobe">Wardrobe</a>
-              <a href="collections.html?category=curations">Curations</a>
-              <a href="collections.html?category=accents">Accents</a>
+    <header id="siteHeader" class="site-header ze-nav-wrap">
+        <div class="announce-bar">
+            <span class="hidden sm:inline" data-ze-preorder-window>Pre-order window: 2026-12-13 to 2027-01-13 · Expected
+                delivery begins February 2027</span>
+            <span class="sep hidden sm:inline">◆</span>
+            <a href="palettes.html">Explore Palettes</a>
+        </div>
+        <nav class="site-nav" aria-label="Main navigation">
+            <div class="nav-inner">
+                <div class="nav-left">
+                    <button id="mobileMenuBtn" class="nav-burger lg:hidden" aria-label="Open menu">
+                        <span></span><span></span>
+                    </button>
+                    <div class="nav-group hidden lg:flex">
+                        <a href="palettes.html" class="nav-link">Palettes</a>
+                        <div class="nav-dropdown">
+                            <a href="collections.html" class="nav-link">Art Pieces</a>
+                            <div class="nav-dropdown__panel">
+                                <span class="panel-label">Browse Art Pieces</span>
+                                <a href="collections.html?category=all">Shop All Art Pieces</a>
+                                <a href="women.html">Women</a>
+                                <a href="men.html">Men</a>
+                                <a href="kids.html">Kids</a>
+                                <a href="collections.html?category=wardrobe">The Wardrobe</a>
+                                <a href="collections.html?category=accents">Accents</a>
+                            </div>
+                        </div>
+                        <a href="curations.html" class="nav-link">Curations</a>
+                    </div>
+                </div>
+
+                <a href="index.html" class="nav-logo" aria-label="Zë home">ZË</a>
+
+                <div class="nav-right">
+                    <div class="nav-group hidden lg:flex">
+                        <a href="lookbook.html" class="nav-link">Lookbook</a>
+                        <a href="about.html" class="nav-link">Our Story</a>
+                        <a href="creative-studio.html" class="nav-link">Creative Studio</a>
+                        <a href="contact.html" class="nav-link">Contact</a>
+                    </div>
+                    <div class="flex items-center space-x-4 nav-icons" style="gap:1.1rem">
+                        <a href="search.html" class="nav-icon" title="Search">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+                            </svg>
+                        </a>
+                        <a href="signin.html" class="nav-icon hidden sm:inline-flex" title="Account">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="4"></circle>
+                                <path stroke-linecap="round" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+                            </svg>
+                        </a>
+                        <a href="cart.html" class="nav-icon" title="Shopping Bag">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linejoin="round"
+                                    d="M5 8h14l-1.2 12.2a1 1 0 01-1 .8H7.2a1 1 0 01-1-.8L5 8z"></path>
+                                <path stroke-linecap="round" d="M9 8V6.5a3 3 0 016 0V8"></path>
+                            </svg>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
+        </nav>
+    </header>
 
-      <a href="index.html" class="nav-logo" aria-label="Zë home">ZË</a>
-
-      <div class="nav-right">
-        <div class="nav-group hidden lg:flex">
-          <a href="lookbook.html" class="nav-link">Lookbook</a>
-          <a href="about.html" class="nav-link">Maison</a>
-          <a href="contact.html" class="nav-link">Contact</a>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu hidden" role="dialog" aria-label="Menu">
+        <div class="mobile-menu__top">
+            <a href="index.html" class="nav-logo" style="font-size:1.6rem">ZË</a>
+            <button id="closeMenu" class="mobile-menu__close" aria-label="Close menu">
+                Close
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-width="1.4" d="M6 6l12 12M18 6L6 18"></path>
+                </svg>
+            </button>
         </div>
-        <div class="flex items-center space-x-4 nav-icons" style="gap:1.15rem">
-          <a href="search.html" class="nav-icon" title="Search">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path stroke-linecap="round" d="M20 20l-3.5-3.5"></path></svg>
-          </a>
-          <a href="signin.html" class="nav-icon hidden sm:inline-flex" title="Sign In">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path stroke-linecap="round" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>
-          </a>
-          <a href="cart.html" class="nav-icon" title="Shopping Bag">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M5 8h14l-1.2 12.2a1 1 0 01-1 .8H7.2a1 1 0 01-1-.8L5 8z"></path><path stroke-linecap="round" d="M9 8V6.5a3 3 0 016 0V8"></path></svg>
-            <span class="cart-count">0</span>
-          </a>
+        <div class="mobile-menu__links">
+            <a href="palettes.html"><small>01</small>Palettes</a>
+            <a href="collections.html"><small>02</small>Shop Art Pieces</a>
+            <a href="curations.html"><small>03</small>Curations</a>
+            <a href="lookbook.html"><small>04</small>Lookbook</a>
+            <a href="about.html"><small>05</small>Our Story</a>
+            <a href="creative-studio.html"><small>06</small>Creative Studio</a>
+            <a href="contact.html"><small>07</small>Contact</a>
         </div>
-      </div>
+        <div class="mobile-menu__sub">
+            <a href="women.html">Women</a>
+            <a href="men.html">Men</a>
+            <a href="kids.html">Kids</a>
+            <a href="collections.html?category=wardrobe">The Wardrobe</a>
+            <a href="collections.html?category=accents">Accents</a>
+        </div>
+        <div class="mobile-menu__foot">
+            <a href="signin.html">Sign In / Account</a>
+            <a href="cart.html">Shopping Bag</a>
+            <a href="track-order.html">Track Order</a>
+            <button id="mobileSignOutBtn" class="hidden text-left">Sign Out</button>
+        </div>
     </div>
-  </nav>
-</header>
-
-<!-- Mobile Menu -->
-<div id="mobileMenu" class="mobile-menu hidden" role="dialog" aria-label="Menu">
-  <div class="mobile-menu__top">
-    <a href="index.html" class="nav-logo" style="font-size:1.6rem">ZË</a>
-    <button id="closeMenu" class="mobile-menu__close" aria-label="Close menu">
-      Close
-      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.4" d="M6 6l12 12M18 6L6 18"></path></svg>
-    </button>
-  </div>
-  <div class="mobile-menu__links">
-    <a href="women.html"><small>01</small>Women</a>
-    <a href="men.html"><small>02</small>Men</a>
-    <a href="kids.html"><small>03</small>Kids</a>
-    <a href="collections.html"><small>04</small>Collections</a>
-    <a href="lookbook.html"><small>05</small>Lookbook</a>
-    <a href="about.html"><small>06</small>The Maison</a>
-    <a href="contact.html"><small>07</small>Contact</a>
-  </div>
-  <div class="mobile-menu__sub">
-    <a href="collections.html?category=wardrobe">Wardrobe</a>
-    <a href="collections.html?category=curations">Curations</a>
-    <a href="collections.html?category=accents">Accents</a>
-  </div>
-  <div class="mobile-menu__foot">
-    <a href="signin.html">Sign In</a>
-    <a href="cart.html">Shopping Bag</a>
-    <a href="track-order.html">Track Order</a>
-    <button id="mobileSignOutBtn" class="hidden text-left">Sign Out</button>
-  </div>
-</div>
-<!-- ZE:HEADER END -->
+    <!-- ZE:HEADER END -->
 
     <main>
         <section class="page-hero" data-media-bg="all_banners_bg">
             <div class="container-wide">
                 <div class="breadcrumb">
-                    <a href="index.html">Maison</a>
+                    <a href="index.html">Home</a>
                     <span>/</span>
                     <a href="cart.html">Shopping Bag</a>
                     <span>/</span>
                     <span>Checkout</span>
                 </div>
-                <span class="eyebrow">Atelier Dispatch</span>
-                <h1 class="section-title">Private Checkout</h1>
-                <p class="lede">Confirm your delivery destination, gift presentation preferences, and Paystack settlement.</p>
+                <span class="eyebrow">Order Placement</span>
+                <h1 class="section-title">Checkout</h1>
+                <p class="lede">Review pre-order timelines, delivery calculation by weight and location, gifting
+                    preferences, and Paystack settlement. Check out with an account or as a guest.</p>
             </div>
         </section>
 
@@ -158,6 +183,12 @@
                             <h2 class="font-serif text-3xl text-[#F7EDE2] font-normal mt-1 mb-6">Delivery Dossier</h2>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div class="sm:col-span-2" id="guestEmailRow">
+                                    <label for="checkoutEmail" class="ze-field-label">Email Address (Receipt &amp;
+                                        Tracking Link)</label>
+                                    <input type="email" id="checkoutEmail" required placeholder="you@example.com"
+                                        class="ze-input">
+                                </div>
                                 <div>
                                     <label for="firstName" class="ze-field-label">First Name</label>
                                     <input type="text" id="firstName" required placeholder="Amara" class="ze-input">
@@ -168,78 +199,144 @@
                                 </div>
                                 <div class="sm:col-span-2">
                                     <label for="address" class="ze-field-label">Street Address</label>
-                                    <input type="text" id="address" required placeholder="14 Maitama Sule Crescent" class="ze-input">
+                                    <input type="text" id="address" required placeholder="14 Maitama Sule Crescent"
+                                        class="ze-input">
                                 </div>
                                 <div>
-                                    <label for="city" class="ze-field-label">City</label>
+                                    <label for="stateZone" class="ze-field-label">State / Delivery Zone</label>
+                                    <select id="stateZone" class="ze-input bg-[#0E0708]">
+                                        <option value="Abuja (FCT)">Abuja (FCT)</option>
+                                        <option value="Lagos">Lagos</option>
+                                        <option value="Port Harcourt / Rivers">Port Harcourt / Rivers</option>
+                                        <option value="Enugu / South-East">Enugu / South-East</option>
+                                        <option value="Kano / North">Kano / North</option>
+                                        <option value="Other Nigerian States">Other Nigerian States</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="city" class="ze-field-label">City / Area</label>
                                     <input type="text" id="city" required placeholder="Abuja" class="ze-input">
                                 </div>
                                 <div>
                                     <label for="postalCode" class="ze-field-label">Postal Code</label>
                                     <input type="text" id="postalCode" required placeholder="900001" class="ze-input">
                                 </div>
-                                <div class="sm:col-span-2">
+                                <div>
                                     <label for="phone" class="ze-field-label">Telephone (Courier Contact)</label>
-                                    <input type="tel" id="phone" required placeholder="+234 800 000 0000" class="ze-input">
+                                    <input type="tel" id="phone" required placeholder="+234 800 000 0000"
+                                        class="ze-input">
                                 </div>
                             </div>
                         </div>
 
                         <div class="ze-panel">
-                            <div class="flex items-start justify-between gap-4">
-                                <div>
-                                    <span class="eyebrow">02 — Presentation</span>
-                                    <h2 class="font-serif text-3xl text-[#F7EDE2] font-normal mt-1">Gifting &amp; Note</h2>
-                                    <p class="text-sm text-[#F7EDE2]/65 mt-2">
-                                        Include a wax-sealed Maison card or notify a private recipient directly.
-                                    </p>
-                                </div>
-                                <label class="inline-flex items-center gap-3 cursor-pointer select-none pt-1">
-                                    <input type="checkbox" id="isGift" class="w-4 h-4 accent-[#722F37]">
-                                    <span class="text-xs uppercase tracking-[0.18em] text-[#F7EDE2]">Send as Gift</span>
+                            <div>
+                                <span class="eyebrow">02 — Presentation</span>
+                                <h2 class="font-serif text-3xl text-[#F7EDE2] font-normal mt-1">Gifting Mode</h2>
+                                <p class="text-sm text-[#F7EDE2]/65 mt-2">
+                                    Recipient-facing gift cards and emails never show prices.
+                                </p>
+                            </div>
+
+                            <div class="grid sm:grid-cols-3 gap-3 mt-5 text-xs">
+                                <label class="p-3 border border-[#F7EDE2]/20 cursor-pointer flex items-center gap-2">
+                                    <input type="radio" name="giftMode" value="none" checked class="accent-[#722F37]">
+                                    <span>Not a Gift</span>
+                                </label>
+                                <label class="p-3 border border-[#F7EDE2]/20 cursor-pointer flex items-center gap-2">
+                                    <input type="radio" name="giftMode" value="standard" class="accent-[#722F37]">
+                                    <span>Standard Gift (Notify recipient)</span>
+                                </label>
+                                <label class="p-3 border border-[#F7EDE2]/20 cursor-pointer flex items-center gap-2">
+                                    <input type="radio" name="giftMode" value="surprise" class="accent-[#722F37]">
+                                    <span>Surprise Gift (Wait until delivery)</span>
                                 </label>
                             </div>
 
-                            <div id="giftMessageContainer" class="hidden mt-6 pt-6 border-t border-[#F7EDE2]/12 space-y-5">
-                                <div>
-                                    <label for="recipientEmail" class="ze-field-label">Recipient Email (Optional)</label>
-                                    <input type="email" id="recipientEmail" placeholder="recipient@example.com" class="ze-input">
+                            <div id="giftMessageContainer"
+                                class="hidden mt-6 pt-6 border-t border-[#F7EDE2]/12 space-y-5">
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="giverName" class="ze-field-label">Your Name (@[Name] on Gift
+                                            Card)</label>
+                                        <input type="text" id="giverName" placeholder="Amara" class="ze-input">
+                                    </div>
+                                    <div>
+                                        <label for="recipientEmail" class="ze-field-label">Recipient Email</label>
+                                        <input type="email" id="recipientEmail" placeholder="recipient@example.com"
+                                            class="ze-input">
+                                    </div>
                                 </div>
                                 <div>
-                                    <label for="giftMessage" class="ze-field-label">Handwritten Card Message</label>
-                                    <textarea id="giftMessage" rows="3" placeholder="Write your personal dedication..." class="ze-input"></textarea>
+                                    <label for="giftMessage" class="ze-field-label">Gift Card Message</label>
+                                    <textarea id="giftMessage" rows="3" placeholder="Write your personal note..."
+                                        class="ze-input"></textarea>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="ze-panel">
+                        <div class="ze-panel space-y-3">
                             <span class="eyebrow">03 — Settlement</span>
-                            <h2 class="font-serif text-3xl text-[#F7EDE2] font-normal mt-1 mb-3">Paystack Concierge Settlement</h2>
+                            <h2 class="font-serif text-3xl text-[#F7EDE2] font-normal mt-1">Paystack Settlement</h2>
+                            <div id="preorderDisclosureCheckout"
+                                class="hidden p-4 border border-[#B0646D]/50 bg-[#722F37]/15 text-xs text-[#F7EDE2] space-y-1">
+                            </div>
                             <p class="text-sm text-[#F7EDE2]/70 leading-relaxed">
-                                Upon confirming your order below, a secure Paystack window opens for card, bank transfer, or USSD verification in Naira (NGN).
+                                A secure Paystack window opens for card, bank transfer, or USSD verification in Naira
+                                (NGN).
                             </p>
                         </div>
                     </div>
 
                     <aside class="lg:col-span-5 ze-panel lg:sticky lg:top-28">
-                        <span class="eyebrow">Selected Garments</span>
-                        <h2 class="font-serif text-3xl text-[#F7EDE2] font-normal mt-1 mb-6">Order Review</h2>
+                        <span class="eyebrow">Selected Art Pieces</span>
+                        <h2 class="font-serif text-3xl text-[#F7EDE2] font-normal mt-1 mb-6">Order Summary</h2>
 
-                        <div id="orderSummary" class="space-y-4 max-h-96 overflow-y-auto pr-1 border-b border-[#F7EDE2]/15 pb-6"></div>
+                        <div id="orderSummary"
+                            class="space-y-4 max-h-96 overflow-y-auto pr-1 border-b border-[#F7EDE2]/15 pb-6"></div>
 
-                        <div class="space-y-3 py-6 text-sm border-b border-[#F7EDE2]/15">
+                        <!-- Discount Code -->
+                        <div class="py-5 border-b border-[#F7EDE2]/15 space-y-2">
+                            <label for="discountCodeInput" class="ze-field-label">Discount Code</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="discountCodeInput" placeholder="Enter code"
+                                    class="ze-input !py-2 text-xs uppercase">
+                                <button type="button" id="applyDiscountBtn"
+                                    class="btn-outline !py-2 !px-4 !text-xs whitespace-nowrap">Apply</button>
+                            </div>
+                            <p id="discountStatusMsg" class="text-xs text-[#B0646D] hidden"></p>
+                        </div>
+
+                        <!-- Zë Credit option -->
+                        <div id="zeCreditRow" class="hidden py-4 border-b border-[#F7EDE2]/15">
+                            <label class="flex items-center justify-between gap-2 text-xs cursor-pointer">
+                                <span class="flex items-center gap-2 text-[#F7EDE2]">
+                                    <input type="checkbox" id="useZeCreditChk" class="accent-[#722F37]">
+                                    Apply Zë Credit Balance (<span id="zeCreditAvailText">₦0</span>)
+                                </span>
+                                <span id="zeCreditAppliedText" class="text-[#B0646D]">-₦0</span>
+                            </label>
+                        </div>
+
+                        <div class="space-y-3 py-5 text-sm border-b border-[#F7EDE2]/15">
                             <div class="flex justify-between text-[#F7EDE2]/75">
-                                <span>Subtotal</span>
+                                <span>Subtotal (<span id="summaryWeight">0 kg</span>)</span>
                                 <span id="summarySubtotal">₦0</span>
                             </div>
                             <div class="flex justify-between text-[#F7EDE2]/75">
-                                <span>Estimated Tax (8%)</span>
-                                <span id="summaryTax">₦0</span>
+                                <span>Delivery (<span id="summaryEta">—</span>)</span>
+                                <span id="summaryDelivery">₦0</span>
                             </div>
-                            <div class="flex justify-between text-[#F7EDE2]/75">
-                                <span>Archival Packaging</span>
-                                <span class="text-[#F7EDE2]">Complimentary</span>
+                            <div id="summaryDiscountRow" class="hidden flex justify-between text-[#B0646D]">
+                                <span>Discount</span>
+                                <span id="summaryDiscount">-₦0</span>
                             </div>
+                        </div>
+
+                        <div id="spaEligibleCallout"
+                            class="hidden mt-4 p-3 border border-[#722F37]/50 bg-[#722F37]/15 text-xs text-[#F7EDE2]/90">
+                            Your order qualifies for one complimentary spa session in Gwarinpa, Abuja (redeemable within
+                            7 days).
                         </div>
 
                         <div class="flex justify-between items-baseline py-6">
@@ -255,82 +352,116 @@
                             Return to Bag
                         </a>
 
-                        <p class="text-[11px] uppercase tracking-[0.18em] text-[#F7EDE2]/50 text-center mt-5">
-                            Authenticated via ZË Maison Client Session
+                        <p id="checkoutAuthModeText"
+                            class="text-[11px] uppercase tracking-[0.18em] text-[#F7EDE2]/50 text-center mt-5">
+                            Checking session...
                         </p>
                     </aside>
                 </form>
+
+                <!-- Post-Order Confirmation Card -->
+                <div id="checkoutSuccessPanel" class="hidden max-w-2xl mx-auto ze-panel space-y-5 text-center py-12">
+                    <span class="eyebrow text-[#B0646D]">Order Confirmed</span>
+                    <h2 class="font-serif text-4xl text-[#F7EDE2]">Thank you for ordering with Zë.</h2>
+                    <p id="successOrderMeta" class="text-sm text-[#F7EDE2]/80"></p>
+                    <div id="successSpaCard"
+                        class="hidden p-5 border border-[#722F37] bg-[#722F37]/15 text-left text-sm space-y-1">
+                        <p class="uppercase tracking-[0.18em] text-xs text-[#B0646D]">Complimentary Spa Session</p>
+                        <p id="successSpaText" class="text-[#F7EDE2]"></p>
+                    </div>
+                    <div class="pt-4 flex flex-wrap justify-center gap-4">
+                        <a id="successTrackLink" href="track-order.html" class="btn-primary">Track Your Order</a>
+                        <a href="collections.html?category=all" class="btn-outline">Continue Browsing</a>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
     <!-- ZE:FOOTER START -->
-<footer class="site-footer">
-  <div class="container-wide">
-    <div class="footer-top">
-      <div class="footer-newsletter">
-        <span class="eyebrow eyebrow--line">The Zë Letter</span>
-        <h3>Private previews,<br><em>first access.</em></h3>
-        <p>New collections, atelier stories and invitations to our Abuja salons — delivered sparingly, never noisily.</p>
-        <form class="newsletter-form field-line mt-8" novalidate>
-          <input type="email" name="newsletter-email" placeholder="Your email address" aria-label="Email address" required>
-          <button type="submit">Subscribe</button>
-        </form>
-      </div>
-      <div class="footer-cols">
-        <div>
-          <h4>Shop</h4>
-          <ul>
-            <li><a href="women.html">Women</a></li>
-            <li><a href="men.html">Men</a></li>
-            <li><a href="kids.html">Kids</a></li>
-            <li><a href="collections.html?category=accents">Accents</a></li>
-          </ul>
+    <footer class="site-footer">
+        <div class="container-wide">
+            <div class="footer-top">
+                <div class="footer-newsletter">
+                    <span class="eyebrow eyebrow--line">The Zë Letter</span>
+                    <h3>Notes on making,<br><em>new Art Pieces.</em></h3>
+                    <p>Palettes as they open, styling consultations and dispatches from Zë Creative Studio — sent
+                        intentionally.</p>
+                    <form class="newsletter-form field-line mt-8" novalidate>
+                        <input type="email" name="newsletter-email" placeholder="Your email address"
+                            aria-label="Email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+                <div class="footer-cols">
+                    <div>
+                        <h4>Fashion</h4>
+                        <ul>
+                            <li><a href="palettes.html">Palettes</a></li>
+                            <li><a href="collections.html?category=all">Shop All Art Pieces</a></li>
+                            <li><a href="curations.html">Curations</a></li>
+                            <li><a href="women.html">Women</a></li>
+                            <li><a href="men.html">Men</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Zë World</h4>
+                        <ul>
+                            <li><a href="about.html">Our Story</a></li>
+                            <li><a href="lookbook.html">Lookbook</a></li>
+                            <li><a href="creative-studio.html">Zë Creative Studio</a></li>
+                            <li><a href="consultations.html">Book a Consultation</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Client Care</h4>
+                        <ul>
+                            <li><a href="contact.html">Contact &amp; Help</a></li>
+                            <li><a href="track-order.html">Track an Order</a></li>
+                            <li><a href="account.html">My Account</a></li>
+                            <li><a href="cart.html">Shopping Bag</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div>
-          <h4>The Maison</h4>
-          <ul>
-            <li><a href="about.html">Our Story</a></li>
-            <li><a href="lookbook.html">Lookbook</a></li>
-            <li><a href="collections.html">Collections</a></li>
-            <li><a href="waitlist.html">The Zë List</a></li>
-          </ul>
+        <div class="footer-wordmark" aria-hidden="true">ZË</div>
+        <div class="container-wide">
+            <div class="footer-bottom">
+                <span>&copy; 2026 Zë &nbsp;·&nbsp; Established 2025 &nbsp;·&nbsp; Abuja, Nigeria</span>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank"
+                        rel="noopener" title="Instagram">
+                        <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle>
+                        </svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@ze.thebrand?_r=1&_t=ZS-9214fvB0fdk" target="_blank" rel="noopener"
+                        title="TikTok">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.16c0 2.52-1.12 4.88-2.91 6.31-1.36 1.09-3.08 1.7-4.81 1.68-4.41-.03-8.03-3.64-8-8.06.03-4.42 3.65-8.01 8.07-8 .04 0 .08 0 .12 0v4.06c-2.18-.01-3.99 1.78-4 3.96-.01 2.18 1.77 3.97 3.95 3.99 2.18.02 3.97-1.59 4-3.77.02-1.39 0-2.8 0-4.19-2.2-.01-4.01-1.79-4.02-3.99V.02h3.52z">
+                            </path>
+                        </svg>
+                    </a>
+                    <a href="https://x.com/ze_thebrand?s=21" target="_blank" rel="noopener" title="X">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z">
+                            </path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
         </div>
-        <div>
-          <h4>Client Care</h4>
-          <ul>
-            <li><a href="contact.html">Contact Us</a></li>
-            <li><a href="track-order.html">Track an Order</a></li>
-            <li><a href="account.html">My Account</a></li>
-            <li><a href="cart.html">Shopping Bag</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="footer-wordmark" aria-hidden="true">ZË</div>
-  <div class="container-wide">
-    <div class="footer-bottom">
-      <span>&copy; 2026 Zë Luxury Fashion &nbsp;·&nbsp; Abuja, Nigeria</span>
-      <div class="footer-social">
-        <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank" rel="noopener" title="Instagram">
-          <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg>
-        </a>
-        <a href="https://www.tiktok.com/@ze.thebrand?_r=1&_t=ZS-9214fvB0fdk" target="_blank" rel="noopener" title="TikTok">
-          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.16c0 2.52-1.12 4.88-2.91 6.31-1.36 1.09-3.08 1.7-4.81 1.68-4.41-.03-8.03-3.64-8-8.06.03-4.42 3.65-8.01 8.07-8 .04 0 .08 0 .12 0v4.06c-2.18-.01-3.99 1.78-4 3.96-.01 2.18 1.77 3.97 3.95 3.99 2.18.02 3.97-1.59 4-3.77.02-1.39 0-2.8 0-4.19-2.2-.01-4.01-1.79-4.02-3.99V.02h3.52z"></path></svg>
-        </a>
-        <a href="https://x.com/ze_thebrand?s=21" target="_blank" rel="noopener" title="X">
-          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
-        </a>
-      </div>
-    </div>
-  </div>
-</footer>
-<!-- ZE:FOOTER END -->
+    </footer>
+    <!-- ZE:FOOTER END -->
 
     <script src="script.js" defer></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', async () => {
             const RESOLVE_API = () => (
                 typeof API_ROOT !== 'undefined'
                     ? API_ROOT
@@ -338,9 +469,7 @@
             );
 
             const FALLBACK_IMG = 'images/greenoxgirlstandingplaceholder.jpeg';
-            const rawCartV2 = localStorage.getItem('ze_cart_v2');
-            const rawCartV1 = localStorage.getItem('ze_cart_v1');
-            const cart = JSON.parse(rawCartV2 || rawCartV1 || '[]');
+            const cart = JSON.parse(localStorage.getItem('ze_cart_v2') || localStorage.getItem('ze_cart_v1') || '[]');
             const token = sessionStorage.getItem('ze_token');
 
             if (!cart || cart.length === 0) {
@@ -348,149 +477,188 @@
                 return;
             }
 
-            if (!token) {
-                if (typeof window.showToast === 'function') {
-                    window.showToast('Please sign in to complete your order.', true);
-                }
-                setTimeout(() => {
-                    window.location.href = 'signin.html?redirect=checkout.html';
-                }, 900);
-                return;
-            }
+            const normalizedItems = cart.map((it) => ({
+                ...it,
+                title: it.title || it.name || 'Art Piece',
+                name: it.name || it.title || 'Art Piece',
+                image: it.image || it.image_url || (Array.isArray(it.images) && it.images[0]) || FALLBACK_IMG,
+                price: Number(it.price) || 0,
+                quantity: Math.max(1, Number(it.quantity) || 1)
+            }));
 
-            let userEmail = 'client@zemaison.com';
-            try {
-                const payload = JSON.parse(atob(token.split('.')[1]));
-                if (payload && payload.email) userEmail = payload.email;
-            } catch (e) {
-                console.warn('Could not decode user email from token payload');
+            const emailInput = document.getElementById('checkoutEmail');
+            const authModeText = document.getElementById('checkoutAuthModeText');
+            let userEmail = '';
+            if (token) {
+                try {
+                    const payload = JSON.parse(atob(token.split('.')[1]));
+                    if (payload?.email) userEmail = payload.email;
+                } catch (e) { /* ignore */ }
+                if (emailInput && userEmail) emailInput.value = userEmail;
+                if (authModeText) authModeText.textContent = `Signed in as ${userEmail}`;
+            } else {
+                if (authModeText) authModeText.textContent = 'Guest Checkout Active (Or Sign In to save to Account)';
             }
 
             const summaryContainer = document.getElementById('orderSummary');
-            const subtotalEl = document.getElementById('summarySubtotal');
-            const taxEl = document.getElementById('summaryTax');
-            const totalEl = document.getElementById('summaryTotal');
-
-            let subtotal = 0;
-            summaryContainer.innerHTML = cart.map((item) => {
-                const qty = Math.max(1, Number(item.quantity) || 1);
-                const price = Number(item.price) || 0;
-                const lineTotal = price * qty;
-                subtotal += lineTotal;
-                const imgSrc = item.image || item.image_url || (Array.isArray(item.images) && item.images[0]) || FALLBACK_IMG;
-                const displayTitle = item.title || item.name || 'ZË Piece';
-                const variantLabel = [item.size, item.color].filter(Boolean).join(' · ') || 'Atelier Edition';
-
+            summaryContainer.innerHTML = normalizedItems.map((item) => {
+                const variantLabel = [item.size, item.color].filter(Boolean).join(' · ') || 'Zë Art Piece';
                 return `
                     <div class="flex items-center gap-4">
                         <div class="w-16 h-20 flex-shrink-0 overflow-hidden bg-[#1B0D10] border border-[#F7EDE2]/12">
-                            <img src="${imgSrc}" alt="${displayTitle}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
+                            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
                         </div>
                         <div class="flex-1 min-w-0">
-                            <h3 class="font-serif text-lg text-[#F7EDE2] truncate">${displayTitle}</h3>
-                            <p class="text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/55">${variantLabel} · Qty ${qty}</p>
+                            <h3 class="font-serif text-lg text-[#F7EDE2] truncate">${item.title}</h3>
+                            <p class="text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/55">${variantLabel} · Qty ${item.quantity}</p>
+                            ${item.preorder_terms_snapshot ? `<p class="text-[11px] text-[#B0646D] mt-0.5">${item.preorder_terms_snapshot}</p>` : ''}
                         </div>
-                        <span class="text-sm text-[#F7EDE2] whitespace-nowrap">₦${lineTotal.toLocaleString('en-NG')}</span>
+                        <span class="text-sm text-[#F7EDE2] whitespace-nowrap">₦${(item.price * item.quantity).toLocaleString('en-NG')}</span>
                     </div>
                 `;
             }).join('');
 
-            const tax = Math.round(subtotal * 0.08);
-            const totalAmount = subtotal + tax;
+            let latestQuote = { subtotal: 0, delivery_fee: 0, discount_amount: 0, ze_credit_applied: 0, total: 0 };
+            let activeDiscountCode = '';
 
-            subtotalEl.textContent = '₦' + subtotal.toLocaleString('en-NG');
-            taxEl.textContent = '₦' + tax.toLocaleString('en-NG');
-            totalEl.textContent = '₦' + totalAmount.toLocaleString('en-NG');
+            async function refreshQuote() {
+                const headers = { 'Content-Type': 'application/json' };
+                if (token) headers['Authorization'] = `Bearer ${token}`;
 
-            const isGiftCheckbox = document.getElementById('isGift');
-            const giftMessageContainer = document.getElementById('giftMessageContainer');
-            if (isGiftCheckbox && giftMessageContainer) {
-                isGiftCheckbox.addEventListener('change', () => {
-                    giftMessageContainer.classList.toggle('hidden', !isGiftCheckbox.checked);
-                });
+                try {
+                    const res = await fetch(`${RESOLVE_API()}/api/orders/quote`, {
+                        method: 'POST',
+                        headers,
+                        body: JSON.stringify({
+                            items: normalizedItems,
+                            state_or_zone: document.getElementById('stateZone')?.value || 'Abuja (FCT)',
+                            discount_code: activeDiscountCode,
+                            use_ze_credit: Boolean(document.getElementById('useZeCreditChk')?.checked)
+                        })
+                    });
+                    if (!res.ok) throw new Error('Quote error');
+                    const q = await res.json();
+                    latestQuote = q;
+
+                    // Populate shipping zone select from backend rates if first time
+                    const sel = document.getElementById('stateZone');
+                    if (sel && Array.isArray(q.shipping_rates) && q.shipping_rates.length && !sel.dataset.hydrated) {
+                        const prev = sel.value;
+                        sel.innerHTML = q.shipping_rates.map(r => `<option value="${r.state_or_zone}">${r.state_or_zone}</option>`).join('');
+                        if (prev) sel.value = prev;
+                        sel.dataset.hydrated = '1';
+                    }
+
+                    document.getElementById('summaryWeight').textContent = `${q.total_weight_kg || 0} kg`;
+                    document.getElementById('summarySubtotal').textContent = '₦' + Number(q.subtotal || 0).toLocaleString('en-NG');
+                    document.getElementById('summaryDelivery').textContent = q.free_delivery_applied ? 'Complimentary' : ('₦' + Number(q.delivery_fee || 0).toLocaleString('en-NG'));
+                    document.getElementById('summaryEta').textContent = q.estimated_days || '2-5 days';
+                    document.getElementById('summaryTotal').textContent = '₦' + Number(q.total || 0).toLocaleString('en-NG');
+
+                    const discMsg = document.getElementById('discountStatusMsg');
+                    const discRow = document.getElementById('summaryDiscountRow');
+                    if (q.discount_error) {
+                        discMsg.textContent = q.discount_error;
+                        discMsg.classList.remove('hidden');
+                        discRow.classList.add('hidden');
+                    } else if (q.discount_code && q.discount_amount > 0) {
+                        discMsg.textContent = `Applied ${q.discount_code}`;
+                        discMsg.classList.remove('hidden');
+                        discRow.classList.remove('hidden');
+                        document.getElementById('summaryDiscount').textContent = '-₦' + Number(q.discount_amount).toLocaleString('en-NG');
+                    } else {
+                        discMsg.classList.add('hidden');
+                        discRow.classList.add('hidden');
+                    }
+
+                    const credRow = document.getElementById('zeCreditRow');
+                    if (credRow && Number(q.ze_credit_available || 0) > 0) {
+                        credRow.classList.remove('hidden');
+                        document.getElementById('zeCreditAvailText').textContent = '₦' + Number(q.ze_credit_available).toLocaleString('en-NG');
+                        document.getElementById('zeCreditAppliedText').textContent = '-₦' + Number(q.ze_credit_applied || 0).toLocaleString('en-NG');
+                    }
+
+                    const preBox = document.getElementById('preorderDisclosureCheckout');
+                    if (preBox) {
+                        if (q.preorder_terms_snapshot) {
+                            preBox.innerHTML = `<strong class="uppercase tracking-[0.16em]">Pre-order Terms Notice:</strong><p class="mt-1">${q.preorder_terms_snapshot}</p>`;
+                            preBox.classList.remove('hidden');
+                        } else {
+                            preBox.classList.add('hidden');
+                        }
+                    }
+
+                    document.getElementById('spaEligibleCallout')?.classList.toggle('hidden', !q.spa_eligible);
+                } catch (err) {
+                    const fallbackSub = normalizedItems.reduce((s, i) => s + i.price * i.quantity, 0);
+                    latestQuote = { subtotal: fallbackSub, delivery_fee: 3500, discount_amount: 0, ze_credit_applied: 0, total: fallbackSub + 3500 };
+                    document.getElementById('summarySubtotal').textContent = '₦' + fallbackSub.toLocaleString('en-NG');
+                    document.getElementById('summaryDelivery').textContent = '₦3,500';
+                    document.getElementById('summaryTotal').textContent = '₦' + (fallbackSub + 3500).toLocaleString('en-NG');
+                }
             }
+
+            await refreshQuote();
+
+            document.getElementById('stateZone')?.addEventListener('change', refreshQuote);
+            document.getElementById('useZeCreditChk')?.addEventListener('change', refreshQuote);
+            document.getElementById('applyDiscountBtn')?.addEventListener('click', () => {
+                activeDiscountCode = document.getElementById('discountCodeInput').value.trim().toUpperCase();
+                refreshQuote();
+            });
+
+            document.querySelectorAll('input[name="giftMode"]').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    const mode = document.querySelector('input[name="giftMode"]:checked')?.value || 'none';
+                    document.getElementById('giftMessageContainer')?.classList.toggle('hidden', mode === 'none');
+                });
+            });
 
             const form = document.getElementById('checkoutForm');
             const placeOrderBtn = document.getElementById('placeOrderBtn');
 
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
-
+                const checkoutEmail = (document.getElementById('checkoutEmail')?.value || userEmail).trim();
                 const firstName = document.getElementById('firstName').value.trim();
                 const lastName = document.getElementById('lastName').value.trim();
                 const address = document.getElementById('address').value.trim();
+                const stateZone = document.getElementById('stateZone').value;
                 const city = document.getElementById('city').value.trim();
                 const postalCode = document.getElementById('postalCode').value.trim();
                 const phone = document.getElementById('phone').value.trim();
 
-                const isGift = isGiftCheckbox ? isGiftCheckbox.checked : false;
-                const giftMessage = isGift ? document.getElementById('giftMessage').value.trim() : '';
-                const recipientEmail = isGift ? document.getElementById('recipientEmail').value.trim() : '';
+                const giftMode = document.querySelector('input[name="giftMode"]:checked')?.value || 'none';
+                const giftMessage = giftMode !== 'none' ? document.getElementById('giftMessage').value.trim() : '';
+                const recipientEmail = giftMode !== 'none' ? document.getElementById('recipientEmail').value.trim() : '';
+                const giverName = giftMode !== 'none' ? (document.getElementById('giverName').value.trim() || `${firstName} ${lastName}`.trim()) : '';
 
-                const shipping_address = {
-                    firstName,
-                    lastName,
-                    address,
-                    city,
-                    postalCode,
-                    phone
-                };
+                const shipping_address = { firstName, lastName, address, city, state: stateZone, postalCode, phone };
+                const totalAmount = Number(latestQuote.total || 0);
 
-                const normalizedItems = cart.map((it) => ({
-                    ...it,
-                    title: it.title || it.name || 'Maison Piece',
-                    name: it.name || it.title || 'Maison Piece',
-                    image: it.image || it.image_url || (Array.isArray(it.images) && it.images[0]) || FALLBACK_IMG,
-                    price: Number(it.price) || 0,
-                    quantity: Math.max(1, Number(it.quantity) || 1)
-                }));
-
-                if (typeof PaystackPop === 'undefined') {
-                    if (typeof window.showToast === 'function') {
-                        window.showToast('Paystack gateway failed to initialize. Please refresh.', true);
-                    }
-                    return;
-                }
-
-                placeOrderBtn.disabled = true;
-                placeOrderBtn.textContent = 'Opening Paystack...';
-
-                const handler = PaystackPop.setup({
-                    key: 'pk_test_1babdc3728e27cbef45f856351a101b80c2a7902',
-                    email: userEmail,
-                    amount: Math.ceil(totalAmount * 100),
-                    currency: 'NGN',
-                    callback: function (response) {
-                        submitOrderToBackend(response.reference);
-                    },
-                    onClose: function () {
-                        placeOrderBtn.disabled = false;
-                        placeOrderBtn.textContent = 'Complete Order & Pay';
-                        if (typeof window.showToast === 'function') {
-                            window.showToast('Payment cancelled.', true);
-                        }
-                    }
-                });
-
-                handler.openIframe();
-
-                async function submitOrderToBackend(reference) {
+                async function submitOrderToBackend(reference = null) {
                     placeOrderBtn.textContent = 'Recording Order...';
+                    const headers = { 'Content-Type': 'application/json' };
+                    if (token) headers['Authorization'] = `Bearer ${token}`;
+
                     try {
                         const res = await fetch(`${RESOLVE_API()}/api/orders`, {
                             method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'Authorization': `Bearer ${token}`
-                            },
+                            headers,
                             body: JSON.stringify({
                                 items: normalizedItems,
-                                total: totalAmount,
+                                guest_email: checkoutEmail,
+                                state_or_zone: stateZone,
+                                discount_code: activeDiscountCode,
+                                use_ze_credit: Boolean(document.getElementById('useZeCreditChk')?.checked),
                                 shipping_address,
-                                is_gift: isGift,
+                                gift_mode: giftMode,
+                                is_gift: giftMode !== 'none',
                                 gift_message: giftMessage,
                                 recipient_email: recipientEmail,
-                                payment_reference: reference
+                                giver_name: giverName,
+                                payment_reference: reference,
+                                session_id: sessionStorage.getItem('ze_sid') || null
                             })
                         });
 
@@ -501,21 +669,55 @@
                         localStorage.removeItem('ze_cart_v1');
                         if (typeof window.updateCartCount === 'function') window.updateCartCount();
 
-                        if (typeof window.showToast === 'function') {
-                            window.showToast('Order placed! Redirecting to tracking...');
+                        form.classList.add('hidden');
+                        const panel = document.getElementById('checkoutSuccessPanel');
+                        panel.classList.remove('hidden');
+                        document.getElementById('successOrderMeta').textContent =
+                            `Order #${data.order_id} · Tracking Code: ${data.tracking_token} · Confirmation sent to ${checkoutEmail}.`;
+                        document.getElementById('successTrackLink').href = `track-order.html?token=${encodeURIComponent(data.tracking_token)}`;
+
+                        if (data.spa_entitlement) {
+                            document.getElementById('successSpaCard').classList.remove('hidden');
+                            document.getElementById('successSpaText').textContent =
+                                `Code ${data.spa_entitlement.code} · Valid for 7 days at ${data.spa_entitlement.location}. Text ${data.spa_entitlement.contact_phone} with your code to book.`;
                         }
-                        setTimeout(() => {
-                            window.location.href = 'track-order.html';
-                        }, 1200);
                     } catch (err) {
                         console.error('Order submission error:', err);
-                        if (typeof window.showToast === 'function') {
-                            window.showToast(err.message || 'Order error occurred.', true);
-                        }
+                        if (typeof window.showToast === 'function') window.showToast(err.message || 'Order error occurred.', true);
                         placeOrderBtn.disabled = false;
                         placeOrderBtn.textContent = 'Complete Order & Pay';
                     }
                 }
+
+                if (totalAmount <= 0) {
+                    placeOrderBtn.disabled = true;
+                    await submitOrderToBackend('ZE-CREDIT-COVERED');
+                    return;
+                }
+
+                if (typeof PaystackPop === 'undefined') {
+                    if (typeof window.showToast === 'function') window.showToast('Paystack gateway failed to initialize. Please refresh.', true);
+                    return;
+                }
+
+                placeOrderBtn.disabled = true;
+                placeOrderBtn.textContent = 'Opening Paystack...';
+
+                const handler = PaystackPop.setup({
+                    key: 'pk_test_1babdc3728e27cbef45f856351a101b80c2a7902',
+                    email: checkoutEmail,
+                    amount: Math.ceil(totalAmount * 100),
+                    currency: 'NGN',
+                    callback: function (response) {
+                        submitOrderToBackend(response.reference);
+                    },
+                    onClose: function () {
+                        placeOrderBtn.disabled = false;
+                        placeOrderBtn.textContent = 'Complete Order & Pay';
+                        if (typeof window.showToast === 'function') window.showToast('Payment cancelled.', true);
+                    }
+                });
+                handler.openIframe();
             });
         });
     </script>

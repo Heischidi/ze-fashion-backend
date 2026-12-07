@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Styling Consultation — Zë</title>
+  <meta name="description" content="Book a personal styling consultation with a Zë representative for body measurements, undertone colour palette guidance, and a Curated Selection." />
+  <meta name="theme-color" content="#0E0708" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-black text-white font-sans">
+
+<!-- ZE:HEADER START -->
+<header id="siteHeader" class="site-header ze-nav-wrap">
+  <div class="announce-bar">
+    <span class="hidden sm:inline" data-ze-preorder-window>Pre-order window: 2026-12-13 to 2027-01-13 · Expected delivery begins February 2027</span>
+    <span class="sep hidden sm:inline">◆</span>
+    <a href="palettes.html">Explore Palettes</a>
+  </div>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <button id="mobileMenuBtn" class="nav-burger lg:hidden" aria-label="Open menu">
+          <span></span><span></span>
+        </button>
+        <div class="nav-group hidden lg:flex">
+          <a href="palettes.html" class="nav-link">Palettes</a>
+          <div class="nav-dropdown">
+            <a href="collections.html" class="nav-link">Art Pieces</a>
+            <div class="nav-dropdown__panel">
+              <span class="panel-label">Browse Art Pieces</span>
+              <a href="collections.html?category=all">Shop All Art Pieces</a>
+              <a href="women.html">Women</a>
+              <a href="men.html">Men</a>
+              <a href="kids.html">Kids</a>
+              <a href="collections.html?category=wardrobe">The Wardrobe</a>
+              <a href="collections.html?category=accents">Accents</a>
+            </div>
+          </div>
+          <a href="curations.html" class="nav-link">Curations</a>
+        </div>
+      </div>
+
+      <a href="index.html" class="nav-logo" aria-label="Zë home">ZË</a>
+
+      <div class="nav-right">
+        <div class="nav-group hidden lg:flex">
+          <a href="lookbook.html" class="nav-link">Lookbook</a>
+          <a href="about.html" class="nav-link">Our Story</a>
+          <a href="creative-studio.html" class="nav-link">Creative Studio</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <div class="flex items-center space-x-4 nav-icons" style="gap:1.1rem">
+          <a href="search.html" class="nav-icon" title="Search">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path stroke-linecap="round" d="M20 20l-3.5-3.5"></path></svg>
+          </a>
+          <a href="signin.html" class="nav-icon hidden sm:inline-flex" title="Account">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path stroke-linecap="round" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>
+          </a>
+          <a href="cart.html" class="nav-icon" title="Shopping Bag">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linejoin="round" d="M5 8h14l-1.2 12.2a1 1 0 01-1 .8H7.2a1 1 0 01-1-.8L5 8z"></path><path stroke-linecap="round" d="M9 8V6.5a3 3 0 016 0V8"></path></svg>
+            <span class="cart-count">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div id="mobileMenu" class="mobile-menu hidden" role="dialog" aria-label="Menu">
+  <div class="mobile-menu__top">
+    <a href="index.html" class="nav-logo" style="font-size:1.6rem">ZË</a>
+    <button id="closeMenu" class="mobile-menu__close" aria-label="Close menu">
+      Close
+      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-width="1.4" d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+  <div class="mobile-menu__links">
+    <a href="palettes.html"><small>01</small>Palettes</a>
+    <a href="collections.html"><small>02</small>Shop Art Pieces</a>
+    <a href="curations.html"><small>03</small>Curations</a>
+    <a href="lookbook.html"><small>04</small>Lookbook</a>
+    <a href="about.html"><small>05</small>Our Story</a>
+    <a href="creative-studio.html"><small>06</small>Creative Studio</a>
+    <a href="contact.html"><small>07</small>Contact</a>
+  </div>
+  <div class="mobile-menu__sub">
+    <a href="women.html">Women</a>
+    <a href="men.html">Men</a>
+    <a href="kids.html">Kids</a>
+    <a href="collections.html?category=wardrobe">The Wardrobe</a>
+    <a href="collections.html?category=accents">Accents</a>
+  </div>
+  <div class="mobile-menu__foot">
+    <a href="signin.html">Sign In / Account</a>
+    <a href="cart.html">Shopping Bag</a>
+    <a href="track-order.html">Track Order</a>
+    <button id="mobileSignOutBtn" class="hidden text-left">Sign Out</button>
+  </div>
+</div>
+<!-- ZE:HEADER END -->
+
+  <main>
+    <section class="page-hero" data-media-bg="all_banners_bg">
+      <div class="container-wide">
+        <span class="eyebrow eyebrow--line fade-in">Personal Styling</span>
+        <h1 class="mt-5 fade-in stagger-1">Book a <em>Consultation</em></h1>
+        <p class="lede mt-5 max-w-2xl fade-in stagger-2">One-on-one styling guidance with a Zë representative — covering proportions, body measurements, personal colour palette undertones, and a tailored Curated Selection sent directly to your account.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container-wide grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 space-y-6">
+          <div class="p-7 border border-[#722F37]/50 bg-[#150C0E] space-y-4">
+            <span class="eyebrow text-[#B0646D]">Session Fee</span>
+            <h2 id="consultFeeHeading" class="font-serif text-3xl text-[#F7EDE2]">Checking Consultation Fee...</h2>
+            <p id="consultFeeNote" class="text-sm text-[#F7EDE2]/75 leading-relaxed">Includes body measurement capture, personal undertone &amp; colour palette notes, and a Curated Selection of Art Pieces saved inside your account.</p>
+          </div>
+
+          <div class="p-7 border border-[#F7EDE2]/12 bg-[#14090B] space-y-3 text-sm text-[#F7EDE2]/75">
+            <span class="eyebrow">How It Works</span>
+            <p>01 · Choose your preferred date and share your fit goals below.</p>
+            <p>02 · Complete the consultation session with our stylist.</p>
+            <p>03 · Open <a href="account.html#curated" class="text-[#B0646D] underline">Account → Curated Selections</a> to shop recommended Art Pieces piece by piece or together.</p>
+            <div class="pt-2">
+              <a href="style-assistant.html" class="text-xs uppercase tracking-[0.16em] text-[#B0646D] underline hover:text-[#F7EDE2]">Try Zë Style Assistant →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div id="consultBookingCard" class="p-8 md:p-10 border border-[#F7EDE2]/15 bg-[#150C0E]">
+            <span class="eyebrow">Consultation Request</span>
+            <h3 class="font-serif text-3xl mt-2 mb-6">Schedule Your Session</h3>
+
+            <form id="consultForm" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="cName" class="block eyebrow mb-2">Full Name</label>
+                  <input id="cName" type="text" required placeholder="Your full name">
+                </div>
+                <div>
+                  <label for="cEmail" class="block eyebrow mb-2">Email Address</label>
+                  <input id="cEmail" type="email" required placeholder="you@example.com">
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="cPhone" class="block eyebrow mb-2">Phone / WhatsApp Number</label>
+                  <input id="cPhone" type="tel" required placeholder="+234 800 000 0000">
+                </div>
+                <div>
+                  <label for="cDate" class="block eyebrow mb-2">Preferred Date</label>
+                  <input id="cDate" type="date" required>
+                </div>
+              </div>
+              <div>
+                <label for="cNotes" class="block eyebrow mb-2">Fit Goals, Occasion &amp; Preferences</label>
+                <textarea id="cNotes" rows="4" placeholder="Tell us about your fit preferences, colours you gravitate toward, or upcoming occasions..."></textarea>
+              </div>
+              <button type="submit" id="consultSubmitBtn" class="btn-primary w-full justify-center">Confirm Consultation</button>
+            </form>
+
+            <div id="consultSuccessBox" class="hidden space-y-4">
+              <span class="eyebrow text-[#B0646D]">Booking Confirmed</span>
+              <h3 class="font-serif text-3xl text-[#F7EDE2]">We’ve received your consultation booking.</h3>
+              <p id="consultSuccessMeta" class="text-sm text-[#F7EDE2]/80"></p>
+              <div class="pt-3 flex flex-wrap gap-3">
+                <a href="account.html#curated" class="btn-primary">View in My Account</a>
+                <a href="collections.html?category=all" class="btn-outline">Explore Art Pieces</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!-- ZE:FOOTER START -->
+<footer class="site-footer">
+  <div class="container-wide">
+    <div class="footer-top">
+      <div class="footer-newsletter">
+        <span class="eyebrow eyebrow--line">The Zë Letter</span>
+        <h3>Notes on making,<br><em>new Art Pieces.</em></h3>
+        <p>Palettes as they open, styling consultations and dispatches from Zë Creative Studio — sent intentionally.</p>
+        <form class="newsletter-form field-line mt-8" novalidate>
+          <input type="email" name="newsletter-email" placeholder="Your email address" aria-label="Email address" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Fashion</h4>
+          <ul>
+            <li><a href="palettes.html">Palettes</a></li>
+            <li><a href="collections.html?category=all">Shop All Art Pieces</a></li>
+            <li><a href="curations.html">Curations</a></li>
+            <li><a href="women.html">Women</a></li>
+            <li><a href="men.html">Men</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Zë World</h4>
+          <ul>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="lookbook.html">Lookbook</a></li>
+            <li><a href="creative-studio.html">Zë Creative Studio</a></li>
+            <li><a href="consultations.html">Book a Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Client Care</h4>
+          <ul>
+            <li><a href="contact.html">Contact &amp; Help</a></li>
+            <li><a href="track-order.html">Track an Order</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="cart.html">Shopping Bag</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-wordmark" aria-hidden="true">ZË</div>
+  <div class="container-wide">
+    <div class="footer-bottom">
+      <span>&copy; 2026 Zë &nbsp;·&nbsp; Established 2025 &nbsp;·&nbsp; Abuja, Nigeria</span>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank" rel="noopener" title="Instagram">
+          <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg>
+        </a>
+        <a href="https://www.tiktok.com/@ze.thebrand?_r=1&_t=ZS-9214fvB0fdk" target="_blank" rel="noopener" title="TikTok">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93v6.16c0 2.52-1.12 4.88-2.91 6.31-1.36 1.09-3.08 1.7-4.81 1.68-4.41-.03-8.03-3.64-8-8.06.03-4.42 3.65-8.01 8.07-8 .04 0 .08 0 .12 0v4.06c-2.18-.01-3.99 1.78-4 3.96-.01 2.18 1.77 3.97 3.95 3.99 2.18.02 3.97-1.59 4-3.77.02-1.39 0-2.8 0-4.19-2.2-.01-4.01-1.79-4.02-3.99V.02h3.52z"></path></svg>
+        </a>
+        <a href="https://x.com/ze_thebrand?s=21" target="_blank" rel="noopener" title="X">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- ZE:FOOTER END -->
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const API_BASE = window.API_ROOT || 'https://ze-fashion-backend.onrender.com';
+      const PAYSTACK_PUBLIC_KEY = 'pk_test_54f44e701a49e1312809b321a6d2a49370007f57';
+      let pricing = { effective_fee: 25000, fee: 25000, is_currently_free: false };
+
+      async function loadPricing() {
+        try {
+          const res = await fetch(`${API_BASE}/api/consultations/pricing`);
+          if (!res.ok) throw new Error('Pricing error');
+          pricing = await res.json();
+          const h = document.getElementById('consultFeeHeading');
+          const n = document.getElementById('consultFeeNote');
+          if (pricing.is_currently_free) {
+            h.textContent = 'Complimentary (Launch Promotion)';
+            if (pricing.promo_free_start && pricing.promo_free_end) {
+              n.textContent = `Launch promotion active (${pricing.promo_free_start} to ${pricing.promo_free_end}). Standard session fee ₦${Number(pricing.fee || 25000).toLocaleString()} waived.`;
+            }
+          } else {
+            h.textContent = `₦${Number(pricing.effective_fee || 25000).toLocaleString()} Personal Styling`;
+            if (pricing.booking_note) n.textContent = pricing.booking_note;
+          }
+          const btn = document.getElementById('consultSubmitBtn');
+          if (btn) {
+            btn.textContent = pricing.effective_fee > 0
+              ? `Pay ₦${Number(pricing.effective_fee).toLocaleString()} & Book Consultation`
+              : 'Book Free Consultation';
+          }
+        } catch (err) {
+          document.getElementById('consultFeeHeading').textContent = '₦25,000 Personal Styling';
+        }
+      }
+
+      function prefillUser() {
+        try {
+          const u = JSON.parse(sessionStorage.getItem('ze_user') || '{}');
+          if (u.name) document.getElementById('cName').value = u.name;
+          if (u.email) document.getElementById('cEmail').value = u.email;
+        } catch (e) { /* ignore */ }
+        const dInput = document.getElementById('cDate');
+        if (dInput) dInput.min = new Date().toISOString().slice(0, 10);
+      }
+
+      async function submitBooking(paymentRef = null) {
+        const token = sessionStorage.getItem('ze_token');
+        const payload = {
+          customer_name: document.getElementById('cName').value.trim(),
+          customer_email: document.getElementById('cEmail').value.trim(),
+          customer_phone: document.getElementById('cPhone').value.trim(),
+          preferred_date: document.getElementById('cDate').value,
+          fit_preferences: document.getElementById('cNotes').value.trim(),
+          payment_reference: paymentRef
+        };
+
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+
+        const res = await fetch(`${API_BASE}/api/consultations/book`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Booking failed');
+
+        document.getElementById('consultForm').classList.add('hidden');
+        document.getElementById('consultSuccessBox').classList.remove('hidden');
+        document.getElementById('consultSuccessMeta').textContent =
+          `Booking #CON-${data.booking.id} for ${data.booking.preferred_date} (${data.booking.customer_email}).`;
+        if (window.showToast) window.showToast('Consultation booked successfully');
+      }
+
+      document.getElementById('consultForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('consultSubmitBtn');
+        const email = document.getElementById('cEmail').value.trim();
+
+        if (Number(pricing.effective_fee || 0) <= 0) {
+          btn.disabled = true;
+          try {
+            await submitBooking(null);
+          } catch (err) {
+            if (window.showToast) window.showToast(err.message, true);
+            btn.disabled = false;
+          }
+          return;
+        }
+
+        if (typeof PaystackPop === 'undefined') {
+          if (window.showToast) window.showToast('Paystack gateway unavailable. Please refresh.', true);
+          return;
+        }
+
+        const handler = PaystackPop.setup({
+          key: PAYSTACK_PUBLIC_KEY,
+          email,
+          amount: Math.round(Number(pricing.effective_fee) * 100),
+          currency: 'NGN',
+          ref: 'ZE-CON-' + Math.floor(Math.random() * 1000000000 + 1),
+          callback: function (response) {
+            submitBooking(response.reference).catch(err => {
+              if (window.showToast) window.showToast(err.message, true);
+            });
+          },
+          onClose: function () {
+            if (window.showToast) window.showToast('Payment window closed.', true);
+          }
+        });
+        handler.openIframe();
+      });
+
+      document.addEventListener('DOMContentLoaded', () => {
+        prefillUser();
+        loadPricing();
+      });
+    })();
+  </script>
+</body>
+
+</html>

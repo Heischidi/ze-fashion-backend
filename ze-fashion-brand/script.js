@@ -1,8 +1,62 @@
 // =====================================================================
-// ZË — Maison Storefront Scripts
+// ZË — Fashion Storefront Scripts
 // =====================================================================
 window.API_ROOT = window.API_ROOT || 'https://ze-fashion-backend.onrender.com';
 const API_ROOT = window.API_ROOT;
+
+const ZE_STAFF_ROLES = ['super_admin', 'admin', 'operations', 'stylist', 'content', 'finance'];
+window.zeIsStaffRole = function (role) {
+  return ZE_STAFF_ROLES.includes(String(role || '').toLowerCase());
+};
+
+window.zeIsPreorderMode = function (mode) {
+  const m = String(mode || 'pre_order').toLowerCase();
+  return m === 'pre_order' || m === 'preorder' || m === 'in_stock_and_preorder';
+};
+
+window.zeSellingModeLabel = function (mode) {
+  switch (String(mode || 'pre_order').toLowerCase()) {
+    case 'pre_order':
+    case 'preorder':
+      return 'Pre-order';
+    case 'in_stock_and_preorder':
+      return 'Ready & Pre-order';
+    case 'ready_to_buy':
+    case 'in_stock':
+      return 'Ready to buy';
+    case 'custom_wear':
+      return 'Custom wear';
+    case 'temporarily_unavailable':
+      return 'Temporarily unavailable';
+    case 'not_for_sale':
+      return 'Archive / Not for sale';
+    default:
+      return 'Pre-order';
+  }
+};
+
+window.zeExtractSizes = function (product) {
+  if (Array.isArray(product?.sizes) && product.sizes.length) {
+    return product.sizes.map(s => String(s).trim()).filter(Boolean);
+  }
+  if (Array.isArray(product?.variants) && product.variants.length) {
+    const out = product.variants
+      .map(v => (typeof v === 'string' ? v : (v?.size || v?.name || '')))
+      .map(s => String(s).trim())
+      .filter(Boolean);
+    if (out.length) return [...new Set(out)];
+  }
+  return ['XS', 'S', 'M', 'L', 'XL'];
+};
+
+window.zeBuildPreorderTermsText = function (product, globalPreorder) {
+  const mode = String(product?.selling_mode || 'pre_order').toLowerCase();
+  if (!window.zeIsPreorderMode(mode)) return '';
+  const openD = product?.preorder_open_date || globalPreorder?.open_date || globalPreorder?.default_open_date || '2026-12-13';
+  const closeD = product?.preorder_close_date || globalPreorder?.close_date || globalPreorder?.default_close_date || '2027-01-13';
+  const fulfil = product?.expected_fulfilment_text || globalPreorder?.expected_fulfilment || globalPreorder?.default_fulfilment_text || 'Expected delivery begins February 2027';
+  return `Pre-order (${openD} to ${closeD}) · ${fulfil}`;
+};
 
 // Fallback image helper (safe relative path that always exists)
 const ZE_FALLBACK_IMG = 'images/greenoxgirlstandingplaceholder.jpeg';
@@ -46,7 +100,7 @@ window.zeProductCard = function (p, opts = {}) {
     : [p.image || p.image_url || ZE_FALLBACK_IMG];
   const img1 = zeSafeImg(images[0]);
   const img2 = images[1] ? zeSafeImg(images[1]) : null;
-  const displayTitle = p.title || p.name || 'Atelier Piece';
+  const displayTitle = p.title || p.name || 'Art Piece';
   const title = displayTitle.replace(/"/g, '&quot;');
   const safeTitleJS = displayTitle.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
   const idLiteral = typeof p.id === 'number'
@@ -54,10 +108,18 @@ window.zeProductCard = function (p, opts = {}) {
     : `'${String(p.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
   const price = Number(p.price) || 0;
   const compareAt = Number(p.compare_at_price) || 0;
-  const category = (p.category || opts.category || 'Maison Edit');
+  const category = (p.palette_name || p.category || opts.category || 'Art Piece');
+  const sellingMode = String(p.selling_mode || 'pre_order').toLowerCase();
+  const isUnavailable = sellingMode === 'temporarily_unavailable' || sellingMode === 'not_for_sale';
 
   let badgeHTML = '';
-  if (compareAt > price) {
+  if (sellingMode === 'temporarily_unavailable') {
+    badgeHTML = `<span class="zp-badge zp-badge--unavailable">Unavailable</span>`;
+  } else if (window.zeIsPreorderMode(sellingMode)) {
+    badgeHTML = `<span class="zp-badge zp-badge--preorder">Pre-order</span>`;
+  } else if (sellingMode === 'custom_wear') {
+    badgeHTML = `<span class="zp-badge zp-badge--custom">Custom wear</span>`;
+  } else if (compareAt > price) {
     badgeHTML = `<span class="zp-badge zp-badge--sale">Sale</span>`;
   } else if (opts.badge) {
     badgeHTML = `<span class="zp-badge">${opts.badge}</span>`;
@@ -71,13 +133,13 @@ window.zeProductCard = function (p, opts = {}) {
         ${badgeHTML}
         <img src="${img1}" alt="${title}" loading="lazy" onerror="this.src='${ZE_FALLBACK_IMG}'">
         ${img2 ? `<img src="${img2}" alt="${title}" class="zp-card__alt" loading="lazy" onerror="this.style.display='none'">` : ''}
-        <button type="button"
+        ${isUnavailable ? '' : `<button type="button"
           class="zp-card__quick"
-          onclick="event.preventDefault(); event.stopPropagation(); addToCart(${idLiteral}, '${safeTitleJS}', '${img1}', ${price})"
+          onclick="event.preventDefault(); event.stopPropagation(); addToCart(${idLiteral}, '${safeTitleJS}', '${img1}', ${price}, { selling_mode: '${sellingMode}' })"
           aria-label="Add ${title} to bag">
           <span class="label">Quick Add</span>
           <span class="plus">+</span>
-        </button>
+        </button>`}
       </a>
       <div class="zp-card__info">
         <div class="min-w-0">
@@ -377,13 +439,26 @@ async function syncCart(pushEmpty = false) {
 }
 window.syncCart = syncCart;
 
-window.addToCart = async function (id, title, image, price) {
+window.addToCart = async function (id, title, image, price, extra = {}) {
   let cart = JSON.parse(localStorage.getItem('ze_cart_v2') || '[]');
   const safeImage = zeSafeImg(image);
-  const safeTitle = title || 'Atelier Piece';
-  const existing = cart.find(item => String(item.id) === String(id));
+  const safeTitle = title || 'Art Piece';
+  const qtyToAdd = Math.max(1, Number(extra?.quantity) || 1);
+  const sizeVal = extra?.size || '';
+  const colorVal = extra?.color || '';
+  const sellingMode = extra?.selling_mode || 'in_stock';
+  const preorderSnapshot = extra?.preorder_terms_snapshot || '';
+
+  const existing = cart.find(item =>
+    String(item.id) === String(id) &&
+    String(item.size || '') === String(sizeVal) &&
+    String(item.color || '') === String(colorVal)
+  );
   if (existing) {
-    existing.quantity = (existing.quantity || 1) + 1;
+    existing.quantity = (existing.quantity || 1) + qtyToAdd;
+    if (preorderSnapshot && !existing.preorder_terms_snapshot) {
+      existing.preorder_terms_snapshot = preorderSnapshot;
+    }
   } else {
     cart.push({
       id: id,
@@ -391,13 +466,23 @@ window.addToCart = async function (id, title, image, price) {
       name: safeTitle,
       image: safeImage,
       price: price,
-      quantity: 1
+      quantity: qtyToAdd,
+      ...(sizeVal ? { size: sizeVal } : {}),
+      ...(colorVal ? { color: colorVal } : {}),
+      ...(sellingMode ? { selling_mode: sellingMode } : {}),
+      ...(preorderSnapshot ? { preorder_terms_snapshot: preorderSnapshot } : {})
     });
   }
   localStorage.setItem('ze_cart_v2', JSON.stringify(cart));
-  showToast(`Added "${safeTitle}" to your bag`);
+  showToast(`Added "${safeTitle}"${sizeVal ? ` (${sizeVal})` : ''} to your bag`);
   updateCartCount();
   window.dispatchEvent(new CustomEvent('ze:cart-updated'));
+  if (typeof window.zeTrackEvent === 'function') {
+    window.zeTrackEvent('add_to_cart', {
+      product_id: /^\d+$/.test(String(id)) ? Number(id) : null,
+      value: Number(price) || 0
+    });
+  }
   await syncCart();
 };
 
@@ -539,7 +624,7 @@ function applySiteMedia(media) {
             <div class="hero-slide__content">
               <div class="slide-content max-w-3xl">
                 ${s.eyebrow ? `<span class="eyebrow eyebrow--line">${zeEscapeHtml(s.eyebrow)}</span>` : ''}
-                <h1 class="hero-title mt-6">${zeFormatEditorialTitle(s.title || 'ZË Maison')}</h1>
+                <h1 class="hero-title mt-6">${zeFormatEditorialTitle(s.title || 'ZË')}</h1>
                 ${s.subtitle ? `<p class="lede mt-6 max-w-md">${zeEscapeHtml(s.subtitle)}</p>` : ''}
                 ${(cta1 || cta2) ? `<div class="flex flex-wrap gap-4 mt-10">${cta1}${cta2}</div>` : ''}
               </div>
@@ -559,11 +644,11 @@ function applySiteMedia(media) {
           <div class="hero-slide__shade"></div>
           <div class="hero-slide__content">
             <div class="slide-content max-w-3xl">
-              <span class="eyebrow eyebrow--line">Zë Maison</span>
-              <h1 class="hero-title mt-6">Timeless,<br><em>quietly</em> bold.</h1>
+              <span class="eyebrow eyebrow--line">Zë Fashion</span>
+              <h1 class="hero-title mt-6">Fashion, Art &amp;<br><em>Creative</em> Expression.</h1>
               <div class="flex flex-wrap gap-4 mt-10">
-                <a href="collections.html" class="btn-light">Discover the Collection</a>
-                <a href="lookbook.html" class="btn-outline">View Lookbook</a>
+                <a href="palettes.html" class="btn-light">Explore Palettes</a>
+                <a href="collections.html" class="btn-outline">Shop Art Pieces</a>
               </div>
             </div>
           </div>
@@ -667,9 +752,121 @@ async function hydrateSiteMedia() {
   }
 }
 
+function applyZeCms(cms) {
+  if (!cms || typeof cms !== 'object') return;
+  window.ZE_CMS_DATA = cms;
+  const settings = cms.settings || {};
+  const consult = settings.consultation_config || {};
+  const delivery = settings.delivery_config || {};
+  const preorder = settings.preorder_defaults || {};
+  const spa = settings.spa_config || {};
+
+  // Consultation pricing & launch week status
+  document.querySelectorAll('.consultation-cta-fee').forEach(el => {
+    if (consult.is_currently_free) {
+      el.textContent = 'Complimentary during Launch Week';
+    } else {
+      el.textContent = `₦${Number(consult.fee || 25000).toLocaleString()} Personal Styling`;
+    }
+  });
+  document.querySelectorAll('.consultation-cta-note').forEach(el => {
+    if (consult.booking_note) el.textContent = consult.booking_note;
+  });
+
+  // Pre-order default window banner
+  document.querySelectorAll('[data-ze-preorder-window]').forEach(el => {
+    const openD = preorder.open_date || preorder.default_open_date || '2026-12-13';
+    const closeD = preorder.close_date || preorder.default_close_date || '2027-01-13';
+    const fulfil = preorder.expected_fulfilment || preorder.default_fulfilment_text || 'Expected delivery begins February 2027';
+    el.textContent = preorder.banner_text || `Pre-order window: ${openD} to ${closeD} · ${fulfil}`;
+  });
+
+  // Free delivery & spa policy notes
+  document.querySelectorAll('[data-ze-delivery-note]').forEach(el => {
+    const freeEnabled = delivery.free_delivery_enabled ?? delivery.free_threshold_enabled;
+    const freeThreshold = delivery.free_delivery_threshold ?? delivery.free_threshold ?? 100000;
+    if (freeEnabled) {
+      el.textContent = delivery.note || `Complimentary delivery on orders over ₦${Number(freeThreshold).toLocaleString()} within Abuja.`;
+    } else {
+      el.textContent = 'Nationwide & Abuja delivery calculated by weight and location at checkout.';
+    }
+  });
+  document.querySelectorAll('[data-ze-spa-note]').forEach(el => {
+    const spaThreshold = spa.threshold ?? spa.min_spend ?? 50000;
+    if (spa.enabled) {
+      el.textContent = spa.note || `Orders over ₦${Number(spaThreshold).toLocaleString()} include one complimentary spa session in ${spa.location || 'Gwarinpa, Abuja'}.`;
+    } else {
+      el.textContent = '';
+    }
+  });
+
+  // Quotations renderers
+  const quotes = Array.isArray(cms.quotations) ? cms.quotations : [];
+  ['homeQuotations', 'aboutQuotations'].forEach(id => {
+    const container = document.getElementById(id);
+    if (!container) return;
+    if (quotes.length === 0) {
+      container.innerHTML = '<p class="text-sm text-[#F7EDE2]/55 italic">Look closer. Think deeper. Feel more. Create.</p>';
+      return;
+    }
+    container.innerHTML = quotes.map(q => `
+      <blockquote class="ze-quote-card">
+        <p class="font-serif italic text-xl md:text-2xl text-[#F7EDE2] leading-relaxed">“${zeEscapeHtml(q.quote_text)}”</p>
+        ${(q.author || q.source) ? `<footer class="mt-3 text-[0.68rem] uppercase tracking-[0.22em] text-[#B0646D]">${zeEscapeHtml(q.author || 'Zë')}${q.source ? ` · ${zeEscapeHtml(q.source)}` : ''}</footer>` : ''}
+      </blockquote>
+    `).join('');
+  });
+
+  // CMS block hydration (our_story, creative_studio, delivery_info, care_overview)
+  const blocks = cms.blocks || {};
+  document.querySelectorAll('[data-cms-block]').forEach(el => {
+    const key = el.getAttribute('data-cms-block');
+    const block = blocks[key];
+    if (!block) return;
+    if (key === 'our_story' && el.hasAttribute('data-butterfly-story')) {
+      const butterflyBody = block.meta?.butterfly_note || block.meta?.butterfly_story;
+      const showButterfly = Boolean(block.meta?.butterfly_published && butterflyBody);
+      if (showButterfly) {
+        el.textContent = butterflyBody;
+        el.closest('[data-butterfly-wrapper]')?.classList.remove('hidden');
+      } else {
+        el.closest('[data-butterfly-wrapper]')?.classList.add('hidden');
+      }
+      return;
+    }
+    const field = el.getAttribute('data-cms-field') || 'content';
+    if (field === 'title' && block.title) el.textContent = block.title;
+    else if (field === 'content' && block.content) el.textContent = block.content;
+    else if (field === 'paragraphs' && block.content) {
+      el.innerHTML = String(block.content).split(/\n{2,}/).map(p => `<p class="mb-4">${zeEscapeHtml(p.trim())}</p>`).join('');
+    }
+  });
+
+  window.dispatchEvent(new CustomEvent('ze:cms-ready', { detail: cms }));
+}
+
+async function hydrateZeCms() {
+  if (/admin\.html/i.test(window.location.pathname)) return;
+  try {
+    const cached = sessionStorage.getItem('ze_cms_cache_v1');
+    if (cached) applyZeCms(JSON.parse(cached));
+  } catch (e) { /* ignore */ }
+
+  try {
+    const res = await fetch(`${API_ROOT}/api/cms`, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    sessionStorage.setItem('ze_cms_cache_v1', JSON.stringify(data));
+    applyZeCms(data);
+  } catch (err) {
+    console.warn('CMS sync skipped:', err.message);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   updateCartCount();
   hydrateSiteMedia();
+  hydrateZeCms();
   syncCart();
 });
 
@@ -698,7 +895,8 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
     else if (path.includes('kids.html')) params.set('category', 'kids');
 
     const cat = params.get('category');
-    if (!cat && path.includes('collections.html')) return;
+    const palette = params.get('palette');
+    if (!cat && !palette && path.includes('collections.html')) return;
 
     if (loading || (!hasMore && !reset)) return;
     loading = true;
@@ -714,6 +912,9 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
       queryParams.set('new_arrival', 'true');
     } else if (cat) {
       queryParams.set('category', cat);
+    }
+    if (palette) {
+      queryParams.set('palette', palette);
     }
     queryParams.set('page', currentPage);
     queryParams.set('limit', 12);
@@ -731,9 +932,9 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
           productGrid.innerHTML = `
             <div class="col-span-full text-center py-20 border border-[#F7EDE2]/15">
               <span class="eyebrow">Coming Soon</span>
-              <h3 class="font-serif text-3xl mt-4 mb-3">Pieces in preparation</h3>
-              <p class="lede max-w-md mx-auto mb-8">Our Abuja atelier is preparing new silhouettes for this edit. Explore all collections or join The Zë List for private previews.</p>
-              <a href="collections.html" class="btn-outline">Explore Collections</a>
+              <h3 class="font-serif text-3xl mt-4 mb-3">Art Pieces in preparation</h3>
+              <p class="lede max-w-md mx-auto mb-8">New Art Pieces for this selection are being prepared. Explore all Palettes or Curations in the meantime.</p>
+              <a href="palettes.html" class="btn-outline">Explore Palettes</a>
             </div>
           `;
         }
@@ -745,9 +946,9 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
     } catch (e) {
       console.error(e);
       if (reset) {
-        productGrid.innerHTML = '<p class="col-span-full text-center text-gray-400 py-12">Unable to reach the atelier catalog right now. Please try again shortly.</p>';
+        productGrid.innerHTML = '<p class="col-span-full text-center text-gray-400 py-12">Unable to load Art Pieces right now. Please try again shortly.</p>';
       }
-      showToast('Unable to load collection pieces');
+      showToast('Unable to load Art Pieces');
     } finally {
       loading = false;
     }
@@ -782,34 +983,37 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
     const pageSubtitle = document.querySelector('.page-hero p') || document.querySelector('.text-xl.text-gray-400');
 
     let category = params.get('category');
+    const palette = params.get('palette');
     const path = window.location.pathname;
     if (path.includes('women.html')) category = 'women';
     else if (path.includes('men.html')) category = 'men';
     else if (path.includes('kids.html')) category = 'kids';
 
     const copyMap = {
-      men: { title: 'Men', sub: 'Sharp tailoring, rich textures, and quiet confidence for the modern man.' },
-      women: { title: 'Women', sub: 'Fluid silhouettes and sculpted pieces crafted for effortless grace.' },
-      kids: { title: 'Kids', sub: 'Considered comfort and enduring craftsmanship for the next generation.' },
-      wardrobe: { title: 'The Wardrobe', sub: 'Architectural staples and everyday couture designed to endure.' },
-      curations: { title: 'Curations', sub: 'Limited capsule edits shaped around silhouette, mood, and form.' },
-      accents: { title: 'Accents', sub: 'Leather goods, gilded jewellery, fragrance, and silk finishing touches.' },
-      'new-arrivals': { title: 'New Arrivals', sub: 'Fresh from our Abuja atelier — the season’s latest releases.' }
+      men: { title: 'Men', sub: 'Structured silhouettes, tactile fabrics, and quiet confidence.' },
+      women: { title: 'Women', sub: 'Expressive proportions and considered Art Pieces shaped for ease.' },
+      kids: { title: 'Kids', sub: 'Playful comfort and enduring craft for younger creatives.' },
+      wardrobe: { title: 'The Wardrobe', sub: 'Foundational Art Pieces designed for daily wear and expressive styling.' },
+      curations: { title: 'Styled Looks', sub: 'Thoughtfully composed pairings that wear together effortlessly.' },
+      accents: { title: 'Accents', sub: 'Finishing details, leather goods, and tactile accessories.' },
+      'new-arrivals': { title: 'New Art Pieces', sub: 'Recent releases from Zë across our latest Palettes.' },
+      all: { title: 'All Art Pieces', sub: 'Browse every Art Piece across our Palettes.' }
     };
 
-    if (category) {
+    if (category || palette) {
       if (categoryCards) categoryCards.classList.add('hidden');
-      const info = copyMap[category] || {
-        title: category.charAt(0).toUpperCase() + category.slice(1).replace(/-/g, ' '),
-        sub: `Explore our exclusive ${category.replace(/-/g, ' ')} edit.`
+      const key = category || palette;
+      const info = copyMap[key] || {
+        title: String(key).charAt(0).toUpperCase() + String(key).slice(1).replace(/-/g, ' '),
+        sub: palette ? `Art Pieces belonging to the ${String(palette).replace(/-/g, ' ')} Palette.` : `Explore Art Pieces in ${String(key).replace(/-/g, ' ')}.`
       };
       if (pageTitle) pageTitle.textContent = info.title;
       if (pageSubtitle) pageSubtitle.textContent = info.sub;
       loadProducts(true);
     } else {
       if (categoryCards) categoryCards.classList.remove('hidden');
-      if (pageTitle) pageTitle.textContent = 'Our Collections';
-      if (pageSubtitle) pageSubtitle.textContent = 'Curated edits crafted in Abuja for the modern connoisseur.';
+      if (pageTitle) pageTitle.textContent = 'Shop All Art Pieces';
+      if (pageSubtitle) pageSubtitle.textContent = 'Considered garments across our Palettes, shaped by observation, feeling, and craft.';
       const productGrid = getProductGrid();
       if (productGrid) productGrid.innerHTML = '';
     }
@@ -849,7 +1053,7 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
         const redirectTarget = new URLSearchParams(window.location.search).get('redirect');
         if (redirectTarget) {
           setTimeout(() => window.location.href = redirectTarget, 800);
-        } else if (data.user?.role === 'admin') {
+        } else if (window.zeIsStaffRole(data.user?.role)) {
           setTimeout(() => window.location.href = 'admin.html', 800);
         } else {
           setTimeout(() => window.location.href = 'index.html', 800);
@@ -947,7 +1151,7 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
         link.parentNode.replaceChild(newLink, link);
       });
 
-      if (user.role === 'admin') {
+      if (window.zeIsStaffRole(user.role)) {
         const navContainer = document.querySelector('.nav-icons') || document.querySelector('nav .flex.items-center.space-x-4');
         if (navContainer && !document.querySelector('a[href="admin.html"]')) {
           const adminLink = document.createElement('a');
@@ -970,5 +1174,110 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
     document.addEventListener('DOMContentLoaded', setupUserMenu);
   } else {
     setupUserMenu();
+  }
+
+  // -----------------------------------------------------------------
+  // Phase 4: First-Party Analytics Beacon & Homepage Campaign Banner
+  // -----------------------------------------------------------------
+  function getAnalyticsSessionId() {
+    let sid = sessionStorage.getItem('ze_sid');
+    if (!sid) {
+      sid = 's_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      sessionStorage.setItem('ze_sid', sid);
+    }
+    return sid;
+  }
+
+  window.zeTrackEvent = function (eventType, extra = {}) {
+    try {
+      const pathName = window.location.pathname || '/';
+      if (pathName.includes('admin')) return;
+
+      const params = new URLSearchParams(window.location.search || '');
+      const urlUtm = params.get('utm_source');
+      if (urlUtm) {
+        sessionStorage.setItem('ze_utm_source', urlUtm.slice(0, 120));
+      }
+      const utmSource = extra.utm_source || sessionStorage.getItem('ze_utm_source') || '';
+
+      let safeReferrer = '';
+      if (document.referrer) {
+        try {
+          const refUrl = new URL(document.referrer);
+          if (refUrl.origin !== window.location.origin) {
+            safeReferrer = refUrl.hostname.slice(0, 255);
+          }
+        } catch (_) {}
+      }
+
+      fetch(`${API_ROOT}/api/analytics/event`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        keepalive: true,
+        body: JSON.stringify({
+          session_id: getAnalyticsSessionId(),
+          event_type: eventType,
+          page_path: pathName.slice(0, 255),
+          product_id: extra.product_id || null,
+          referrer: safeReferrer || null,
+          utm_source: utmSource || null,
+          value: extra.value !== undefined ? extra.value : null
+        })
+      }).catch(() => {});
+    } catch (_) {}
+  };
+
+  function initPhase4Storefront() {
+    const pathLower = (window.location.pathname || '').toLowerCase();
+    if (!pathLower.includes('admin')) {
+      window.zeTrackEvent('page_view');
+      if (pathLower.endsWith('product.html')) {
+        const pid = new URLSearchParams(window.location.search || '').get('id');
+        if (pid && /^\d+$/.test(pid)) {
+          window.zeTrackEvent('product_view', { product_id: Number(pid) });
+        }
+      } else if (pathLower.endsWith('checkout.html')) {
+        window.zeTrackEvent('checkout_start');
+      }
+    }
+
+    const bannerSection = document.getElementById('homeCampaignBanner');
+    if (bannerSection) {
+      fetch(`${API_ROOT}/api/campaigns/active`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          const c = data?.items?.[0];
+          if (!c) return;
+          const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+          const img = zeSafeImg(c.banner_image);
+          const dateNote = [c.start_date, c.end_date].filter(Boolean).join(' – ');
+          bannerSection.innerHTML = `
+            <div class="container-wide py-12 md:py-16 grid lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-5">
+                <a href="campaign.html?slug=${encodeURIComponent(c.slug)}" class="block tile aspect-4/5">
+                  <img src="${esc(img)}" alt="${esc(c.name)}" loading="lazy" onerror="this.src='images/greenoxgirlstandingplaceholder.jpeg'">
+                </a>
+              </div>
+              <div class="lg:col-span-7 space-y-5">
+                <span class="eyebrow eyebrow--line">Active Campaign${dateNote ? ' · ' + esc(dateNote) : ''}</span>
+                <h2 class="section-title">${esc(c.name)}</h2>
+                <p class="lede max-w-xl">${esc(c.description || 'Explore our featured Palettes and considered Art Pieces.')}</p>
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                  <a href="campaign.html?slug=${encodeURIComponent(c.slug)}" class="btn-primary">Explore Campaign</a>
+                  ${c.discount_code ? `<span class="px-4 py-2.5 border border-[#722F37] text-xs uppercase tracking-[0.2em] text-[#F7EDE2]">Code: <strong>${esc(c.discount_code)}</strong></span>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+          bannerSection.classList.remove('hidden');
+        })
+        .catch(() => {});
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPhase4Storefront);
+  } else {
+    initPhase4Storefront();
   }
 })();
