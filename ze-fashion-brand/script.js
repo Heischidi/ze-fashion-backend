@@ -735,10 +735,12 @@ function applySiteMedia(media) {
 
 async function hydrateSiteMedia() {
   if (/admin\.html/i.test(window.location.pathname)) return;
+  try { localStorage.removeItem('ze_site_media_v1'); } catch (_) {}
+  let cachedStr = null;
   try {
-    const cached = localStorage.getItem('ze_site_media_v1');
-    if (cached) {
-      applySiteMedia(JSON.parse(cached));
+    cachedStr = localStorage.getItem('ze_site_media_v2');
+    if (cachedStr) {
+      applySiteMedia(JSON.parse(cachedStr));
     }
   } catch (e) { /* ignore malformed cache */ }
 
@@ -746,8 +748,11 @@ async function hydrateSiteMedia() {
     const res = await fetch(`${API_ROOT}/api/media`, { cache: 'no-store' });
     if (!res.ok) return;
     const data = await res.json();
-    localStorage.setItem('ze_site_media_v1', JSON.stringify(data));
-    applySiteMedia(data);
+    const serialized = JSON.stringify(data);
+    if (serialized !== cachedStr) {
+      localStorage.setItem('ze_site_media_v2', serialized);
+      applySiteMedia(data);
+    }
   } catch (err) {
     console.warn('Site media sync skipped:', err.message);
   }

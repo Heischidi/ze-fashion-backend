@@ -135,7 +135,7 @@
       <div id="hero-slider" class="relative h-full w-full">
 
         <div class="hero-slide active">
-          <div class="hero-slide__media" style="background-image:url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070&auto=format&fit=crop')"></div>
+          <div class="hero-slide__media" style="background: radial-gradient(ellipse at 70% 25%, rgba(114,47,55,0.45), #0E0708 72%)"></div>
           <div class="hero-slide__shade"></div>
           <div class="hero-slide__content">
             <div class="slide-content max-w-3xl">
@@ -150,47 +150,29 @@
           </div>
         </div>
 
-        <div class="hero-slide">
-          <div class="hero-slide__media" style="background-image:url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop')"></div>
-          <div class="hero-slide__shade"></div>
-          <div class="hero-slide__content">
-            <div class="slide-content max-w-3xl">
-              <span class="eyebrow eyebrow--line">Curations</span>
-              <h1 class="hero-title mt-6">Complete looks,<br><em>piece</em> by piece.</h1>
-              <p class="lede mt-6 max-w-md">Inspect styled looks with interactive Art Piece pins and shop the garments individually or together.</p>
-              <div class="flex flex-wrap gap-4 mt-10">
-                <a href="curations.html" class="btn-light">Explore Curations</a>
-                <a href="women.html" class="btn-outline">Shop Women</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-slide">
-          <div class="hero-slide__media" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop')"></div>
-          <div class="hero-slide__shade"></div>
-          <div class="hero-slide__content">
-            <div class="slide-content max-w-3xl">
-              <span class="eyebrow eyebrow--line">Personal Styling</span>
-              <h1 class="hero-title mt-6">Dressed with<br><em>intent</em>.</h1>
-              <p class="lede mt-6 max-w-md">Find Art Pieces that respect your silhouette, personal colour palette, and comfort across every season.</p>
-              <div class="flex flex-wrap gap-4 mt-10">
-                <a href="men.html" class="btn-light">Shop Men</a>
-                <a href="consultations.html" class="btn-outline">Book a Consultation</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
+      <script>
+        (function () {
+          try {
+            var raw = localStorage.getItem('ze_site_media_v2');
+            if (!raw) return;
+            var cached = JSON.parse(raw);
+            var url = cached && cached.hero_banner && cached.hero_banner[0] && cached.hero_banner[0].image_url;
+            if (!url || typeof url !== 'string') return;
+            if (!/^(https?:\/\/|\/api\/media\/|images\/)/i.test(url)) return;
+            var mediaEl = document.querySelector('#hero-slider .hero-slide__media');
+            if (mediaEl) {
+              mediaEl.style.backgroundImage = "url('" + url.replace(/'/g, "%27") + "')";
+            }
+          } catch (_) {}
+        })();
+      </script>
 
       <div class="hero-controls">
         <div class="flex items-center gap-6">
-          <div class="hero-counter"><b id="heroCurrent">01</b> / <span id="heroTotal">03</span></div>
+          <div class="hero-counter"><b id="heroCurrent">01</b> / <span id="heroTotal">01</span></div>
           <div id="heroDots" class="hero-dots">
             <button class="slider-dot active" data-index="0" aria-label="Slide 1"></button>
-            <button class="slider-dot" data-index="1" aria-label="Slide 2"></button>
-            <button class="slider-dot" data-index="2" aria-label="Slide 3"></button>
           </div>
         </div>
         <div class="hero-arrows">

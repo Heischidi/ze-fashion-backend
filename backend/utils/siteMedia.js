@@ -474,16 +474,16 @@ async function ensureSiteMediaReady(db) {
         await syncMissingNamedSlots(db);
       }
 
-      const heroV2Marker = await db.get("SELECT value FROM site_settings WHERE key = 'hero_slide_1_copy_v2'");
-      if (!heroV2Marker) {
+      const heroV3Marker = await db.get("SELECT value FROM site_settings WHERE key = 'hero_slide_1_copy_v3'");
+      if (!heroV3Marker) {
         const firstHero = await db.get(
-          "SELECT id FROM site_media WHERE section = 'hero_banner' ORDER BY sort_order ASC, id ASC LIMIT 1"
+          "SELECT id FROM site_media WHERE section = 'hero_banner' AND COALESCE(is_active, 1) = 1 AND COALESCE(image_url, '') != '' ORDER BY sort_order ASC, id ASC LIMIT 1"
         );
         const target = DEFAULT_HERO_BANNERS[0];
         if (firstHero) {
           await db.run(
             `UPDATE site_media
-             SET eyebrow = ?, title = ?, subtitle = ?, cta_text = ?, cta_href = ?, secondary_cta_text = ?, secondary_cta_href = ?, updated_at = CURRENT_TIMESTAMP
+             SET eyebrow = ?, title = ?, subtitle = ?, cta_text = ?, cta_href = ?, secondary_cta_text = ?, secondary_cta_href = ?
              WHERE id = ?`,
             [
               target.eyebrow,
@@ -498,7 +498,7 @@ async function ensureSiteMediaReady(db) {
           );
         }
         await db.run(
-          "INSERT INTO site_settings (key, value) VALUES ('hero_slide_1_copy_v2', '1') ON CONFLICT (key) DO UPDATE SET value = '1', updated_at = CURRENT_TIMESTAMP"
+          "INSERT INTO site_settings (key, value) VALUES ('hero_slide_1_copy_v3', '1') ON CONFLICT (key) DO UPDATE SET value = '1', updated_at = CURRENT_TIMESTAMP"
         );
       }
     })().catch(err => {
