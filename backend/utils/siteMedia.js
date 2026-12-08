@@ -4,15 +4,15 @@ const DEFAULT_HERO_BANNERS = [
   {
     section: 'hero_banner',
     slot_key: null,
-    eyebrow: 'Zë Fashion · Palettes',
-    title: 'Art Pieces, *thoughtfully* made.',
-    subtitle: 'Fashion rooted in creativity, intent and Nigerian weather-ready comfort.',
-    cta_text: 'Explore Palettes',
-    cta_href: 'palettes.html',
-    secondary_cta_text: 'View Lookbook',
-    secondary_cta_href: 'lookbook.html',
+    eyebrow: 'ZË',
+    title: 'Made with thought.\n*Worn your way.*',
+    subtitle: 'Every Art Piece begins with an idea. Explore the designs, details and stories that make each one its own.',
+    cta_text: 'EXPLORE ART PIECES',
+    cta_href: 'collections.html?category=all',
+    secondary_cta_text: 'DISCOVER PALETTES',
+    secondary_cta_href: 'palettes.html',
     image_url: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070&auto=format&fit=crop',
-    alt_text: 'Zë Palettes hero',
+    alt_text: 'ZË hero banner',
     sort_order: 1,
     is_active: 1
   },
@@ -472,6 +472,34 @@ async function ensureSiteMediaReady(db) {
         );
       } else {
         await syncMissingNamedSlots(db);
+      }
+
+      const heroV2Marker = await db.get("SELECT value FROM site_settings WHERE key = 'hero_slide_1_copy_v2'");
+      if (!heroV2Marker) {
+        const firstHero = await db.get(
+          "SELECT id FROM site_media WHERE section = 'hero_banner' ORDER BY sort_order ASC, id ASC LIMIT 1"
+        );
+        const target = DEFAULT_HERO_BANNERS[0];
+        if (firstHero) {
+          await db.run(
+            `UPDATE site_media
+             SET eyebrow = ?, title = ?, subtitle = ?, cta_text = ?, cta_href = ?, secondary_cta_text = ?, secondary_cta_href = ?, updated_at = CURRENT_TIMESTAMP
+             WHERE id = ?`,
+            [
+              target.eyebrow,
+              target.title,
+              target.subtitle,
+              target.cta_text,
+              target.cta_href,
+              target.secondary_cta_text,
+              target.secondary_cta_href,
+              firstHero.id
+            ]
+          );
+        }
+        await db.run(
+          "INSERT INTO site_settings (key, value) VALUES ('hero_slide_1_copy_v2', '1') ON CONFLICT (key) DO UPDATE SET value = '1', updated_at = CURRENT_TIMESTAMP"
+        );
       }
     })().catch(err => {
       initPromise = null;
