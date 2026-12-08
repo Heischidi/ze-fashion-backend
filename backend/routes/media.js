@@ -39,6 +39,27 @@ router.get('/', async (req, res) => {
       'SELECT id, section, slot_key, title, eyebrow, subtitle, cta_text, cta_href, secondary_cta_text, secondary_cta_href, image_url, alt_text, sort_order, is_active FROM site_media ORDER BY sort_order ASC, id ASC'
     );
 
+    let firstPalette = { name: 'Genesis', slug: 'genesis' };
+    try {
+      const palRow = await db.get(
+        'SELECT name, slug FROM palettes WHERE COALESCE(is_active, 1) = 1 ORDER BY display_order ASC, id ASC LIMIT 1'
+      );
+      if (palRow && palRow.name) {
+        firstPalette = { name: palRow.name, slug: palRow.slug || 'genesis' };
+      }
+    } catch (_) {}
+
+    const paletteNameUpper = String(firstPalette.name).toUpperCase();
+    const paletteSlugEnc = encodeURIComponent(firstPalette.slug || 'genesis');
+    const resolveHeroPlaceholders = (row) => ({
+      ...row,
+      eyebrow: String(row.eyebrow || '').replace(/\[PALETTE NAME\]/g, paletteNameUpper),
+      title: String(row.title || '').replace(/\[PALETTE NAME\]/g, paletteNameUpper),
+      subtitle: String(row.subtitle || '').replace(/\[PALETTE NAME\]/g, paletteNameUpper),
+      cta_href: String(row.cta_href || '').replace(/\[PALETTE_SLUG\]/g, paletteSlugEnc),
+      secondary_cta_href: String(row.secondary_cta_href || '').replace(/\[PALETTE_SLUG\]/g, paletteSlugEnc)
+    });
+
     const payload = {
       hero_banner: [],
       lookbook: [],
@@ -54,7 +75,7 @@ router.get('/', async (req, res) => {
       }
       if (row.section === 'hero_banner' || row.section === 'lookbook' || row.section === 'lookbook_still') {
         if (Number(row.is_active) === 1 && row.image_url) {
-          payload[row.section].push(row);
+          payload[row.section].push(row.section === 'hero_banner' ? resolveHeroPlaceholders(row) : row);
         }
       } else if (payload[row.section]) {
         payload[row.section].push(row);

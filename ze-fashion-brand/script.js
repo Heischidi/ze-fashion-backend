@@ -735,10 +735,13 @@ function applySiteMedia(media) {
 
 async function hydrateSiteMedia() {
   if (/admin\.html/i.test(window.location.pathname)) return;
-  try { localStorage.removeItem('ze_site_media_v1'); } catch (_) {}
+  try {
+    localStorage.removeItem('ze_site_media_v1');
+    localStorage.removeItem('ze_site_media_v2');
+  } catch (_) {}
   let cachedStr = null;
   try {
-    cachedStr = localStorage.getItem('ze_site_media_v2');
+    cachedStr = localStorage.getItem('ze_site_media_v3');
     if (cachedStr) {
       applySiteMedia(JSON.parse(cachedStr));
     }
@@ -750,7 +753,7 @@ async function hydrateSiteMedia() {
     const data = await res.json();
     const serialized = JSON.stringify(data);
     if (serialized !== cachedStr) {
-      localStorage.setItem('ze_site_media_v2', serialized);
+      localStorage.setItem('ze_site_media_v3', serialized);
       applySiteMedia(data);
     }
   } catch (err) {
