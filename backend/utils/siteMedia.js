@@ -35,8 +35,8 @@ const DEFAULT_HERO_BANNERS = [
     section: 'hero_banner',
     slot_key: null,
     eyebrow: 'CURATIONS & STYLING',
-    title: 'Styled Looks &\n*Personal Guidance*',
-    subtitle: 'Explore shoppable Curations or book a one-on-one styling consultation with a Zë representative.',
+    title: 'Styled looks.\n*Personal guidance.*',
+    subtitle: 'Explore shoppable Curations or book a personal styling session with a Zë stylist.',
     cta_text: 'BOOK A CONSULTATION',
     cta_href: 'consultations.html',
     secondary_cta_text: 'EXPLORE CURATIONS',
@@ -555,6 +555,34 @@ async function ensureSiteMediaReady(db) {
         }
         await db.run(
           "INSERT INTO site_settings (key, value) VALUES ('hero_slide_3_copy_v1', '1') ON CONFLICT (key) DO UPDATE SET value = '1', updated_at = CURRENT_TIMESTAMP"
+        );
+      }
+
+      const hero3V2Marker = await db.get("SELECT value FROM site_settings WHERE key = 'hero_slide_3_copy_v2'");
+      if (!hero3V2Marker) {
+        const thirdHero = await db.get(
+          "SELECT id FROM site_media WHERE section = 'hero_banner' AND COALESCE(is_active, 1) = 1 AND COALESCE(image_url, '') != '' ORDER BY sort_order ASC, id ASC OFFSET 2 LIMIT 1"
+        );
+        const target3 = DEFAULT_HERO_BANNERS[2];
+        if (thirdHero) {
+          await db.run(
+            `UPDATE site_media
+             SET eyebrow = ?, title = ?, subtitle = ?, cta_text = ?, cta_href = ?, secondary_cta_text = ?, secondary_cta_href = ?
+             WHERE id = ?`,
+            [
+              target3.eyebrow,
+              target3.title,
+              target3.subtitle,
+              target3.cta_text,
+              target3.cta_href,
+              target3.secondary_cta_text,
+              target3.secondary_cta_href,
+              thirdHero.id
+            ]
+          );
+        }
+        await db.run(
+          "INSERT INTO site_settings (key, value) VALUES ('hero_slide_3_copy_v2', '1') ON CONFLICT (key) DO UPDATE SET value = '1', updated_at = CURRENT_TIMESTAMP"
         );
       }
     })().catch(err => {
