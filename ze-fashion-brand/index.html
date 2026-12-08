@@ -154,7 +154,7 @@
       <script>
         (function () {
           try {
-            var raw = localStorage.getItem('ze_site_media_v3');
+            var raw = localStorage.getItem('ze_site_media_v4');
             if (!raw) return;
             var cached = JSON.parse(raw);
             var url = cached && cached.hero_banner && cached.hero_banner[0] && cached.hero_banner[0].image_url;
@@ -257,21 +257,7 @@
           <h2 class="section-title mt-6 reveal reveal-d1">Look closer. Think deeper. <em>Feel more. Create.</em></h2>
           <p class="lede mt-8 reveal reveal-d2">Established in 2025, Zë carries a third-generation family heritage in fashion — moving freely between familiar and experimental, minimalist and expressive.</p>
           <p class="lede mt-5 reveal reveal-d2">Each garment is called an <strong>Art Piece</strong> because thought, detail, and creative intent go into how it feels and moves with you.</p>
-          <div class="grid grid-cols-3 gap-6 mt-12 pt-10 reveal reveal-d3" style="border-top:1px solid rgba(114,47,55,.18)">
-            <div>
-              <div class="font-serif text-4xl" style="color:#722F37">2025</div>
-              <p class="text-xs uppercase tracking-[0.22em] mt-2">Established</p>
-            </div>
-            <div>
-              <div class="font-serif text-4xl" style="color:#722F37">3rd Gen</div>
-              <p class="text-xs uppercase tracking-[0.22em] mt-2">Design heritage</p>
-            </div>
-            <div>
-              <div class="font-serif text-4xl" style="color:#722F37">Abuja</div>
-              <p class="text-xs uppercase tracking-[0.22em] mt-2">Home &amp; Studio</p>
-            </div>
-          </div>
-          <div class="mt-12 reveal reveal-d3">
+          <div class="mt-8 reveal reveal-d3">
             <a href="about.html" class="btn-primary">Read Our Story</a>
           </div>
         </div>
@@ -290,58 +276,6 @@
         </div>
         <div id="featured-products" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-12 md:gap-x-6">
           <!-- Loaded via JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ QUOTATIONS BAND ============ -->
-    <section class="theme-burgundy relative overflow-hidden" data-media-bg="home_philosophy_bg">
-      <div class="container-wide py-24 lg:py-32 relative z-10">
-        <div class="max-w-4xl mx-auto text-center mb-12">
-          <span class="eyebrow reveal">Words &amp; Notes</span>
-          <h2 class="font-serif text-3xl lg:text-4xl mt-4 text-[#F7EDE2]">From the Zë <em>Notebook</em></h2>
-        </div>
-        <div id="homeQuotations" class="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
-          <blockquote class="ze-quote-card">
-            <p class="font-serif italic text-xl md:text-2xl text-[#F7EDE2] leading-relaxed">“Look closer. Think deeper. Feel more. Create.”</p>
-            <footer class="mt-3 text-[0.68rem] uppercase tracking-[0.22em] text-[#F7EDE2]/70">Zë Core Philosophy</footer>
-          </blockquote>
-        </div>
-      </div>
-      <div class="absolute inset-0 pointer-events-none" aria-hidden="true"
-        style="background: radial-gradient(ellipse at 20% 0%, rgba(247,237,226,.10), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(14,7,8,.45), transparent 60%);"></div>
-    </section>
-
-    <!-- ============ CURATIONS & BOOK A CONSULTATION ============ -->
-    <section class="section">
-      <div class="container-wide grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-6 space-y-6">
-          <span class="eyebrow eyebrow--line">Curations &amp; Styling</span>
-          <h2 class="section-title">Styled Looks &amp; <em>Personal Guidance</em></h2>
-          <p class="lede">Explore shoppable <strong>Curations</strong> — tap numbered pins on styled looks to shop an Art Piece individually or add the full look to your bag.</p>
-          <div class="p-6 border border-[#722F37]/50 bg-[#150C0E] space-y-3">
-            <span class="eyebrow">Styling Consultation</span>
-            <p class="font-serif text-2xl text-[#F7EDE2] consultation-cta-fee">₦25,000 Personal Styling</p>
-            <p class="text-sm text-[#F7EDE2]/70 consultation-cta-note">Work directly with a Zë stylist on proportions, fit, undertones, and a personal Curated selection of Art Pieces.</p>
-            <div class="pt-2 flex flex-wrap gap-3">
-              <a href="consultations.html" class="btn-primary">Book a Consultation</a>
-              <a href="curations.html" class="btn-outline">Explore Curations</a>
-            </div>
-          </div>
-        </div>
-        <div class="lg:col-span-6">
-          <div id="homeCurationsPreview" class="grid grid-cols-2 gap-4">
-            <a href="curations.html" class="tile aspect-3/4 block">
-              <img src="images/jewelrycloseupgoldplaceholder.jpeg" data-media-slot="accent_jewellery" alt="Curated look details" loading="lazy">
-              <div class="tile__shade"></div>
-              <div class="tile__label"><div><span class="tile__index">Curation 01</span><h3 class="mt-1">Shop the Look</h3></div><span class="tile__cta">Inspect</span></div>
-            </a>
-            <a href="collections.html?category=accents" class="tile aspect-3/4 block mt-10">
-              <img src="images/scarfsinboxcloseupplaceholder.jpeg" data-media-slot="accent_silk" alt="Finishing accents" loading="lazy">
-              <div class="tile__shade"></div>
-              <div class="tile__label"><div><span class="tile__index">Accents</span><h3 class="mt-1">Finishing Details</h3></div><span class="tile__cta">Explore</span></div>
-            </a>
-          </div>
         </div>
       </div>
     </section>
@@ -398,7 +332,7 @@
         <div class="reveal reveal-d2">
           <svg width="30" height="30" fill="none" stroke="#722F37" stroke-width="1.1" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
           <h3 class="font-serif text-2xl mt-5">Personal Styling</h3>
-          <p class="text-sm mt-2 consultation-cta-fee">₦25,000 Personal Styling</p>
+          <p class="text-sm mt-2">One-on-one styling guidance and curated Art Piece selections.</p>
         </div>
         <div class="reveal reveal-d3">
           <svg width="30" height="30" fill="none" stroke="#722F37" stroke-width="1.1" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13"/><path d="M3 12h18M12 8v13M12 8c-1.5-3-5-3.5-5-1s3 1 5 1c2 0 5 1.5 5-1s-3.5-2-5 1z"/></svg>

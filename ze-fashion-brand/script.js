@@ -738,10 +738,11 @@ async function hydrateSiteMedia() {
   try {
     localStorage.removeItem('ze_site_media_v1');
     localStorage.removeItem('ze_site_media_v2');
+    localStorage.removeItem('ze_site_media_v3');
   } catch (_) {}
   let cachedStr = null;
   try {
-    cachedStr = localStorage.getItem('ze_site_media_v3');
+    cachedStr = localStorage.getItem('ze_site_media_v4');
     if (cachedStr) {
       applySiteMedia(JSON.parse(cachedStr));
     }
@@ -753,7 +754,7 @@ async function hydrateSiteMedia() {
     const data = await res.json();
     const serialized = JSON.stringify(data);
     if (serialized !== cachedStr) {
-      localStorage.setItem('ze_site_media_v3', serialized);
+      localStorage.setItem('ze_site_media_v4', serialized);
       applySiteMedia(data);
     }
   } catch (err) {
