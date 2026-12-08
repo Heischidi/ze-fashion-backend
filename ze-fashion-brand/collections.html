@@ -11,13 +11,36 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css" />
   <style>
+    .filter-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .filter-bar {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+
     .filter-pill {
       display: inline-flex;
       align-items: center;
-      padding: 0.55rem 1.25rem;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 0.42rem 0.9rem;
       border: 1px solid var(--line);
-      font-size: 0.65rem;
-      letter-spacing: 0.24em;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--text-soft);
       transition: all 0.35s var(--ease);
@@ -131,12 +154,12 @@
   <main>
     <section class="page-hero" data-media-bg="collections_banner">
       <div class="container-wide">
-        <div class="crumbs"><a href="index.html">Home</a><span>/</span><span>Collections</span></div>
-        <h1 class="fade-in">Our <em>Collections</em></h1>
-        <p class="max-w-xl mx-auto fade-in stagger-1">Considered Art Pieces shaped by observation, thought, feeling, and creation.</p>
+        <div class="crumbs"><a href="index.html">Home</a><span>/</span><span>Art Pieces</span></div>
+        <h1 class="fade-in">Shop All <em>Art Pieces</em></h1>
+        <p class="max-w-lg mx-auto fade-in stagger-1">Considered garments across our Palettes, shaped by observation, feeling, and craft.</p>
 
-        <div class="flex flex-wrap justify-center gap-3 mt-10 fade-in stagger-2">
-          <a href="collections.html" class="filter-pill">All Edits</a>
+        <div class="filter-bar fade-in stagger-2">
+          <a href="collections.html" class="filter-pill">All</a>
           <a href="collections.html?category=new-arrivals" class="filter-pill">New Arrivals</a>
           <a href="collections.html?category=wardrobe" class="filter-pill">The Wardrobe</a>
           <a href="collections.html?category=curations" class="filter-pill">Curations</a>
@@ -148,7 +171,7 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section !pt-8 md:!pt-14">
       <div class="container-wide">
         <!-- Category Edit Tiles -->
         <div id="categoryCards" class="grid md:grid-cols-3 gap-6 md:gap-8 mb-16">
