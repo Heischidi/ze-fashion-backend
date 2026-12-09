@@ -388,6 +388,38 @@ window.initHeroSlider = function () {
 
   showSlide(0);
   startSlideShow();
+
+  const heroSection = sliderEl.closest('.hero');
+  if (
+    heroSection &&
+    !heroSection.dataset.parallaxBound &&
+    window.matchMedia &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    window.matchMedia('(pointer: fine)').matches
+  ) {
+    heroSection.dataset.parallaxBound = '1';
+    heroSection.addEventListener('pointermove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      const activeSlide = sliderEl.querySelector('.hero-slide.active');
+      if (!activeSlide) return;
+      const stage = activeSlide.querySelector('.hero-slide__content');
+      const media = activeSlide.querySelector('.hero-slide__media');
+      if (stage) {
+        stage.style.transform = `translate3d(${(nx * 10).toFixed(2)}px, ${(ny * 7).toFixed(2)}px, 0)`;
+      }
+      if (media) {
+        media.style.transform = `scale(1.07) translate3d(${(-nx * 12).toFixed(2)}px, ${(-ny * 9).toFixed(2)}px, 0)`;
+      }
+    });
+    heroSection.addEventListener('pointerleave', () => {
+      sliderEl.querySelectorAll('.hero-slide__content, .hero-slide__media').forEach((el) => {
+        el.style.transform = '';
+      });
+    });
+  }
 };
 
 // Smooth scrolling for in-page hash anchors
@@ -625,8 +657,8 @@ function applySiteMedia(media) {
               <div class="slide-content max-w-3xl">
                 ${s.eyebrow ? `<span class="eyebrow eyebrow--line">${zeEscapeHtml(s.eyebrow)}</span>` : ''}
                 <h1 class="hero-title mt-6">${zeFormatEditorialTitle(s.title || 'ZË')}</h1>
-                ${s.subtitle ? `<p class="lede mt-6 max-w-md">${zeEscapeHtml(s.subtitle)}</p>` : ''}
-                ${(cta1 || cta2) ? `<div class="flex flex-wrap gap-4 mt-10">${cta1}${cta2}</div>` : ''}
+                ${s.subtitle ? `<p class="lede mt-6 max-w-md mx-auto">${zeEscapeHtml(s.subtitle)}</p>` : ''}
+                ${(cta1 || cta2) ? `<div class="flex flex-wrap justify-center gap-4 mt-10">${cta1}${cta2}</div>` : ''}
               </div>
             </div>
           </div>
@@ -646,8 +678,8 @@ function applySiteMedia(media) {
             <div class="slide-content max-w-3xl">
               <span class="eyebrow eyebrow--line">ZË</span>
               <h1 class="hero-title mt-6">Made with thought.<br><em>Worn your way.</em></h1>
-              <p class="lede mt-6 max-w-md">Every Art Piece begins with an idea. Explore the designs, details and stories that make each one its own.</p>
-              <div class="flex flex-wrap gap-4 mt-10">
+              <p class="lede mt-6 max-w-md mx-auto">Every Art Piece begins with an idea. Explore the designs, details and stories that make each one its own.</p>
+              <div class="flex flex-wrap justify-center gap-4 mt-10">
                 <a href="collections.html?category=all" class="btn-light">EXPLORE ART PIECES</a>
                 <a href="palettes.html" class="btn-outline">DISCOVER PALETTES</a>
               </div>
