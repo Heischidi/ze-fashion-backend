@@ -20,12 +20,28 @@ function enrichProduct(p) {
   const stock = Number(p.stock || 0);
   const reserved = Number(p.reserved_stock || 0);
   const available = Math.max(0, stock - reserved);
+  const mode = String(p.selling_mode || 'pre_order').toLowerCase();
+  const isPreorder = ['pre_order', 'preorder', 'in_stock_and_preorder'].includes(mode);
+  const regularPrice = Number(p.price || 0);
+  const preorderPrice = (p.preorder_price !== null && p.preorder_price !== undefined && Number(p.preorder_price) > 0)
+    ? Number(p.preorder_price)
+    : null;
+  const effectivePrice = (isPreorder && preorderPrice !== null) ? preorderPrice : regularPrice;
+  const compareAt = (isPreorder && preorderPrice !== null && preorderPrice < regularPrice)
+    ? regularPrice
+    : (p.compare_at_price ? Number(p.compare_at_price) : null);
+
   return {
     ...p,
     images,
     variants,
     piece_notes,
     selling_mode: p.selling_mode || 'pre_order',
+    is_preorder: isPreorder,
+    regular_price: regularPrice,
+    preorder_price: preorderPrice,
+    price: effectivePrice,
+    compare_at_price: compareAt,
     stock_level: available,
     available_stock: available
   };
@@ -34,8 +50,9 @@ function enrichProduct(p) {
 // Get Art Pieces (PLP)
 router.get('/', async (req, res) => {
   try {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     const db = await getDb();
-    const { category, palette, selling_mode, min, max, sort, page = 1, limit = 24, q, new_arrival } = req.query;
+    const { category, palette, selling_mode, exclude_preorder, min, max, sort, page = 1, limit = 24, q, new_arrival } = req.query;
     const limitNum = Math.min(100, Math.max(1, parseInt(limit, 10) || 24));
     const pageNum = Math.max(1, parseInt(page, 10) || 1);
     const offset = (pageNum - 1) * limitNum;
@@ -74,8 +91,16 @@ router.get('/', async (req, res) => {
     }
 
     if (selling_mode) {
-      query += ' AND p.selling_mode = ?';
-      params.push(String(selling_mode));
+      if (String(selling_mode).toLowerCase() === 'pre_order') {
+        query += " AND COALESCE(p.selling_mode, 'pre_order') IN ('pre_order', 'preorder', 'in_stock_and_preorder')";
+      } else {
+        query += ' AND p.selling_mode = ?';
+        params.push(String(selling_mode));
+      }
+    }
+
+    if (exclude_preorder === '1' || exclude_preorder === 'true') {
+      query += " AND COALESCE(p.selling_mode, 'pre_order') NOT IN ('pre_order', 'preorder')";
     }
 
     if (new_arrival) {
@@ -129,6 +154,7 @@ router.get('/categories/all', async (req, res) => {
 // Get Art Piece Details (PDP)
 router.get('/:id', async (req, res) => {
   try {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     const db = await getDb();
     const rawId = String(req.params.id || '').trim();
     const product = /^\d+$/.test(rawId)

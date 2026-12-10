@@ -146,6 +146,7 @@ async function ensureZePlatformSchema(db) {
   await db.exec(`ALTER TABLE products ADD COLUMN IF NOT EXISTS palette_id INTEGER;`);
   await db.exec(`ALTER TABLE products ADD COLUMN IF NOT EXISTS sku VARCHAR(120);`);
   await db.exec(`ALTER TABLE products ADD COLUMN IF NOT EXISTS selling_mode VARCHAR(40) DEFAULT 'pre_order';`);
+  await db.exec(`ALTER TABLE products ADD COLUMN IF NOT EXISTS preorder_price DECIMAL(10, 2);`);
   await db.exec(`ALTER TABLE products ADD COLUMN IF NOT EXISTS preorder_open_date VARCHAR(32) DEFAULT '2026-12-13';`);
   await db.exec(`ALTER TABLE products ADD COLUMN IF NOT EXISTS preorder_close_date VARCHAR(32) DEFAULT '2027-01-13';`);
   await db.exec(`ALTER TABLE products ADD COLUMN IF NOT EXISTS expected_fulfilment_text TEXT DEFAULT 'Expected delivery begins February 2027';`);

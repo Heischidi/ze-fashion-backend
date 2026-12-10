@@ -184,6 +184,20 @@
                     </div>
                 </div>
 
+                <!-- Store Placement Filter Tabs (Pre-Order Page vs Normal Store) -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="prodFilterAll" data-prod-filter="all"
+                            class="prod-filter-tab px-4 py-2 text-xs uppercase tracking-[0.18em] border border-[#722F37] bg-[#722F37] text-[#F7EDE2] transition-colors">All Art Pieces</button>
+                        <button type="button" id="prodFilterPreorder" data-prod-filter="preorder"
+                            class="prod-filter-tab px-4 py-2 text-xs uppercase tracking-[0.18em] border border-[#F7EDE2]/20 text-[#F7EDE2]/75 hover:border-[#722F37] transition-colors">Pre-Order Page</button>
+                        <button type="button" id="prodFilterStore" data-prod-filter="store"
+                            class="prod-filter-tab px-4 py-2 text-xs uppercase tracking-[0.18em] border border-[#F7EDE2]/20 text-[#F7EDE2]/75 hover:border-[#722F37] transition-colors">Normal Store</button>
+                    </div>
+                    <a href="preorder.html" target="_blank" rel="noopener"
+                        class="text-xs uppercase tracking-[0.16em] text-[#B0646D] hover:text-[#F7EDE2] underline underline-offset-4">View Live Pre-Order Page &rarr;</a>
+                </div>
+
                 <div class="bg-[#14090B] rounded-none border border-[#F7EDE2]/14 overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left">
@@ -794,7 +808,25 @@
 
                 <!-- Pre-order schedule -->
                 <div class="p-4 border border-[#722F37]/50 bg-[#0E0708]/70 space-y-3">
-                    <span class="text-[0.68rem] uppercase tracking-[0.2em] text-[#B0646D]">Pre-order Schedule &amp; Terms (Used when selling mode allows pre-order)</span>
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <span class="text-[0.68rem] uppercase tracking-[0.2em] text-[#B0646D]">Pre-order Schedule, Discount Price &amp; Delivery Terms</span>
+                        <label class="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#F7EDE2] cursor-pointer">
+                            <input type="checkbox" id="productPreorderToggle" class="accent-[#722F37]" checked>
+                            <span>Available on Pre-Order Page</span>
+                        </label>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/75 mb-1">Pre-Order Discounted Price (₦)</label>
+                            <input type="number" id="productPreorderPrice" step="0.01" min="0" placeholder="Optional — main price returns when OFF"
+                                class="w-full px-3 py-2 border border-[#722F37]/60 bg-[#14090B] text-[#F7EDE2] text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/75 mb-1">Delivery Availability After Payment</label>
+                            <input type="text" id="productFulfilmentText" placeholder="e.g. Available for delivery 2–3 weeks after payment"
+                                class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs">
+                        </div>
+                    </div>
                     <div class="grid sm:grid-cols-3 gap-3">
                         <div>
                             <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/65 mb-1">Open Date</label>
@@ -809,17 +841,10 @@
                             <input type="number" id="productPreorderLimit" min="0" placeholder="Optional" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs">
                         </div>
                     </div>
-                    <div class="grid sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/65 mb-1">Expected Delivery Text</label>
-                            <input type="text" id="productFulfilmentText" placeholder="Expected delivery begins February 2027"
-                                class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/65 mb-1">Pre-order Notes</label>
-                            <input type="text" id="productPreorderNotes" placeholder="Optional dispatch guidance"
-                                class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs">
-                        </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/65 mb-1">Pre-order Notes</label>
+                        <input type="text" id="productPreorderNotes" placeholder="Optional dispatch guidance"
+                            class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs">
                     </div>
                 </div>
 
@@ -1554,6 +1579,52 @@
                 <div class="flex gap-3 pt-2">
                     <button type="button" onclick="document.getElementById('expenditureModal').classList.add('hidden');document.getElementById('expenditureModal').classList.remove('flex');" class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Cancel</button>
                     <button type="submit" class="flex-1 btn-primary">Save Expense</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quick Pre-Order Enable Modal -->
+    <div id="preorderQuickModal" class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
+        <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-md w-full mx-auto">
+            <div class="flex justify-between items-start border-b border-[#F7EDE2]/15 pb-3 mb-4">
+                <div>
+                    <h2 class="text-2xl font-serif text-[#F7EDE2]">Move Art Piece to Pre-Order</h2>
+                    <p id="pqTitle" class="text-xs uppercase tracking-[0.16em] text-[#B0646D] mt-1"></p>
+                </div>
+                <button type="button" onclick="document.getElementById('preorderQuickModal').classList.add('hidden');document.getElementById('preorderQuickModal').classList.remove('flex');" class="text-[#F7EDE2]/60 hover:text-[#F7EDE2] text-xl">&times;</button>
+            </div>
+            <form id="preorderQuickForm" class="space-y-3">
+                <input type="hidden" id="pqProductId">
+                <p class="text-xs text-[#F7EDE2]/70">Regular Store Price: <strong id="pqMainPrice" class="text-[#F7EDE2]">₦0</strong> (automatically restored when Pre-Order is toggled OFF)</p>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/75 mb-1">Pre-Order Discounted Price (₦)</label>
+                    <input type="number" id="pqPreorderPrice" min="0" step="0.01" placeholder="Discounted pre-order price"
+                        class="w-full px-3 py-2 border border-[#722F37] bg-[#0E0708] text-[#F7EDE2] text-sm">
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/75 mb-1">Delivery Availability After Payment</label>
+                    <input type="text" id="pqFulfilmentText" required placeholder="e.g. Available for delivery 2–3 weeks after payment"
+                        class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/65 mb-1">Open Date</label>
+                        <input type="date" id="pqOpenDate" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/65 mb-1">Close Date</label>
+                        <input type="date" id="pqCloseDate" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-xs">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/65 mb-1">Pre-Order Notes (optional)</label>
+                    <input type="text" id="pqNotes" placeholder="Optional dispatch note for customers"
+                        class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-xs">
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="document.getElementById('preorderQuickModal').classList.add('hidden');document.getElementById('preorderQuickModal').classList.remove('flex');" class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Cancel</button>
+                    <button type="submit" class="flex-1 btn-primary">Turn Pre-Order ON</button>
                 </div>
             </form>
         </div>

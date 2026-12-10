@@ -145,11 +145,17 @@ async function seed() {
   }
   console.log("Categories seeded");
 
-  // --- Seed Products (if empty) ---
+  // --- Seed Products (one-time only, guarded via site_settings) ---
+  await db.exec(`CREATE TABLE IF NOT EXISTS site_settings (
+    key VARCHAR(120) PRIMARY KEY,
+    value TEXT,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  );`);
+  const productsSeeded = await db.get("SELECT value FROM site_settings WHERE key = 'products_seeded'");
   const countRow = await db.get("SELECT COUNT(*) as c FROM products");
   // For postgres, count(*) returns a string/bigint, need to parse. 
   // Wrapper returns rows[0], so rows[0].c
-  if (parseInt(countRow.c) === 0) {
+  if (!productsSeeded && parseInt(countRow.c, 10) === 0) {
     console.log("Seeding products from images...");
     let images = [];
     try {
@@ -192,8 +198,12 @@ async function seed() {
     }
     console.log(`Seeded ${images.length} products`);
   } else {
-    console.log("Products already exist, skipping seed");
+    console.log("Products already seeded or exist, skipping seed");
   }
+
+  await db.run(
+    "INSERT INTO site_settings (key, value) VALUES ('products_seeded', '1') ON CONFLICT (key) DO UPDATE SET value = '1', updated_at = CURRENT_TIMESTAMP"
+  );
 
   await ensureSiteMediaReady(db);
   console.log("Site media ready");

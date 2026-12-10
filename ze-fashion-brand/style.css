@@ -1930,3 +1930,155 @@ footer h4 { color: var(--cream); }
 .ze-nav-wrap .nav-link {
   white-space: nowrap;
 }
+
+/* ---------------------------------------------------------------------
+   Mobile Phones: Horizontal (Left-to-Right) Pictures & Hero Slider Motion
+   --------------------------------------------------------------------- */
+@keyframes zeHeroDriftMobile {
+  0% { transform: scale(1.06) translate3d(-1.5%, 0, 0); }
+  100% { transform: scale(1.06) translate3d(1.5%, 0, 0); }
+}
+
+@media (max-width: 767px) {
+  /* Hero slider moves horizontally (left to right) on mobile */
+  .hero-slide {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.72s var(--ease-out), opacity 0.55s var(--ease);
+  }
+
+  .hero-slide.from-right {
+    transform: translate3d(100%, 0, 0);
+    transition: none;
+  }
+
+  .hero-slide.from-left {
+    transform: translate3d(-100%, 0, 0);
+    transition: none;
+  }
+
+  .hero-slide.active {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    z-index: 10;
+    pointer-events: auto;
+  }
+
+  .hero-slide.is-exiting-left {
+    transform: translate3d(-100%, 0, 0);
+    opacity: 0;
+    z-index: 5;
+  }
+
+  .hero-slide.is-exiting-right {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+    z-index: 5;
+  }
+
+  .hero-slide.active .hero-slide__media {
+    animation: zeHeroDriftMobile 12s ease-in-out infinite alternate;
+  }
+
+  .hero-slide.active .slide-content {
+    animation: none;
+  }
+
+  .slide-content > * {
+    transform: translateX(26px) scale(0.97);
+  }
+
+  .hero-slide.active .slide-content > * {
+    transform: translateX(0) scale(1);
+  }
+
+  /* Storefront image & product grids scroll horizontally left-to-right on phones */
+  #homePalettesGrid:not(.hidden),
+  #featured-products:not(.hidden),
+  #homeLookbookGrid:not(.hidden),
+  #categoryCards:not(.hidden),
+  #palettesOverview:not(.hidden),
+  #paletteProductsGrid:not(.hidden),
+  #lookbookStillGrid:not(.hidden),
+  #plpProductGrid:not(.hidden),
+  #preorderGrid:not(.hidden),
+  #recommendedProducts:not(.hidden),
+  #campPalettesGrid:not(.hidden),
+  #campProductsGrid:not(.hidden),
+  #searchResultsGrid:not(.hidden) {
+    display: flex !important;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.9rem !important;
+    padding-bottom: 0.75rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  #homePalettesGrid:not(.hidden)::-webkit-scrollbar,
+  #featured-products:not(.hidden)::-webkit-scrollbar,
+  #homeLookbookGrid:not(.hidden)::-webkit-scrollbar,
+  #categoryCards:not(.hidden)::-webkit-scrollbar,
+  #palettesOverview:not(.hidden)::-webkit-scrollbar,
+  #paletteProductsGrid:not(.hidden)::-webkit-scrollbar,
+  #lookbookStillGrid:not(.hidden)::-webkit-scrollbar,
+  #plpProductGrid:not(.hidden)::-webkit-scrollbar,
+  #preorderGrid:not(.hidden)::-webkit-scrollbar,
+  #recommendedProducts:not(.hidden)::-webkit-scrollbar,
+  #campPalettesGrid:not(.hidden)::-webkit-scrollbar,
+  #campProductsGrid:not(.hidden)::-webkit-scrollbar,
+  #searchResultsGrid:not(.hidden)::-webkit-scrollbar {
+    display: none;
+  }
+
+  #homePalettesGrid:not(.hidden) > *:not(.col-span-full),
+  #homeLookbookGrid:not(.hidden) > *:not(.col-span-full),
+  #categoryCards:not(.hidden) > *:not(.col-span-full),
+  #palettesOverview:not(.hidden) > *:not(.col-span-full),
+  #lookbookStillGrid:not(.hidden) > *:not(.col-span-full),
+  #campPalettesGrid:not(.hidden) > *:not(.col-span-full) {
+    flex: 0 0 78vw;
+    max-width: 310px;
+    scroll-snap-align: start;
+    margin-top: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  #featured-products:not(.hidden) > *:not(.col-span-full),
+  #plpProductGrid:not(.hidden) > *:not(.col-span-full),
+  #paletteProductsGrid:not(.hidden) > *:not(.col-span-full),
+  #preorderGrid:not(.hidden) > *:not(.col-span-full),
+  #recommendedProducts:not(.hidden) > *:not(.col-span-full),
+  #campProductsGrid:not(.hidden) > *:not(.col-span-full),
+  #searchResultsGrid:not(.hidden) > *:not(.col-span-full) {
+    flex: 0 0 72vw;
+    max-width: 280px;
+    scroll-snap-align: start;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  #homePalettesGrid:not(.hidden) > .col-span-full,
+  #featured-products:not(.hidden) > .col-span-full,
+  #homeLookbookGrid:not(.hidden) > .col-span-full,
+  #categoryCards:not(.hidden) > .col-span-full,
+  #palettesOverview:not(.hidden) > .col-span-full,
+  #paletteProductsGrid:not(.hidden) > .col-span-full,
+  #lookbookStillGrid:not(.hidden) > .col-span-full,
+  #plpProductGrid:not(.hidden) > .col-span-full,
+  #preorderGrid:not(.hidden) > .col-span-full,
+  #recommendedProducts:not(.hidden) > .col-span-full,
+  #campPalettesGrid:not(.hidden) > .col-span-full,
+  #campProductsGrid:not(.hidden) > .col-span-full,
+  #searchResultsGrid:not(.hidden) > .col-span-full {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+}

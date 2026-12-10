@@ -61,6 +61,7 @@ async function resolvePaletteId(db, palette) {
 // =====================================================================
 router.get('/products', requireStaff, async (req, res) => {
   try {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     const db = await getDb();
     await ensureZePlatformSchema(db);
     const rows = await db.all(`
@@ -90,7 +91,7 @@ router.post('/products', requireRole('operations', 'content'), runUploadMiddlewa
     await ensureZePlatformSchema(db);
 
     const {
-      title, description, price, compare_at_price, category, palette_id, palette,
+      title, description, price, compare_at_price, preorder_price, category, palette_id, palette,
       sku, selling_mode, preorder_open_date, preorder_close_date,
       expected_fulfilment_text, preorder_limit, preorder_notes,
       weight_kg, stock, low_stock_threshold, variants, piece_notes,
@@ -114,20 +115,25 @@ router.post('/products', requireRole('operations', 'content'), runUploadMiddlewa
     const variantsJson = typeof variants === 'string' ? variants : JSON.stringify(Array.isArray(variants) ? variants : []);
     const pieceNotesJson = typeof piece_notes === 'string' ? piece_notes : JSON.stringify(piece_notes || {});
 
+    const parsedPrePrice = preorder_price !== '' && preorder_price !== undefined && preorder_price !== null
+      ? Number(preorder_price)
+      : null;
+
     const insertRes = await db.run(
       `INSERT INTO products (
-        title, slug, description, price, compare_at_price, category_id, palette_id,
+        title, slug, description, price, compare_at_price, preorder_price, category_id, palette_id,
         sku, selling_mode, preorder_open_date, preorder_close_date,
         expected_fulfilment_text, preorder_limit, preorder_notes, weight_kg,
         stock, low_stock_threshold, images, variants, piece_notes,
         bestseller, new_arrival, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP) RETURNING id`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP) RETURNING id`,
       [
         title,
         uniqueSlug,
         description || '',
         Number(price) || 0,
         compare_at_price ? Number(compare_at_price) : null,
+        parsedPrePrice && parsedPrePrice > 0 ? parsedPrePrice : null,
         categoryId,
         resolvedPaletteId,
         sku || null,
@@ -176,7 +182,7 @@ router.put('/products/:id', requireRole('operations', 'content'), runUploadMiddl
     }
 
     const {
-      title, description, price, compare_at_price, category, palette_id, palette,
+      title, description, price, compare_at_price, preorder_price, category, palette_id, palette,
       sku, selling_mode, preorder_open_date, preorder_close_date,
       expected_fulfilment_text, preorder_limit, preorder_notes,
       weight_kg, stock, low_stock_threshold, variants, piece_notes,
@@ -198,9 +204,13 @@ router.put('/products/:id', requireRole('operations', 'content'), runUploadMiddl
       ? (typeof piece_notes === 'string' ? piece_notes : JSON.stringify(piece_notes || {}))
       : existing.piece_notes;
 
+    const nextPrePrice = preorder_price !== undefined
+      ? (preorder_price !== '' && preorder_price !== null && Number(preorder_price) > 0 ? Number(preorder_price) : null)
+      : existing.preorder_price;
+
     await db.run(
       `UPDATE products
-       SET title = ?, description = ?, price = ?, compare_at_price = ?, category_id = ?, palette_id = ?,
+       SET title = ?, description = ?, price = ?, compare_at_price = ?, preorder_price = ?, category_id = ?, palette_id = ?,
            sku = ?, selling_mode = ?, preorder_open_date = ?, preorder_close_date = ?,
            expected_fulfilment_text = ?, preorder_limit = ?, preorder_notes = ?, weight_kg = ?,
            stock = ?, low_stock_threshold = ?, images = ?, variants = ?, piece_notes = ?,
@@ -211,6 +221,7 @@ router.put('/products/:id', requireRole('operations', 'content'), runUploadMiddl
         description !== undefined ? description : existing.description,
         price !== undefined ? Number(price) : existing.price,
         compare_at_price !== undefined ? (compare_at_price ? Number(compare_at_price) : null) : existing.compare_at_price,
+        nextPrePrice,
         categoryId,
         resolvedPaletteId,
         sku !== undefined ? (sku || null) : existing.sku,
@@ -237,6 +248,65 @@ router.put('/products/:id', requireRole('operations', 'content'), runUploadMiddl
   } catch (e) {
     console.error('Update product error:', e);
     res.status(500).json({ error: 'Failed to update Art Piece' });
+  }
+});
+
+// One-click Pre-Order ON/OFF Toggle (moves between Pre-Order Page & Normal Store)
+router.put('/products/:id/preorder-toggle', requireRole('operations', 'content'), async (req, res) => {
+  try {
+    const db = await getDb();
+    await ensureZePlatformSchema(db);
+    const existing = await db.get('SELECT * FROM products WHERE id = ?', [req.params.id]);
+    if (!existing) return res.status(404).json({ error: 'Art Piece not found' });
+
+    const { enabled, preorder_price, expected_fulfilment_text, preorder_open_date, preorder_close_date, preorder_notes } = req.body;
+    const isEnabled = enabled === true || enabled === 'true' || enabled === 1 || enabled === '1';
+
+    if (isEnabled) {
+      const nextPrePrice = preorder_price !== undefined && preorder_price !== '' && preorder_price !== null
+        ? (Number(preorder_price) > 0 ? Number(preorder_price) : null)
+        : existing.preorder_price;
+      const nextFulfil = expected_fulfilment_text !== undefined && String(expected_fulfilment_text).trim()
+        ? String(expected_fulfilment_text).trim()
+        : (existing.expected_fulfilment_text || 'Expected delivery begins February 2027');
+      const nextOpen = preorder_open_date !== undefined && preorder_open_date !== ''
+        ? preorder_open_date
+        : (existing.preorder_open_date || '2026-12-13');
+      const nextClose = preorder_close_date !== undefined && preorder_close_date !== ''
+        ? preorder_close_date
+        : (existing.preorder_close_date || '2027-01-13');
+      const nextNotes = preorder_notes !== undefined ? (preorder_notes || null) : existing.preorder_notes;
+
+      await db.run(
+        `UPDATE products
+         SET selling_mode = 'pre_order',
+             preorder_price = ?,
+             expected_fulfilment_text = ?,
+             preorder_open_date = ?,
+             preorder_close_date = ?,
+             preorder_notes = ?
+         WHERE id = ?`,
+        [nextPrePrice, nextFulfil, nextOpen, nextClose, nextNotes, existing.id]
+      );
+    } else {
+      await db.run(
+        `UPDATE products
+         SET selling_mode = 'ready_to_buy'
+         WHERE id = ?`,
+        [existing.id]
+      );
+    }
+
+    const updated = await db.get('SELECT * FROM products WHERE id = ?', [existing.id]);
+    await logAudit(db, req.user, 'TOGGLE_PREORDER', 'product', existing.id, {
+      enabled: isEnabled,
+      selling_mode: updated.selling_mode,
+      preorder_price: updated.preorder_price
+    });
+    res.json({ success: true, item: updated });
+  } catch (e) {
+    console.error('Preorder toggle error:', e);
+    res.status(500).json({ error: 'Failed to toggle Pre-order state' });
   }
 });
 
@@ -285,12 +355,54 @@ router.get('/inventory/low-stock', requireStaff, async (req, res) => {
   }
 });
 
+async function markProductsSeeded(db) {
+  try {
+    await db.exec(`CREATE TABLE IF NOT EXISTS site_settings (
+      key VARCHAR(120) PRIMARY KEY,
+      value TEXT,
+      updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );`);
+    await db.run(
+      "INSERT INTO site_settings (key, value) VALUES ('products_seeded', '1') ON CONFLICT (key) DO UPDATE SET value = '1', updated_at = CURRENT_TIMESTAMP"
+    );
+  } catch (err) {
+    console.warn('Could not persist products_seeded marker:', err.message);
+  }
+}
+
+async function cleanupProductReferences(db, ids) {
+  if (!Array.isArray(ids) || ids.length === 0) return;
+  const placeholders = ids.map(() => '?').join(',');
+  const queries = [
+    `DELETE FROM product_reviews WHERE product_id IN (${placeholders})`,
+    `DELETE FROM stock_adjustments WHERE product_id IN (${placeholders})`,
+    `UPDATE analytics_events SET product_id = NULL WHERE product_id IN (${placeholders})`
+  ];
+  for (const sql of queries) {
+    try {
+      await db.run(sql, ids);
+    } catch (err) {
+      // Optional tables may not exist in older deployments
+    }
+  }
+}
+
 router.delete('/products/:id', requireRole('operations', 'content'), async (req, res) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  const productId = parseInt(req.params.id, 10);
+  if (!Number.isInteger(productId) || productId <= 0) {
+    return res.status(400).json({ error: 'Invalid Art Piece ID' });
+  }
   try {
     const db = await getDb();
-    await db.run('DELETE FROM products WHERE id = ?', [req.params.id]);
-    await logAudit(db, req.user, 'DELETE_ART_PIECE', 'product', req.params.id, null);
-    res.json({ success: true });
+    await cleanupProductReferences(db, [productId]);
+    const result = await db.run('DELETE FROM products WHERE id = ?', [productId]);
+    await markProductsSeeded(db);
+    if (!result || result.changes === 0) {
+      return res.status(404).json({ error: 'Art Piece not found or already deleted' });
+    }
+    await logAudit(db, req.user, 'DELETE_ART_PIECE', 'product', productId, null);
+    res.json({ success: true, deletedId: productId, deletedCount: result.changes });
   } catch (e) {
     console.error(e);
     res.status(500).json({ error: 'Failed to delete Art Piece' });
@@ -298,16 +410,24 @@ router.delete('/products/:id', requireRole('operations', 'content'), async (req,
 });
 
 router.post('/products/bulk-delete', requireRole('operations', 'content'), async (req, res) => {
+  res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   const { ids } = req.body;
-  if (!ids || !Array.isArray(ids) || ids.length === 0) {
-    return res.status(400).json({ error: 'No Art Piece IDs provided' });
+  const cleanIds = Array.isArray(ids)
+    ? [...new Set(ids.map(v => parseInt(v, 10)).filter(n => Number.isInteger(n) && n > 0))]
+    : [];
+  if (cleanIds.length === 0) {
+    return res.status(400).json({ error: 'No valid Art Piece IDs provided' });
   }
   try {
     const db = await getDb();
-    const placeholders = ids.map(() => '?').join(',');
-    await db.run(`DELETE FROM products WHERE id IN (${placeholders})`, ids);
-    await logAudit(db, req.user, 'BULK_DELETE_ART_PIECES', 'product', ids.join(','), null);
-    res.json({ success: true });
+    await cleanupProductReferences(db, cleanIds);
+    const placeholders = cleanIds.map(() => '?').join(',');
+    const result = await db.run(`DELETE FROM products WHERE id IN (${placeholders})`, cleanIds);
+    await markProductsSeeded(db);
+    await logAudit(db, req.user, 'BULK_DELETE_ART_PIECES', 'product', cleanIds.join(','), {
+      deletedCount: result?.changes || 0
+    });
+    res.json({ success: true, deletedIds: cleanIds, deletedCount: result?.changes || 0 });
   } catch (e) {
     console.error(e);
     res.status(500).json({ error: 'Failed to delete Art Pieces' });

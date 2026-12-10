@@ -499,7 +499,7 @@
                     <label class="block text-xs uppercase text-[#F7EDE2]/65 mb-1">Banner Text</label>
                     <input type="text" id="setPreBanner" value="${escHtml(pre.banner_text || '')}" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
                 </div>
-                <button type="submit" class="btn-primary !py-2 !px-5 !text-xs">Save Pre-order Defaults</button>
+                <button type="submit" class="btn-primary py-2! px-5! text-xs!">Save Pre-order Defaults</button>
             </form>
 
             <form class="bg-[#14090B] border border-[#F7EDE2]/14 p-6 space-y-4" onsubmit="zeSaveSetting(event, 'consultation_config')">
@@ -522,7 +522,7 @@
                     <input type="checkbox" id="setConFeeEnabled" ${consult.fee_enabled !== false ? 'checked' : ''} class="accent-[#722F37]"> Consultation Fee Active (Uncheck to make consultations free)
                 </label>
                 <input type="text" id="setConNote" value="${escHtml(consult.booking_note || '')}" placeholder="Booking description note" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
-                <button type="submit" class="btn-primary !py-2 !px-5 !text-xs">Save Consultation Policy</button>
+                <button type="submit" class="btn-primary py-2! px-5! text-xs!">Save Consultation Policy</button>
             </form>
 
             <form class="bg-[#14090B] border border-[#F7EDE2]/14 p-6 space-y-4" onsubmit="zeSaveSetting(event, 'delivery_config')">
@@ -550,7 +550,7 @@
                         <input type="number" id="setDelKg" value="${Number(delivery.per_kg_fee ?? 1500)}" class="w-full px-2 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-xs">
                     </div>
                 </div>
-                <button type="submit" class="btn-primary !py-2 !px-5 !text-xs">Save Delivery Policy</button>
+                <button type="submit" class="btn-primary py-2! px-5! text-xs!">Save Delivery Policy</button>
             </form>
 
             <form class="bg-[#14090B] border border-[#F7EDE2]/14 p-6 space-y-4" onsubmit="zeSaveSetting(event, 'spa_config')">
@@ -569,7 +569,7 @@
                     </label>
                 </div>
                 <input type="text" id="setSpaPhone" value="${escHtml(spa.contact_phone || '+234 701 748 3293')}" placeholder="Booking SMS phone number" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
-                <button type="submit" class="btn-primary !py-2 !px-5 !text-xs">Save Spa Config</button>
+                <button type="submit" class="btn-primary py-2! px-5! text-xs!">Save Spa Config</button>
             </form>
         `;
     }
@@ -647,7 +647,7 @@
                             <textarea id="cmsButterflyText" rows="2" placeholder="Optional approved founder butterfly note..." class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs">${escHtml(meta.butterfly_note || meta.butterfly_story || '')}</textarea>
                         </div>
                     ` : ''}
-                    <button type="submit" class="btn-outline !py-2 !px-4 !text-xs">Save ${escHtml(block.key)}</button>
+                    <button type="submit" class="btn-outline py-2! px-4! text-xs!">Save ${escHtml(block.key)}</button>
                 </form>
             `;
         }).join('');

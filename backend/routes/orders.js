@@ -41,9 +41,12 @@ async function computeOrderQuote(db, { items = [], state_or_zone = 'Abuja (FCT)'
   for (const it of safeItems) {
     const qty = Math.max(1, Number(it.quantity) || 1);
     const dbProd = /^\d+$/.test(String(it.id || '')) ? productMap.get(Number(it.id)) : null;
-    const unitPrice = dbProd ? Number(dbProd.price || 0) : (Number(it.price) || 0);
-    const weightKg = dbProd ? Number(dbProd.weight_kg || 0.5) : (Number(it.weight_kg) || 0.5);
     const mode = String(dbProd?.selling_mode || it.selling_mode || 'pre_order').toLowerCase();
+    const isPreorderActive = ['pre_order', 'preorder', 'in_stock_and_preorder'].includes(mode);
+    const unitPrice = dbProd
+      ? ((isPreorderActive && Number(dbProd.preorder_price || 0) > 0) ? Number(dbProd.preorder_price) : Number(dbProd.price || 0))
+      : (Number(it.price) || 0);
+    const weightKg = dbProd ? Number(dbProd.weight_kg || 0.5) : (Number(it.weight_kg) || 0.5);
 
     subtotal += unitPrice * qty;
     totalWeightKg += weightKg * qty;

@@ -304,6 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 let zeHeroSlideInterval = null;
 let zeHeroControlsBound = false;
+let zeHeroCurrentSlide = 0;
 
 window.initHeroSlider = function () {
   const sliderEl = document.getElementById('hero-slider');
@@ -315,7 +316,7 @@ window.initHeroSlider = function () {
   const nextBtn = document.getElementById('next-slide');
   const heroCurrent = document.getElementById('heroCurrent');
   const heroTotal = document.getElementById('heroTotal');
-  let currentSlide = 0;
+  zeHeroCurrentSlide = 0;
 
   if (zeHeroSlideInterval) {
     clearInterval(zeHeroSlideInterval);
@@ -326,32 +327,49 @@ window.initHeroSlider = function () {
     heroTotal.textContent = String(Math.max(slides.length, 1)).padStart(2, '0');
   }
 
-  function showSlide(index) {
+  function showSlide(index, direction = 1) {
     const currentSlides = sliderEl.querySelectorAll('.hero-slide');
     const currentDots = document.querySelectorAll('.slider-dot');
     if (!currentSlides.length) return;
     const safeIdx = ((index % currentSlides.length) + currentSlides.length) % currentSlides.length;
+    const prevIdx = zeHeroCurrentSlide;
 
-    currentSlides.forEach(slide => slide.classList.remove('active'));
+    currentSlides.forEach(slide => {
+      slide.classList.remove('from-left', 'from-right', 'is-exiting-left', 'is-exiting-right');
+    });
+
+    if (currentSlides.length > 1 && prevIdx !== safeIdx && currentSlides[prevIdx]) {
+      currentSlides[prevIdx].classList.remove('active');
+      currentSlides[prevIdx].classList.add(direction >= 0 ? 'is-exiting-left' : 'is-exiting-right');
+      const incoming = currentSlides[safeIdx];
+      incoming.classList.remove('active');
+      incoming.classList.add(direction >= 0 ? 'from-right' : 'from-left');
+      void incoming.offsetWidth;
+      incoming.classList.remove('from-right', 'from-left');
+      incoming.classList.add('active');
+    } else {
+      currentSlides.forEach(slide => slide.classList.remove('active'));
+      currentSlides[safeIdx].classList.add('active');
+    }
+
     currentDots.forEach(dot => {
       dot.classList.remove('active');
       void dot.offsetWidth;
     });
 
-    currentSlides[safeIdx].classList.add('active');
     if (currentDots[safeIdx]) currentDots[safeIdx].classList.add('active');
     if (heroCurrent) heroCurrent.textContent = String(safeIdx + 1).padStart(2, '0');
-    currentSlide = safeIdx;
+    zeHeroCurrentSlide = safeIdx;
   }
 
   function nextSlide() {
     const count = sliderEl.querySelectorAll('.hero-slide').length || 1;
-    showSlide((currentSlide + 1) % count);
+    showSlide((zeHeroCurrentSlide + 1) % count, 1);
   }
 
   function prevSlide() {
     const count = sliderEl.querySelectorAll('.hero-slide').length || 1;
-    showSlide((currentSlide - 1 + count) % count);
+    showSlide((zeHeroCurrentSlide - 1 + count) % count, -1);
   }
 
   function startSlideShow() {
@@ -379,9 +397,30 @@ window.initHeroSlider = function () {
     });
   }
 
+  if (!sliderEl.dataset.swipeBound) {
+    sliderEl.dataset.swipeBound = '1';
+    let touchStartX = 0;
+    let touchStartY = 0;
+    sliderEl.addEventListener('touchstart', (e) => {
+      if (!e.touches || !e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    sliderEl.addEventListener('touchend', (e) => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+        resetSlideShow();
+      }
+    }, { passive: true });
+  }
+
   dots.forEach((dot, index) => {
     dot.onclick = () => {
-      showSlide(index);
+      showSlide(index, index < zeHeroCurrentSlide ? -1 : 1);
       resetSlideShow();
     };
   });
@@ -959,6 +998,14 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
     if (palette) {
       queryParams.set('palette', palette);
     }
+    if (
+      path.includes('collections.html') ||
+      path.includes('women.html') ||
+      path.includes('men.html') ||
+      path.includes('kids.html')
+    ) {
+      queryParams.set('exclude_preorder', '1');
+    }
     queryParams.set('page', currentPage);
     queryParams.set('limit', 12);
 
@@ -976,8 +1023,11 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
             <div class="col-span-full text-center py-20 border border-[#F7EDE2]/15">
               <span class="eyebrow">Coming Soon</span>
               <h3 class="font-serif text-3xl mt-4 mb-3">Art Pieces in preparation</h3>
-              <p class="lede max-w-md mx-auto mb-8">New Art Pieces for this selection are being prepared. Explore all Palettes or Curations in the meantime.</p>
-              <a href="palettes.html" class="btn-outline">Explore Palettes</a>
+              <p class="lede max-w-md mx-auto mb-8">New ready-to-buy Art Pieces for this selection are being prepared. Explore active Pre-Order releases or Palettes in the meantime.</p>
+              <div class="flex flex-wrap justify-center gap-3">
+                <a href="preorder.html" class="btn-primary">View Pre-Order Art Pieces &rarr;</a>
+                <a href="palettes.html" class="btn-outline">Explore Palettes</a>
+              </div>
             </div>
           `;
         }

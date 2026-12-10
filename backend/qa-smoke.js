@@ -196,6 +196,11 @@ for (const file of htmlFiles) {
       if (!content.includes(m)) fail(`style-assistant.html: missing '${m}'`);
     }
   }
+  if (file === 'preorder.html') {
+    for (const m of ['preorderGrid', 'preorderCountLabel']) {
+      if (!content.includes(m)) fail(`preorder.html: missing '${m}'`);
+    }
+  }
   if (file === 'admin.html') {
     for (const m of [
       'fulfilmentModal', 'riderModal', 'complaintReviewModal', 'admin-phase3.js',
@@ -276,7 +281,7 @@ async function runHttpAndLiveChecks() {
     } else {
       const staticRoutes = [
         '/', '/palettes.html', '/curations.html', '/campaign.html', '/creative-studio.html',
-        '/consultations.html', '/collections.html', '/product.html', '/about.html',
+        '/consultations.html', '/collections.html', '/preorder.html', '/product.html', '/about.html',
         '/account.html', '/signin.html', '/style-assistant.html', '/contact.html', '/cart.html', '/checkout.html',
         '/track-order.html', '/admin.html', '/style.css', '/script.js',
         '/admin.js', '/admin-phase1.js', '/admin-phase2.js', '/admin-phase3.js', '/admin-phase4.js'

@@ -205,7 +205,8 @@
             fetchAdminPalettesSelect();
             fetchLowStockAlerts();
 
-            const res = await fetch(`${API_ROOT}/api/admin/products?limit=200`, {
+            const res = await fetch(`${API_ROOT}/api/admin/products?limit=200&_t=${Date.now()}`, {
+                cache: 'no-store',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (!res.ok) throw new Error('Failed to fetch');
@@ -250,7 +251,24 @@
         renderProductImageGallery();
     };
 
-    // Search Functionality
+    // Search & Store Placement Filter Functionality
+    let activeProductFilter = 'all';
+    const prodFilterTabs = document.querySelectorAll('.prod-filter-tab');
+    prodFilterTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            activeProductFilter = tab.getAttribute('data-prod-filter') || 'all';
+            prodFilterTabs.forEach(t => {
+                const isAct = t === tab;
+                t.classList.toggle('bg-[#722F37]', isAct);
+                t.classList.toggle('border-[#722F37]', isAct);
+                t.classList.toggle('text-[#F7EDE2]', isAct);
+                t.classList.toggle('border-[#F7EDE2]/20', !isAct);
+                t.classList.toggle('text-[#F7EDE2]/75', !isAct);
+            });
+            renderProducts(document.getElementById('productSearch')?.value || '');
+        });
+    });
+
     const searchInput = document.getElementById('productSearch');
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
@@ -263,9 +281,14 @@
         if (!tbody) return;
 
         let displayProducts = products;
+        if (activeProductFilter === 'preorder') {
+            displayProducts = displayProducts.filter(p => window.zeIsPreorderMode ? window.zeIsPreorderMode(p.selling_mode) : p.selling_mode === 'pre_order');
+        } else if (activeProductFilter === 'store') {
+            displayProducts = displayProducts.filter(p => !(window.zeIsPreorderMode ? window.zeIsPreorderMode(p.selling_mode) : p.selling_mode === 'pre_order'));
+        }
         if (searchQuery) {
             const lowerQ = searchQuery.toLowerCase();
-            displayProducts = products.filter(p =>
+            displayProducts = displayProducts.filter(p =>
                 (p.title || '').toLowerCase().includes(lowerQ) ||
                 (p.sku || '').toLowerCase().includes(lowerQ) ||
                 (p.palette_name || '').toLowerCase().includes(lowerQ) ||
@@ -277,10 +300,19 @@
             const img = p.images && p.images.length > 0 ? p.images[0] : (p.image || 'images/greenoxgirlstandingplaceholder.jpeg');
             const categoryName = categoryMap[p.category_id] || p.category || 'Uncategorized';
             const modeLabel = window.zeSellingModeLabel ? window.zeSellingModeLabel(p.selling_mode) : (p.selling_mode || 'In Stock');
+            const isPreorder = window.zeIsPreorderMode ? window.zeIsPreorderMode(p.selling_mode) : p.selling_mode === 'pre_order';
+            const mainPrice = Number(p.price) || 0;
+            const prePrice = p.preorder_price ? Number(p.preorder_price) : 0;
             const stock = Number(p.stock || 0);
             const reserved = Number(p.reserved_stock || 0);
             const lowThresh = Number(p.low_stock_threshold ?? 3);
             const isLow = stock <= lowThresh && !['custom_wear', 'not_for_sale'].includes(p.selling_mode);
+
+            const priceCellHtml = (isPreorder && prePrice > 0)
+                ? `<div class="font-medium text-[#F7EDE2]">₦${prePrice.toLocaleString()} <span class="text-[10px] uppercase tracking-[0.14em] text-[#B0646D] ml-1">Pre-Order</span></div>
+                   <div class="text-xs text-[#F7EDE2]/45 line-through">₦${mainPrice.toLocaleString()}</div>`
+                : `<div class="font-medium text-[#F7EDE2]">₦${mainPrice.toLocaleString()}</div>
+                   ${prePrice > 0 ? `<div class="text-[11px] text-[#F7EDE2]/45">Saved Pre-Order: ₦${prePrice.toLocaleString()}</div>` : ''}`;
 
             return `
             <tr class="hover:bg-[#722F37]/15 transition-colors border-b border-[#F7EDE2]/10">
@@ -301,9 +333,11 @@
                 <td class="px-4 py-4">
                     <div class="text-xs text-[#F7EDE2]/85">${escMediaHtml(modeLabel)}</div>
                     <div class="text-xs mt-1 ${isLow ? 'text-red-300 font-medium' : 'text-[#F7EDE2]/60'}">Stock: ${stock} · Res: ${reserved}${isLow ? ' (Low)' : ''}</div>
+                    ${isPreorder && p.expected_fulfilment_text ? `<div class="text-[11px] text-[#B0646D] mt-0.5 max-w-[190px] truncate" title="${escMediaHtml(p.expected_fulfilment_text)}">${escMediaHtml(p.expected_fulfilment_text)}</div>` : ''}
                 </td>
-                <td class="px-4 py-4 font-medium text-[#F7EDE2]">₦${(Number(p.price) || 0).toLocaleString()}</td>
+                <td class="px-4 py-4">${priceCellHtml}</td>
                 <td class="px-4 py-4 space-x-2 whitespace-nowrap">
+                    <button type="button" onclick="zeToggleProductPreorder(${p.id})" class="${isPreorder ? 'bg-[#722F37] border-[#722F37] text-[#F7EDE2]' : 'border-[#F7EDE2]/25 text-[#F7EDE2]/75 hover:border-[#722F37] hover:text-[#F7EDE2]'} border px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] transition-colors">${isPreorder ? 'Pre-Order: ON' : 'Pre-Order: OFF'}</button>
                     <button onclick="openStockAdjust(${p.id}, '${escMediaHtml(p.title || '').replace(/'/g, "\\'")}')" class="text-[#F7EDE2]/75 hover:text-[#F7EDE2] border border-[#F7EDE2]/20 px-2 py-1 text-[11px] uppercase tracking-[0.14em]">Stock</button>
                     <button onclick="editProduct(${p.id})" class="text-[#F7EDE2] hover:text-[#B0646D] underline underline-offset-4 text-xs uppercase tracking-[0.16em]">Edit</button>
                     <button onclick="deleteProduct(${p.id})" class="text-[#B0646D] hover:text-[#F7EDE2] text-xs uppercase tracking-[0.16em]">Delete</button>
@@ -312,6 +346,76 @@
         `}).join('');
 
         attachCheckboxListeners();
+    }
+
+    window.zeToggleProductPreorder = async function (id) {
+        const product = products.find(item => Number(item.id) === Number(id));
+        if (!product) return;
+        const isPre = window.zeIsPreorderMode ? window.zeIsPreorderMode(product.selling_mode) : product.selling_mode === 'pre_order';
+
+        if (isPre) {
+            if (!confirm(`Turn Pre-Order OFF for "${product.title}"? This moves it to the Normal Store at its main price (₦${(Number(product.price) || 0).toLocaleString()}).`)) {
+                return;
+            }
+            try {
+                const res = await fetch(`${API_ROOT}/api/admin/products/${id}/preorder-toggle`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ enabled: false })
+                });
+                if (!res.ok) throw new Error('Failed to turn Pre-Order OFF');
+                showToast('Moved to Normal Store at main price');
+                fetchProducts();
+            } catch (err) {
+                console.error(err);
+                showToast(err.message || 'Error updating Pre-Order toggle', true);
+            }
+            return;
+        }
+
+        document.getElementById('pqProductId').value = product.id;
+        document.getElementById('pqTitle').textContent = product.title || 'Art Piece';
+        document.getElementById('pqMainPrice').textContent = `₦${(Number(product.price) || 0).toLocaleString()}`;
+        document.getElementById('pqPreorderPrice').value = product.preorder_price || '';
+        document.getElementById('pqFulfilmentText').value = product.expected_fulfilment_text || 'Available for delivery 2–3 weeks after payment';
+        document.getElementById('pqOpenDate').value = product.preorder_open_date || '2026-12-13';
+        document.getElementById('pqCloseDate').value = product.preorder_close_date || '2027-01-13';
+        document.getElementById('pqNotes').value = product.preorder_notes || '';
+
+        const pqModal = document.getElementById('preorderQuickModal');
+        pqModal.classList.remove('hidden');
+        pqModal.classList.add('flex');
+    };
+
+    const pqForm = document.getElementById('preorderQuickForm');
+    if (pqForm) {
+        pqForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('pqProductId').value;
+            try {
+                const res = await fetch(`${API_ROOT}/api/admin/products/${id}/preorder-toggle`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({
+                        enabled: true,
+                        preorder_price: document.getElementById('pqPreorderPrice').value || null,
+                        expected_fulfilment_text: document.getElementById('pqFulfilmentText').value.trim(),
+                        preorder_open_date: document.getElementById('pqOpenDate').value,
+                        preorder_close_date: document.getElementById('pqCloseDate').value,
+                        preorder_notes: document.getElementById('pqNotes').value.trim()
+                    })
+                });
+                if (!res.ok) throw new Error('Failed to enable Pre-Order');
+                showToast('Art Piece moved to Pre-Order Page');
+                const pqModal = document.getElementById('preorderQuickModal');
+                pqModal.classList.add('hidden');
+                pqModal.classList.remove('flex');
+                fetchProducts();
+            } catch (err) {
+                console.error(err);
+                showToast(err.message || 'Failed to enable Pre-Order', true);
+            }
+        });
     }
 
     function attachCheckboxListeners() {
@@ -362,7 +466,9 @@
     const bulkDeleteBtn = document.getElementById('bulkDeleteBtn');
     if (bulkDeleteBtn) {
         bulkDeleteBtn.addEventListener('click', async () => {
-            const selectedIds = Array.from(document.querySelectorAll('.product-checkbox:checked')).map(cb => cb.value);
+            const selectedIds = Array.from(document.querySelectorAll('.product-checkbox:checked'))
+                .map(cb => Number(cb.value))
+                .filter(n => Number.isInteger(n) && n > 0);
             if (selectedIds.length === 0) return;
 
             if (!confirm(`Are you sure you want to delete ${selectedIds.length} products?`)) return;
@@ -370,24 +476,31 @@
             try {
                 const res = await fetch(`${API_ROOT}/api/admin/products/bulk-delete`, {
                     method: 'POST',
+                    cache: 'no-store',
                     headers: {
                         'Content-Type': 'application/json',
                         'Authorization': `Bearer ${token}`
                     },
                     body: JSON.stringify({ ids: selectedIds })
                 });
+                const data = await res.json().catch(() => ({}));
 
                 if (res.ok) {
-                    showToast('Products deleted successfully');
-                    fetchProducts();
-                    document.getElementById('selectAllProducts').checked = false;
+                    const removedSet = new Set(selectedIds);
+                    products = products.filter(item => !removedSet.has(Number(item.id)));
+                    window.ZE_ADMIN_PRODUCTS = products;
+                    renderProducts();
+                    const selectAllEl = document.getElementById('selectAllProducts');
+                    if (selectAllEl) selectAllEl.checked = false;
                     document.getElementById('bulkDeleteBtn').classList.add('hidden');
+                    showToast('Products deleted successfully');
+                    await fetchProducts();
                 } else {
-                    showToast('Failed to delete products');
+                    showToast(data.error || `Failed to delete products (HTTP ${res.status})`, true);
                 }
             } catch (e) {
                 console.error(e);
-                showToast('Error deleting products');
+                showToast('Network error deleting products. Please check connection and try again.', true);
             }
         });
     }
@@ -426,8 +539,13 @@
             document.getElementById('productCategory').value = categorySlug;
             document.getElementById('productPaletteId').value = product.palette_id ? String(product.palette_id) : '';
             document.getElementById('productSellingMode').value = product.selling_mode || 'pre_order';
+            const preToggle = document.getElementById('productPreorderToggle');
+            if (preToggle) {
+                preToggle.checked = window.zeIsPreorderMode ? window.zeIsPreorderMode(product.selling_mode) : (product.selling_mode === 'pre_order');
+            }
             document.getElementById('productComparePrice').value = product.compare_at_price || '';
             document.getElementById('productPrice').value = product.price || '';
+            document.getElementById('productPreorderPrice').value = product.preorder_price || '';
             document.getElementById('productStock').value = product.stock ?? 10;
             document.getElementById('productLowStockThreshold').value = product.low_stock_threshold ?? 3;
             document.getElementById('productWeightKg').value = product.weight_kg ?? '';
@@ -468,16 +586,22 @@
         try {
             const res = await fetch(`${API_ROOT}/api/admin/products/${id}`, {
                 method: 'DELETE',
+                cache: 'no-store',
                 headers: { 'Authorization': `Bearer ${token}` }
             });
+            const data = await res.json().catch(() => ({}));
             if (res.ok) {
-                showToast('Product deleted');
-                fetchProducts();
+                products = products.filter(item => Number(item.id) !== Number(id));
+                window.ZE_ADMIN_PRODUCTS = products;
+                renderProducts();
+                showToast('Art Piece deleted');
+                await fetchProducts();
             } else {
-                showToast('Failed to delete product');
+                showToast(data.error || `Failed to delete Art Piece (HTTP ${res.status})`, true);
             }
         } catch (err) {
             console.error('Delete failed', err);
+            showToast('Network error deleting Art Piece. Please check connection and try again.', true);
         }
     };
 
@@ -495,6 +619,8 @@
             fetchAdminPalettesSelect();
             form.reset();
             document.getElementById('productId').value = '';
+            document.getElementById('productPreorderPrice').value = '';
+            if (document.getElementById('productPreorderToggle')) document.getElementById('productPreorderToggle').checked = true;
             document.getElementById('productStock').value = '10';
             document.getElementById('productLowStockThreshold').value = '3';
             document.getElementById('productSizes').value = 'XS, S, M, L, XL';
@@ -532,6 +658,19 @@
         });
     }
 
+    const productSellingModeEl = document.getElementById('productSellingMode');
+    const productPreorderToggleEl = document.getElementById('productPreorderToggle');
+    if (productPreorderToggleEl && productSellingModeEl) {
+        productPreorderToggleEl.addEventListener('change', () => {
+            productSellingModeEl.value = productPreorderToggleEl.checked ? 'pre_order' : 'ready_to_buy';
+        });
+        productSellingModeEl.addEventListener('change', () => {
+            productPreorderToggleEl.checked = window.zeIsPreorderMode
+                ? window.zeIsPreorderMode(productSellingModeEl.value)
+                : productSellingModeEl.value === 'pre_order';
+        });
+    }
+
     if (form) {
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -549,6 +688,7 @@
                 formData.append('selling_mode', document.getElementById('productSellingMode').value);
                 formData.append('price', document.getElementById('productPrice').value);
                 formData.append('compare_at_price', document.getElementById('productComparePrice').value);
+                formData.append('preorder_price', document.getElementById('productPreorderPrice').value);
                 formData.append('stock', document.getElementById('productStock').value || '0');
                 formData.append('low_stock_threshold', document.getElementById('productLowStockThreshold').value || '3');
                 formData.append('weight_kg', document.getElementById('productWeightKg').value);

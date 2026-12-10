@@ -264,7 +264,7 @@
             <div class="ze-preorder-box">
               <p class="text-xs uppercase tracking-[0.2em] text-[#B0646D]">${mode === 'in_stock_and_preorder' ? 'In Stock &amp; Pre-order Open' : 'Pre-order Terms'}</p>
               <p class="text-sm text-[#F7EDE2] mt-1.5">Window: <strong>${esc(openDate)}</strong> to <strong>${esc(closeDate)}</strong></p>
-              <p class="text-sm text-[#F7EDE2]/85 mt-1">${esc(fulfilText)}</p>
+              <p class="text-sm text-[#F7EDE2]/85 mt-1">Delivery After Payment: <strong>${esc(fulfilText)}</strong></p>
               ${product.preorder_notes ? `<p class="text-xs text-[#F7EDE2]/70 mt-2">${esc(product.preorder_notes)}</p>` : ''}
             </div>
           `;
@@ -311,9 +311,11 @@
                   <span class="text-[0.68rem] uppercase tracking-[0.2em] text-[#B0646D]">${esc(modeLabel)}</span>
                 </div>
                 <h1 class="font-serif text-4xl md:text-5xl font-light mt-3 mb-4 text-[#F7EDE2]">${esc(displayTitle)}</h1>
-                <div class="flex items-baseline gap-4">
+                <div class="flex flex-wrap items-baseline gap-4">
                   <span class="text-2xl font-light text-[#F7EDE2]">₦${Number(product.price || 0).toLocaleString()}</span>
-                  ${product.compare_at_price ? `<span class="text-base text-[#F7EDE2]/50 line-through">₦${Number(product.compare_at_price).toLocaleString()}</span>` : ''}
+                  ${isPreorder && product.compare_at_price && Number(product.compare_at_price) > Number(product.price || 0)
+                    ? `<span class="text-xs uppercase tracking-[0.16em] text-[#B0646D]">Pre-Order Price (${Math.round(((Number(product.compare_at_price) - Number(product.price || 0)) / Number(product.compare_at_price)) * 100)}% Off)</span><span class="text-base text-[#F7EDE2]/50 line-through">₦${Number(product.compare_at_price).toLocaleString()}</span>`
+                    : (product.compare_at_price ? `<span class="text-base text-[#F7EDE2]/50 line-through">₦${Number(product.compare_at_price).toLocaleString()}</span>` : '')}
                 </div>
               </div>
 
