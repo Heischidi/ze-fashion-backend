@@ -664,12 +664,18 @@ function applySiteMedia(media) {
     const slot = key ? slots[key] : null;
     if (!slot) return;
     const safeUrl = Number(slot.is_active) === 1 ? zeSafeMediaUrl(slot.image_url) : '';
+    const mediaCol = img.closest('.img-reveal');
+    const splitParent = mediaCol ? mediaCol.parentElement : null;
     if (safeUrl) {
       img.src = safeUrl;
       if (slot.alt_text) img.alt = slot.alt_text;
       img.classList.remove('hidden');
+      if (mediaCol) mediaCol.classList.remove('hidden');
+      if (splitParent) splitParent.classList.remove('is-media-empty');
     } else {
       img.classList.add('hidden');
+      if (mediaCol) mediaCol.classList.add('hidden');
+      if (splitParent) splitParent.classList.add('is-media-empty');
     }
   });
 
