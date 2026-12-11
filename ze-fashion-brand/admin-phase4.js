@@ -91,7 +91,7 @@
             palWrap.innerHTML = cachedPalettes.length
                 ? cachedPalettes.map((p) => `
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" class="camp-pal-chk accent-[#722F37]" value="${p.id}" ${palSet.has(Number(p.id)) ? 'checked' : ''}>
+                        <input type="checkbox" class="camp-pal-chk accent-[#360000]" value="${p.id}" ${palSet.has(Number(p.id)) ? 'checked' : ''}>
                         <span>${escHtml(p.name)}</span>
                     </label>
                 `).join('')
@@ -101,7 +101,7 @@
             prodWrap.innerHTML = cachedProducts.length
                 ? cachedProducts.map((pr) => `
                     <label class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" class="camp-prod-chk accent-[#722F37]" value="${pr.id}" ${prodSet.has(Number(pr.id)) ? 'checked' : ''}>
+                        <input type="checkbox" class="camp-prod-chk accent-[#360000]" value="${pr.id}" ${prodSet.has(Number(pr.id)) ? 'checked' : ''}>
                         <span>${escHtml(pr.title || pr.name)}</span>
                     </label>
                 `).join('')
@@ -138,7 +138,7 @@
             const palCount = (c.featured_palettes || []).length;
             const prodCount = (c.featured_products || []).length;
             return `
-                <tr class="hover:bg-[#722F37]/10 transition-colors">
+                <tr class="hover:bg-[#360000]/10 transition-colors">
                     <td class="px-5 py-3">
                         <div class="text-[#F7EDE2] font-medium">${escHtml(c.name)}</div>
                         <div class="text-xs text-[#F7EDE2]/55">/campaign.html?slug=${escHtml(c.slug)}</div>
@@ -146,13 +146,13 @@
                     <td class="px-5 py-3 text-xs">${escHtml(win)}</td>
                     <td class="px-5 py-3 text-xs">${palCount} Palettes · ${prodCount} Art Pieces</td>
                     <td class="px-5 py-3 text-xs">
-                        ${c.discount_code ? `<span class="px-2 py-0.5 border border-[#722F37] text-[#F7EDE2] mr-1">${escHtml(c.discount_code)}</span>` : ''}
+                        ${c.discount_code ? `<span class="px-2 py-0.5 border border-[#360000] text-[#F7EDE2] mr-1">${escHtml(c.discount_code)}</span>` : ''}
                         <span class="${Number(c.is_active) === 1 ? 'text-emerald-300' : 'text-[#F7EDE2]/45'}">${Number(c.is_active) === 1 ? 'Active' : 'Paused'}</span>
                     </td>
                     <td class="px-5 py-3">
                         <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="zeCopyCampaignUrl('${escHtml(c.slug)}')" class="text-xs uppercase tracking-[0.14em] border border-[#F7EDE2]/25 px-2.5 py-1 hover:bg-[#722F37]">Copy Link</button>
-                            <button type="button" onclick="zeEditCampaign(${c.id})" class="text-xs uppercase tracking-[0.14em] border border-[#F7EDE2]/25 px-2.5 py-1 hover:bg-[#722F37]">Edit</button>
+                            <button type="button" onclick="zeCopyCampaignUrl('${escHtml(c.slug)}')" class="text-xs uppercase tracking-[0.14em] border border-[#F7EDE2]/25 px-2.5 py-1 hover:bg-[#360000]">Copy Link</button>
+                            <button type="button" onclick="zeEditCampaign(${c.id})" class="text-xs uppercase tracking-[0.14em] border border-[#F7EDE2]/25 px-2.5 py-1 hover:bg-[#360000]">Edit</button>
                             <button type="button" onclick="zeDeleteCampaign(${c.id})" class="text-xs uppercase tracking-[0.14em] border border-red-400/30 text-red-300 px-2.5 py-1 hover:bg-red-900/40">Delete</button>
                         </div>
                     </td>
@@ -416,7 +416,7 @@
                     { label: 'Checkout → Order', val: `${fun.checkout_to_order_pct || 0}%` }
                 ];
                 funGrid.innerHTML = funCards.map((c) => `
-                    <div class="bg-[#14090B] border border-[#722F37]/45 p-4">
+                    <div class="bg-[#14090B] border border-[#360000]/45 p-4">
                         <span class="block text-[10px] uppercase tracking-[0.2em] text-[#F7EDE2]/60">${escHtml(c.label)}</span>
                         <p class="text-xl font-serif text-[#F7EDE2] mt-1.5">${escHtml(c.val)}</p>
                     </div>
@@ -534,7 +534,7 @@
                     <p class="text-2xl font-serif text-[#F7EDE2]">${fmtNaira(ex.total_expenses)}</p>
                     <p class="text-[11px] text-[#F7EDE2]/65">${Number(ex.expense_count || 0)} recorded entries</p>
                 </div>
-                <div class="bg-[#14090B] border border-[#722F37] p-5 space-y-1.5">
+                <div class="bg-[#14090B] border border-[#360000] p-5 space-y-1.5">
                     <span class="text-[10px] uppercase tracking-[0.2em] text-[#F7EDE2]">5. Net Cash Position</span>
                     <p class="text-2xl font-serif text-[#F7EDE2]">${fmtNaira(fin.net_position)}</p>
                     <p class="text-[11px] text-[#F7EDE2]/60">Settled − Settled Refunds − Expenses</p>
@@ -558,7 +558,7 @@
             return;
         }
         tbody.innerHTML = expendituresList.map((ex) => `
-            <tr class="hover:bg-[#722F37]/10 transition-colors">
+            <tr class="hover:bg-[#360000]/10 transition-colors">
                 <td class="px-5 py-3">
                     <div class="text-[#F7EDE2] font-medium">${escHtml(ex.title)}</div>
                     <div class="text-xs text-[#F7EDE2]/55">${escHtml(ex.incurred_date || '')}</div>
@@ -570,7 +570,7 @@
                     ${ex.receipt_url ? `<a href="${escHtml(ex.receipt_url)}" target="_blank" rel="noopener" class="underline text-[#B0646D]">View Receipt</a>` : '<span class="text-[#F7EDE2]/40">—</span>'}
                 </td>
                 <td class="px-5 py-3 space-x-2">
-                    <button type="button" onclick="zeEditExpenditure(${ex.id})" class="text-xs uppercase tracking-[0.14em] border border-[#F7EDE2]/25 px-2.5 py-1 hover:bg-[#722F37]">Edit</button>
+                    <button type="button" onclick="zeEditExpenditure(${ex.id})" class="text-xs uppercase tracking-[0.14em] border border-[#F7EDE2]/25 px-2.5 py-1 hover:bg-[#360000]">Edit</button>
                     <button type="button" onclick="zeDeleteExpenditure(${ex.id})" class="text-xs uppercase tracking-[0.14em] border border-red-400/30 text-red-300 px-2.5 py-1 hover:bg-red-900/40">Delete</button>
                 </td>
             </tr>

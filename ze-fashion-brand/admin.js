@@ -68,11 +68,11 @@
         ALL_NAVS.forEach(el => {
             if (!el) return;
             const isActive = el === activeEl;
-            el.classList.toggle('bg-[#722F37]', isActive);
+            el.classList.toggle('bg-[#360000]', isActive);
             el.classList.toggle('text-[#F7EDE2]', isActive);
             el.classList.toggle('font-medium', isActive);
             el.classList.toggle('text-[#F7EDE2]/70', !isActive);
-            el.classList.toggle('hover:bg-[#722F37]/25', !isActive);
+            el.classList.toggle('hover:bg-[#360000]/25', !isActive);
             el.classList.toggle('hover:text-[#F7EDE2]', !isActive);
         });
     }
@@ -259,8 +259,8 @@
             activeProductFilter = tab.getAttribute('data-prod-filter') || 'all';
             prodFilterTabs.forEach(t => {
                 const isAct = t === tab;
-                t.classList.toggle('bg-[#722F37]', isAct);
-                t.classList.toggle('border-[#722F37]', isAct);
+                t.classList.toggle('bg-[#360000]', isAct);
+                t.classList.toggle('border-[#360000]', isAct);
                 t.classList.toggle('text-[#F7EDE2]', isAct);
                 t.classList.toggle('border-[#F7EDE2]/20', !isAct);
                 t.classList.toggle('text-[#F7EDE2]/75', !isAct);
@@ -315,9 +315,9 @@
                    ${prePrice > 0 ? `<div class="text-[11px] text-[#F7EDE2]/45">Saved Pre-Order: ₦${prePrice.toLocaleString()}</div>` : ''}`;
 
             return `
-            <tr class="hover:bg-[#722F37]/15 transition-colors border-b border-[#F7EDE2]/10">
+            <tr class="hover:bg-[#360000]/15 transition-colors border-b border-[#F7EDE2]/10">
                 <td class="px-4 py-4">
-                    <input type="checkbox" class="product-checkbox border-[#F7EDE2]/25 bg-[#0E0708] accent-[#722F37]" value="${p.id}">
+                    <input type="checkbox" class="product-checkbox border-[#F7EDE2]/25 bg-[#0E0708] accent-[#360000]" value="${p.id}">
                 </td>
                 <td class="px-4 py-4">
                     <img src="${img}" alt="${escMediaHtml(p.title || 'Art Piece')}" class="w-12 h-14 object-cover border border-[#F7EDE2]/15">
@@ -337,7 +337,7 @@
                 </td>
                 <td class="px-4 py-4">${priceCellHtml}</td>
                 <td class="px-4 py-4 space-x-2 whitespace-nowrap">
-                    <button type="button" onclick="zeToggleProductPreorder(${p.id})" class="${isPreorder ? 'bg-[#722F37] border-[#722F37] text-[#F7EDE2]' : 'border-[#F7EDE2]/25 text-[#F7EDE2]/75 hover:border-[#722F37] hover:text-[#F7EDE2]'} border px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] transition-colors">${isPreorder ? 'Pre-Order: ON' : 'Pre-Order: OFF'}</button>
+                    <button type="button" onclick="zeToggleProductPreorder(${p.id})" class="${isPreorder ? 'bg-[#360000] border-[#360000] text-[#F7EDE2]' : 'border-[#F7EDE2]/25 text-[#F7EDE2]/75 hover:border-[#360000] hover:text-[#F7EDE2]'} border px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] transition-colors">${isPreorder ? 'Pre-Order: ON' : 'Pre-Order: OFF'}</button>
                     <button onclick="openStockAdjust(${p.id}, '${escMediaHtml(p.title || '').replace(/'/g, "\\'")}')" class="text-[#F7EDE2]/75 hover:text-[#F7EDE2] border border-[#F7EDE2]/20 px-2 py-1 text-[11px] uppercase tracking-[0.14em]">Stock</button>
                     <button onclick="editProduct(${p.id})" class="text-[#F7EDE2] hover:text-[#B0646D] underline underline-offset-4 text-xs uppercase tracking-[0.16em]">Edit</button>
                     <button onclick="deleteProduct(${p.id})" class="text-[#B0646D] hover:text-[#F7EDE2] text-xs uppercase tracking-[0.16em]">Delete</button>
@@ -793,7 +793,7 @@
             const customerPhone = typeof addr === 'object' && addr ? (addr.phone || '') : '';
 
             return `
-            <tr class="hover:bg-[#722F37]/15 transition-colors border-b border-[#F7EDE2]/10">
+            <tr class="hover:bg-[#360000]/15 transition-colors border-b border-[#F7EDE2]/10">
                 <td class="px-6 py-4 font-medium text-[#F7EDE2]">#${order.id}</td>
                 <td class="px-6 py-4 text-[#F7EDE2]/80">
                     <div>${customerName}</div>
@@ -817,8 +817,8 @@
                 <td class="px-6 py-4 font-medium text-[#F7EDE2]">₦${(Number(order.total) || 0).toLocaleString()}</td>
                 <td class="px-6 py-4">
                     <div class="flex flex-wrap gap-2">
-                        <button onclick="viewOrder(${order.id})" class="text-xs uppercase tracking-[0.16em] border border-[#F7EDE2]/25 hover:bg-[#722F37] text-[#F7EDE2] px-3 py-1.5 transition-colors">View</button>
-                        <button onclick="window.zeOpenFulfilmentModal && window.zeOpenFulfilmentModal(${order.id})" class="text-xs uppercase tracking-[0.14em] border border-[#722F37] hover:bg-[#722F37] text-[#F7EDE2] px-3 py-1.5 transition-colors">Packing &amp; Rider</button>
+                        <button onclick="viewOrder(${order.id})" class="text-xs uppercase tracking-[0.16em] border border-[#F7EDE2]/25 hover:bg-[#360000] text-[#F7EDE2] px-3 py-1.5 transition-colors">View</button>
+                        <button onclick="window.zeOpenFulfilmentModal && window.zeOpenFulfilmentModal(${order.id})" class="text-xs uppercase tracking-[0.14em] border border-[#360000] hover:bg-[#360000] text-[#F7EDE2] px-3 py-1.5 transition-colors">Packing &amp; Rider</button>
                     </div>
                 </td>
             </tr>
@@ -943,7 +943,7 @@
             const isSelf = user.id === parseInt(JSON.parse(sessionStorage.getItem('ze_user') || '{}').id);
 
             return `
-            <tr class="hover:bg-[#722F37]/15 transition-colors border-b border-[#F7EDE2]/10">
+            <tr class="hover:bg-[#360000]/15 transition-colors border-b border-[#F7EDE2]/10">
                 <td class="px-6 py-4 font-medium text-[#F7EDE2]">${user.name || 'N/A'}</td>
                 <td class="px-6 py-4 text-[#F7EDE2]/80">${user.email}</td>
                 <td class="px-6 py-4">
@@ -1099,7 +1099,7 @@
                         <span class="absolute top-3 left-3 px-2.5 py-1 bg-[#0E0708]/85 border border-[#F7EDE2]/20 text-[10px] uppercase tracking-[0.18em] text-[#F7EDE2]">
                             ${escMediaHtml(sectionLabel)}
                         </span>
-                        <span class="absolute top-3 right-3 px-2 py-1 bg-[#722F37] text-[10px] uppercase tracking-[0.16em] text-[#F7EDE2]">
+                        <span class="absolute top-3 right-3 px-2 py-1 bg-[#360000] text-[10px] uppercase tracking-[0.16em] text-[#F7EDE2]">
                             #${Number(item.sort_order) || 0}
                         </span>
                     </div>
@@ -1111,11 +1111,11 @@
                         </div>
                         <div class="flex items-center gap-3 pt-2 border-t border-[#F7EDE2]/10">
                             <button type="button" onclick="editMediaItem(${item.id})"
-                                class="flex-1 py-2 text-xs uppercase tracking-[0.16em] border border-[#F7EDE2]/25 text-[#F7EDE2] hover:bg-[#722F37] hover:border-[#722F37] transition-colors">
+                                class="flex-1 py-2 text-xs uppercase tracking-[0.16em] border border-[#F7EDE2]/25 text-[#F7EDE2] hover:bg-[#360000] hover:border-[#360000] transition-colors">
                                 ${isSlot ? (hasImage ? 'Replace Photo' : 'Set Photo') : 'Edit / Replace'}
                             </button>
                             <button type="button" onclick="removeMediaItem(${item.id})" ${isSlot && !hasImage ? 'disabled' : ''}
-                                class="px-4 py-2 text-xs uppercase tracking-[0.16em] border border-[#722F37]/60 text-[#D99B9F] hover:bg-[#722F37] hover:text-[#F7EDE2] transition-colors ${isSlot && !hasImage ? 'opacity-40 cursor-not-allowed' : ''}">
+                                class="px-4 py-2 text-xs uppercase tracking-[0.16em] border border-[#360000]/60 text-[#D99B9F] hover:bg-[#360000] hover:text-[#F7EDE2] transition-colors ${isSlot && !hasImage ? 'opacity-40 cursor-not-allowed' : ''}">
                                 ${isSlot ? 'Clear' : 'Remove'}
                             </button>
                         </div>
@@ -1131,8 +1131,8 @@
             activeMediaTab = btn.getAttribute('data-media-tab') || 'all';
             document.querySelectorAll('.media-tab').forEach(tab => {
                 const isSelected = tab === btn;
-                tab.classList.toggle('bg-[#722F37]', isSelected);
-                tab.classList.toggle('border-[#722F37]', isSelected);
+                tab.classList.toggle('bg-[#360000]', isSelected);
+                tab.classList.toggle('border-[#360000]', isSelected);
                 tab.classList.toggle('text-[#F7EDE2]', isSelected);
                 tab.classList.toggle('border-[#F7EDE2]/20', !isSelected);
                 tab.classList.toggle('text-[#F7EDE2]/75', !isSelected);

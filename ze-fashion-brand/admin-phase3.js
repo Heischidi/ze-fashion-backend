@@ -84,7 +84,7 @@
                         ? `<a href="${escHtml(url)}" target="_blank" rel="noopener" class="w-full h-full flex items-center justify-center text-[10px] uppercase tracking-[0.15em] text-[#B0646D] underline">Video ${idx + 1}</a>`
                         : `<a href="${escHtml(url)}" target="_blank" rel="noopener"><img src="${escHtml(url)}" alt="Packing media" class="w-full h-full object-cover"></a>`}
                     <button type="button" data-remove-media-idx="${idx}" title="Remove media"
-                        class="absolute top-0.5 right-0.5 w-5 h-5 bg-[#0E0708]/90 text-[#F7EDE2] text-xs flex items-center justify-center hover:bg-[#722F37]">&times;</button>
+                        class="absolute top-0.5 right-0.5 w-5 h-5 bg-[#0E0708]/90 text-[#F7EDE2] text-xs flex items-center justify-center hover:bg-[#360000]">&times;</button>
                 </div>
             `;
         }).join('');
@@ -229,7 +229,7 @@
             return;
         }
         tbody.innerHTML = ridersList.map((r) => `
-            <tr class="hover:bg-[#722F37]/10 transition-colors">
+            <tr class="hover:bg-[#360000]/10 transition-colors">
                 <td class="px-5 py-3 text-[#F7EDE2] font-medium">${escHtml(r.name)}</td>
                 <td class="px-5 py-3">${escHtml(r.phone)}</td>
                 <td class="px-5 py-3 text-xs text-[#F7EDE2]/65">${escHtml(r.vehicle_note || '—')}</td>
@@ -239,7 +239,7 @@
                     </span>
                 </td>
                 <td class="px-5 py-3 space-x-2">
-                    <button type="button" onclick="zeEditRider(${r.id})" class="text-xs uppercase tracking-[0.14em] border border-[#F7EDE2]/25 px-2.5 py-1 hover:bg-[#722F37]">Edit</button>
+                    <button type="button" onclick="zeEditRider(${r.id})" class="text-xs uppercase tracking-[0.14em] border border-[#F7EDE2]/25 px-2.5 py-1 hover:bg-[#360000]">Edit</button>
                     <button type="button" onclick="zeDeleteRider(${r.id})" class="text-xs uppercase tracking-[0.14em] border border-red-400/30 text-red-300 px-2.5 py-1 hover:bg-red-900/40">Delete</button>
                 </td>
             </tr>
@@ -336,7 +336,7 @@
                 ? `<div class="text-[11px] text-[#B0646D] mt-1">Choice: ${escHtml(c.refund_choice.replace(/_/g, ' '))}${c.refund_amount ? ' · ₦' + Number(c.refund_amount).toLocaleString() : ''}</div>`
                 : '';
             return `
-                <tr class="hover:bg-[#722F37]/10 transition-colors">
+                <tr class="hover:bg-[#360000]/10 transition-colors">
                     <td class="px-5 py-3">
                         <div class="text-[#F7EDE2] font-medium">Complaint #${c.id}</div>
                         <div class="text-xs text-[#F7EDE2]/55">Order #${c.order_id}</div>
@@ -351,7 +351,7 @@
                     </td>
                     <td class="px-5 py-3">
                         <div class="flex flex-wrap gap-2">
-                            <button type="button" onclick="zeReviewComplaint(${c.id})" class="text-xs uppercase tracking-[0.16em] border border-[#722F37] hover:bg-[#722F37] text-[#F7EDE2] px-3 py-1.5">Review</button>
+                            <button type="button" onclick="zeReviewComplaint(${c.id})" class="text-xs uppercase tracking-[0.16em] border border-[#360000] hover:bg-[#360000] text-[#F7EDE2] px-3 py-1.5">Review</button>
                             ${c.refund_choice === 'original_payment' && c.status !== 'closed'
                                 ? `<button type="button" onclick="window.zeProcessPaystackRefund(${c.id})" class="text-xs uppercase tracking-[0.14em] border border-emerald-400/40 text-emerald-300 hover:bg-emerald-900/40 px-3 py-1.5">Process Refund</button>`
                                 : ''}

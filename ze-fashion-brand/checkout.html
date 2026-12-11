@@ -52,15 +52,9 @@
     </style>
 </head>
 
-<body class="bg-[#0E0708] text-[#F7EDE2] antialiased selection:bg-[#722F37] selection:text-[#F7EDE2]">
+<body class="bg-[#0E0708] text-[#F7EDE2] antialiased selection:bg-[#360000] selection:text-[#F7EDE2]">
     <!-- ZE:HEADER START -->
     <header id="siteHeader" class="site-header ze-nav-wrap">
-        <div class="announce-bar">
-            <span class="hidden sm:inline" data-ze-preorder-window>Pre-order window: 2026-12-13 to 2027-01-13 · Expected
-                delivery begins February 2027</span>
-            <span class="sep hidden sm:inline">◆</span>
-            <a href="palettes.html">Explore Palettes</a>
-        </div>
         <nav class="site-nav" aria-label="Main navigation">
             <div class="nav-inner">
                 <div class="nav-left">
@@ -94,28 +88,18 @@
                         <a href="creative-studio.html" class="nav-link">Creative Studio</a>
                         <a href="contact.html" class="nav-link">Contact</a>
                     </div>
-                    <div class="flex items-center space-x-4 nav-icons" style="gap:1.1rem">
-                        <a href="search.html" class="nav-icon" title="Search">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <circle cx="11" cy="11" r="7"></circle>
-                                <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
-                            </svg>
-                        </a>
-                        <a href="signin.html" class="nav-icon hidden sm:inline-flex" title="Account">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <circle cx="12" cy="8" r="4"></circle>
-                                <path stroke-linecap="round" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
-                            </svg>
-                        </a>
-                        <a href="cart.html" class="nav-icon" title="Shopping Bag">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linejoin="round"
-                                    d="M5 8h14l-1.2 12.2a1 1 0 01-1 .8H7.2a1 1 0 01-1-.8L5 8z"></path>
-                                <path stroke-linecap="round" d="M9 8V6.5a3 3 0 016 0V8"></path>
-                            </svg>
-                            <span class="cart-count">0</span>
-                        </a>
-                    </div>
+        <div class="flex items-center nav-icons">
+          <a href="signin.html" class="nav-icon" title="Account" aria-label="Account">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"></circle><path d="M5.5 19.75c0-3.3 2.9-5.75 6.5-5.75s6.5 2.45 6.5 5.75"></path></svg>
+          </a>
+          <a href="search.html" class="nav-icon" title="Search" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.75" cy="10.75" r="6.75"></circle><path d="M19.75 19.75l-4.1-4.1"></path></svg>
+          </a>
+          <a href="cart.html" class="nav-icon nav-icon--bag" title="Shopping Bag" aria-label="Shopping Bag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8.5h11a1.5 1.5 0 011.5 1.5v8.25a2.25 2.25 0 01-2.25 2.25h-9.5A2.25 2.25 0 015 18.25V10a1.5 1.5 0 011.5-1.5z"></path><path d="M9.25 8.5V7a2.75 2.75 0 015.5 0v1.5"></path></svg>
+            <span class="cart-count">0</span>
+          </a>
+        </div>
                 </div>
             </div>
         </nav>
@@ -240,15 +224,15 @@
 
                             <div class="grid sm:grid-cols-3 gap-3 mt-5 text-xs">
                                 <label class="p-3 border border-[#F7EDE2]/20 cursor-pointer flex items-center gap-2">
-                                    <input type="radio" name="giftMode" value="none" checked class="accent-[#722F37]">
+                                    <input type="radio" name="giftMode" value="none" checked class="accent-[#360000]">
                                     <span>Not a Gift</span>
                                 </label>
                                 <label class="p-3 border border-[#F7EDE2]/20 cursor-pointer flex items-center gap-2">
-                                    <input type="radio" name="giftMode" value="standard" class="accent-[#722F37]">
+                                    <input type="radio" name="giftMode" value="standard" class="accent-[#360000]">
                                     <span>Standard Gift (Notify recipient)</span>
                                 </label>
                                 <label class="p-3 border border-[#F7EDE2]/20 cursor-pointer flex items-center gap-2">
-                                    <input type="radio" name="giftMode" value="surprise" class="accent-[#722F37]">
+                                    <input type="radio" name="giftMode" value="surprise" class="accent-[#360000]">
                                     <span>Surprise Gift (Wait until delivery)</span>
                                 </label>
                             </div>
@@ -279,7 +263,7 @@
                             <span class="eyebrow">03 — Settlement</span>
                             <h2 class="font-serif text-3xl text-[#F7EDE2] font-normal mt-1">Paystack Settlement</h2>
                             <div id="preorderDisclosureCheckout"
-                                class="hidden p-4 border border-[#B0646D]/50 bg-[#722F37]/15 text-xs text-[#F7EDE2] space-y-1">
+                                class="hidden p-4 border border-[#B0646D]/50 bg-[#360000]/15 text-xs text-[#F7EDE2] space-y-1">
                             </div>
                             <p class="text-sm text-[#F7EDE2]/70 leading-relaxed">
                                 A secure Paystack window opens for card, bank transfer, or USSD verification in Naira
@@ -311,7 +295,7 @@
                         <div id="zeCreditRow" class="hidden py-4 border-b border-[#F7EDE2]/15">
                             <label class="flex items-center justify-between gap-2 text-xs cursor-pointer">
                                 <span class="flex items-center gap-2 text-[#F7EDE2]">
-                                    <input type="checkbox" id="useZeCreditChk" class="accent-[#722F37]">
+                                    <input type="checkbox" id="useZeCreditChk" class="accent-[#360000]">
                                     Apply Zë Credit Balance (<span id="zeCreditAvailText">₦0</span>)
                                 </span>
                                 <span id="zeCreditAppliedText" class="text-[#B0646D]">-₦0</span>
@@ -334,7 +318,7 @@
                         </div>
 
                         <div id="spaEligibleCallout"
-                            class="hidden mt-4 p-3 border border-[#722F37]/50 bg-[#722F37]/15 text-xs text-[#F7EDE2]/90">
+                            class="hidden mt-4 p-3 border border-[#360000]/50 bg-[#360000]/15 text-xs text-[#F7EDE2]/90">
                             Your order qualifies for one complimentary spa session in Gwarinpa, Abuja (redeemable within
                             7 days).
                         </div>
@@ -365,7 +349,7 @@
                     <h2 class="font-serif text-4xl text-[#F7EDE2]">Thank you for ordering with Zë.</h2>
                     <p id="successOrderMeta" class="text-sm text-[#F7EDE2]/80"></p>
                     <div id="successSpaCard"
-                        class="hidden p-5 border border-[#722F37] bg-[#722F37]/15 text-left text-sm space-y-1">
+                        class="hidden p-5 border border-[#360000] bg-[#360000]/15 text-left text-sm space-y-1">
                         <p class="uppercase tracking-[0.18em] text-xs text-[#B0646D]">Complimentary Spa Session</p>
                         <p id="successSpaText" class="text-[#F7EDE2]"></p>
                     </div>

@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (legacyNav) {
       if (scrolled) {
         legacyNav.style.background = 'rgba(14, 7, 8, 0.96)';
-        legacyNav.style.borderBottom = '1px solid rgba(114, 47, 55, 0.45)';
+        legacyNav.style.borderBottom = '1px solid rgba(54, 0, 0, 0.45)';
       } else {
         legacyNav.style.background = '';
         legacyNav.style.borderBottom = '';
@@ -687,12 +687,12 @@ function applySiteMedia(media) {
     if (slides.length > 0) {
       heroSlider.innerHTML = slides.map((s, idx) => {
         const bgUrl = zeSafeMediaUrl(s.image_url);
-        const mediaStyle = bgUrl ? `background-image:url('${bgUrl.replace(/'/g, '%27')}')` : 'background: radial-gradient(circle at 75% 30%, rgba(114,47,55,0.45), #0E0708 70%)';
+        const mediaStyle = bgUrl ? `background-image:url('${bgUrl.replace(/'/g, '%27')}')` : 'background: radial-gradient(circle at 75% 30%, rgba(54, 0, 0,0.45), #0E0708 70%)';
         const cta1 = s.cta_text && s.cta_href
           ? `<a href="${zeEscapeHtml(s.cta_href)}" class="btn-light">${zeEscapeHtml(s.cta_text)}</a>`
           : '';
         const cta2 = s.secondary_cta_text && s.secondary_cta_href
-          ? `<a href="${zeEscapeHtml(s.secondary_cta_href)}" class="btn-outline">${zeEscapeHtml(s.secondary_cta_text)}</a>`
+          ? `<a href="${zeEscapeHtml(s.secondary_cta_href)}" class="link-line">${zeEscapeHtml(s.secondary_cta_text)} <span class="arrow">→</span></a>`
           : '';
         return `
           <div class="hero-slide ${idx === 0 ? 'active' : ''}">
@@ -703,7 +703,7 @@ function applySiteMedia(media) {
                 ${s.eyebrow ? `<span class="eyebrow eyebrow--line">${zeEscapeHtml(s.eyebrow)}</span>` : ''}
                 <h1 class="hero-title mt-6">${zeFormatEditorialTitle(s.title || 'ZË')}</h1>
                 ${s.subtitle ? `<p class="lede mt-6 max-w-md mx-auto">${zeEscapeHtml(s.subtitle)}</p>` : ''}
-                ${(cta1 || cta2) ? `<div class="flex flex-wrap justify-center gap-4 mt-10">${cta1}${cta2}</div>` : ''}
+                ${(cta1 || cta2) ? `<div class="flex flex-wrap justify-center items-center gap-6 mt-8">${cta1}${cta2}</div>` : ''}
               </div>
             </div>
           </div>
@@ -717,16 +717,16 @@ function applySiteMedia(media) {
     } else {
       heroSlider.innerHTML = `
         <div class="hero-slide active">
-          <div class="hero-slide__media" style="background: radial-gradient(ellipse at 70% 25%, rgba(114,47,55,0.55), #0E0708 72%)"></div>
+          <div class="hero-slide__media" style="background: radial-gradient(ellipse at 70% 25%, rgba(54, 0, 0,0.55), #0E0708 72%)"></div>
           <div class="hero-slide__shade"></div>
           <div class="hero-slide__content">
             <div class="slide-content max-w-3xl">
               <span class="eyebrow eyebrow--line">ZË</span>
               <h1 class="hero-title mt-6">Made with thought.<br><em>Worn your way.</em></h1>
               <p class="lede mt-6 max-w-md mx-auto">Every Art Piece begins with an idea. Explore the designs, details and stories that make each one its own.</p>
-              <div class="flex flex-wrap justify-center gap-4 mt-10">
+              <div class="flex flex-wrap justify-center items-center gap-6 mt-8">
                 <a href="collections.html?category=all" class="btn-light">EXPLORE ART PIECES</a>
-                <a href="palettes.html" class="btn-outline">DISCOVER PALETTES</a>
+                <a href="palettes.html" class="link-line">DISCOVER PALETTES <span class="arrow">→</span></a>
               </div>
             </div>
           </div>
@@ -805,7 +805,7 @@ function applySiteMedia(media) {
         return `<div class="tile aspect-3/4${staggerCls} reveal is-visible"><img src="${url}" alt="${zeEscapeHtml(item.alt_text || item.title || 'Still life detail')}" loading="lazy"></div>`;
       }).join('');
     } else {
-      lookbookStillGrid.innerHTML = '<p class="col-span-full text-center text-[#722F37]/70 py-10 font-serif italic text-xl">Still life selection is empty.</p>';
+      lookbookStillGrid.innerHTML = '<p class="col-span-full text-center text-[#360000]/70 py-10 font-serif italic text-xl">Still life selection is empty.</p>';
     }
   }
 }
@@ -1185,7 +1185,7 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
 
         if (data.devLink) {
           const linkContainer = document.createElement('div');
-          linkContainer.className = 'mt-4 p-5 bg-[#150C0E] border border-[#722F37] text-center';
+          linkContainer.className = 'mt-4 p-5 bg-[#150C0E] border border-[#360000] text-center';
           linkContainer.innerHTML = `
             <p class="text-[#F7EDE2] font-serif text-lg mb-2">Verification Link (Demo Mode)</p>
             <a href="${data.devLink}" target="_blank" class="block w-full break-all text-[#D99B9F] hover:text-[#F7EDE2] underline p-3 bg-[#0E0708]/70 text-sm">
@@ -1255,7 +1255,7 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
         if (navContainer && !document.querySelector('a[href="admin.html"]')) {
           const adminLink = document.createElement('a');
           adminLink.href = 'admin.html';
-          adminLink.className = 'text-[#F7EDE2] hover:text-[#D99B9F] transition-colors text-xs uppercase tracking-widest border border-[#F7EDE2]/25 px-3 py-1 hover:border-[#722F37]';
+          adminLink.className = 'text-[#F7EDE2] hover:text-[#D99B9F] transition-colors text-xs uppercase tracking-widest border border-[#F7EDE2]/25 px-3 py-1 hover:border-[#360000]';
           adminLink.textContent = 'Admin';
           navContainer.insertBefore(adminLink, navContainer.firstChild);
         }
@@ -1363,7 +1363,7 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
                 <p class="lede max-w-xl">${esc(c.description || 'Explore our featured Palettes and considered Art Pieces.')}</p>
                 <div class="flex flex-wrap items-center gap-4 pt-2">
                   <a href="campaign.html?slug=${encodeURIComponent(c.slug)}" class="btn-primary">Explore Campaign</a>
-                  ${c.discount_code ? `<span class="px-4 py-2.5 border border-[#722F37] text-xs uppercase tracking-[0.2em] text-[#F7EDE2]">Code: <strong>${esc(c.discount_code)}</strong></span>` : ''}
+                  ${c.discount_code ? `<span class="px-4 py-2.5 border border-[#360000] text-xs uppercase tracking-[0.2em] text-[#F7EDE2]">Code: <strong>${esc(c.discount_code)}</strong></span>` : ''}
                 </div>
               </div>
             </div>

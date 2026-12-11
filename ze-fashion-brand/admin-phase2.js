@@ -65,7 +65,7 @@
             return;
         }
         tbody.innerHTML = adminConsultations.map(c => `
-            <tr class="hover:bg-[#722F37]/10">
+            <tr class="hover:bg-[#360000]/10">
                 <td class="px-5 py-4 text-xs text-[#F7EDE2]">#CON-${c.id}</td>
                 <td class="px-5 py-4">
                     <div class="text-sm text-[#F7EDE2]">${escHtml(c.customer_name || '')}</div>
@@ -77,8 +77,8 @@
                     <div class="text-[#B0646D] uppercase mt-0.5">${escHtml(c.status || 'requested')}</div>
                 </td>
                 <td class="px-5 py-4 space-x-2 whitespace-nowrap">
-                    <button type="button" onclick="zeOpenConsultationModal(${c.id})" class="px-3 py-1 border border-[#F7EDE2]/25 text-xs uppercase text-[#F7EDE2] hover:bg-[#722F37]/30">Notes</button>
-                    <button type="button" onclick="zeOpenSelectionFromConsult(${c.id})" class="px-3 py-1 border border-[#722F37] text-xs uppercase text-[#B0646D] hover:text-[#F7EDE2]">Curate Pieces</button>
+                    <button type="button" onclick="zeOpenConsultationModal(${c.id})" class="px-3 py-1 border border-[#F7EDE2]/25 text-xs uppercase text-[#F7EDE2] hover:bg-[#360000]/30">Notes</button>
+                    <button type="button" onclick="zeOpenSelectionFromConsult(${c.id})" class="px-3 py-1 border border-[#360000] text-xs uppercase text-[#B0646D] hover:text-[#F7EDE2]">Curate Pieces</button>
                 </td>
             </tr>
         `).join('');
@@ -283,7 +283,7 @@
             return;
         }
         tbody.innerHTML = adminDiscounts.map(d => `
-            <tr class="hover:bg-[#722F37]/10">
+            <tr class="hover:bg-[#360000]/10">
                 <td class="px-5 py-3 font-medium text-[#F7EDE2]">${escHtml(d.code)}</td>
                 <td class="px-5 py-3">${d.type === 'percent' ? `${Number(d.value)}%` : `₦${Number(d.value).toLocaleString()}`}</td>
                 <td class="px-5 py-3">₦${Number(d.min_order || 0).toLocaleString()}</td>
@@ -301,7 +301,7 @@
         const tbody = document.getElementById('shippingTableBody');
         if (!tbody) return;
         tbody.innerHTML = adminShipping.map(s => `
-            <tr class="hover:bg-[#722F37]/10">
+            <tr class="hover:bg-[#360000]/10">
                 <td class="px-5 py-3 text-[#F7EDE2]">${escHtml(s.state_or_zone)}</td>
                 <td class="px-5 py-3">₦${Number(s.base_fee || 0).toLocaleString()}</td>
                 <td class="px-5 py-3">₦${Number(s.per_kg_fee || 0).toLocaleString()}</td>
@@ -322,7 +322,7 @@
             return;
         }
         tbody.innerHTML = adminSpa.map(row => `
-            <tr class="hover:bg-[#722F37]/10">
+            <tr class="hover:bg-[#360000]/10">
                 <td class="px-5 py-3 font-medium text-[#F7EDE2]">${escHtml(row.code)}</td>
                 <td class="px-5 py-3">#${row.order_id}</td>
                 <td class="px-5 py-3">${escHtml(row.customer_email || '—')}</td>

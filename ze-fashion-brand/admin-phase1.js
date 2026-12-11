@@ -106,7 +106,7 @@
                     <article class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-hidden flex flex-col">
                         <div class="h-48 bg-[#0E0708] overflow-hidden relative">
                             <img src="${escHtml(img)}" alt="${escHtml(pal.name)}" class="w-full h-full object-cover">
-                            <span class="absolute top-3 right-3 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] ${Number(pal.is_active) === 1 ? 'bg-[#722F37] text-[#F7EDE2]' : 'bg-[#0E0708]/80 text-[#F7EDE2]/60'}">
+                            <span class="absolute top-3 right-3 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] ${Number(pal.is_active) === 1 ? 'bg-[#360000] text-[#F7EDE2]' : 'bg-[#0E0708]/80 text-[#F7EDE2]/60'}">
                                 ${Number(pal.is_active) === 1 ? 'Active' : 'Hidden'}
                             </span>
                         </div>
@@ -117,8 +117,8 @@
                                 <p class="text-xs text-[#F7EDE2]/70 mt-1">${escHtml(pal.tagline || '')}</p>
                             </div>
                             <div class="flex gap-3 pt-3 border-t border-[#F7EDE2]/12">
-                                <button type="button" onclick="zeEditPalette(${pal.id})" class="flex-1 py-2 border border-[#F7EDE2]/25 text-xs uppercase tracking-[0.16em] text-[#F7EDE2] hover:bg-[#722F37]/30">Edit</button>
-                                <button type="button" onclick="zeDeletePalette(${pal.id})" class="px-4 py-2 border border-[#722F37]/50 text-xs uppercase tracking-[0.16em] text-[#B0646D] hover:text-[#F7EDE2]">Delete</button>
+                                <button type="button" onclick="zeEditPalette(${pal.id})" class="flex-1 py-2 border border-[#F7EDE2]/25 text-xs uppercase tracking-[0.16em] text-[#F7EDE2] hover:bg-[#360000]/30">Edit</button>
+                                <button type="button" onclick="zeDeletePalette(${pal.id})" class="px-4 py-2 border border-[#360000]/50 text-xs uppercase tracking-[0.16em] text-[#B0646D] hover:text-[#F7EDE2]">Delete</button>
                             </div>
                         </div>
                     </article>
@@ -336,8 +336,8 @@
                                 <p class="text-xs text-[#F7EDE2]/70 mt-1">${escHtml(cur.description || '')}</p>
                             </div>
                             <div class="flex gap-3 pt-3 border-t border-[#F7EDE2]/12">
-                                <button type="button" onclick="zeEditCuration(${cur.id})" class="flex-1 py-2 border border-[#F7EDE2]/25 text-xs uppercase tracking-[0.16em] text-[#F7EDE2] hover:bg-[#722F37]/30">Edit &amp; Place Pins</button>
-                                <button type="button" onclick="zeDeleteCuration(${cur.id})" class="px-4 py-2 border border-[#722F37]/50 text-xs uppercase tracking-[0.16em] text-[#B0646D] hover:text-[#F7EDE2]">Delete</button>
+                                <button type="button" onclick="zeEditCuration(${cur.id})" class="flex-1 py-2 border border-[#F7EDE2]/25 text-xs uppercase tracking-[0.16em] text-[#F7EDE2] hover:bg-[#360000]/30">Edit &amp; Place Pins</button>
+                                <button type="button" onclick="zeDeleteCuration(${cur.id})" class="px-4 py-2 border border-[#360000]/50 text-xs uppercase tracking-[0.16em] text-[#B0646D] hover:text-[#F7EDE2]">Delete</button>
                             </div>
                         </div>
                     </article>
@@ -519,7 +519,7 @@
                     </div>
                 </div>
                 <label class="flex items-center gap-2 text-sm text-[#F7EDE2]/80">
-                    <input type="checkbox" id="setConFeeEnabled" ${consult.fee_enabled !== false ? 'checked' : ''} class="accent-[#722F37]"> Consultation Fee Active (Uncheck to make consultations free)
+                    <input type="checkbox" id="setConFeeEnabled" ${consult.fee_enabled !== false ? 'checked' : ''} class="accent-[#360000]"> Consultation Fee Active (Uncheck to make consultations free)
                 </label>
                 <input type="text" id="setConNote" value="${escHtml(consult.booking_note || '')}" placeholder="Booking description note" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
                 <button type="submit" class="btn-primary py-2! px-5! text-xs!">Save Consultation Policy</button>
@@ -533,7 +533,7 @@
                         <input type="number" id="setDelThresh" value="${Number(delivery.free_delivery_threshold ?? delivery.free_threshold ?? 100000)}" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
                     </div>
                     <label class="flex items-center gap-2 text-sm text-[#F7EDE2]/80 pt-5">
-                        <input type="checkbox" id="setDelEnabled" ${(delivery.free_delivery_enabled ?? delivery.free_threshold_enabled) !== false ? 'checked' : ''} class="accent-[#722F37]"> Free Delivery Offer Active
+                        <input type="checkbox" id="setDelEnabled" ${(delivery.free_delivery_enabled ?? delivery.free_threshold_enabled) !== false ? 'checked' : ''} class="accent-[#360000]"> Free Delivery Offer Active
                     </label>
                 </div>
                 <div class="grid grid-cols-3 gap-3">
@@ -565,7 +565,7 @@
                         <input type="number" id="setSpaDays" value="${Number(spa.validity_days ?? 7)}" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
                     </div>
                     <label class="flex items-center gap-2 text-sm text-[#F7EDE2]/80 pt-5">
-                        <input type="checkbox" id="setSpaEnabled" ${spa.enabled !== false ? 'checked' : ''} class="accent-[#722F37]"> Enabled
+                        <input type="checkbox" id="setSpaEnabled" ${spa.enabled !== false ? 'checked' : ''} class="accent-[#360000]"> Enabled
                     </label>
                 </div>
                 <input type="text" id="setSpaPhone" value="${escHtml(spa.contact_phone || '+234 701 748 3293')}" placeholder="Booking SMS phone number" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
@@ -639,9 +639,9 @@
                     <input type="text" id="cmsTitle_${escHtml(block.key)}" value="${escHtml(block.title || '')}" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
                     <textarea id="cmsContent_${escHtml(block.key)}" rows="4" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">${escHtml(block.content || '')}</textarea>
                     ${isOurStory ? `
-                        <div class="p-3 border border-[#722F37]/50 bg-[#0E0708] space-y-2">
+                        <div class="p-3 border border-[#360000]/50 bg-[#0E0708] space-y-2">
                             <label class="flex items-center gap-2 text-xs text-[#F7EDE2]">
-                                <input type="checkbox" id="cmsButterflyPublished" ${meta.butterfly_published ? 'checked' : ''} class="accent-[#722F37]">
+                                <input type="checkbox" id="cmsButterflyPublished" ${meta.butterfly_published ? 'checked' : ''} class="accent-[#360000]">
                                 Publish Founder Butterfly Story on Our Story page (Only when founder approves)
                             </label>
                             <textarea id="cmsButterflyText" rows="2" placeholder="Optional approved founder butterfly note..." class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs">${escHtml(meta.butterfly_note || meta.butterfly_story || '')}</textarea>
@@ -690,7 +690,7 @@
                 </div>
                 <div class="flex items-center gap-3 shrink-0">
                     <button type="button" onclick="zeEditQuotation(${q.id})" class="px-3 py-1.5 border border-[#F7EDE2]/25 text-xs uppercase text-[#F7EDE2]">Edit</button>
-                    <button type="button" onclick="zeDeleteQuotation(${q.id})" class="px-3 py-1.5 border border-[#722F37]/50 text-xs uppercase text-[#B0646D]">Delete</button>
+                    <button type="button" onclick="zeDeleteQuotation(${q.id})" class="px-3 py-1.5 border border-[#360000]/50 text-xs uppercase text-[#B0646D]">Delete</button>
                 </div>
             </div>
         `).join('');
@@ -797,7 +797,7 @@
                 return;
             }
             tbody.innerHTML = items.map(row => `
-                <tr class="hover:bg-[#722F37]/10">
+                <tr class="hover:bg-[#360000]/10">
                     <td class="px-5 py-3 text-xs text-[#F7EDE2]/60 whitespace-nowrap">${new Date(row.created_at).toLocaleString()}</td>
                     <td class="px-5 py-3 text-xs">${escHtml(row.actor_email || 'System')} <span class="text-[#B0646D]">(${escHtml(row.actor_role || '')})</span></td>
                     <td class="px-5 py-3 text-xs uppercase tracking-[0.14em] text-[#F7EDE2]">${escHtml(row.action)}</td>
