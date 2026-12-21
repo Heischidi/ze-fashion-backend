@@ -132,6 +132,25 @@
         <!-- Loaded via JS -->
       </div>
     </div>
+
+    <!-- Piece Notes & Care Modal -->
+    <div id="pieceNotesModal" onclick="if (event.target === this) closePieceNotesModal()"
+      class="fixed inset-0 bg-[#0E0708]/85 backdrop-blur-sm hidden items-center justify-center z-50 p-4" role="dialog" aria-modal="true" aria-labelledby="pieceNotesModalHeading">
+      <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 sm:p-8 max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl">
+        <div class="flex items-start justify-between gap-4 pb-4 mb-5 border-b border-[#F7EDE2]/15">
+          <div>
+            <span class="eyebrow">Piece Notes &amp; Care</span>
+            <h2 id="pieceNotesModalHeading" class="font-serif text-2xl sm:text-3xl text-[#F7EDE2] mt-1"></h2>
+          </div>
+          <button type="button" onclick="closePieceNotesModal()" aria-label="Close Piece Notes & Care"
+            class="text-[#F7EDE2]/65 hover:text-[#F7EDE2] text-2xl leading-none px-1">&times;</button>
+        </div>
+        <div id="pieceNotesModalBody" class="space-y-4"></div>
+        <div class="mt-6 pt-4 border-t border-[#F7EDE2]/12 flex justify-end">
+          <button type="button" onclick="closePieceNotesModal()" class="btn-outline !py-2 !px-5">Close</button>
+        </div>
+      </div>
+    </div>
   </main>
 
 <!-- ZE:FOOTER START -->
@@ -324,8 +343,9 @@
                 <div>
                   <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <label class="block eyebrow">Select Size</label>
-                    <div class="flex items-center gap-3">
+                    <div class="flex flex-wrap items-center gap-3">
                       <button type="button" onclick="useMyMeasurements()" class="text-[0.68rem] uppercase tracking-[0.16em] text-[#F7EDE2] border border-[#360000] px-2.5 py-1 hover:bg-[#360000] transition-colors">Use my measurements</button>
+                      <button type="button" onclick="openPieceNotesModal()" class="text-[0.68rem] uppercase tracking-[0.16em] text-[#F7EDE2]/80 hover:text-[#F7EDE2] underline">Piece Notes &amp; Care</button>
                       <a href="consultations.html" class="text-[0.68rem] uppercase tracking-[0.16em] text-[#B0646D] hover:text-[#F7EDE2] underline">Book Styling</a>
                     </div>
                   </div>
@@ -382,43 +402,9 @@
               </div>
             </div>
           </div>
-
-          <!-- Piece Notes & Care -->
-          <section class="mt-20 pt-14 border-t border-[#F7EDE2]/15">
-            <div class="mb-10">
-              <span class="eyebrow eyebrow--line">Editorial &amp; Practical Guide</span>
-              <h2 class="section-title mt-4">Piece Notes <em>&amp; Care</em></h2>
-            </div>
-            <div class="ze-notes-grid">
-              <div class="ze-note-card">
-                <h4>01 · Story &amp; Intent</h4>
-                <p class="text-sm text-[#F7EDE2]/80 leading-relaxed">${esc(notes.story || product.description || 'Crafted around considered lines and everyday confidence.')}</p>
-              </div>
-              <div class="ze-note-card">
-                <h4>02 · Silhouette, Fit &amp; Movement</h4>
-                <p class="text-sm text-[#F7EDE2]/80 leading-relaxed">${esc(notes.fit_and_movement || 'Designed with ease through the shoulders and waist so it sits naturally and moves freely on the body.')}</p>
-              </div>
-              <div class="ze-note-card">
-                <h4>03 · Nigerian Weather Suitability</h4>
-                <p class="text-sm text-[#F7EDE2]/80 leading-relaxed">${esc(notes.nigerian_weather || 'Selected for warm afternoons, humid evenings, and breathable layering during harmattan.')}</p>
-              </div>
-              <div class="ze-note-card">
-                <h4>04 · Colour &amp; Undertone Notes (Advisory)</h4>
-                <p class="text-sm text-[#F7EDE2]/80 leading-relaxed">${esc(notes.colour_undertone_notes || 'Chosen to complement both warm golden and deep cool undertones naturally; wear whichever pairing reflects how you feel.')}</p>
-              </div>
-              <div class="ze-note-card">
-                <h4>05 · Care Instructions</h4>
-                <p class="text-sm text-[#F7EDE2]/80 leading-relaxed">${esc(notes.care_instructions || 'Gentle cold wash or specialist cleaning where noted. Steam lightly inside-out and hang away from harsh midday sun.')}</p>
-              </div>
-              <div class="ze-note-card">
-                <h4>06 · Fabric, Specs &amp; Weight</h4>
-                <p class="text-sm text-[#F7EDE2]/80 leading-relaxed">${esc(notes.fabric_specs || `Available sizes: ${sizes.join(', ')}${product.weight_kg ? ` · Approx. weight: ${product.weight_kg} kg` : ''}.`)}</p>
-                ${!hasNotes ? '' : `<p class="text-xs text-[#F7EDE2]/55 mt-3">Sizes: ${esc(sizes.join(' · '))}${product.weight_kg ? ` · Weight: ${esc(product.weight_kg)} kg` : ''}</p>`}
-              </div>
-            </div>
-          </section>
         `;
 
+        populatePieceNotesModal(product, displayTitle, notes, sizes);
         loadRecommendations(product.category);
       } catch (e) {
         console.error(e);
@@ -537,6 +523,62 @@
         if (window.showToast) window.showToast('Unable to compute recommendation right now', true);
       }
     }
+
+    function populatePieceNotesModal(product, displayTitle, notes, sizes) {
+      const headingEl = document.getElementById('pieceNotesModalHeading');
+      const bodyEl = document.getElementById('pieceNotesModalBody');
+      if (headingEl) headingEl.textContent = displayTitle || 'Art Piece';
+      if (!bodyEl) return;
+
+      const sections = [
+        { label: 'Story & Intent', value: notes.story },
+        { label: 'Silhouette, Fit & Movement', value: notes.fit_and_movement },
+        { label: 'Nigerian Weather Suitability', value: notes.nigerian_weather },
+        { label: 'Colour & Undertone Notes (Advisory)', value: notes.colour_undertone_notes },
+        { label: 'Care Instructions', value: notes.care_instructions },
+        { label: 'Fabric, Lining & Specs', value: notes.fabric_specs }
+      ].filter(s => s.value && String(s.value).trim().length > 0);
+
+      const metaLine = `Available sizes: ${sizes.join(' · ')}${product.weight_kg ? ` · Approx. weight: ${product.weight_kg} kg` : ''}`;
+
+      if (!sections.length) {
+        bodyEl.innerHTML = `
+          <div class="ze-note-card">
+            <h4>Overview</h4>
+            <p class="text-sm text-[#F7EDE2]/80 leading-relaxed">${esc(product.description || 'Details for this Art Piece will be added shortly.')}</p>
+            <p class="text-xs text-[#F7EDE2]/60 mt-3">${esc(metaLine)}</p>
+          </div>
+        `;
+        return;
+      }
+
+      bodyEl.innerHTML = sections.map(s => `
+        <div class="ze-note-card">
+          <h4>${esc(s.label)}</h4>
+          <p class="text-sm text-[#F7EDE2]/80 leading-relaxed whitespace-pre-line">${esc(s.value)}</p>
+        </div>
+      `).join('') + `<p class="text-xs text-[#F7EDE2]/60 pt-1">${esc(metaLine)}</p>`;
+    }
+
+    function openPieceNotesModal() {
+      const modal = document.getElementById('pieceNotesModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePieceNotesModal() {
+      const modal = document.getElementById('pieceNotesModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePieceNotesModal();
+    });
 
     loadProduct();
   </script>

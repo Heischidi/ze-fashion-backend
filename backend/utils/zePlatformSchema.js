@@ -364,7 +364,7 @@ async function ensureZePlatformSchema(db) {
 
   await db.exec(`CREATE TABLE IF NOT EXISTS spa_entitlements (
     id SERIAL PRIMARY KEY,
-    order_id INTEGER UNIQUE NOT NULL,
+    order_id INTEGER UNIQUE,
     user_id INTEGER,
     customer_email TEXT,
     code VARCHAR(64) UNIQUE NOT NULL,
@@ -375,6 +375,9 @@ async function ensureZePlatformSchema(db) {
     redeemed INTEGER DEFAULT 0,
     redeemed_at TIMESTAMP
   );`);
+  try {
+    await db.exec('ALTER TABLE spa_entitlements ALTER COLUMN order_id DROP NOT NULL;');
+  } catch (_) {}
 
   await db.exec(`CREATE TABLE IF NOT EXISTS expenditures (
     id SERIAL PRIMARY KEY,
@@ -540,9 +543,15 @@ async function ensureZePlatformSchema(db) {
     }
   }
 
-  // 11. Seed default Nigerian shipping zones if empty
+  // 11. Seed default Nigerian shipping zones once (guarded via site_settings)
+  await db.exec(`CREATE TABLE IF NOT EXISTS site_settings (
+    key VARCHAR(120) PRIMARY KEY,
+    value TEXT,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  );`);
+  const shipSeeded = await db.get("SELECT value FROM site_settings WHERE key = 'shipping_rates_seeded'");
   const shipCount = await db.get('SELECT COUNT(*) AS c FROM shipping_rates');
-  if (parseInt(shipCount?.c || 0, 10) === 0) {
+  if (!shipSeeded && parseInt(shipCount?.c || 0, 10) === 0) {
     const rateSeeds = [
       ['Abuja (FCT)', 3500, 1000, '1-2 business days'],
       ['Lagos', 6500, 1500, '2-4 business days'],
@@ -559,6 +568,9 @@ async function ensureZePlatformSchema(db) {
       );
     }
   }
+  await db.run(
+    "INSERT INTO site_settings (key, value) VALUES ('shipping_rates_seeded', '1') ON CONFLICT (key) DO UPDATE SET value = '1', updated_at = CURRENT_TIMESTAMP"
+  );
 }
 
 module.exports = {

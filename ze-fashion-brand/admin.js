@@ -75,6 +75,13 @@
             el.classList.toggle('hover:bg-[#360000]/25', !isActive);
             el.classList.toggle('hover:text-[#F7EDE2]', !isActive);
         });
+        document.querySelectorAll('.ze-admin-mobile-tab').forEach(tab => {
+            const isActive = Boolean(activeEl && tab.dataset.navTarget === activeEl.id);
+            tab.classList.toggle('is-active', isActive);
+            if (isActive && typeof tab.scrollIntoView === 'function') {
+                tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+        });
     }
 
     function showSection(sectionEl, navEl) {
@@ -794,15 +801,23 @@
 
             return `
             <tr class="hover:bg-[#360000]/15 transition-colors border-b border-[#F7EDE2]/10">
-                <td class="px-6 py-4 font-medium text-[#F7EDE2]">#${order.id}</td>
-                <td class="px-6 py-4 text-[#F7EDE2]/80">
+                <td class="px-6 py-4 font-medium text-[#F7EDE2] whitespace-nowrap">
+                    <div>#${order.id}</div>
+                    ${order.tracking_token ? `
+                    <div class="flex items-center gap-1.5 mt-1">
+                        <span class="font-mono text-[10px] text-[#F7EDE2]/65">${escMediaHtml(order.tracking_token)}</span>
+                        <button type="button" onclick="zeCopyTracking('${escMediaHtml(order.tracking_token)}', 'Tracking code')"
+                            class="text-[10px] uppercase tracking-[0.12em] text-[#B0646D] hover:text-[#F7EDE2] underline underline-offset-2">Copy</button>
+                    </div>` : ''}
+                </td>
+                <td class="px-6 py-4 text-[#F7EDE2]/80 whitespace-nowrap">
                     <div>${customerName}</div>
                     <div class="text-xs text-[#F7EDE2]/55">${customerPhone}</div>
                 </td>
-                <td class="px-6 py-4 text-[#F7EDE2]/65 text-sm">${date}</td>
+                <td class="px-6 py-4 text-[#F7EDE2]/65 text-sm whitespace-nowrap">${date}</td>
                 <td class="px-6 py-4">
                     <select onchange="updateOrderStatus(${order.id}, this.value)" 
-                        class="bg-[#0E0708] border border-[#F7EDE2]/20 text-xs uppercase tracking-[0.14em] px-3 py-1.5 text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none ${getStatusColorClass(order.status)}">
+                        class="min-w-[190px] w-auto whitespace-nowrap bg-[#0E0708] border border-[#F7EDE2]/20 text-xs uppercase tracking-[0.12em] px-3 py-2 text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none ${getStatusColorClass(order.status)}">
                         <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>Pending</option>
                         <option value="payment_confirmed" ${order.status === 'payment_confirmed' ? 'selected' : ''}>Payment Confirmed</option>
                         <option value="preorder_confirmed" ${order.status === 'preorder_confirmed' ? 'selected' : ''}>Pre-order Confirmed</option>
@@ -814,15 +829,42 @@
                         <option value="cancelled" ${order.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
                     </select>
                 </td>
-                <td class="px-6 py-4 font-medium text-[#F7EDE2]">₦${(Number(order.total) || 0).toLocaleString()}</td>
+                <td class="px-6 py-4 font-medium text-[#F7EDE2] whitespace-nowrap">₦${(Number(order.total) || 0).toLocaleString()}</td>
                 <td class="px-6 py-4">
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="viewOrder(${order.id})" class="text-xs uppercase tracking-[0.16em] border border-[#F7EDE2]/25 hover:bg-[#360000] text-[#F7EDE2] px-3 py-1.5 transition-colors">View</button>
-                        <button onclick="window.zeOpenFulfilmentModal && window.zeOpenFulfilmentModal(${order.id})" class="text-xs uppercase tracking-[0.14em] border border-[#360000] hover:bg-[#360000] text-[#F7EDE2] px-3 py-1.5 transition-colors">Packing &amp; Rider</button>
+                    <div class="flex flex-wrap gap-2 whitespace-nowrap">
+                        <button onclick="viewOrder(${order.id})" class="text-xs uppercase tracking-[0.16em] border border-[#F7EDE2]/25 hover:bg-[#360000] text-[#F7EDE2] px-3 py-1.5 transition-colors whitespace-nowrap">View</button>
+                        <button onclick="window.zeOpenFulfilmentModal && window.zeOpenFulfilmentModal(${order.id})" class="text-xs uppercase tracking-[0.14em] border border-[#360000] hover:bg-[#360000] text-[#F7EDE2] px-3 py-1.5 transition-colors whitespace-nowrap">Packing &amp; Rider</button>
                     </div>
                 </td>
             </tr>
         `}).join('');
+    }
+
+    window.zeCopyTracking = function (value, label = 'Tracking code') {
+        const text = String(value || '').trim();
+        if (!text) return;
+        const done = () => showToast(`${label} copied: ${text}`);
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).then(done).catch(() => {
+                fallbackCopyText(text);
+                done();
+            });
+        } else {
+            fallbackCopyText(text);
+            done();
+        }
+    };
+
+    function fallbackCopyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
     }
 
     function getStatusColorClass(status) {
@@ -879,6 +921,24 @@
         document.getElementById('modalOrderStatus').className = `text-sm px-3 py-1 rounded bg-white/10 ${getStatusColorClass(order.status)}`;
         document.getElementById('modalOrderTotal').textContent = '₦' + (order.total).toLocaleString();
 
+        // Tracking code & copy actions
+        const trackCodeEl = document.getElementById('modalTrackingCode');
+        const copyCodeBtn = document.getElementById('modalCopyTrackCodeBtn');
+        const copyLinkBtn = document.getElementById('modalCopyTrackLinkBtn');
+        if (trackCodeEl) {
+            const tokenVal = order.tracking_token ? String(order.tracking_token).trim() : '';
+            trackCodeEl.textContent = tokenVal || 'Not generated';
+            if (copyCodeBtn) {
+                copyCodeBtn.classList.toggle('hidden', !tokenVal);
+                copyCodeBtn.onclick = () => window.zeCopyTracking(tokenVal, 'Tracking code');
+            }
+            if (copyLinkBtn) {
+                copyLinkBtn.classList.toggle('hidden', !tokenVal);
+                const trackUrl = `${window.location.origin}/track-order.html?token=${encodeURIComponent(tokenVal)}`;
+                copyLinkBtn.onclick = () => window.zeCopyTracking(trackUrl, 'Tracking link');
+            }
+        }
+
         // Customer & Shipping
         const addr = order.shipping_address || {};
         if (typeof addr === 'string') {
@@ -908,7 +968,7 @@
             <div class="flex items-center gap-4 bg-[#0E0708] border border-[#F7EDE2]/12 p-3">
                 <img src="${item.image || item.image_url || 'images/greenoxgirlstandingplaceholder.jpeg'}" class="w-12 h-12 object-cover">
                 <div class="flex-1">
-                    <p class="text-[#F7EDE2] text-sm font-medium">${item.title || item.name || 'Maison Piece'}</p>
+                    <p class="text-[#F7EDE2] text-sm font-medium">${item.title || item.name || 'Art Piece'}</p>
                     <p class="text-[#F7EDE2]/60 text-xs">Qty: ${item.quantity || 1}</p>
                 </div>
                 <div class="text-[#F7EDE2] text-sm">₦${((Number(item.price) || 0) * (Number(item.quantity) || 1)).toLocaleString()}</div>
@@ -1419,6 +1479,14 @@
         if (closeMenuBtn) {
             closeMenuBtn.addEventListener('click', toggleMobileMenu);
         }
+
+        document.querySelectorAll('.ze-admin-mobile-tab').forEach(pill => {
+            pill.addEventListener('click', () => {
+                const targetId = pill.dataset.navTarget;
+                const targetNav = targetId ? document.getElementById(targetId) : null;
+                if (targetNav) targetNav.click();
+            });
+        });
 
         // Mobile Navigation Handlers
         if (mobileNavProducts) {

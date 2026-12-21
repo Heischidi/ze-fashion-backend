@@ -767,6 +767,7 @@ router.delete('/quotations/:id', requireRole('content'), async (req, res) => {
 
 router.get('/settings', requireStaff, async (req, res) => {
   try {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     const db = await getDb();
     await ensureZePlatformSchema(db);
     const rows = await db.all('SELECT key, value, updated_at FROM store_settings');
@@ -1478,6 +1479,7 @@ router.delete('/curated-selections/:id', requireRole('stylist', 'operations'), a
 // Discount Codes CRUD
 router.get('/discount-codes', requireRole('operations', 'finance', 'content'), async (req, res) => {
   try {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     const db = await getDb();
     await ensureZePlatformSchema(db);
     const items = await db.all('SELECT * FROM discount_codes ORDER BY id DESC');
@@ -1547,6 +1549,7 @@ router.delete('/discount-codes/:id', requireRole('operations', 'finance', 'conte
 // Shipping Rates CRUD
 router.get('/shipping-rates', requireRole('operations', 'finance'), async (req, res) => {
   try {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     const db = await getDb();
     await ensureZePlatformSchema(db);
     const items = await db.all('SELECT * FROM shipping_rates ORDER BY id ASC');
@@ -1608,6 +1611,7 @@ router.delete('/shipping-rates/:id', requireRole('operations', 'finance'), async
 // Spa Entitlements Management
 router.get('/spa-entitlements', requireRole('operations', 'finance'), async (req, res) => {
   try {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     const db = await getDb();
     await ensureZePlatformSchema(db);
     const items = await db.all('SELECT * FROM spa_entitlements ORDER BY issued_at DESC, id DESC');
@@ -1629,6 +1633,104 @@ router.put('/spa-entitlements/:id/redeem', requireRole('operations'), async (req
     res.json({ success: true });
   } catch (e) {
     res.status(500).json({ error: 'Failed to update spa entitlement' });
+  }
+});
+
+router.post('/spa-entitlements', requireRole('operations', 'finance'), async (req, res) => {
+  try {
+    const db = await getDb();
+    await ensureZePlatformSchema(db);
+    const { code, order_id, customer_email, location, contact_phone, expires_at, redeemed } = req.body;
+    const finalCode = String(code || '').trim().toUpperCase() ||
+      `ZESPA-${Date.now().toString(36).toUpperCase().slice(-6)}${Math.random().toString(36).substring(2, 5).toUpperCase()}`;
+    const finalOrderId = order_id !== undefined && order_id !== null && String(order_id).trim() !== ''
+      ? parseInt(order_id, 10)
+      : null;
+    if (finalOrderId !== null && (!Number.isInteger(finalOrderId) || finalOrderId <= 0)) {
+      return res.status(400).json({ error: 'Order ID must be a positive number or left blank' });
+    }
+    const defaultExpiry = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+    const finalExpiry = expires_at ? new Date(expires_at).toISOString() : defaultExpiry;
+    const redeemedVal = Number(redeemed) === 1 ? 1 : 0;
+
+    const insertRes = await db.run(
+      `INSERT INTO spa_entitlements (order_id, customer_email, code, location, contact_phone, expires_at, redeemed, redeemed_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, CASE WHEN ? = 1 THEN CURRENT_TIMESTAMP ELSE NULL END) RETURNING id`,
+      [
+        finalOrderId,
+        String(customer_email || '').trim() || null,
+        finalCode,
+        String(location || 'Gwarinpa, Abuja').trim() || 'Gwarinpa, Abuja',
+        String(contact_phone || '+234 701 748 3293').trim() || '+234 701 748 3293',
+        finalExpiry,
+        redeemedVal,
+        redeemedVal
+      ]
+    );
+    await logAudit(db, req.user, 'CREATE_SPA_ENTITLEMENT', 'spa_entitlement', insertRes.lastID, { code: finalCode, order_id: finalOrderId });
+    res.json({ success: true, id: insertRes.lastID, code: finalCode });
+  } catch (e) {
+    console.error('Create spa entitlement error:', e);
+    res.status(500).json({ error: 'Failed to create spa entitlement (code or order ID may already exist)' });
+  }
+});
+
+router.put('/spa-entitlements/:id', requireRole('operations', 'finance'), async (req, res) => {
+  try {
+    const db = await getDb();
+    await ensureZePlatformSchema(db);
+    const id = parseInt(req.params.id, 10);
+    if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ error: 'Invalid spa entitlement ID' });
+    const existing = await db.get('SELECT * FROM spa_entitlements WHERE id = ?', [id]);
+    if (!existing) return res.status(404).json({ error: 'Spa entitlement not found' });
+
+    const finalCode = req.body.code !== undefined ? String(req.body.code).trim().toUpperCase() : existing.code;
+    const finalOrderId = req.body.order_id !== undefined
+      ? (req.body.order_id !== null && String(req.body.order_id).trim() !== '' ? parseInt(req.body.order_id, 10) : null)
+      : existing.order_id;
+    if (finalOrderId !== null && (!Number.isInteger(finalOrderId) || finalOrderId <= 0)) {
+      return res.status(400).json({ error: 'Order ID must be a positive number or left blank' });
+    }
+    const finalExpiry = req.body.expires_at ? new Date(req.body.expires_at).toISOString() : existing.expires_at;
+    const redeemedVal = req.body.redeemed !== undefined ? (Number(req.body.redeemed) === 1 ? 1 : 0) : existing.redeemed;
+
+    await db.run(
+      `UPDATE spa_entitlements
+       SET code = ?, order_id = ?, customer_email = ?, location = ?, contact_phone = ?, expires_at = ?,
+           redeemed = ?, redeemed_at = CASE WHEN ? = 1 THEN COALESCE(redeemed_at, CURRENT_TIMESTAMP) ELSE NULL END
+       WHERE id = ?`,
+      [
+        finalCode || existing.code,
+        finalOrderId,
+        req.body.customer_email !== undefined ? (String(req.body.customer_email).trim() || null) : existing.customer_email,
+        req.body.location !== undefined ? (String(req.body.location).trim() || 'Gwarinpa, Abuja') : existing.location,
+        req.body.contact_phone !== undefined ? (String(req.body.contact_phone).trim() || '+234 701 748 3293') : existing.contact_phone,
+        finalExpiry,
+        redeemedVal,
+        redeemedVal,
+        existing.id
+      ]
+    );
+    await logAudit(db, req.user, 'UPDATE_SPA_ENTITLEMENT', 'spa_entitlement', existing.id, { code: finalCode });
+    res.json({ success: true });
+  } catch (e) {
+    console.error('Update spa entitlement error:', e);
+    res.status(500).json({ error: 'Failed to update spa entitlement' });
+  }
+});
+
+router.delete('/spa-entitlements/:id', requireRole('operations', 'finance'), async (req, res) => {
+  try {
+    const db = await getDb();
+    const id = parseInt(req.params.id, 10);
+    if (!Number.isInteger(id) || id <= 0) return res.status(400).json({ error: 'Invalid spa entitlement ID' });
+    const result = await db.run('DELETE FROM spa_entitlements WHERE id = ?', [id]);
+    if (!result || result.changes === 0) return res.status(404).json({ error: 'Spa entitlement not found' });
+    await logAudit(db, req.user, 'DELETE_SPA_ENTITLEMENT', 'spa_entitlement', id, null);
+    res.json({ success: true });
+  } catch (e) {
+    console.error('Delete spa entitlement error:', e);
+    res.status(500).json({ error: 'Failed to delete spa entitlement' });
   }
 });
 

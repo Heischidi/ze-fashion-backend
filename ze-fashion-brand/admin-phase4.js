@@ -354,10 +354,10 @@
                     { label: 'Revenue & AOV', val: fmtNaira(k.revenue), sub: `AOV: ${fmtNaira(k.aov)}` }
                 ];
                 kpiGrid.innerHTML = cards.map((c) => `
-                    <div class="bg-[#14090B] border border-[#F7EDE2]/14 p-5">
-                        <span class="block text-[10px] uppercase tracking-[0.2em] text-[#F7EDE2]/60">${escHtml(c.label)}</span>
-                        <p class="text-2xl font-serif text-[#F7EDE2] mt-2">${escHtml(c.val)}</p>
-                        ${c.sub ? `<p class="text-xs text-[#B0646D] mt-1">${escHtml(c.sub)}</p>` : ''}
+                    <div class="ze-admin-card p-4 sm:p-5 border-t-2 border-t-[#561216]">
+                        <span class="block text-[10px] uppercase tracking-[0.18em] text-[#F7EDE2]/65">${escHtml(c.label)}</span>
+                        <p class="text-2xl sm:text-3xl font-serif text-[#F7EDE2] mt-2 leading-none">${escHtml(c.val)}</p>
+                        ${c.sub ? `<p class="text-xs text-[#C7858B] mt-2">${escHtml(c.sub)}</p>` : ''}
                     </div>
                 `).join('');
             }
@@ -397,10 +397,10 @@
                     { label: 'Returning Revenue', val: fmtNaira(ret.returning_customer_revenue), sub: `First-order: ${fmtNaira(ret.new_customer_revenue)}` }
                 ];
                 retGrid.innerHTML = retCards.map((c) => `
-                    <div class="bg-[#14090B] border border-[#F7EDE2]/14 p-5">
-                        <span class="block text-[10px] uppercase tracking-[0.2em] text-[#F7EDE2]/60">${escHtml(c.label)}</span>
-                        <p class="text-2xl font-serif text-[#F7EDE2] mt-2">${escHtml(c.val)}</p>
-                        ${c.sub ? `<p class="text-xs text-[#B0646D] mt-1">${escHtml(c.sub)}</p>` : ''}
+                    <div class="ze-admin-card p-4 sm:p-5 border-t-2 border-t-[#561216]">
+                        <span class="block text-[10px] uppercase tracking-[0.18em] text-[#F7EDE2]/65">${escHtml(c.label)}</span>
+                        <p class="text-2xl sm:text-3xl font-serif text-[#F7EDE2] mt-2 leading-none">${escHtml(c.val)}</p>
+                        ${c.sub ? `<p class="text-xs text-[#C7858B] mt-2">${escHtml(c.sub)}</p>` : ''}
                     </div>
                 `).join('');
             }
@@ -416,9 +416,9 @@
                     { label: 'Checkout → Order', val: `${fun.checkout_to_order_pct || 0}%` }
                 ];
                 funGrid.innerHTML = funCards.map((c) => `
-                    <div class="bg-[#14090B] border border-[#360000]/45 p-4">
-                        <span class="block text-[10px] uppercase tracking-[0.2em] text-[#F7EDE2]/60">${escHtml(c.label)}</span>
-                        <p class="text-xl font-serif text-[#F7EDE2] mt-1.5">${escHtml(c.val)}</p>
+                    <div class="ze-admin-card p-4 sm:p-5 border-t-2 border-t-[#360000]">
+                        <span class="block text-[10px] uppercase tracking-[0.18em] text-[#F7EDE2]/65">${escHtml(c.label)}</span>
+                        <p class="text-2xl sm:text-3xl font-serif text-[#F7EDE2] mt-2 leading-none">${escHtml(c.val)}</p>
                     </div>
                 `).join('');
             }
@@ -511,33 +511,54 @@
 
         if (grid) {
             grid.innerHTML = `
-                <div class="bg-[#14090B] border border-[#F7EDE2]/14 p-5 space-y-1.5">
-                    <span class="text-[10px] uppercase tracking-[0.2em] text-[#B0646D]">1. Sales</span>
-                    <p class="text-2xl font-serif text-[#F7EDE2]">${fmtNaira(s.net_order_value)}</p>
-                    <p class="text-[11px] text-[#F7EDE2]/65">${Number(s.order_count || 0)} orders · Gross ${fmtNaira(s.gross_sales_total)}</p>
-                    <p class="text-[11px] text-[#F7EDE2]/55">Discounts ${fmtNaira(s.discounts_given)} · Delivery ${fmtNaira(s.delivery_fees_collected)}</p>
+                <div class="ze-admin-hero-card p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-[0.22em] text-[#F7EDE2]/75">Net Cash Position</span>
+                            <p class="text-3xl sm:text-4xl font-serif text-[#F7EDE2] mt-2 leading-none">${fmtNaira(fin.net_position)}</p>
+                            <p class="text-xs text-[#F7EDE2]/70 mt-2">Settled payments minus refunds and operating expenses</p>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 sm:gap-3 w-full sm:w-auto">
+                            <div class="bg-[#0E0708]/45 border border-[#F7EDE2]/15 px-3 py-2">
+                                <span class="block text-[10px] uppercase tracking-[0.14em] text-emerald-300">Settled</span>
+                                <span class="block text-sm font-medium text-[#F7EDE2] mt-0.5">${fmtNaira(st.paystack_settled_amount)}</span>
+                            </div>
+                            <div class="bg-[#0E0708]/45 border border-[#F7EDE2]/15 px-3 py-2">
+                                <span class="block text-[10px] uppercase tracking-[0.14em] text-amber-300">Refunds</span>
+                                <span class="block text-sm font-medium text-[#F7EDE2] mt-0.5">${fmtNaira(rf.original_payment_settled_total)}</span>
+                            </div>
+                            <div class="bg-[#0E0708]/45 border border-[#F7EDE2]/15 px-3 py-2">
+                                <span class="block text-[10px] uppercase tracking-[0.14em] text-rose-300">Expenses</span>
+                                <span class="block text-sm font-medium text-[#F7EDE2] mt-0.5">${fmtNaira(ex.total_expenses)}</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="bg-[#14090B] border border-[#F7EDE2]/14 p-5 space-y-1.5">
-                    <span class="text-[10px] uppercase tracking-[0.2em] text-emerald-300">2. Settlements</span>
-                    <p class="text-2xl font-serif text-[#F7EDE2]">${fmtNaira(st.paystack_settled_amount)}</p>
-                    <p class="text-[11px] text-[#F7EDE2]/65">${Number(st.paystack_settled_orders || 0)} Paystack confirmed</p>
-                    <p class="text-[11px] text-[#F7EDE2]/55">Pending ${fmtNaira(st.pending_payment_amount)} · Credit orders: ${Number(st.credit_covered_orders || 0)}</p>
-                </div>
-                <div class="bg-[#14090B] border border-[#F7EDE2]/14 p-5 space-y-1.5">
-                    <span class="text-[10px] uppercase tracking-[0.2em] text-amber-300">3. Refunds</span>
-                    <p class="text-2xl font-serif text-[#F7EDE2]">${fmtNaira(rf.original_payment_settled_total)}</p>
-                    <p class="text-[11px] text-[#F7EDE2]/65">Pending Payout: ${fmtNaira(rf.original_payment_pending_total)}</p>
-                    <p class="text-[11px] text-[#F7EDE2]/55">Zë Credit Issued: ${fmtNaira(rf.ze_credit_issued_total)}</p>
-                </div>
-                <div class="bg-[#14090B] border border-[#F7EDE2]/14 p-5 space-y-1.5">
-                    <span class="text-[10px] uppercase tracking-[0.2em] text-red-300">4. Operating Expenses</span>
-                    <p class="text-2xl font-serif text-[#F7EDE2]">${fmtNaira(ex.total_expenses)}</p>
-                    <p class="text-[11px] text-[#F7EDE2]/65">${Number(ex.expense_count || 0)} recorded entries</p>
-                </div>
-                <div class="bg-[#14090B] border border-[#360000] p-5 space-y-1.5">
-                    <span class="text-[10px] uppercase tracking-[0.2em] text-[#F7EDE2]">5. Net Cash Position</span>
-                    <p class="text-2xl font-serif text-[#F7EDE2]">${fmtNaira(fin.net_position)}</p>
-                    <p class="text-[11px] text-[#F7EDE2]/60">Settled − Settled Refunds − Expenses</p>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="ze-admin-card p-4 sm:p-5 border-t-2 border-t-[#C7858B] space-y-1.5">
+                        <span class="block text-[10px] uppercase tracking-[0.18em] text-[#C7858B]">Sales</span>
+                        <p class="text-2xl sm:text-3xl font-serif text-[#F7EDE2] leading-none">${fmtNaira(s.net_order_value)}</p>
+                        <p class="text-[11px] text-[#F7EDE2]/70">${Number(s.order_count || 0)} orders · Gross ${fmtNaira(s.gross_sales_total)}</p>
+                        <p class="text-[11px] text-[#F7EDE2]/55">Discounts ${fmtNaira(s.discounts_given)} · Delivery ${fmtNaira(s.delivery_fees_collected)}</p>
+                    </div>
+                    <div class="ze-admin-card p-4 sm:p-5 border-t-2 border-t-emerald-400/80 space-y-1.5">
+                        <span class="block text-[10px] uppercase tracking-[0.18em] text-emerald-300">Settled</span>
+                        <p class="text-2xl sm:text-3xl font-serif text-[#F7EDE2] leading-none">${fmtNaira(st.paystack_settled_amount)}</p>
+                        <p class="text-[11px] text-[#F7EDE2]/70">${Number(st.paystack_settled_orders || 0)} confirmed</p>
+                        <p class="text-[11px] text-[#F7EDE2]/55">Pending ${fmtNaira(st.pending_payment_amount)} · Credit: ${Number(st.credit_covered_orders || 0)}</p>
+                    </div>
+                    <div class="ze-admin-card p-4 sm:p-5 border-t-2 border-t-amber-300/80 space-y-1.5">
+                        <span class="block text-[10px] uppercase tracking-[0.18em] text-amber-300">Refunds</span>
+                        <p class="text-2xl sm:text-3xl font-serif text-[#F7EDE2] leading-none">${fmtNaira(rf.original_payment_settled_total)}</p>
+                        <p class="text-[11px] text-[#F7EDE2]/70">Pending payout ${fmtNaira(rf.original_payment_pending_total)}</p>
+                        <p class="text-[11px] text-[#F7EDE2]/55">Zë Credit ${fmtNaira(rf.ze_credit_issued_total)}</p>
+                    </div>
+                    <div class="ze-admin-card p-4 sm:p-5 border-t-2 border-t-rose-400/80 space-y-1.5">
+                        <span class="block text-[10px] uppercase tracking-[0.18em] text-rose-300">Expenses</span>
+                        <p class="text-2xl sm:text-3xl font-serif text-[#F7EDE2] leading-none">${fmtNaira(ex.total_expenses)}</p>
+                        <p class="text-[11px] text-[#F7EDE2]/70">${Number(ex.expense_count || 0)} recorded entries</p>
+                        <p class="text-[11px] text-[#F7EDE2]/55">Operating spend</p>
+                    </div>
                 </div>
             `;
         }

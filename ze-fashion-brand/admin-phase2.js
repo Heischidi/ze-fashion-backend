@@ -252,22 +252,46 @@
     let adminDiscounts = [];
     let adminShipping = [];
     let adminSpa = [];
+    let adminSpaConfig = {
+        enabled: true,
+        threshold: 50000,
+        location: 'Gwarinpa, Abuja',
+        contact_phone: '+234 701 748 3293',
+        validity_days: 7
+    };
+
+    function renderSpaRulesSummary() {
+        const el = document.getElementById('spaRulesSummary');
+        if (!el) return;
+        const status = adminSpaConfig.enabled ? 'Active' : 'Paused';
+        el.textContent = `${status} · Orders ≥ ₦${Number(adminSpaConfig.threshold || 50000).toLocaleString()} · ${adminSpaConfig.location || 'Gwarinpa, Abuja'} · Valid ${Number(adminSpaConfig.validity_days || 7)} days · ${adminSpaConfig.contact_phone || '+234 701 748 3293'}`;
+    }
 
     async function loadPromoOpsAdmin() {
         try {
-            const [resD, resS, resSpa] = await Promise.all([
-                fetch(`${API_ROOT}/api/admin/discount-codes`, { headers: { 'Authorization': `Bearer ${token}` } }),
-                fetch(`${API_ROOT}/api/admin/shipping-rates`, { headers: { 'Authorization': `Bearer ${token}` } }),
-                fetch(`${API_ROOT}/api/admin/spa-entitlements`, { headers: { 'Authorization': `Bearer ${token}` } })
+            const bust = `_t=${Date.now()}`;
+            const fetchOpts = { cache: 'no-store', headers: { 'Authorization': `Bearer ${token}` } };
+            const [resD, resS, resSpa, resSet] = await Promise.all([
+                fetch(`${API_ROOT}/api/admin/discount-codes?${bust}`, fetchOpts),
+                fetch(`${API_ROOT}/api/admin/shipping-rates?${bust}`, fetchOpts),
+                fetch(`${API_ROOT}/api/admin/spa-entitlements?${bust}`, fetchOpts),
+                fetch(`${API_ROOT}/api/admin/settings?${bust}`, fetchOpts)
             ]);
-            const dData = await resD.json();
-            const sData = await resS.json();
-            const spaData = await resSpa.json();
+            const dData = resD.ok ? await resD.json() : { items: [] };
+            const sData = resS.ok ? await resS.json() : { items: [] };
+            const spaData = resSpa.ok ? await resSpa.json() : { items: [] };
+            if (resSet.ok) {
+                const setData = await resSet.json();
+                if (setData?.settings?.spa_config) {
+                    adminSpaConfig = { ...adminSpaConfig, ...setData.settings.spa_config };
+                }
+            }
             adminDiscounts = Array.isArray(dData.items) ? dData.items : [];
             adminShipping = Array.isArray(sData.items) ? sData.items : [];
             adminSpa = Array.isArray(spaData.items) ? spaData.items : [];
             renderDiscounts();
             renderShipping();
+            renderSpaRulesSummary();
             renderSpa();
         } catch (err) {
             console.error(err);
@@ -289,7 +313,7 @@
                 <td class="px-5 py-3">₦${Number(d.min_order || 0).toLocaleString()}</td>
                 <td class="px-5 py-3">${d.used_count || 0} / ${d.max_uses || '∞'}</td>
                 <td class="px-5 py-3">${Number(d.is_active) === 1 ? 'Active' : 'Paused'}</td>
-                <td class="px-5 py-3 space-x-2">
+                <td class="px-5 py-3 space-x-2 whitespace-nowrap">
                     <button type="button" onclick="zeEditDiscount(${d.id})" class="text-xs underline">Edit</button>
                     <button type="button" onclick="zeDeleteDiscount(${d.id})" class="text-xs text-[#B0646D]">Delete</button>
                 </td>
@@ -300,13 +324,17 @@
     function renderShipping() {
         const tbody = document.getElementById('shippingTableBody');
         if (!tbody) return;
+        if (!adminShipping.length) {
+            tbody.innerHTML = '<tr><td colspan="5" class="px-5 py-6 text-center text-[#F7EDE2]/55">No shipping zones configured yet.</td></tr>';
+            return;
+        }
         tbody.innerHTML = adminShipping.map(s => `
             <tr class="hover:bg-[#360000]/10">
                 <td class="px-5 py-3 text-[#F7EDE2]">${escHtml(s.state_or_zone)}</td>
                 <td class="px-5 py-3">₦${Number(s.base_fee || 0).toLocaleString()}</td>
                 <td class="px-5 py-3">₦${Number(s.per_kg_fee || 0).toLocaleString()}</td>
                 <td class="px-5 py-3">${escHtml(s.estimated_days || '')}</td>
-                <td class="px-5 py-3 space-x-2">
+                <td class="px-5 py-3 space-x-2 whitespace-nowrap">
                     <button type="button" onclick="zeEditShipping(${s.id})" class="text-xs underline">Edit</button>
                     <button type="button" onclick="zeDeleteShipping(${s.id})" class="text-xs text-[#B0646D]">Delete</button>
                 </td>
@@ -318,20 +346,22 @@
         const tbody = document.getElementById('spaTableBody');
         if (!tbody) return;
         if (!adminSpa.length) {
-            tbody.innerHTML = '<tr><td colspan="6" class="px-5 py-6 text-center text-[#F7EDE2]/55">No spa entitlements issued yet.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="6" class="px-5 py-6 text-center text-[#F7EDE2]/55">No spa vouchers issued yet. Click “+ Issue Voucher” to add one manually, or “Edit Rules” to adjust the offer.</td></tr>';
             return;
         }
         tbody.innerHTML = adminSpa.map(row => `
             <tr class="hover:bg-[#360000]/10">
                 <td class="px-5 py-3 font-medium text-[#F7EDE2]">${escHtml(row.code)}</td>
-                <td class="px-5 py-3">#${row.order_id}</td>
+                <td class="px-5 py-3">${row.order_id ? `#${row.order_id}` : 'Manual'}</td>
                 <td class="px-5 py-3">${escHtml(row.customer_email || '—')}</td>
-                <td class="px-5 py-3 text-xs">${new Date(row.expires_at).toLocaleDateString()}</td>
+                <td class="px-5 py-3 text-xs">${row.expires_at ? new Date(row.expires_at).toLocaleDateString() : '—'}</td>
                 <td class="px-5 py-3 text-xs uppercase text-[#B0646D]">${Number(row.redeemed) === 1 ? 'Redeemed' : 'Available'}</td>
-                <td class="px-5 py-3">
-                    <button type="button" onclick="zeToggleSpaRedeem(${row.id}, ${Number(row.redeemed) === 1 ? 0 : 1})" class="px-2.5 py-1 border border-[#F7EDE2]/25 text-xs uppercase">
-                        ${Number(row.redeemed) === 1 ? 'Undo' : 'Mark Redeemed'}
+                <td class="px-5 py-3 space-x-2 whitespace-nowrap">
+                    <button type="button" onclick="zeEditSpa(${row.id})" class="text-xs underline">Edit</button>
+                    <button type="button" onclick="zeToggleSpaRedeem(${row.id}, ${Number(row.redeemed) === 1 ? 0 : 1})" class="px-2 py-0.5 border border-[#F7EDE2]/25 text-xs uppercase">
+                        ${Number(row.redeemed) === 1 ? 'Undo' : 'Redeem'}
                     </button>
+                    <button type="button" onclick="zeDeleteSpa(${row.id})" class="text-xs text-[#B0646D]">Delete</button>
                 </td>
             </tr>
         `).join('');
@@ -355,8 +385,8 @@
         document.getElementById('dcValue').value = d.value;
         document.getElementById('dcMinOrder').value = d.min_order || '';
         document.getElementById('dcMaxUses').value = d.max_uses || '';
-        document.getElementById('dcStart').value = d.starts_at || '';
-        document.getElementById('dcEnd').value = d.ends_at || '';
+        document.getElementById('dcStart').value = d.starts_at ? String(d.starts_at).slice(0, 10) : '';
+        document.getElementById('dcEnd').value = d.ends_at ? String(d.ends_at).slice(0, 10) : '';
         document.getElementById('dcActive').checked = Number(d.is_active) === 1;
         const m = document.getElementById('discountModal');
         m.classList.remove('hidden');
@@ -365,8 +395,20 @@
 
     window.zeDeleteDiscount = async function (id) {
         if (!confirm('Delete this discount code?')) return;
-        await fetch(`${API_ROOT}/api/admin/discount-codes/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } });
-        loadPromoOpsAdmin();
+        try {
+            const res = await fetch(`${API_ROOT}/api/admin/discount-codes/${id}`, {
+                method: 'DELETE',
+                cache: 'no-store',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) return showToast(data.error || 'Could not delete discount code', true);
+            showToast('Discount code deleted');
+            await loadPromoOpsAdmin();
+        } catch (err) {
+            console.error(err);
+            showToast('Network error deleting discount code', true);
+        }
     };
 
     document.getElementById('discountForm')?.addEventListener('submit', async (e) => {
@@ -382,16 +424,23 @@
             ends_at: document.getElementById('dcEnd').value || null,
             is_active: document.getElementById('dcActive').checked ? 1 : 0
         };
-        const res = await fetch(id ? `${API_ROOT}/api/admin/discount-codes/${id}` : `${API_ROOT}/api/admin/discount-codes`, {
-            method: id ? 'PUT' : 'POST',
-            headers: headersJson,
-            body: JSON.stringify(payload)
-        });
-        if (!res.ok) return showToast('Could not save discount code', true);
-        showToast('Discount code saved');
-        document.getElementById('discountModal').classList.add('hidden');
-        document.getElementById('discountModal').classList.remove('flex');
-        loadPromoOpsAdmin();
+        try {
+            const res = await fetch(id ? `${API_ROOT}/api/admin/discount-codes/${id}` : `${API_ROOT}/api/admin/discount-codes`, {
+                method: id ? 'PUT' : 'POST',
+                cache: 'no-store',
+                headers: headersJson,
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) return showToast(data.error || 'Could not save discount code', true);
+            showToast('Discount code saved');
+            document.getElementById('discountModal').classList.add('hidden');
+            document.getElementById('discountModal').classList.remove('flex');
+            await loadPromoOpsAdmin();
+        } catch (err) {
+            console.error(err);
+            showToast('Network error saving discount code', true);
+        }
     });
 
     document.getElementById('addShippingBtn')?.addEventListener('click', () => {
@@ -419,8 +468,20 @@
 
     window.zeDeleteShipping = async function (id) {
         if (!confirm('Delete this shipping zone?')) return;
-        await fetch(`${API_ROOT}/api/admin/shipping-rates/${id}`, { method: 'DELETE', headers: { 'Authorization': `Bearer ${token}` } });
-        loadPromoOpsAdmin();
+        try {
+            const res = await fetch(`${API_ROOT}/api/admin/shipping-rates/${id}`, {
+                method: 'DELETE',
+                cache: 'no-store',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) return showToast(data.error || 'Could not delete shipping zone', true);
+            showToast('Shipping zone deleted');
+            await loadPromoOpsAdmin();
+        } catch (err) {
+            console.error(err);
+            showToast('Network error deleting shipping zone', true);
+        }
     };
 
     document.getElementById('shippingForm')?.addEventListener('submit', async (e) => {
@@ -433,27 +494,161 @@
             estimated_days: document.getElementById('srEta').value.trim(),
             is_active: document.getElementById('srActive').checked ? 1 : 0
         };
-        const res = await fetch(id ? `${API_ROOT}/api/admin/shipping-rates/${id}` : `${API_ROOT}/api/admin/shipping-rates`, {
-            method: id ? 'PUT' : 'POST',
-            headers: headersJson,
-            body: JSON.stringify(payload)
-        });
-        if (!res.ok) return showToast('Could not save shipping zone', true);
-        showToast('Shipping rate saved');
-        document.getElementById('shippingModal').classList.add('hidden');
-        document.getElementById('shippingModal').classList.remove('flex');
-        loadPromoOpsAdmin();
+        try {
+            const res = await fetch(id ? `${API_ROOT}/api/admin/shipping-rates/${id}` : `${API_ROOT}/api/admin/shipping-rates`, {
+                method: id ? 'PUT' : 'POST',
+                cache: 'no-store',
+                headers: headersJson,
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) return showToast(data.error || 'Could not save shipping zone', true);
+            showToast('Shipping rate saved');
+            document.getElementById('shippingModal').classList.add('hidden');
+            document.getElementById('shippingModal').classList.remove('flex');
+            await loadPromoOpsAdmin();
+        } catch (err) {
+            console.error(err);
+            showToast('Network error saving shipping rate', true);
+        }
+    });
+
+    document.getElementById('addSpaBtn')?.addEventListener('click', () => {
+        document.getElementById('spaForm').reset();
+        document.getElementById('spaId').value = '';
+        document.getElementById('spaModalTitle').textContent = 'Issue Spa Voucher';
+        document.getElementById('spaLocation').value = adminSpaConfig.location || 'Gwarinpa, Abuja';
+        document.getElementById('spaPhone').value = adminSpaConfig.contact_phone || '+234 701 748 3293';
+        const days = Number(adminSpaConfig.validity_days || 7);
+        document.getElementById('spaExpires').value = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        document.getElementById('spaRedeemed').checked = false;
+        const m = document.getElementById('spaModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+    });
+
+    window.zeEditSpa = function (id) {
+        const row = adminSpa.find(x => Number(x.id) === Number(id));
+        if (!row) return;
+        document.getElementById('spaId').value = row.id;
+        document.getElementById('spaModalTitle').textContent = 'Edit Spa Voucher';
+        document.getElementById('spaCode').value = row.code || '';
+        document.getElementById('spaOrderId').value = row.order_id || '';
+        document.getElementById('spaEmail').value = row.customer_email || '';
+        document.getElementById('spaLocation').value = row.location || 'Gwarinpa, Abuja';
+        document.getElementById('spaPhone').value = row.contact_phone || '+234 701 748 3293';
+        document.getElementById('spaExpires').value = row.expires_at ? new Date(row.expires_at).toISOString().slice(0, 10) : '';
+        document.getElementById('spaRedeemed').checked = Number(row.redeemed) === 1;
+        const m = document.getElementById('spaModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+    };
+
+    window.zeDeleteSpa = async function (id) {
+        if (!confirm('Delete this spa voucher?')) return;
+        try {
+            const res = await fetch(`${API_ROOT}/api/admin/spa-entitlements/${id}`, {
+                method: 'DELETE',
+                cache: 'no-store',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) return showToast(data.error || 'Could not delete spa voucher', true);
+            showToast('Spa voucher deleted');
+            await loadPromoOpsAdmin();
+        } catch (err) {
+            console.error(err);
+            showToast('Network error deleting spa voucher', true);
+        }
+    };
+
+    document.getElementById('spaForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('spaId').value;
+        const orderIdVal = document.getElementById('spaOrderId').value.trim();
+        const payload = {
+            code: document.getElementById('spaCode').value.trim().toUpperCase(),
+            order_id: orderIdVal ? Number(orderIdVal) : null,
+            customer_email: document.getElementById('spaEmail').value.trim(),
+            location: document.getElementById('spaLocation').value.trim() || 'Gwarinpa, Abuja',
+            contact_phone: document.getElementById('spaPhone').value.trim() || '+234 701 748 3293',
+            expires_at: document.getElementById('spaExpires').value,
+            redeemed: document.getElementById('spaRedeemed').checked ? 1 : 0
+        };
+        try {
+            const res = await fetch(id ? `${API_ROOT}/api/admin/spa-entitlements/${id}` : `${API_ROOT}/api/admin/spa-entitlements`, {
+                method: id ? 'PUT' : 'POST',
+                cache: 'no-store',
+                headers: headersJson,
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) return showToast(data.error || 'Could not save spa voucher', true);
+            showToast(id ? 'Spa voucher updated' : `Spa voucher ${data.code || ''} issued`);
+            document.getElementById('spaModal').classList.add('hidden');
+            document.getElementById('spaModal').classList.remove('flex');
+            await loadPromoOpsAdmin();
+        } catch (err) {
+            console.error(err);
+            showToast('Network error saving spa voucher', true);
+        }
+    });
+
+    document.getElementById('editSpaRulesBtn')?.addEventListener('click', () => {
+        document.getElementById('spaRuleEnabled').checked = Boolean(adminSpaConfig.enabled);
+        document.getElementById('spaRuleThreshold').value = Number(adminSpaConfig.threshold || 50000);
+        document.getElementById('spaRuleValidityDays').value = Number(adminSpaConfig.validity_days || 7);
+        document.getElementById('spaRuleLocation').value = adminSpaConfig.location || 'Gwarinpa, Abuja';
+        document.getElementById('spaRulePhone').value = adminSpaConfig.contact_phone || '+234 701 748 3293';
+        const m = document.getElementById('spaRulesModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+    });
+
+    document.getElementById('spaRulesForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nextConfig = {
+            enabled: document.getElementById('spaRuleEnabled').checked,
+            threshold: Number(document.getElementById('spaRuleThreshold').value || 50000),
+            validity_days: Number(document.getElementById('spaRuleValidityDays').value || 7),
+            location: document.getElementById('spaRuleLocation').value.trim() || 'Gwarinpa, Abuja',
+            contact_phone: document.getElementById('spaRulePhone').value.trim() || '+234 701 748 3293'
+        };
+        try {
+            const res = await fetch(`${API_ROOT}/api/admin/settings/spa_config`, {
+                method: 'PUT',
+                cache: 'no-store',
+                headers: headersJson,
+                body: JSON.stringify({ value: nextConfig })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) return showToast(data.error || 'Could not save spa rules', true);
+            adminSpaConfig = nextConfig;
+            renderSpaRulesSummary();
+            showToast('Spa offer rules saved');
+            document.getElementById('spaRulesModal').classList.add('hidden');
+            document.getElementById('spaRulesModal').classList.remove('flex');
+        } catch (err) {
+            console.error(err);
+            showToast('Network error saving spa rules', true);
+        }
     });
 
     window.zeToggleSpaRedeem = async function (id, nextVal) {
-        const res = await fetch(`${API_ROOT}/api/admin/spa-entitlements/${id}/redeem`, {
-            method: 'PUT',
-            headers: headersJson,
-            body: JSON.stringify({ redeemed: nextVal })
-        });
-        if (res.ok) {
+        try {
+            const res = await fetch(`${API_ROOT}/api/admin/spa-entitlements/${id}/redeem`, {
+                method: 'PUT',
+                cache: 'no-store',
+                headers: headersJson,
+                body: JSON.stringify({ redeemed: nextVal })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) return showToast(data.error || 'Could not update spa voucher', true);
             showToast('Spa entitlement updated');
-            loadPromoOpsAdmin();
+            await loadPromoOpsAdmin();
+        } catch (err) {
+            console.error(err);
+            showToast('Network error updating spa voucher', true);
         }
     };
 })();
