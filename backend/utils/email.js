@@ -4,6 +4,21 @@ const nodemailer = require('nodemailer');
 
 const FRONTEND_URL = (process.env.FRONTEND_URL || 'https://ze-fashion-backend.vercel.app').replace(/\/$/, '');
 
+function getDefaultFrom() {
+    if (process.env.SMTP_FROM) return process.env.SMTP_FROM;
+    if (process.env.SMTP_USER) return `"Zë Fashion" <${process.env.SMTP_USER}>`;
+    return '"Zë Fashion" <no-reply@zefashion.com>';
+}
+
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 // Configure transporter
 const smtpPort = parseInt(process.env.SMTP_PORT || '587');
 const transporter = nodemailer.createTransport({
@@ -176,8 +191,12 @@ async function sendWaitlistWelcome(to, firstName, lastName, ticketId) {
 }
 
 async function sendZeTemplateEmail(to, subject, heading, bodyHtml) {
+    if (!process.env.SMTP_HOST && (!process.env.SMTP_USER || !process.env.SMTP_PASS)) {
+        console.warn('[email] SMTP not configured; skipped:', subject);
+        return false;
+    }
     const mailOptions = {
-        from: '"Zë Fashion" <no-reply@zefashion.com>',
+        from: getDefaultFrom(),
         to,
         subject,
         html: `
@@ -262,6 +281,172 @@ async function sendSpaEntitlementEmail(to, customerName, entitlement) {
     );
 }
 
+function buildOrderConfirmationEmail(order) {
+    const safeItems = Array.isArray(order.items) ? order.items : [];
+    const preorderTermsRaw = String(order.preorder_terms_snapshot || '').trim();
+    const hasPreorder = String(order.status || '').toLowerCase() === 'preorder_confirmed'
+        || Boolean(preorderTermsRaw)
+        || safeItems.some(i => ['pre_order', 'preorder', 'in_stock_and_preorder'].includes(String(i?.selling_mode || '').toLowerCase()));
+
+    const orderId = order.id ?? '';
+    const trackingToken = String(order.tracking_token || '').trim();
+    const customerName = order.customer_name || 'Valued Patron';
+    const statusLabel = hasPreorder ? 'Pre-Order Confirmed' : 'Payment Confirmed';
+    const paymentRef = String(order.payment_reference || '').trim();
+    const trkLink = trackingToken
+        ? `${FRONTEND_URL}/track-order.html?token=${encodeURIComponent(trackingToken)}`
+        : `${FRONTEND_URL}/track-order.html`;
+
+    const subject = hasPreorder
+        ? `Zë Pre-Order Confirmed — Order #${orderId} (${trackingToken})`
+        : `Zë Order Confirmed — Order #${orderId} (${trackingToken})`;
+    const heading = hasPreorder ? 'Pre-Order Confirmed' : 'Order Confirmed';
+
+    const formatNaira = (val) => `₦${Number(val || 0).toLocaleString('en-NG')}`;
+    const modeLabel = (mode) => {
+        const m = String(mode || '').toLowerCase();
+        if (['pre_order', 'preorder', 'in_stock_and_preorder'].includes(m)) return 'Pre-Order';
+        if (m === 'custom_wear') return 'Custom Wear';
+        return 'Ready to Buy';
+    };
+
+    const computedSubtotal = safeItems.reduce((sum, it) => {
+        return sum + (Number(it?.price || 0) * Math.max(1, Number(it?.quantity || 1)));
+    }, 0);
+    const subtotal = order.subtotal !== undefined && order.subtotal !== null ? Number(order.subtotal) : computedSubtotal;
+    const discountAmount = Math.max(0, Number(order.discount_amount || 0));
+    const deliveryFee = Math.max(0, Number(order.delivery_fee || 0));
+    const zeCreditUsed = Math.max(0, Number(order.ze_credit_used || 0));
+    const total = order.total !== undefined && order.total !== null
+        ? Number(order.total)
+        : Math.max(0, subtotal - discountAmount + deliveryFee - zeCreditUsed);
+
+    const preorderLines = preorderTermsRaw
+        ? preorderTermsRaw.split(' | ').map(s => s.trim()).filter(Boolean)
+        : [];
+    const preorderBlock = hasPreorder ? `
+        <div style="background:#EFE2D3; border-left:4px solid #360000; padding:16px; margin:20px 0;">
+            <p style="margin:0 0 8px; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:#360000;"><strong>Pre-Order Delivery Terms</strong></p>
+            ${preorderLines.length
+                ? preorderLines.map(line => `<p style="margin:4px 0; font-size:13px; color:#0E0708;">${escapeHtml(line)}</p>`).join('')
+                : `<p style="margin:0; font-size:13px; color:#0E0708;">Pre-order Art Piece — expected delivery timing as confirmed at checkout</p>`
+            }
+        </div>
+    ` : '';
+
+    const itemsRows = safeItems.map(it => {
+        const title = escapeHtml(it?.title || it?.name || 'Zë Art Piece');
+        const qty = Math.max(1, Number(it?.quantity || 1));
+        const linePrice = Number(it?.price || 0) * qty;
+        const sizeText = it?.size ? ` &middot; Size ${escapeHtml(it.size)}` : '';
+        const modeText = modeLabel(it?.selling_mode);
+        return `
+            <tr>
+                <td style="padding:12px 0; border-bottom:1px solid #E4D3C1; vertical-align:top;">
+                    <div style="font-weight:bold; color:#0E0708;">${title}</div>
+                    <div style="font-size:12px; color:#360000; margin-top:3px;">${escapeHtml(modeText)}${sizeText} &middot; Qty ${qty}</div>
+                </td>
+                <td style="padding:12px 0; border-bottom:1px solid #E4D3C1; vertical-align:top; text-align:right; white-space:nowrap; color:#0E0708;">
+                    ${formatNaira(linePrice)}
+                </td>
+            </tr>
+        `;
+    }).join('');
+
+    const addr = order.shipping_address && typeof order.shipping_address === 'object' ? order.shipping_address : {};
+    const recipientName = [addr.firstName, addr.lastName].filter(Boolean).join(' ').trim();
+    const destLines = [
+        recipientName,
+        addr.address,
+        [addr.city, addr.state].filter(Boolean).join(', '),
+        addr.phone
+    ].map(v => String(v || '').trim()).filter(Boolean);
+
+    const giftMode = String(order.gift_mode || 'none').toLowerCase();
+    let giftNoteHtml = '';
+    if (giftMode === 'surprise') {
+        giftNoteHtml = `
+            <div style="background:#EFE2D3; border-left:4px solid #360000; padding:12px 16px; margin:18px 0; font-size:13px; color:#0E0708;">
+                <strong>Surprise Gift:</strong> We will not notify the recipient before delivery. All updates stay with you, and prices are omitted on recipient-facing gift materials.
+            </div>
+        `;
+    } else if (giftMode === 'standard') {
+        giftNoteHtml = `
+            <div style="background:#EFE2D3; border-left:4px solid #360000; padding:12px 16px; margin:18px 0; font-size:13px; color:#0E0708;">
+                <strong>Gift Order:</strong> Prices are omitted on recipient-facing gift materials.
+            </div>
+        `;
+    }
+
+    const bodyHtml = `
+        <p>Hello <strong>${escapeHtml(customerName)}</strong>,</p>
+        <p>Thank you for your order with Zë. ${hasPreorder ? 'Your pre-order has been confirmed and the delivery terms shown at checkout are saved below.' : 'Your payment has been confirmed and we are preparing your order.'}</p>
+
+        <div style="background:#EFE2D3; border-left:4px solid #360000; padding:16px; margin:20px 0;">
+            <p style="margin:4px 0;"><strong>Order Number:</strong> #${escapeHtml(orderId)}</p>
+            <p style="margin:4px 0;"><strong>Tracking Code:</strong> <span style="letter-spacing:1px;">${escapeHtml(trackingToken)}</span></p>
+            <p style="margin:4px 0;"><strong>Status:</strong> ${escapeHtml(statusLabel)}</p>
+            ${paymentRef ? `<p style="margin:4px 0;"><strong>Payment Reference:</strong> ${escapeHtml(paymentRef)}</p>` : ''}
+        </div>
+
+        ${preorderBlock}
+
+        <h3 style="border-bottom:1px solid #360000; padding-bottom:8px; margin:26px 0 6px; color:#0E0708; font-weight:normal; font-family:'Times New Roman', serif; font-size:18px;">Art Pieces</h3>
+        <table style="width:100%; border-collapse:collapse; font-size:14px;">
+            <tbody>
+                ${itemsRows || `<tr><td style="padding:12px 0; border-bottom:1px solid #E4D3C1; color:#0E0708;">Zë Order #${escapeHtml(orderId)}</td><td style="padding:12px 0; border-bottom:1px solid #E4D3C1; text-align:right; color:#0E0708;">${formatNaira(subtotal)}</td></tr>`}
+            </tbody>
+        </table>
+
+        <table style="width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; color:#0E0708;">
+            <tbody>
+                <tr>
+                    <td style="padding:4px 0;">Subtotal</td>
+                    <td style="padding:4px 0; text-align:right;">${formatNaira(subtotal)}</td>
+                </tr>
+                ${discountAmount > 0 ? `
+                <tr>
+                    <td style="padding:4px 0;">Discount${order.discount_code ? ` (${escapeHtml(order.discount_code)})` : ''}</td>
+                    <td style="padding:4px 0; text-align:right;">&minus;${formatNaira(discountAmount)}</td>
+                </tr>` : ''}
+                <tr>
+                    <td style="padding:4px 0;">Delivery Fee</td>
+                    <td style="padding:4px 0; text-align:right;">${deliveryFee === 0 ? 'Complimentary' : formatNaira(deliveryFee)}</td>
+                </tr>
+                ${zeCreditUsed > 0 ? `
+                <tr>
+                    <td style="padding:4px 0;">Zë Credit Applied</td>
+                    <td style="padding:4px 0; text-align:right;">&minus;${formatNaira(zeCreditUsed)}</td>
+                </tr>` : ''}
+                <tr>
+                    <td style="padding:10px 0 4px; border-top:1px solid #360000; font-size:15px;"><strong>Total Paid</strong></td>
+                    <td style="padding:10px 0 4px; border-top:1px solid #360000; text-align:right; font-size:15px; color:#360000;"><strong>${formatNaira(total)}</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        ${destLines.length ? `
+        <h3 style="border-bottom:1px solid #360000; padding-bottom:8px; margin:26px 0 10px; color:#0E0708; font-weight:normal; font-family:'Times New Roman', serif; font-size:18px;">Delivery Destination</h3>
+        <p style="margin:0; font-size:13px; line-height:1.6; color:#0E0708;">${destLines.map(escapeHtml).join('<br>')}</p>
+        ` : ''}
+
+        ${giftNoteHtml}
+
+        <div style="text-align:center; margin:30px 0 16px;">
+            <a href="${trkLink}" style="background-color:#360000; color:#F7EDE2; padding:14px 28px; text-decoration:none; display:inline-block; font-size:12px; letter-spacing:2px; text-transform:uppercase;">Track Your Order</a>
+        </div>
+        <p style="font-size:11px; color:#0E0708; opacity:0.65; word-break:break-all; text-align:center; margin:0;">Tracking link: <a href="${trkLink}" style="color:#360000;">${escapeHtml(trkLink)}</a></p>
+    `;
+
+    return { subject, heading, bodyHtml };
+}
+
+async function sendOrderConfirmationEmail(to, order) {
+    if (!to) return false;
+    const { subject, heading, bodyHtml } = buildOrderConfirmationEmail(order || {});
+    return sendZeTemplateEmail(to, subject, heading, bodyHtml);
+}
+
 async function sendOrderStatusEmail(to, order, statusLabel, riderInfo = null) {
     if (!to) return false;
     const trkLink = order.tracking_token
@@ -322,6 +507,8 @@ module.exports = {
     sendConsultationConfirmationEmail,
     sendCuratedSelectionEmail,
     sendSpaEntitlementEmail,
+    buildOrderConfirmationEmail,
+    sendOrderConfirmationEmail,
     sendOrderStatusEmail,
     sendComplaintResolutionEmail
 };

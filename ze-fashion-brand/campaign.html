@@ -117,8 +117,8 @@
           </div>
         </div>
         <div class="lg:col-span-5">
-          <div class="tile aspect-4/5">
-            <img id="campBannerImg" src="images/greenoxgirlstandingplaceholder.jpeg" alt="Campaign showcase">
+          <div class="tile aspect-4/5 bg-[#14090B]">
+            <img id="campBannerImg" src="" alt="Campaign showcase" class="opacity-0 transition-opacity duration-300">
           </div>
         </div>
       </div>
@@ -281,7 +281,17 @@
           const dates = [c.start_date, c.end_date].filter(Boolean).join(' to ');
           if (dates) document.getElementById('campDates').textContent = `Campaign Window · ${dates}`;
           const img = window.zeSafeImg ? window.zeSafeImg(c.banner_image) : (c.banner_image || 'images/greenoxgirlstandingplaceholder.jpeg');
-          document.getElementById('campBannerImg').src = img;
+          const campBannerImg = document.getElementById('campBannerImg');
+          campBannerImg.onload = () => campBannerImg.classList.remove('opacity-0');
+          campBannerImg.onerror = () => {
+            campBannerImg.onerror = null;
+            campBannerImg.src = 'images/greenoxgirlstandingplaceholder.jpeg';
+            campBannerImg.classList.remove('opacity-0');
+          };
+          campBannerImg.src = img;
+          if (campBannerImg.complete && campBannerImg.naturalWidth > 0) {
+            campBannerImg.classList.remove('opacity-0');
+          }
 
           if (c.discount_code) {
             document.getElementById('campDiscountCode').textContent = c.discount_code;

@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Search the Archive — ZË</title>
-  <meta name="description" content="Search ZË garments, leather goods, silk scarves, fine objects, and fragrances.">
+  <title>Search Art Pieces — Zë</title>
+  <meta name="description" content="Search and browse Zë Art Pieces and Palettes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -13,65 +13,6 @@
     rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="style.css">
-  <style>
-    .search-bar-wrap {
-      position: relative;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    .search-bar-input {
-      width: 100%;
-      background: transparent;
-      border: 0;
-      border-bottom: 1px solid rgba(247, 237, 226, 0.35);
-      color: #F7EDE2;
-      padding: 0.9rem 3rem 0.9rem 0.25rem;
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.25s ease;
-    }
-
-    .search-bar-input::placeholder {
-      color: rgba(247, 237, 226, 0.45);
-    }
-
-    .search-bar-input:focus {
-      border-color: #F7EDE2;
-      box-shadow: none !important;
-    }
-
-    .search-submit-btn {
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 38px;
-      height: 38px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #F7EDE2;
-      transition: opacity 0.2s ease;
-    }
-
-    .search-submit-btn:hover {
-      opacity: 0.72;
-    }
-
-    .autocomplete-panel {
-      position: absolute;
-      top: calc(100% + 4px);
-      left: 0;
-      right: 0;
-      background: #14090B;
-      border: 1px solid rgba(247, 237, 226, 0.18);
-      z-index: 40;
-      max-height: 300px;
-      overflow-y: auto;
-      text-align: left;
-    }
-  </style>
 </head>
 
 <body class="bg-[#0E0708] text-[#F7EDE2] antialiased selection:bg-[#360000] selection:text-[#F7EDE2]">
@@ -162,50 +103,84 @@
 <!-- ZE:HEADER END -->
 
   <main>
-    <section class="page-hero" data-media-bg="all_banners_bg">
-      <div class="container-wide">
-        <h1 class="section-title mb-4">Search</h1>
-
-        <form id="searchForm" class="search-bar-wrap">
-          <input type="search" id="mainSearchInput" class="search-bar-input"
-            placeholder="Search Art Pieces, fabric, or shade..." autocomplete="off">
-          <button type="submit" class="search-submit-btn" aria-label="Search">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="10.75" cy="10.75" r="6.75"></circle>
-              <path d="M19.75 19.75l-4.1-4.1"></path>
-            </svg>
+    <section class="ze-shop-shell">
+      <div class="ze-shop-topbar">
+        <div>
+          <h1 id="shopPageTitle" class="ze-shop-title">SHOP ALL</h1>
+          <p id="shopCountMeta" class="ze-shop-count">Loading Art Pieces...</p>
+        </div>
+        <div class="ze-shop-controls">
+          <div class="ze-shop-select-wrap">
+            <select id="shopSortSelect" class="ze-shop-pill-select" aria-label="Sort Art Pieces">
+              <option value="newest">Newest First</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+            </select>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <button type="button" id="shopFilterBtn" class="ze-shop-pill-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="7" y1="12" x2="17" y2="12"></line><line x1="10" y1="18" x2="14" y2="18"></line></svg>
+            <span>Filters</span>
+            <span id="shopFilterBadge" class="ze-shop-filter-badge hidden">0</span>
           </button>
-          <div id="autocompleteDropdown" class="autocomplete-panel hidden"></div>
-        </form>
-
-        <div class="filter-bar mt-6" id="quickFilterPills">
-          <button type="button" class="filter-pill is-active" data-query="">All</button>
-          <button type="button" class="filter-pill" data-query="Tailoring">Tailoring</button>
-          <button type="button" class="filter-pill" data-query="Leather">Leather</button>
-          <button type="button" class="filter-pill" data-query="Silk">Silk</button>
-          <button type="button" class="filter-pill" data-query="Jewelry">Objects</button>
         </div>
+      </div>
+
+      <div class="ze-shop-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.75" cy="10.75" r="6.75"></circle><path d="M19.75 19.75l-4.1-4.1"></path></svg>
+        <input type="search" id="shopSearchInput" placeholder="Search Art Pieces..." autocomplete="off" aria-label="Search Art Pieces">
+        <button type="button" id="shopSearchClear" class="ze-shop-search-clear hidden" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div id="shopChipBar" class="ze-chip-bar" role="tablist" aria-label="Filter by Palette or category"></div>
+
+      <div id="searchResultsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-6 md:gap-x-6 md:gap-y-10"></div>
+
+      <div id="shopEmptyState" class="hidden text-center py-16 border border-[#F7EDE2]/12 bg-[#360000]/15 rounded-lg">
+        <h2 class="font-serif text-3xl text-[#F7EDE2] mb-2">No matching Art Pieces</h2>
+        <p class="text-sm text-[#F7EDE2]/70 max-w-sm mx-auto mb-6">Try a different search or clear your filters to see every Art Piece.</p>
+        <button type="button" id="shopResetBtn" class="btn-outline btn-sm">Reset Filters</button>
+      </div>
+
+      <div class="mt-10 pt-5 border-t border-[#F7EDE2]/10 text-center">
+        <a href="palettes.html" class="text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/65 hover:text-[#F7EDE2] transition">
+          Looking for curated collections? <span class="underline underline-offset-4 text-[#F7EDE2]">Explore Palettes &rarr;</span>
+        </a>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container-wide">
-        <div class="flex items-center justify-between gap-4 pb-5 mb-8 border-b border-[#F7EDE2]/12">
-          <p id="searchMeta" class="text-xs uppercase tracking-[0.2em] text-[#F7EDE2]/70">Loading Art Pieces...</p>
-          <a href="collections.html" class="link-line">All Art Pieces <span class="arrow">→</span></a>
+    <div id="shopFilterBackdrop" class="ze-filter-backdrop hidden"></div>
+    <aside id="shopFilterDrawer" class="ze-filter-drawer hidden" role="dialog" aria-modal="true" aria-label="Filter Art Pieces">
+      <div class="ze-filter-drawer__head">
+        <span class="text-xs uppercase tracking-[0.2em] text-[#F7EDE2]">Filters</span>
+        <button type="button" id="filterCloseBtn" class="text-[#F7EDE2]/70 hover:text-[#F7EDE2] text-2xl leading-none px-1" aria-label="Close filters">&times;</button>
+      </div>
+      <div class="ze-filter-drawer__body">
+        <div>
+          <span class="ze-filter-group-label">Palettes (Collections)</span>
+          <div id="filterPalettesList" class="ze-filter-pills"></div>
         </div>
-
-        <div id="searchResultsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-6"></div>
-
-        <div id="searchEmptyState" class="hidden text-center py-16 border border-[#F7EDE2]/12 bg-[#360000]/15">
-          <h2 class="font-serif text-3xl text-[#F7EDE2] mb-3">No matching Art Pieces</h2>
-          <p class="text-sm text-[#F7EDE2]/75 max-w-md mx-auto mb-6">
-            Try another keyword or clear your filter to browse all pieces.
-          </p>
-          <button type="button" id="resetSearchBtn" class="link-line">Show All Art Pieces <span class="arrow">→</span></button>
+        <div>
+          <span class="ze-filter-group-label">Availability</span>
+          <div id="filterModeList" class="ze-filter-pills"></div>
+        </div>
+        <div>
+          <span class="ze-filter-group-label">Department / Category</span>
+          <div id="filterCategoryList" class="ze-filter-pills"></div>
+        </div>
+        <div>
+          <span class="ze-filter-group-label">Price Range (₦)</span>
+          <div class="grid grid-cols-2 gap-3">
+            <input type="number" id="filterPriceMin" min="0" placeholder="Min" class="text-sm bg-[#0E0708] border border-[#F7EDE2]/20 px-3 py-2 text-[#F7EDE2]">
+            <input type="number" id="filterPriceMax" min="0" placeholder="Max" class="text-sm bg-[#0E0708] border border-[#F7EDE2]/20 px-3 py-2 text-[#F7EDE2]">
+          </div>
         </div>
       </div>
-    </section>
+      <div class="ze-filter-drawer__foot">
+        <button type="button" id="filterClearBtn" class="btn-outline btn-sm">Clear All</button>
+        <button type="button" id="filterApplyBtn" class="btn-primary btn-sm">Apply Filters</button>
+      </div>
+    </aside>
   </main>
 
   <!-- ZE:FOOTER START -->
@@ -276,197 +251,9 @@
   <script src="script.js" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const RESOLVE_API = () => (
-        typeof API_ROOT !== 'undefined'
-          ? API_ROOT
-          : (window.API_ROOT || ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:4000' : 'https://ze-fashion-backend.onrender.com'))
-      );
-
-      const FALLBACK_IMG = 'images/greenoxgirlstandingplaceholder.jpeg';
-      const CURATED_ARCHIVE = [
-        { id: 'oxblood-column-coat', title: 'Burgundy Wool Column Overcoat', category: 'Women · Tailoring', price: 320000, image: 'images/greenoxgirlstandingplaceholder.jpeg', tags: 'burgundy oxblood coat wool tailoring women' },
-        { id: 'noir-architectural-suit', title: 'Monochrome Tailored Ensemble', category: 'Women · Suiting', price: 285000, image: 'images/girlblackandwhitesuitplaceholder.jpeg', tags: 'black white monochrome suit tailoring women' },
-        { id: 'heritage-drape-gown', title: 'Atelier Draped Evening Dress', category: 'Special Collection', price: 390000, image: 'images/specialcollectionaigenplaceholdergirl.jpeg', tags: 'evening dress special collection women' },
-        { id: 'ze-leather-tote', title: 'Structured Leather Tote', category: 'Leather Goods', price: 185000, image: 'images/leatherbagdisplayplaceholder.jpeg', tags: 'leather bag tote handbag burgundy noir' },
-        { id: 'runway-monolith-coat', title: 'Runway Contrast Trenches', category: 'Men · Tailoring', price: 340000, image: 'images/runwaygirlbwplaceholder.jpeg', tags: 'runway monochrome trench tailoring' },
-        { id: 'noir-oxblood-layered-look', title: 'Velvet Noir & Burgundy Look', category: 'Atelier Edit', price: 265000, image: 'images/blackandoxgirlplaceholder.jpeg', tags: 'noir burgundy oxblood look' },
-        { id: 'pleated-espresso-skirt', title: 'Sculpted Knit & Skirt Set', category: 'Women · Ready to Wear', price: 195000, image: 'images/closeuobrownskirtgirlplaceholder.jpeg', tags: 'skirt brown knit ready to wear women' },
-        { id: 'duo-monolith-clutch', title: 'Monochrome Mini Top-Handle Set', category: 'Leather Goods', price: 175000, image: 'images/bnwpursesdisplayplaceholder.jpeg', tags: 'leather purse bag monochrome' },
-        { id: 'saddle-leather-crossbody', title: 'Saddle Box Crossbody Bag', category: 'Leather Goods', price: 162000, image: 'images/brownsmlbagdisplayplaceholder.jpeg', tags: 'leather bag crossbody saddle' },
-        { id: 'gilded-signet-drop', title: 'Sculpted Gold Architectural Drop', category: 'Fine Objects · Jewelry', price: 94000, image: 'images/jewelrycloseupgoldplaceholder.jpeg', tags: 'jewelry gold earrings objects' },
-        { id: 'silk-twill-coffret', title: 'Printed Silk Scarf in Archival Box', category: 'Silk & Scarves', price: 68000, image: 'images/scarfsinboxcloseupplaceholder.jpeg', tags: 'silk scarf gift box' },
-        { id: 'velvet-noir-extrait', title: 'Contrast 03 Island Parfum Extrait', category: 'Parfum · Fragrance', price: 145000, image: 'images/islandperfumeplaceholder.jpeg', tags: 'parfum perfume fragrance' },
-        { id: 'atelier-scented-candle', title: 'Fig & Smoked Cedar Candle', category: 'Parfum · Home', price: 54000, image: 'images/scentedcandlesplaceholder.jpeg', tags: 'candle parfum home scent' }
-      ];
-
-      const input = document.getElementById('mainSearchInput');
-      const form = document.getElementById('searchForm');
-      const dropdown = document.getElementById('autocompleteDropdown');
-      const grid = document.getElementById('searchResultsGrid');
-      const meta = document.getElementById('searchMeta');
-      const emptyState = document.getElementById('searchEmptyState');
-      const resetBtn = document.getElementById('resetSearchBtn');
-      const pills = document.querySelectorAll('#quickFilterPills .filter-pill');
-
-      let liveCatalogue = [];
-
-      async function loadCatalogue() {
-        try {
-          const res = await fetch(`${RESOLVE_API()}/api/products?limit=60`);
-          if (res.ok) {
-            const payload = await res.json();
-            const rows = Array.isArray(payload) ? payload : (payload.items || payload.products || payload.data || []);
-            if (rows.length > 0) {
-              liveCatalogue = rows;
-            }
-          }
-        } catch (err) {
-          console.warn('Using curated local archive for search fallback');
-        }
-        const params = new URLSearchParams(window.location.search);
-        const initialQ = params.get('q') || '';
-        if (input && initialQ) {
-          input.value = initialQ;
-          syncActivePill(initialQ);
-        }
-        executeSearch(initialQ);
+      if (typeof window.zeInitShopCatalog === 'function') {
+        window.zeInitShopCatalog({ gridId: 'searchResultsGrid', defaultTitle: 'SHOP ALL' });
       }
-
-      function getDataset() {
-        return liveCatalogue.length ? liveCatalogue : CURATED_ARCHIVE;
-      }
-
-      function syncActivePill(query) {
-        const lower = (query || '').trim().toLowerCase();
-        pills.forEach((pill) => {
-          const pq = (pill.dataset.query || '').toLowerCase();
-          pill.classList.toggle('is-active', pq === lower || (!lower && pq === ''));
-        });
-      }
-
-      function filterDataset(query) {
-        const q = (query || '').trim().toLowerCase();
-        const source = getDataset();
-        if (!q) return source;
-        return source.filter((item) => {
-          const hay = `${item.title || ''} ${item.name || ''} ${item.category || ''} ${item.description || ''} ${item.tags || ''}`.toLowerCase();
-          return hay.includes(q);
-        });
-      }
-
-      function renderCard(item) {
-        if (typeof window.zeProductCard === 'function') {
-          return window.zeProductCard(item);
-        }
-        const img = (Array.isArray(item.images) && item.images[0]) || item.image || item.image_url || FALLBACK_IMG;
-        const displayTitle = item.title || item.name || 'Archive Silhouette';
-        const price = Number(item.price || 0).toLocaleString('en-NG');
-        return `
-                    <article class="zp-card">
-                        <a href="product.html?id=${encodeURIComponent(item.id)}" class="zp-card__media">
-                            <img src="${img}" alt="${displayTitle}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
-                        </a>
-                        <div class="zp-card__info">
-                            <div class="min-w-0">
-                                <a href="product.html?id=${encodeURIComponent(item.id)}" class="block">
-                                    <h3 class="zp-card__title">${displayTitle}</h3>
-                                </a>
-                                <span class="zp-card__cat">${item.category || 'Art Piece'}</span>
-                            </div>
-                            <div class="zp-card__price">₦${price}</div>
-                        </div>
-                    </article>
-                `;
-      }
-
-      function executeSearch(query) {
-        const matches = filterDataset(query);
-        const cleanQ = (query || '').trim();
-
-        if (meta) {
-          meta.textContent = cleanQ
-            ? `${matches.length} ${matches.length === 1 ? 'piece' : 'pieces'} matching "${cleanQ}"`
-            : `Showing ${matches.length} Art Pieces`;
-        }
-
-        if (!matches.length) {
-          grid.innerHTML = '';
-          emptyState.classList.remove('hidden');
-        } else {
-          emptyState.classList.add('hidden');
-          grid.innerHTML = matches.map(renderCard).join('');
-        }
-        if (dropdown) dropdown.classList.add('hidden');
-      }
-
-      function renderAutocomplete(query) {
-        if (!dropdown) return;
-        const q = (query || '').trim();
-        if (q.length < 2) {
-          dropdown.classList.add('hidden');
-          return;
-        }
-        const matches = filterDataset(q).slice(0, 6);
-        if (!matches.length) {
-          dropdown.classList.add('hidden');
-          return;
-        }
-        dropdown.innerHTML = matches.map((m) => {
-          const mTitle = m.title || m.name || 'Art Piece';
-          const mImg = (Array.isArray(m.images) && m.images[0]) || m.image || m.image_url || FALLBACK_IMG;
-          return `
-                        <a href="product.html?id=${encodeURIComponent(m.id)}" class="flex items-center gap-3 px-4 py-3 hover:bg-[#360000]/30 border-b border-[#F7EDE2]/10 last:border-b-0 transition">
-                            <img src="${mImg}" alt="${mTitle}" class="w-10 h-12 object-cover bg-[#1B0D10]" onerror="this.onerror=null;this.src='${FALLBACK_IMG}';">
-                            <div class="flex-1 min-w-0">
-                                <p class="font-serif text-base text-[#F7EDE2] truncate">${mTitle}</p>
-                                <p class="text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]/55">${m.category || 'Art Piece'}</p>
-                            </div>
-                            <span class="text-xs text-[#F7EDE2]/80">₦${Number(m.price || 0).toLocaleString('en-NG')}</span>
-                        </a>
-                    `;
-        }).join('');
-        dropdown.classList.remove('hidden');
-      }
-
-      if (form) {
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const q = input.value.trim();
-          syncActivePill(q);
-          executeSearch(q);
-        });
-      }
-
-      if (input) {
-        input.addEventListener('input', () => {
-          renderAutocomplete(input.value);
-        });
-      }
-
-      pills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-          const q = pill.dataset.query || '';
-          if (input) input.value = q;
-          syncActivePill(q);
-          executeSearch(q);
-        });
-      });
-
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          if (input) input.value = '';
-          syncActivePill('');
-          executeSearch('');
-        });
-      }
-
-      document.addEventListener('click', (e) => {
-        if (dropdown && !form.contains(e.target)) {
-          dropdown.classList.add('hidden');
-        }
-      });
-
-      loadCatalogue();
     });
   </script>
 </body>

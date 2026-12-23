@@ -94,6 +94,23 @@ window.showToast = showToast;
 // ---------------------------------------------------------------------
 // Product Card & Skeleton Builders
 // ---------------------------------------------------------------------
+function zeColorToHex(colorName) {
+  const c = String(colorName || '').trim().toLowerCase();
+  if (!c) return '#6B4C4F';
+  if (c.includes('black') || c.includes('noir') || c.includes('onyx')) return '#1C1917';
+  if (c.includes('white') || c.includes('chalk')) return '#F7F4EF';
+  if (c.includes('cream') || c.includes('ivory') || c.includes('beige') || c.includes('ecru')) return '#E8D9C5';
+  if (c.includes('burgundy') || c.includes('maroon') || c.includes('oxblood') || c.includes('wine')) return '#5A0E15';
+  if (c.includes('brown') || c.includes('espresso') || c.includes('chocolate') || c.includes('cocoa')) return '#5C3A28';
+  if (c.includes('olive') || c.includes('green') || c.includes('sage') || c.includes('emerald')) return '#4A5B44';
+  if (c.includes('navy') || c.includes('blue') || c.includes('cobalt') || c.includes('denim')) return '#263B59';
+  if (c.includes('gold') || c.includes('tan') || c.includes('sand') || c.includes('camel')) return '#C8A464';
+  if (c.includes('grey') || c.includes('gray') || c.includes('charcoal') || c.includes('ash')) return '#777472';
+  if (c.includes('red') || c.includes('crimson') || c.includes('scarlet')) return '#9E2424';
+  if (c.includes('pink') || c.includes('blush') || c.includes('rose')) return '#C98B96';
+  return '#6B4C4F';
+}
+
 window.zeProductCard = function (p, opts = {}) {
   const images = Array.isArray(p.images) && p.images.length > 0
     ? p.images
@@ -108,9 +125,34 @@ window.zeProductCard = function (p, opts = {}) {
     : `'${String(p.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
   const price = Number(p.price) || 0;
   const compareAt = Number(p.compare_at_price) || 0;
-  const category = (p.palette_name || p.category || opts.category || 'Art Piece');
+  const rawPalette = String(p.palette_name || '').trim();
+  const paletteLabel = rawPalette
+    ? (/palette/i.test(rawPalette) ? rawPalette : `${rawPalette} Palette`)
+    : (p.category_name || p.category || opts.category || 'Art Piece');
   const sellingMode = String(p.selling_mode || 'pre_order').toLowerCase();
   const isUnavailable = sellingMode === 'temporarily_unavailable' || sellingMode === 'not_for_sale';
+
+  // Extract deduplicated color swatches from variants
+  const variantList = Array.isArray(p.variants) ? p.variants : [];
+  const colorSet = [];
+  const seenColors = new Set();
+  for (const v of variantList) {
+    const rawColor = String(v?.color || v?.colour || '').trim();
+    if (!rawColor) continue;
+    const key = rawColor.toLowerCase();
+    if (!seenColors.has(key)) {
+      seenColors.add(key);
+      colorSet.push({ label: rawColor, hex: zeColorToHex(rawColor) });
+    }
+  }
+  const visibleSwatches = colorSet.slice(0, 3);
+  const extraCount = Math.max(0, colorSet.length - 3);
+  const swatchesHTML = colorSet.length > 0
+    ? `<span class="zp-card__swatches" aria-label="${colorSet.length} ${colorSet.length === 1 ? 'color' : 'colors'}">
+        ${visibleSwatches.map(s => `<span class="zp-swatch" style="background:${s.hex}" title="${s.label.replace(/"/g, '&quot;')}"></span>`).join('')}
+        ${extraCount > 0 ? `<span class="zp-swatch-more">+${extraCount}</span>` : ''}
+      </span>`
+    : '';
 
   let badgeHTML = '';
   if (sellingMode === 'temporarily_unavailable') {
@@ -142,15 +184,16 @@ window.zeProductCard = function (p, opts = {}) {
         </button>`}
       </a>
       <div class="zp-card__info">
-        <div class="min-w-0">
-          <a href="product.html?id=${encodeURIComponent(p.id)}" class="block">
-            <h3 class="zp-card__title">${displayTitle}</h3>
-          </a>
-          <span class="zp-card__cat">${category}</span>
-        </div>
+        <a href="product.html?id=${encodeURIComponent(p.id)}" class="block min-w-0">
+          <h3 class="zp-card__title">${displayTitle}</h3>
+        </a>
         <div class="zp-card__price">
           ₦${price.toLocaleString()}
           ${compareAt > price ? `<s>₦${compareAt.toLocaleString()}</s>` : ''}
+        </div>
+        <div class="zp-card__meta">
+          ${swatchesHTML}
+          <span class="zp-card__cat">${paletteLabel}</span>
         </div>
       </div>
     </article>
@@ -951,7 +994,418 @@ async function hydrateZeCms() {
   }
 }
 
+// ---------------------------------------------------------------------
+// Unified Shopping Platform Catalog (collections.html & search.html)
+// ---------------------------------------------------------------------
+window.zeInitShopCatalog = function (config = {}) {
+  const grid = document.getElementById(config.gridId || 'plpProductGrid');
+  if (!grid) return;
+
+  const titleEl = document.getElementById('shopPageTitle');
+  const countEl = document.getElementById('shopCountMeta');
+  const sortEl = document.getElementById('shopSortSelect');
+  const filterBtn = document.getElementById('shopFilterBtn');
+  const filterBadge = document.getElementById('shopFilterBadge');
+  const searchInput = document.getElementById('shopSearchInput');
+  const searchClear = document.getElementById('shopSearchClear');
+  const chipBar = document.getElementById('shopChipBar');
+  const emptyState = document.getElementById('shopEmptyState');
+  const resetBtn = document.getElementById('shopResetBtn');
+
+  const drawer = document.getElementById('shopFilterDrawer');
+  const backdrop = document.getElementById('shopFilterBackdrop');
+  const closeDrawerBtn = document.getElementById('filterCloseBtn');
+  const palettesList = document.getElementById('filterPalettesList');
+  const modeList = document.getElementById('filterModeList');
+  const categoryList = document.getElementById('filterCategoryList');
+  const minInput = document.getElementById('filterPriceMin');
+  const maxInput = document.getElementById('filterPriceMax');
+  const clearFiltersBtn = document.getElementById('filterClearBtn');
+  const applyFiltersBtn = document.getElementById('filterApplyBtn');
+
+  const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const params = new URLSearchParams(window.location.search);
+  const state = {
+    q: (params.get('q') || '').trim(),
+    palette: (params.get('palette') || '').trim().toLowerCase(),
+    category: (params.get('category') || '').trim().toLowerCase(),
+    mode: (params.get('selling_mode') || '').trim().toLowerCase(),
+    sort: (params.get('sort') || 'newest').trim().toLowerCase(),
+    min: null,
+    max: null
+  };
+  if (state.category === 'all') state.category = '';
+
+  let allProducts = [];
+  let allPalettes = [];
+  let categories = [];
+
+  if (searchInput) searchInput.value = state.q;
+  if (sortEl && ['newest', 'price_asc', 'price_desc'].includes(state.sort)) sortEl.value = state.sort;
+  if (searchClear) searchClear.classList.toggle('hidden', !state.q);
+
+  grid.innerHTML = window.zeSkeletons ? window.zeSkeletons(6) : '';
+
+  function openDrawer() {
+    if (backdrop) backdrop.classList.remove('hidden');
+    if (drawer) drawer.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    if (backdrop) backdrop.classList.add('hidden');
+    if (drawer) drawer.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  function getActiveFilterCount() {
+    let n = 0;
+    if (state.palette) n++;
+    if (state.mode) n++;
+    if (state.category) n++;
+    if (state.min !== null && state.min !== '') n++;
+    if (state.max !== null && state.max !== '') n++;
+    return n;
+  }
+
+  function syncChipActive() {
+    if (chipBar) {
+      chipBar.querySelectorAll('.ze-chip').forEach(btn => {
+        const type = btn.dataset.chipType || '';
+        const val = (btn.dataset.chipVal || '').toLowerCase();
+        const isAll = type === 'all' && !state.palette && !state.mode && !state.category;
+        const active = isAll
+          || (type === 'palette' && state.palette === val)
+          || (type === 'mode' && state.mode === val)
+          || (type === 'category' && state.category === val);
+        btn.classList.toggle('is-active', active);
+      });
+    }
+    if (palettesList) {
+      palettesList.querySelectorAll('button').forEach(b => {
+        b.classList.toggle('is-active', (b.dataset.val || '').toLowerCase() === state.palette);
+      });
+    }
+    if (modeList) {
+      modeList.querySelectorAll('button').forEach(b => {
+        b.classList.toggle('is-active', (b.dataset.val || '').toLowerCase() === state.mode);
+      });
+    }
+    if (categoryList) {
+      categoryList.querySelectorAll('button').forEach(b => {
+        b.classList.toggle('is-active', (b.dataset.val || '').toLowerCase() === state.category);
+      });
+    }
+  }
+
+  function renderChipsAndDrawer() {
+    const hasPreorder = allProducts.some(p => window.zeIsPreorderMode(p.selling_mode));
+
+    if (chipBar) {
+      const chips = [`<button type="button" class="ze-chip" data-chip-type="all" data-chip-val="">All</button>`];
+      for (const pal of allPalettes) {
+        const slug = String(pal.slug || '').toLowerCase();
+        if (!slug) continue;
+        chips.push(`<button type="button" class="ze-chip" data-chip-type="palette" data-chip-val="${esc(slug)}" title="${esc(pal.name)} Palette">${esc(pal.name)}</button>`);
+      }
+      if (hasPreorder) {
+        chips.push(`<button type="button" class="ze-chip" data-chip-type="mode" data-chip-val="pre_order">Pre-Order</button>`);
+      }
+      for (const cat of categories) {
+        chips.push(`<button type="button" class="ze-chip" data-chip-type="category" data-chip-val="${esc(cat.slug)}">${esc(cat.name)}</button>`);
+      }
+      chipBar.innerHTML = chips.join('');
+      chipBar.querySelectorAll('.ze-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.dataset.chipType;
+          const val = (btn.dataset.chipVal || '').toLowerCase();
+          state.palette = '';
+          state.mode = '';
+          state.category = '';
+          if (type === 'palette') state.palette = val;
+          else if (type === 'mode') state.mode = val;
+          else if (type === 'category') state.category = val;
+          render();
+        });
+      });
+    }
+
+    if (palettesList) {
+      const palBtns = [`<button type="button" class="ze-chip" data-val="">All Palettes</button>`]
+        .concat(allPalettes.map(pal => `<button type="button" class="ze-chip" data-val="${esc(String(pal.slug || '').toLowerCase())}">${esc(pal.name)}</button>`));
+      palettesList.innerHTML = palBtns.join('');
+      palettesList.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          state.palette = (b.dataset.val || '').toLowerCase();
+          syncChipActive();
+        });
+      });
+    }
+
+    if (modeList) {
+      const modes = [
+        { val: '', label: 'All' },
+        { val: 'pre_order', label: 'Pre-Order' },
+        { val: 'ready_to_buy', label: 'Ready to Buy' },
+        { val: 'custom_wear', label: 'Custom Wear' }
+      ];
+      modeList.innerHTML = modes.map(m => `<button type="button" class="ze-chip" data-val="${m.val}">${m.label}</button>`).join('');
+      modeList.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          state.mode = (b.dataset.val || '').toLowerCase();
+          syncChipActive();
+        });
+      });
+    }
+
+    if (categoryList) {
+      const catBtns = [`<button type="button" class="ze-chip" data-val="">All</button>`]
+        .concat(categories.map(c => `<button type="button" class="ze-chip" data-val="${esc(c.slug)}">${esc(c.name)}</button>`));
+      categoryList.innerHTML = catBtns.join('');
+      categoryList.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          state.category = (b.dataset.val || '').toLowerCase();
+          syncChipActive();
+        });
+      });
+    }
+  }
+
+  function resolveHeading() {
+    if (state.q) return 'SEARCH';
+    if (state.palette) {
+      const match = allPalettes.find(p => String(p.slug || '').toLowerCase() === state.palette);
+      const name = match ? match.name : state.palette.replace(/-/g, ' ');
+      return /palette/i.test(name) ? name.toUpperCase() : `${name.toUpperCase()} PALETTE`;
+    }
+    if (state.mode === 'pre_order') return 'PRE-ORDER';
+    if (state.mode === 'ready_to_buy') return 'READY TO BUY';
+    if (state.mode === 'custom_wear') return 'CUSTOM WEAR';
+    if (state.category) {
+      const match = categories.find(c => c.slug === state.category);
+      return (match ? match.name : state.category.replace(/-/g, ' ')).toUpperCase();
+    }
+    return (config.defaultTitle || 'SHOP ALL').toUpperCase();
+  }
+
+  function getFiltered() {
+    const q = state.q.toLowerCase();
+    let list = allProducts.filter(p => {
+      if (state.palette) {
+        const ps = String(p.palette_slug || '').toLowerCase();
+        const pid = String(p.palette_id || '').toLowerCase();
+        if (ps !== state.palette && pid !== state.palette) return false;
+      }
+      if (state.mode) {
+        const pm = String(p.selling_mode || 'pre_order').toLowerCase();
+        if (state.mode === 'pre_order') {
+          if (!window.zeIsPreorderMode(pm)) return false;
+        } else if (pm !== state.mode) {
+          return false;
+        }
+      }
+      if (state.category) {
+        const cs = String(p.category_slug || '').toLowerCase();
+        const cn = String(p.category_name || p.category || '').toLowerCase();
+        if (state.category === 'new-arrivals') {
+          if (!p.new_arrival) return false;
+        } else if (cs !== state.category && cn !== state.category) {
+          return false;
+        }
+      }
+      const price = Number(p.price || 0);
+      if (state.min !== null && price < state.min) return false;
+      if (state.max !== null && price > state.max) return false;
+      if (q) {
+        const hay = `${p.title || ''} ${p.name || ''} ${p.description || ''} ${p.palette_name || ''} ${p.category_name || ''} ${p.category || ''} ${p.sku || ''} ${p.tags || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (state.sort === 'price_asc') {
+      list = list.slice().sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+    } else if (state.sort === 'price_desc') {
+      list = list.slice().sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+    }
+    return list;
+  }
+
+  function render() {
+    syncChipActive();
+    const list = getFiltered();
+    if (titleEl) titleEl.textContent = resolveHeading();
+    if (countEl) {
+      countEl.textContent = `${list.length} ${list.length === 1 ? 'Art Piece' : 'Art Pieces'}`;
+    }
+    const fCount = getActiveFilterCount();
+    if (filterBadge) {
+      filterBadge.textContent = String(fCount);
+      filterBadge.classList.toggle('hidden', fCount === 0);
+    }
+    if (searchClear) searchClear.classList.toggle('hidden', !state.q);
+
+    if (!list.length) {
+      grid.innerHTML = '';
+      if (emptyState) emptyState.classList.remove('hidden');
+    } else {
+      if (emptyState) emptyState.classList.add('hidden');
+      grid.innerHTML = list.map(p => window.zeProductCard(p)).join('');
+    }
+  }
+
+  function resetAll() {
+    state.q = '';
+    state.palette = '';
+    state.category = '';
+    state.mode = '';
+    state.min = null;
+    state.max = null;
+    if (searchInput) searchInput.value = '';
+    if (minInput) minInput.value = '';
+    if (maxInput) maxInput.value = '';
+    render();
+  }
+
+  let searchTimer = null;
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        state.q = searchInput.value.trim();
+        render();
+      }, 120);
+    });
+  }
+
+  if (searchClear) {
+    searchClear.addEventListener('click', () => {
+      state.q = '';
+      if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+      }
+      render();
+    });
+  }
+
+  if (sortEl) {
+    sortEl.addEventListener('change', () => {
+      state.sort = sortEl.value;
+      render();
+    });
+  }
+
+  if (filterBtn) filterBtn.addEventListener('click', openDrawer);
+  if (backdrop) backdrop.addEventListener('click', closeDrawer);
+  if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) closeDrawer();
+  });
+
+  if (applyFiltersBtn) {
+    applyFiltersBtn.addEventListener('click', () => {
+      const minVal = minInput ? minInput.value.trim() : '';
+      const maxVal = maxInput ? maxInput.value.trim() : '';
+      state.min = minVal !== '' ? Number(minVal) : null;
+      state.max = maxVal !== '' ? Number(maxVal) : null;
+      closeDrawer();
+      render();
+    });
+  }
+
+  if (clearFiltersBtn) {
+    clearFiltersBtn.addEventListener('click', () => {
+      resetAll();
+      closeDrawer();
+    });
+  }
+
+  if (resetBtn) resetBtn.addEventListener('click', resetAll);
+
+  Promise.all([
+    fetch(`${API_ROOT}/api/products?limit=100`).then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] })),
+    fetch(`${API_ROOT}/api/palettes`).then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] }))
+  ]).then(([prodRes, palRes]) => {
+    allProducts = Array.isArray(prodRes) ? prodRes : (prodRes.items || prodRes.products || []);
+    allPalettes = Array.isArray(palRes) ? palRes : (palRes.items || []);
+
+    const catMap = new Map();
+    for (const p of allProducts) {
+      const name = String(p.category_name || p.category || '').trim();
+      const slug = String(p.category_slug || name).trim().toLowerCase().replace(/\s+/g, '-');
+      if (slug && name && !catMap.has(slug)) {
+        catMap.set(slug, { slug, name });
+      }
+    }
+    categories = Array.from(catMap.values());
+
+    renderChipsAndDrawer();
+    render();
+  });
+};
+
+// ---------------------------------------------------------------------
+// Sticky Mobile Bottom Navigation Bar (5 tabs, no wishlist/saved heart)
+// ---------------------------------------------------------------------
+function initMobileBottomNav() {
+  const path = window.location.pathname.toLowerCase();
+  if (/(admin|waitlist|checkout)\.html$/i.test(path)) return;
+  if (document.body.classList.contains('page-admin')) return;
+  if (document.getElementById('zeMobileBnav')) return;
+
+  const isSignedIn = Boolean(sessionStorage.getItem('ze_token'));
+  const file = path.split('/').pop() || 'index.html';
+  const isHome = file === '' || file === 'index.html';
+  const isShop = ['collections.html', 'search.html', 'preorder.html', 'women.html', 'men.html', 'kids.html', 'product.html'].includes(file);
+  const isPalettes = ['palettes.html', 'curations.html'].includes(file);
+  const isAccount = ['account.html', 'signin.html', 'signup.html'].includes(file);
+  const isBag = file === 'cart.html';
+
+  const nav = document.createElement('nav');
+  nav.id = 'zeMobileBnav';
+  nav.className = 'ze-mobile-bnav';
+  nav.setAttribute('aria-label', 'Mobile quick navigation');
+  nav.innerHTML = `
+    <a href="index.html" class="ze-bnav-item ${isHome ? 'is-active' : ''}">
+      <span class="ze-bnav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"></path></svg>
+      </span>
+      <span>Home</span>
+    </a>
+    <a href="collections.html" class="ze-bnav-item ${isShop ? 'is-active' : ''}">
+      <span class="ze-bnav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1"></rect></svg>
+      </span>
+      <span>Shop</span>
+    </a>
+    <a href="palettes.html" class="ze-bnav-item ${isPalettes ? 'is-active' : ''}">
+      <span class="ze-bnav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"></path><path d="M3 12l9 4.5 9-4.5"></path><path d="M3 16.5L12 21l9-4.5"></path></svg>
+      </span>
+      <span>Palettes</span>
+    </a>
+    <a href="${isSignedIn ? 'account.html' : 'signin.html'}" class="ze-bnav-item ${isAccount ? 'is-active' : ''}">
+      <span class="ze-bnav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.25" r="3.75"></circle><path d="M5.5 19.75c0-3.3 2.9-5.75 6.5-5.75s6.5 2.45 6.5 5.75"></path></svg>
+      </span>
+      <span>Account</span>
+    </a>
+    <a href="cart.html" class="ze-bnav-item ${isBag ? 'is-active' : ''}">
+      <span class="ze-bnav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8.5h11a1.5 1.5 0 011.5 1.5v8.25a2.25 2.25 0 01-2.25 2.25h-9.5A2.25 2.25 0 015 18.25V10a1.5 1.5 0 011.5-1.5z"></path><path d="M9.25 8.5V7a2.75 2.75 0 015.5 0v1.5"></path></svg>
+        <span class="ze-bnav-badge cart-count">0</span>
+      </span>
+      <span>Bag</span>
+    </a>
+  `;
+  document.body.classList.add('has-mobile-bnav');
+  document.body.appendChild(nav);
+  updateCartCount();
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
+  initMobileBottomNav();
   updateCartCount();
   hydrateSiteMedia();
   hydrateZeCms();
@@ -959,9 +1413,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 
 // ---------------------------------------------------------------------
-// PLP Logic (Collections / Men / Women / Kids Pages)
+// PLP Logic (Department Pages: Men / Women / Kids)
 // ---------------------------------------------------------------------
-if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
+if (window.location.pathname.match(/(men|women|kids)\.html/)) {
   let currentPage = 1;
   let loading = false;
   let hasMore = true;
@@ -1003,14 +1457,6 @@ if (window.location.pathname.match(/(collections|men|women|kids)\.html/)) {
     }
     if (palette) {
       queryParams.set('palette', palette);
-    }
-    if (
-      path.includes('collections.html') ||
-      path.includes('women.html') ||
-      path.includes('men.html') ||
-      path.includes('kids.html')
-    ) {
-      queryParams.set('exclude_preorder', '1');
     }
     queryParams.set('page', currentPage);
     queryParams.set('limit', 12);

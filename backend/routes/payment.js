@@ -5,6 +5,7 @@ const axios = require('axios');
 const { getDb } = require('../db');
 const { optionalAuthMiddleware } = require('../utils/rbac');
 const { ensureZePlatformSchema, safeJsonParse } = require('../utils/zePlatformSchema');
+const { sendOrderConfirmationEmail } = require('../utils/email');
 
 const PAYSTACK_SECRET_KEY = process.env.PAYSTACK_SECRET_KEY || 'sk_test_PLACEHOLDER';
 
@@ -104,6 +105,37 @@ router.post('/webhook', async (req, res) => {
             'INSERT INTO order_fulfilment_records (order_id, status_history) VALUES (?, ?)',
             [order.id, JSON.stringify(history)]
           );
+        }
+
+        // Send confirmation email for pending orders asynchronously confirmed via Paystack webhook
+        let buyerEmail = order.guest_email || null;
+        let buyerName = null;
+        if (order.user_id) {
+          const u = await db.get('SELECT email, name FROM users WHERE id = ?', [order.user_id]);
+          if (!buyerEmail && u?.email) buyerEmail = u.email;
+          if (u?.name) buyerName = u.name;
+        }
+        if (buyerEmail) {
+          const addr = safeJsonParse(order.shipping_address, {});
+          const items = Array.isArray(parsedItems) ? parsedItems : [];
+          const computedSubtotal = items.reduce((sum, it) => sum + (Number(it?.price || 0) * Math.max(1, Number(it?.quantity || 1))), 0);
+          sendOrderConfirmationEmail(buyerEmail, {
+            id: order.id,
+            tracking_token: order.tracking_token,
+            status: nextStatus,
+            payment_reference: order.payment_reference || String(data.reference),
+            customer_name: buyerName || [addr.firstName, addr.lastName].filter(Boolean).join(' ') || order.giver_name || 'Valued Patron',
+            items,
+            subtotal: computedSubtotal,
+            delivery_fee: Number(order.delivery_fee || 0),
+            discount_code: order.discount_code || null,
+            discount_amount: Number(order.discount_amount || 0),
+            ze_credit_used: Number(order.ze_credit_used || 0),
+            total: Number(order.total || 0),
+            preorder_terms_snapshot: order.preorder_terms_snapshot || '',
+            shipping_address: addr,
+            gift_mode: order.gift_mode || (Number(order.is_gift) === 1 ? 'standard' : 'none')
+          }).catch(err => console.error('Failed to send webhook order confirmation email:', err));
         }
       }
     } else if (event === 'refund.processed' && data.transaction_reference) {

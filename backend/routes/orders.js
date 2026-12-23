@@ -5,7 +5,7 @@ const axios = require('axios');
 const { getDb } = require('../db');
 const { authMiddleware, optionalAuthMiddleware } = require('../utils/rbac');
 const { ensureZePlatformSchema, safeJsonParse } = require('../utils/zePlatformSchema');
-const { sendGiftNotification, sendSpaEntitlementEmail } = require('../utils/email');
+const { sendGiftNotification, sendSpaEntitlementEmail, sendOrderConfirmationEmail } = require('../utils/email');
 const { upload, storeUploadedFile } = require('../utils/mediaStorage');
 
 function runEvidenceUpload(mw) {
@@ -275,7 +275,7 @@ router.post('/', optionalAuthMiddleware, async (req, res) => {
       ? gift_mode
       : (is_gift ? 'standard' : 'none');
 
-    const finalGuestEmail = req.user ? (req.user.email || null) : String(guest_email || '').trim().toLowerCase();
+    const finalGuestEmail = req.user?.email || String(guest_email || '').trim().toLowerCase() || null;
 
     const insertRes = await db.run(
       `INSERT INTO orders (
@@ -338,6 +338,31 @@ router.post('/', optionalAuthMiddleware, async (req, res) => {
     // Clear logged-in user's cart
     if (req.user?.id) {
       await db.run('DELETE FROM carts WHERE user_id = ?', [req.user.id]);
+    }
+
+    // Automatic buyer order / pre-order confirmation email (non-blocking)
+    if (finalGuestEmail) {
+      const buyerName = req.user?.name
+        || [shipping_address?.firstName, shipping_address?.lastName].filter(Boolean).join(' ')
+        || giver_name
+        || 'Valued Patron';
+      sendOrderConfirmationEmail(finalGuestEmail, {
+        id: orderId,
+        tracking_token: trackingToken,
+        status: initialStatus,
+        payment_reference: storedPaymentRef,
+        customer_name: buyerName,
+        items: quote.items,
+        subtotal: quote.subtotal,
+        delivery_fee: quote.delivery_fee,
+        discount_code: quote.discount_code,
+        discount_amount: quote.discount_amount,
+        ze_credit_used: quote.ze_credit_applied,
+        total: quote.total,
+        preorder_terms_snapshot: quote.preorder_terms_snapshot,
+        shipping_address: shipping_address || {},
+        gift_mode: resolvedGiftMode
+      }).catch(err => console.error('Failed to send order confirmation email:', err));
     }
 
     // Dual-mode gifting: notify recipient immediately ONLY on 'standard' gift

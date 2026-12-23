@@ -109,7 +109,7 @@ for (const mod of modulesToLoad) {
 
 try {
   const emailMod = require(path.join(BACKEND_DIR, './utils/email.js'));
-  for (const fn of ['sendOrderStatusEmail', 'sendComplaintResolutionEmail', 'sendGiftNotification', 'sendSpaEntitlementEmail']) {
+  for (const fn of ['sendOrderConfirmationEmail', 'sendOrderStatusEmail', 'sendComplaintResolutionEmail', 'sendGiftNotification', 'sendSpaEntitlementEmail']) {
     if (typeof emailMod[fn] !== 'function') fail(`email.js missing export: ${fn}`);
   }
   const rbacMod = require(path.join(BACKEND_DIR, './utils/rbac.js'));

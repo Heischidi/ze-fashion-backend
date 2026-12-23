@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Collections — Zë of Modern Elegance</title>
+  <title>Shop All Art Pieces — Zë</title>
   <meta name="theme-color" content="#0E0708" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -100,119 +100,84 @@
 <!-- ZE:HEADER END -->
 
   <main>
-    <section class="page-hero" data-media-bg="collections_banner">
-      <div class="container-wide">
-        <div class="crumbs"><a href="index.html">Home</a><span>/</span><span>Art Pieces</span></div>
-        <h1 class="fade-in">Shop All <em>Art Pieces</em></h1>
-        <p class="max-w-lg mx-auto fade-in stagger-1">Considered garments across our Palettes, shaped by observation, feeling, and craft.</p>
-
-        <div class="filter-bar fade-in stagger-2">
-          <a href="collections.html" class="filter-pill">All</a>
-          <a href="preorder.html" class="filter-pill">Pre-Order</a>
-          <a href="collections.html?category=new-arrivals" class="filter-pill">New Arrivals</a>
-          <a href="collections.html?category=wardrobe" class="filter-pill">The Wardrobe</a>
-          <a href="collections.html?category=curations" class="filter-pill">Curations</a>
-          <a href="collections.html?category=accents" class="filter-pill">Accents</a>
-          <a href="women.html" class="filter-pill">Women</a>
-          <a href="men.html" class="filter-pill">Men</a>
-          <a href="kids.html" class="filter-pill">Kids</a>
+    <section class="ze-shop-shell">
+      <div class="ze-shop-topbar">
+        <div>
+          <h1 id="shopPageTitle" class="ze-shop-title">SHOP ALL</h1>
+          <p id="shopCountMeta" class="ze-shop-count">Loading Art Pieces...</p>
         </div>
-      </div>
-    </section>
-
-    <section class="section !pt-8 md:!pt-14">
-      <div class="container-wide">
-        <!-- Category Edit Tiles -->
-        <div id="categoryCards" class="grid md:grid-cols-3 gap-6 md:gap-8 mb-16">
-          <a href="?category=wardrobe" class="tile aspect-3/4 reveal">
-            <img src="images/greenoxgirlstandingplaceholder.jpeg" data-media-slot="edit_wardrobe" alt="The Wardrobe" loading="lazy">
-            <div class="tile__shade"></div>
-            <div class="tile__label">
-              <div>
-                <span class="tile__index">i.</span>
-                <h3 class="mt-2">The Wardrobe</h3>
-              </div>
-              <span class="tile__cta">Explore</span>
-            </div>
-          </a>
-
-          <a href="curations.html" class="tile aspect-3/4 reveal reveal-d1">
-            <img src="images/girlblackandwhitesuitplaceholder.jpeg" data-media-slot="edit_curations" alt="Curations" loading="lazy">
-            <div class="tile__shade"></div>
-            <div class="tile__label">
-              <div>
-                <span class="tile__index">ii.</span>
-                <h3 class="mt-2">Curations (Looks)</h3>
-              </div>
-              <span class="tile__cta">Explore</span>
-            </div>
-          </a>
-
-          <a href="?category=accents" class="tile aspect-3/4 reveal reveal-d2">
-            <img src="images/leatherbagdisplayplaceholder.jpeg" data-media-slot="edit_accents" alt="Accents" loading="lazy">
-            <div class="tile__shade"></div>
-            <div class="tile__label">
-              <div>
-                <span class="tile__index">iii.</span>
-                <h3 class="mt-2">Accents</h3>
-              </div>
-              <span class="tile__cta">Explore</span>
-            </div>
-          </a>
-        </div>
-
-        <!-- Products Grid (populated by script.js when category query is present) -->
-        <div id="plpProductGrid" class="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-12 md:gap-x-8">
-          <!-- Products loaded via script.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Editorial Departments Strip -->
-    <section class="theme-cream section">
-      <div class="container-wide">
-        <div class="section-head">
-          <div class="reveal">
-            <span class="eyebrow eyebrow--line">By Department</span>
-            <h2 class="section-title mt-5">Tailored for <em>every</em> silhouette</h2>
+        <div class="ze-shop-controls">
+          <div class="ze-shop-select-wrap">
+            <select id="shopSortSelect" class="ze-shop-pill-select" aria-label="Sort Art Pieces">
+              <option value="newest">Newest First</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+            </select>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </div>
-          <a href="lookbook.html" class="link-line reveal reveal-d1">View Lookbook <span class="arrow">→</span></a>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <a href="women.html" class="tile aspect-4/5 reveal">
-            <img src="images/specialcollectionaigenplaceholdergirl.jpeg" data-media-slot="dept_women" alt="Women's Collection" loading="lazy">
-            <div class="tile__shade"></div>
-            <div class="tile__label">
-              <div><span class="tile__index">01</span>
-                <h3 class="mt-2">Women</h3>
-              </div>
-              <span class="tile__cta">Shop</span>
-            </div>
-          </a>
-          <a href="men.html" class="tile aspect-4/5 reveal reveal-d1">
-            <img src="images/blackandoxgirlplaceholder.jpeg" data-media-slot="dept_men" alt="Men's Collection" loading="lazy">
-            <div class="tile__shade"></div>
-            <div class="tile__label">
-              <div><span class="tile__index">02</span>
-                <h3 class="mt-2">Men</h3>
-              </div>
-              <span class="tile__cta">Shop</span>
-            </div>
-          </a>
-          <a href="kids.html" class="tile aspect-4/5 reveal reveal-d2">
-            <img src="images/scarfsinboxcloseupplaceholder.jpeg" data-media-slot="dept_kids" alt="Kids' Collection" loading="lazy">
-            <div class="tile__shade"></div>
-            <div class="tile__label">
-              <div><span class="tile__index">03</span>
-                <h3 class="mt-2">Kids</h3>
-              </div>
-              <span class="tile__cta">Shop</span>
-            </div>
-          </a>
+          <button type="button" id="shopFilterBtn" class="ze-shop-pill-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="7" y1="12" x2="17" y2="12"></line><line x1="10" y1="18" x2="14" y2="18"></line></svg>
+            <span>Filters</span>
+            <span id="shopFilterBadge" class="ze-shop-filter-badge hidden">0</span>
+          </button>
         </div>
       </div>
+
+      <div class="ze-shop-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.75" cy="10.75" r="6.75"></circle><path d="M19.75 19.75l-4.1-4.1"></path></svg>
+        <input type="search" id="shopSearchInput" placeholder="Search Art Pieces..." autocomplete="off" aria-label="Search Art Pieces">
+        <button type="button" id="shopSearchClear" class="ze-shop-search-clear hidden" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div id="shopChipBar" class="ze-chip-bar" role="tablist" aria-label="Filter by Palette or category"></div>
+
+      <div id="plpProductGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-6 md:gap-x-6 md:gap-y-10"></div>
+
+      <div id="shopEmptyState" class="hidden text-center py-16 border border-[#F7EDE2]/12 bg-[#360000]/15 rounded-lg">
+        <h2 class="font-serif text-3xl text-[#F7EDE2] mb-2">No matching Art Pieces</h2>
+        <p class="text-sm text-[#F7EDE2]/70 max-w-sm mx-auto mb-6">Try a different search or clear your filters to see every Art Piece.</p>
+        <button type="button" id="shopResetBtn" class="btn-outline btn-sm">Reset Filters</button>
+      </div>
+
+      <div class="mt-10 pt-5 border-t border-[#F7EDE2]/10 text-center">
+        <a href="palettes.html" class="text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/65 hover:text-[#F7EDE2] transition">
+          Looking for curated collections? <span class="underline underline-offset-4 text-[#F7EDE2]">Explore Palettes &rarr;</span>
+        </a>
+      </div>
     </section>
+
+    <div id="shopFilterBackdrop" class="ze-filter-backdrop hidden"></div>
+    <aside id="shopFilterDrawer" class="ze-filter-drawer hidden" role="dialog" aria-modal="true" aria-label="Filter Art Pieces">
+      <div class="ze-filter-drawer__head">
+        <span class="text-xs uppercase tracking-[0.2em] text-[#F7EDE2]">Filters</span>
+        <button type="button" id="filterCloseBtn" class="text-[#F7EDE2]/70 hover:text-[#F7EDE2] text-2xl leading-none px-1" aria-label="Close filters">&times;</button>
+      </div>
+      <div class="ze-filter-drawer__body">
+        <div>
+          <span class="ze-filter-group-label">Palettes (Collections)</span>
+          <div id="filterPalettesList" class="ze-filter-pills"></div>
+        </div>
+        <div>
+          <span class="ze-filter-group-label">Availability</span>
+          <div id="filterModeList" class="ze-filter-pills"></div>
+        </div>
+        <div>
+          <span class="ze-filter-group-label">Department / Category</span>
+          <div id="filterCategoryList" class="ze-filter-pills"></div>
+        </div>
+        <div>
+          <span class="ze-filter-group-label">Price Range (₦)</span>
+          <div class="grid grid-cols-2 gap-3">
+            <input type="number" id="filterPriceMin" min="0" placeholder="Min" class="text-sm bg-[#0E0708] border border-[#F7EDE2]/20 px-3 py-2 text-[#F7EDE2]">
+            <input type="number" id="filterPriceMax" min="0" placeholder="Max" class="text-sm bg-[#0E0708] border border-[#F7EDE2]/20 px-3 py-2 text-[#F7EDE2]">
+          </div>
+        </div>
+      </div>
+      <div class="ze-filter-drawer__foot">
+        <button type="button" id="filterClearBtn" class="btn-outline btn-sm">Clear All</button>
+        <button type="button" id="filterApplyBtn" class="btn-primary btn-sm">Apply Filters</button>
+      </div>
+    </aside>
   </main>
 
   <!-- ZE:FOOTER START -->
@@ -281,6 +246,13 @@
 <!-- ZE:FOOTER END -->
 
   <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof window.zeInitShopCatalog === 'function') {
+        window.zeInitShopCatalog({ gridId: 'plpProductGrid', defaultTitle: 'SHOP ALL' });
+      }
+    });
+  </script>
 </body>
 
 </html>

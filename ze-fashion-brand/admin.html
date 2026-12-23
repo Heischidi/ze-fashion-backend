@@ -171,160 +171,89 @@
 
             <!-- Products Section -->
             <div id="productsSection">
-                <div
-                    class="pb-5 pt-2 border-b border-[#F7EDE2]/15 mb-6 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <div>
-                        <h1 class="text-3xl font-serif text-[#F7EDE2]">Art Pieces &amp; Inventory</h1>
-                        <p class="text-xs text-[#F7EDE2]/60 uppercase tracking-[0.14em] mt-1">SKUs, Palettes, Selling
-                            Modes, Pre-order schedules, Stock &amp; Piece Notes</p>
-                        class="pb-5 pt-2 border-b border-[#F7EDE2]/15 mb-5 flex flex-col md:flex-row justify-between
-                        items-start md:items-center gap-4">
-                        <div class="min-w-0">
-                            <h1 class="text-2xl sm:text-3xl font-serif text-[#F7EDE2]">Art Pieces &amp; Inventory</h1>
-                            <p class="text-[11px] sm:text-xs text-[#F7EDE2]/65 tracking-[0.08em] mt-1">SKUs, Palettes,
-                                Pre-order schedules, Stock &amp; Piece Notes</p>
+                <div class="pb-5 pt-2 border-b border-[#F7EDE2]/15 mb-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div class="min-w-0">
+                        <h1 class="text-2xl sm:text-3xl font-serif text-[#F7EDE2]">Art Pieces &amp; Inventory</h1>
+                        <p class="text-[11px] sm:text-xs text-[#F7EDE2]/65 tracking-[0.08em] mt-1">SKUs, Palettes, Pre-order schedules, Stock &amp; Piece Notes</p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
+                        <div class="relative w-full sm:flex-1 md:w-64">
+                            <input type="text" id="productSearch" placeholder="Search Art Pieces or SKU..."
+                                class="w-full bg-[#14090B] border border-[#F7EDE2]/20 pl-10 pr-4 py-2 text-[#F7EDE2] text-sm focus:border-[#F7EDE2] focus:outline-none transition-colors">
+                            <svg class="w-4 h-4 text-[#F7EDE2]/55 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
                         </div>
 
-                        <div class="flex items-center gap-4 w-full md:w-auto">
-                            <div class="relative flex-1 md:w-64">
-                                <div
-                                    class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
-                                    <div class="relative w-full sm:flex-1 md:w-64">
-                                        <input type="text" id="productSearch" placeholder="Search Art Pieces or SKU..."
-                                            class="w-full bg-[#14090B] border border-[#F7EDE2]/20 pl-10 pr-4 py-2 text-[#F7EDE2] focus:border-[#F7EDE2] focus:outline-none transition-colors">
-                                        <svg class="w-5 h-5 text-[#F7EDE2]/55 absolute left-3 top-2.5" fill="none"
-                                            class="w-full bg-[#14090B] border border-[#F7EDE2]/20 pl-10 pr-4 py-2 text-[#F7EDE2] text-sm focus:border-[#F7EDE2] focus:outline-none transition-colors">
-                                            <svg class="w-4 h-4 text-[#F7EDE2]/55 absolute left-3 top-3" fill="none"
-                                                stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                                            </svg>
-                                    </div>
+                        <div class="flex items-center gap-2">
+                            <button id="bulkDeleteBtn"
+                                class="hidden px-3.5 py-2 bg-[#360000]/30 text-[#F7EDE2] border border-[#360000] hover:bg-[#360000]/60 transition-colors items-center space-x-2 whitespace-nowrap">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                    </path>
+                                </svg>
+                                <span>Delete</span>
+                            </button>
+                            <button id="addProductBtn"
+                                class="btn-primary btn-sm flex items-center justify-center space-x-2 whitespace-nowrap flex-1 sm:flex-none">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 4v16m8-8H4">
+                                    </path>
+                                </svg>
+                                <span>Add Art Piece</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
 
-                                    <button id="bulkDeleteBtn"
-                                        class="hidden px-4 py-2 bg-[#360000]/30 text-[#F7EDE2] border border-[#360000] hover:bg-[#360000]/60 transition-colors items-center space-x-2 whitespace-nowrap">
-                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
-                                            </path>
-                                        </svg>
-                                        <span>Delete</span>
-                                    </button>
-                                    <button id="addProductBtn"
-                                        class="btn-primary flex items-center space-x-2 whitespace-nowrap">
-                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M12 4v16m8-8H4">
-                                            </path>
-                                        </svg>
-                                        <span>Add Art Piece</span>
-                                    </button>
-                                    <div class="flex items-center gap-2">
-                                        <button id="bulkDeleteBtn"
-                                            class="hidden px-3.5 py-2 bg-[#360000]/30 text-[#F7EDE2] border border-[#360000] hover:bg-[#360000]/60 transition-colors items-center space-x-2 whitespace-nowrap">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
-                                                </path>
-                                            </svg>
-                                            <span>Delete</span>
-                                        </button>
-                                        <button id="addProductBtn"
-                                            class="btn-primary !py-2 !px-4 flex items-center justify-center space-x-2 whitespace-nowrap flex-1 sm:flex-none">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M12 4v16m8-8H4">
-                                                </path>
-                                            </svg>
-                                            <span>Add Art Piece</span>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
+                <!-- Low Stock Alert Banner -->
+                <div id="lowStockBanner" class="hidden mb-5 p-3.5 border border-[#B0646D]/60 bg-[#360000]/20">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs uppercase tracking-[0.18em] text-[#F7EDE2] font-medium">Low-Stock Alerts</span>
+                        <span id="lowStockSummary" class="text-xs text-[#F7EDE2]/80"></span>
+                    </div>
+                </div>
 
-                            <!-- Low Stock Alert Banner -->
-                            <div id="lowStockBanner" class="hidden mb-6 p-4 border border-[#B0646D]/60 bg-[#360000]/20">
-                                <div id="lowStockBanner"
-                                    class="hidden mb-5 p-3.5 border border-[#B0646D]/60 bg-[#360000]/20">
-                                    <div class="flex flex-wrap items-center justify-between gap-2">
-                                        <span
-                                            class="text-xs uppercase tracking-[0.18em] text-[#F7EDE2] font-medium">Low-Stock
-                                            Alerts</span>
-                                        <span id="lowStockSummary" class="text-xs text-[#F7EDE2]/80"></span>
-                                    </div>
-                                </div>
+                <!-- Store Placement Filter Tabs (Pre-Order Page vs Normal Store) -->
+                <div class="ze-admin-filter-row flex flex-wrap items-center justify-between gap-2.5 mb-5">
+                    <div class="ze-admin-filter-pills flex items-center gap-2">
+                        <button type="button" id="prodFilterAll" data-prod-filter="all"
+                            class="prod-filter-tab px-4 py-1.5 text-xs uppercase tracking-[0.14em] border border-[#360000] bg-[#360000] text-[#F7EDE2] transition-colors whitespace-nowrap rounded-full">All Art Pieces</button>
+                        <button type="button" id="prodFilterPreorder" data-prod-filter="preorder"
+                            class="prod-filter-tab px-4 py-1.5 text-xs uppercase tracking-[0.14em] border border-[#F7EDE2]/20 text-[#F7EDE2]/75 hover:border-[#360000] transition-colors whitespace-nowrap rounded-full">Pre-Order Page</button>
+                        <button type="button" id="prodFilterStore" data-prod-filter="store"
+                            class="prod-filter-tab px-4 py-1.5 text-xs uppercase tracking-[0.14em] border border-[#F7EDE2]/20 text-[#F7EDE2]/75 hover:border-[#360000] transition-colors whitespace-nowrap rounded-full">Normal Store</button>
+                    </div>
+                    <a href="preorder.html" target="_blank" rel="noopener"
+                        class="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#B0646D] hover:text-[#F7EDE2] underline underline-offset-4 whitespace-nowrap">View Live Pre-Order Page &rarr;</a>
+                </div>
 
-                                <!-- Store Placement Filter Tabs (Pre-Order Page vs Normal Store) -->
-                                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                                    <div class="flex flex-wrap gap-2">
-                                        <div class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
-                                            <div class="flex flex-wrap gap-1.5 sm:gap-2">
-                                                <button type="button" id="prodFilterAll" data-prod-filter="all"
-                                                    class="prod-filter-tab px-4 py-2 text-xs uppercase tracking-[0.18em] border border-[#360000] bg-[#360000] text-[#F7EDE2] transition-colors">All
-                                                    Art Pieces</button>
-                                                class="prod-filter-tab px-3 py-1.5 text-[11px] sm:text-xs sm:px-4
-                                                sm:py-2 uppercase tracking-[0.14em] border border-[#360000] bg-[#360000]
-                                                text-[#F7EDE2] transition-colors">All Art Pieces</button>
-                                                <button type="button" id="prodFilterPreorder"
-                                                    data-prod-filter="preorder"
-                                                    class="prod-filter-tab px-4 py-2 text-xs uppercase tracking-[0.18em] border border-[#F7EDE2]/20 text-[#F7EDE2]/75 hover:border-[#360000] transition-colors">Pre-Order
-                                                    Page</button>
-                                                class="prod-filter-tab px-3 py-1.5 text-[11px] sm:text-xs sm:px-4
-                                                sm:py-2 uppercase tracking-[0.14em] border border-[#F7EDE2]/20
-                                                text-[#F7EDE2]/75 hover:border-[#360000] transition-colors">Pre-Order
-                                                Page</button>
-                                                <button type="button" id="prodFilterStore" data-prod-filter="store"
-                                                    class="prod-filter-tab px-4 py-2 text-xs uppercase tracking-[0.18em] border border-[#F7EDE2]/20 text-[#F7EDE2]/75 hover:border-[#360000] transition-colors">Normal
-                                                    Store</button>
-                                                class="prod-filter-tab px-3 py-1.5 text-[11px] sm:text-xs sm:px-4
-                                                sm:py-2 uppercase tracking-[0.14em] border border-[#F7EDE2]/20
-                                                text-[#F7EDE2]/75 hover:border-[#360000] transition-colors">Normal
-                                                Store</button>
-                                            </div>
-                                            <a href="preorder.html" target="_blank" rel="noopener"
-                                                class="text-xs uppercase tracking-[0.16em] text-[#B0646D] hover:text-[#F7EDE2] underline underline-offset-4">View
-                                                Live Pre-Order Page &rarr;</a>
-                                            class="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#B0646D]
-                                            hover:text-[#F7EDE2] underline underline-offset-4">View Live Pre-Order Page
-                                            &rarr;</a>
-                                        </div>
-
-                                        <div
-                                            class="bg-[#14090B] rounded-none border border-[#F7EDE2]/14 overflow-hidden">
-                                            <div class="overflow-x-auto">
-                                                <table class="w-full text-left">
-                                                    <thead class="bg-[#0E0708] border-b border-[#F7EDE2]/15">
-                                                        <tr>
-                                                            <th class="px-4 py-4 w-10"><input type="checkbox"
-                                                                    id="selectAllProducts"
-                                                                    class="border-[#F7EDE2]/25 bg-[#0E0708] accent-[#360000]">
-                                                            </th>
-                                                            <th
-                                                                class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                                                Image</th>
-                                                            <th
-                                                                class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                                                Art Piece &amp; SKU</th>
-                                                            <th
-                                                                class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                                                Palette / Category</th>
-                                                            <th
-                                                                class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                                                Mode &amp; Stock</th>
-                                                            <th
-                                                                class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                                                Price</th>
-                                                            <th
-                                                                class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">
-                                                                Actions</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody id="productsTableBody"
-                                                        class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
+                <div class="ze-admin-table-shell bg-[#14090B] rounded-none border border-[#F7EDE2]/14 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-[#0E0708] border-b border-[#F7EDE2]/15">
+                                <tr>
+                                    <th class="px-4 py-4 w-10">
+                                        <input type="checkbox" id="selectAllProducts"
+                                            class="border-[#F7EDE2]/25 bg-[#0E0708] accent-[#360000]">
+                                    </th>
+                                    <th class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Image</th>
+                                    <th class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Art Piece &amp; SKU</th>
+                                    <th class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Palette / Category</th>
+                                    <th class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Mode &amp; Stock</th>
+                                    <th class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Price</th>
+                                    <th class="px-4 py-4 font-serif text-[#F7EDE2] text-xs uppercase tracking-[0.18em]">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody" class="divide-y divide-[#F7EDE2]/10 text-[#F7EDE2]/80"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
 
                                     <!-- Orders Section (Hidden by default) -->
                                     <div id="ordersSection" class="hidden fade-in">
@@ -661,7 +590,7 @@
                                                         class="px-3.5 py-2 border border-[#F7EDE2]/22 hover:bg-[#360000] text-xs uppercase tracking-[0.15em] text-[#F7EDE2]">Edit
                                                         Rules</button>
                                                     <button type="button" id="addSpaBtn"
-                                                        class="btn-primary !py-2 !px-4">+ Issue Voucher</button>
+                                                        class="btn-primary btn-sm">+ Issue Voucher</button>
                                                 </div>
                                             </div>
                                             <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-x-auto">
@@ -948,7 +877,7 @@
                                                     class="px-3.5 py-2 border border-[#F7EDE2]/22 hover:bg-[#360000] text-xs uppercase tracking-[0.15em] text-[#F7EDE2] text-center whitespace-nowrap">Export
                                                     CSV</button>
                                                 <button type="button" id="addExpenditureBtn"
-                                                    class="btn-primary !py-2 !px-4 whitespace-nowrap">+ Expense</button>
+                                                    class="btn-primary btn-sm whitespace-nowrap">+ Expense</button>
                                             </div>
                                         </div>
 

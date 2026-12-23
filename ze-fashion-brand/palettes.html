@@ -121,10 +121,21 @@
 
         <!-- Single Palette Detail Container -->
         <div id="paletteDetail" class="hidden">
-          <div id="paletteBannerWrap" class="grid lg:grid-cols-12 gap-8 items-center mb-14 pb-12 border-b border-[#F7EDE2]/12">
+          <div id="paletteBannerSkeleton" class="grid lg:grid-cols-12 gap-8 items-center mb-14 pb-12 border-b border-[#F7EDE2]/12">
             <div class="lg:col-span-5">
-              <div class="tile aspect-4/5">
-                <img id="paletteHeroImg" src="images/greenoxgirlstandingplaceholder.jpeg" alt="Palette artwork" />
+              <div class="zp-skeleton"><div class="zp-card__media aspect-4/5" style="border-radius: 10px;"></div></div>
+            </div>
+            <div class="lg:col-span-7 space-y-4 zp-skeleton">
+              <div class="sk-line short"></div>
+              <div class="sk-line" style="height: 36px; width: 65%;"></div>
+              <div class="sk-line" style="width: 90%;"></div>
+              <div class="sk-line" style="width: 75%;"></div>
+            </div>
+          </div>
+          <div id="paletteBannerWrap" class="hidden grid lg:grid-cols-12 gap-8 items-center mb-14 pb-12 border-b border-[#F7EDE2]/12">
+            <div class="lg:col-span-5">
+              <div class="tile aspect-4/5 bg-[#14090B]">
+                <img id="paletteHeroImg" src="" alt="Palette artwork" class="opacity-0 transition-opacity duration-300" />
               </div>
             </div>
             <div class="lg:col-span-7">
@@ -226,9 +237,32 @@
         return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
+      function formatSlugTitle(raw) {
+        return String(raw || '')
+          .replace(/[-_]+/g, ' ')
+          .replace(/\b\w/g, (ch) => ch.toUpperCase())
+          .trim();
+      }
+
+      // Immediately swap hero state before DOMContentLoaded / fetch so default copy & placeholder never flash
+      if (slug) {
+        const titleEl = document.getElementById('palettePageTitle');
+        const subEl = document.getElementById('palettePageSubtitle');
+        const crumbEl = document.getElementById('paletteBreadcrumb');
+        const ovEl = document.getElementById('palettesOverview');
+        const dtEl = document.getElementById('paletteDetail');
+        if (titleEl) titleEl.innerHTML = `${esc(formatSlugTitle(slug))} <em>Palette</em>`;
+        if (subEl) subEl.textContent = '';
+        if (crumbEl) crumbEl.classList.remove('hidden');
+        if (ovEl) ovEl.classList.add('hidden');
+        if (dtEl) dtEl.classList.remove('hidden');
+      }
+
       async function loadPalettesPage() {
         const overviewEl = document.getElementById('palettesOverview');
         const detailEl = document.getElementById('paletteDetail');
+        const bannerSkeleton = document.getElementById('paletteBannerSkeleton');
+        const bannerWrap = document.getElementById('paletteBannerWrap');
 
         if (!slug) {
           try {
@@ -285,8 +319,21 @@
           document.getElementById('paletteHeading').textContent = pal.name;
           document.getElementById('paletteDescription').textContent = pal.description || '';
           const heroImg = document.getElementById('paletteHeroImg');
-          heroImg.src = window.zeSafeImg ? window.zeSafeImg(pal.hero_image) : (pal.hero_image || 'images/greenoxgirlstandingplaceholder.jpeg');
+          const resolvedImg = window.zeSafeImg ? window.zeSafeImg(pal.hero_image) : (pal.hero_image || 'images/greenoxgirlstandingplaceholder.jpeg');
           heroImg.alt = pal.name;
+          heroImg.classList.add('opacity-0');
+          heroImg.onload = () => heroImg.classList.remove('opacity-0');
+          heroImg.onerror = () => {
+            heroImg.onerror = null;
+            heroImg.src = 'images/greenoxgirlstandingplaceholder.jpeg';
+            heroImg.classList.remove('opacity-0');
+          };
+          heroImg.src = resolvedImg;
+          if (heroImg.complete && heroImg.naturalWidth > 0) {
+            heroImg.classList.remove('opacity-0');
+          }
+          if (bannerSkeleton) bannerSkeleton.classList.add('hidden');
+          if (bannerWrap) bannerWrap.classList.remove('hidden');
 
           document.getElementById('palettePiecesCount').textContent = `${items.length} Art ${items.length === 1 ? 'Piece' : 'Pieces'}`;
           if (!items.length) {
@@ -296,12 +343,17 @@
           }
         } catch (err) {
           console.error(err);
+          if (bannerSkeleton) bannerSkeleton.classList.add('hidden');
           document.getElementById('palettePageTitle').textContent = 'Palette Not Found';
           gridEl.innerHTML = '<div class="col-span-full text-center py-12"><a href="palettes.html" class="btn-outline">Return to Palettes</a></div>';
         }
       }
 
-      document.addEventListener('DOMContentLoaded', loadPalettesPage);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadPalettesPage);
+      } else {
+        loadPalettesPage();
+      }
     })();
   </script>
 </body>
