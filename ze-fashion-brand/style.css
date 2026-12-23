@@ -2230,7 +2230,7 @@ body.page-admin::before {
   background-size: 56px 56px;
 }
 
-body.page-admin > div.flex {
+body.page-admin > div.flex:not(.fixed) {
   position: relative;
   z-index: 1;
 }
@@ -2325,7 +2325,7 @@ body.page-admin {
   max-width: 100%;
 }
 
-.page-admin > div.flex {
+.page-admin > div.flex:not(.fixed) {
   width: 100%;
   max-width: 100vw;
   overflow-x: hidden;
