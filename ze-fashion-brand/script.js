@@ -110,6 +110,7 @@ function zeColorToHex(colorName) {
   if (c.includes('pink') || c.includes('blush') || c.includes('rose')) return '#C98B96';
   return '#6B4C4F';
 }
+window.zeColorToHex = zeColorToHex;
 
 window.zeProductCard = function (p, opts = {}) {
   const images = Array.isArray(p.images) && p.images.length > 0
@@ -731,22 +732,19 @@ function applySiteMedia(media) {
       heroSlider.innerHTML = slides.map((s, idx) => {
         const bgUrl = zeSafeMediaUrl(s.image_url);
         const mediaStyle = bgUrl ? `background-image:url('${bgUrl.replace(/'/g, '%27')}')` : 'background: radial-gradient(circle at 75% 30%, rgba(54, 0, 0,0.45), #0E0708 70%)';
-        const cta1 = s.cta_text && s.cta_href
-          ? `<a href="${zeEscapeHtml(s.cta_href)}" class="btn-light">${zeEscapeHtml(s.cta_text)}</a>`
-          : '';
-        const cta2 = s.secondary_cta_text && s.secondary_cta_href
-          ? `<a href="${zeEscapeHtml(s.secondary_cta_href)}" class="link-line">${zeEscapeHtml(s.secondary_cta_text)} <span class="arrow">→</span></a>`
-          : '';
+        const alignCls = idx % 2 === 1 ? 'hero-slide--left' : 'hero-slide--center';
+        const ctaLabel = s.cta_text || 'Shop Now';
+        const ctaHref = s.cta_href || 'collections.html?category=all';
+        const HeadingTag = idx === 0 ? 'h1' : 'h2';
         return `
-          <div class="hero-slide ${idx === 0 ? 'active' : ''}">
+          <div class="hero-slide ${alignCls} ${idx === 0 ? 'active' : ''}">
             <div class="hero-slide__media" style="${mediaStyle}"></div>
             <div class="hero-slide__shade"></div>
             <div class="hero-slide__content">
-              <div class="slide-content max-w-3xl">
-                ${s.eyebrow ? `<span class="eyebrow eyebrow--line">${zeEscapeHtml(s.eyebrow)}</span>` : ''}
-                <h1 class="hero-title mt-6">${zeFormatEditorialTitle(s.title || 'ZË')}</h1>
-                ${s.subtitle ? `<p class="lede mt-6 max-w-md mx-auto">${zeEscapeHtml(s.subtitle)}</p>` : ''}
-                ${(cta1 || cta2) ? `<div class="flex flex-wrap justify-center items-center gap-6 mt-8">${cta1}${cta2}</div>` : ''}
+              <div class="slide-content">
+                ${s.eyebrow ? `<span class="hero-eyebrow">${zeEscapeHtml(s.eyebrow)}</span>` : ''}
+                <${HeadingTag} class="hero-title mt-2">${zeFormatEditorialTitle(s.title || 'ZË')}</${HeadingTag}>
+                <a href="${zeEscapeHtml(ctaHref)}" class="hero-ghost-btn mt-5">${zeEscapeHtml(ctaLabel)}</a>
               </div>
             </div>
           </div>
@@ -759,18 +757,14 @@ function applySiteMedia(media) {
       }
     } else {
       heroSlider.innerHTML = `
-        <div class="hero-slide active">
+        <div class="hero-slide hero-slide--center active">
           <div class="hero-slide__media" style="background: radial-gradient(ellipse at 70% 25%, rgba(54, 0, 0,0.55), #0E0708 72%)"></div>
           <div class="hero-slide__shade"></div>
           <div class="hero-slide__content">
-            <div class="slide-content max-w-3xl">
-              <span class="eyebrow eyebrow--line">ZË</span>
-              <h1 class="hero-title mt-6">Made with thought.<br><em>Worn your way.</em></h1>
-              <p class="lede mt-6 max-w-md mx-auto">Every Art Piece begins with an idea. Explore the designs, details and stories that make each one its own.</p>
-              <div class="flex flex-wrap justify-center items-center gap-6 mt-8">
-                <a href="collections.html?category=all" class="btn-light">EXPLORE ART PIECES</a>
-                <a href="palettes.html" class="link-line">DISCOVER PALETTES <span class="arrow">→</span></a>
-              </div>
+            <div class="slide-content">
+              <span class="hero-eyebrow">ZË</span>
+              <h1 class="hero-title mt-2">Made with thought. <em>Worn your way.</em></h1>
+              <a href="collections.html?category=all" class="hero-ghost-btn mt-5">Shop Now</a>
             </div>
           </div>
         </div>

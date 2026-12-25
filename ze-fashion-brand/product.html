@@ -99,38 +99,25 @@
 </div>
 <!-- ZE:HEADER END -->
 
-  <main class="container-wide pt-32 pb-24">
-    <div class="mb-10 flex items-center gap-3 eyebrow">
-      <a href="index.html" class="hover:text-white">Home</a>
-      <span>/</span>
-      <a href="collections.html?category=all" class="hover:text-white">Art Pieces</a>
-      <span>/</span>
-      <span id="breadcrumbTitle">Art Piece</span>
-    </div>
-
+  <main class="ze-pdp-wrap">
     <div id="productDetail" class="min-h-[60vh]">
-      <div class="grid md:grid-cols-2 gap-12 animate-pulse">
-        <div class="aspect-3/4 bg-[#150C0E]"></div>
-        <div class="space-y-6 pt-4">
-          <div class="h-10 bg-[#150C0E] w-3/4"></div>
-          <div class="h-6 bg-[#150C0E] w-1/4"></div>
-          <div class="h-24 bg-[#150C0E] w-full"></div>
+      <div class="grid md:grid-cols-2 gap-8 md:gap-12 animate-pulse">
+        <div class="aspect-3/4 bg-[#150C0E] md:rounded-[10px]"></div>
+        <div class="space-y-4 px-4 md:px-0 pt-2">
+          <div class="h-8 bg-[#150C0E] w-2/3"></div>
+          <div class="h-6 bg-[#150C0E] w-1/3"></div>
+          <div class="h-12 bg-[#150C0E] w-full"></div>
         </div>
       </div>
     </div>
 
-    <!-- Recommendations -->
-    <div class="mt-28 border-t border-[#F7EDE2]/15 pt-16">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow eyebrow--line">Complete the Look</span>
-          <h2 class="section-title mt-4">You May Also <em>Like</em></h2>
-        </div>
-        <a href="collections.html" class="link-line">All Pieces <span class="arrow">→</span></a>
+    <!-- Recommendations (hidden when no other Art Pieces exist) -->
+    <div id="recommendedSection" class="hidden mt-14 px-4 md:px-0 border-t border-[#F7EDE2]/12 pt-10">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-sm uppercase tracking-[0.18em] text-[#F7EDE2]/85">More Art Pieces</h2>
+        <a href="collections.html" class="text-xs uppercase tracking-[0.16em] text-[#F7EDE2]/65 hover:text-[#F7EDE2] underline underline-offset-4">View All</a>
       </div>
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-12 md:gap-x-8" id="recommendedProducts">
-        <!-- Loaded via JS -->
-      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-6 md:gap-x-6" id="recommendedProducts"></div>
     </div>
 
     <!-- Piece Notes & Care Modal -->
@@ -159,7 +146,7 @@
     <div class="footer-top">
       <div class="footer-newsletter">
         <span class="eyebrow eyebrow--line">The Zë Letter</span>
-        <h3>Notes on making,<br><em>new Art Pieces.</em></h3>
+        <h3>Notes on making, <em>new Art Pieces.</em></h3>
         <p>Palettes as they open, styling consultations and dispatches from Zë Creative Studio — sent intentionally.</p>
         <form class="newsletter-form field-line mt-8" novalidate>
           <input type="email" name="newsletter-email" placeholder="Your email address" aria-label="Email address" required>
@@ -168,31 +155,23 @@
       </div>
       <div class="footer-cols">
         <div>
-          <h4>Fashion</h4>
+          <h4>Shop</h4>
           <ul>
             <li><a href="palettes.html">Palettes</a></li>
-            <li><a href="collections.html?category=all">Shop All Art Pieces</a></li>
+            <li><a href="collections.html?category=all">Art Pieces</a></li>
+            <li><a href="preorder.html">Pre-Order</a></li>
             <li><a href="curations.html">Curations</a></li>
-            <li><a href="women.html">Women</a></li>
-            <li><a href="men.html">Men</a></li>
+            <li><a href="lookbook.html">Lookbook</a></li>
           </ul>
         </div>
         <div>
-          <h4>Zë World</h4>
+          <h4>Support</h4>
           <ul>
             <li><a href="about.html">Our Story</a></li>
-            <li><a href="lookbook.html">Lookbook</a></li>
-            <li><a href="creative-studio.html">Zë Creative Studio</a></li>
-            <li><a href="consultations.html">Book a Consultation</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Client Care</h4>
-          <ul>
+            <li><a href="creative-studio.html">Creative Studio</a></li>
+            <li><a href="consultations.html">Consultations</a></li>
+            <li><a href="track-order.html">Track Order</a></li>
             <li><a href="contact.html">Contact &amp; Help</a></li>
-            <li><a href="track-order.html">Track an Order</a></li>
-            <li><a href="account.html">My Account</a></li>
-            <li><a href="cart.html">Shopping Bag</a></li>
           </ul>
         </div>
       </div>
@@ -201,7 +180,7 @@
   <div class="footer-wordmark" aria-hidden="true">ZË</div>
   <div class="container-wide">
     <div class="footer-bottom">
-      <span>&copy; 2026 Zë &nbsp;·&nbsp; Established 2025 &nbsp;·&nbsp; Abuja, Nigeria</span>
+      <span>&copy; 2026 Zë &nbsp;·&nbsp; Abuja, Nigeria</span>
       <div class="footer-social">
         <a href="https://www.instagram.com/ze.thebrand?igsh=MWduaTdvZDViaWFvdQ==" target="_blank" rel="noopener" title="Instagram">
           <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"></circle></svg>
@@ -222,9 +201,59 @@
   <script>
     let currentProduct = null;
     let selectedSize = 'M';
+    let selectedStyle = '';
+    let galleryImages = [];
 
     function esc(str) {
       return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function extractStyles(product) {
+      const variants = Array.isArray(product?.variants) ? product.variants : [];
+      const seen = new Set();
+      const styles = [];
+      for (const v of variants) {
+        const raw = String(v?.color || v?.colour || v?.style || '').trim();
+        if (!raw) continue;
+        const key = raw.toLowerCase();
+        if (!seen.has(key)) {
+          seen.add(key);
+          styles.push({
+            label: raw,
+            hex: window.zeColorToHex ? window.zeColorToHex(raw) : '#6B4C4F',
+            image: v?.image || v?.image_url || ''
+          });
+        }
+      }
+      return styles;
+    }
+
+    function setActiveProgress(idx) {
+      document.querySelectorAll('#pdpGalleryProgress span').forEach((bar, i) => {
+        bar.classList.toggle('is-active', i === idx);
+      });
+    }
+
+    function jumpToSlide(idx) {
+      const track = document.getElementById('pdpGalleryTrack');
+      if (!track) return;
+      const clamped = Math.max(0, Math.min(idx, Math.max(0, galleryImages.length - 1)));
+      track.scrollTo({ left: clamped * track.clientWidth, behavior: 'smooth' });
+      setActiveProgress(clamped);
+    }
+
+    function selectStyle(btn) {
+      const label = btn.dataset.styleVal || '';
+      selectedStyle = label;
+      document.querySelectorAll('.ze-pdp-style-pill').forEach(b => b.classList.toggle('is-active', b === btn));
+      const lblEl = document.getElementById('selectedStyleLabel');
+      if (lblEl) lblEl.textContent = label;
+      const varImg = btn.dataset.styleImg || '';
+      if (varImg) {
+        const safeVar = window.zeSafeImg ? window.zeSafeImg(varImg) : varImg;
+        const matchIdx = galleryImages.findIndex(u => u === safeVar || u === varImg);
+        if (matchIdx >= 0) jumpToSlide(matchIdx);
+      }
     }
 
     async function loadProduct() {
@@ -233,7 +262,7 @@
       const container = document.getElementById('productDetail');
 
       if (!id) {
-        container.innerHTML = '<div class="py-20 text-center"><p class="text-red-400 mb-6">Art Piece not found.</p><a href="collections.html?category=all" class="btn-outline">Browse Art Pieces</a></div>';
+        container.innerHTML = '<div class="py-20 text-center px-4"><p class="text-[#F7EDE2]/80 mb-5">Art Piece not found.</p><a href="collections.html" class="btn-outline btn-sm">Shop Art Pieces</a></div>';
         return;
       }
 
@@ -245,170 +274,173 @@
         currentProduct = product;
         const displayTitle = product.title || product.name || 'Art Piece';
         document.title = `${displayTitle} — Zë`;
-        const bc = document.getElementById('breadcrumbTitle');
-        if (bc) bc.textContent = displayTitle;
 
         const fallback = 'images/greenoxgirlstandingplaceholder.jpeg';
-        const imgs = (Array.isArray(product.images) && product.images.length) ? product.images : [product.image || fallback];
-        const mainImg = window.zeSafeImg ? window.zeSafeImg(imgs[0]) : (imgs[0] || fallback);
+        const rawImgs = (Array.isArray(product.images) && product.images.length) ? product.images : [product.image || fallback];
+        galleryImages = rawImgs.map(img => window.zeSafeImg ? window.zeSafeImg(img) : (img || fallback));
         const sizes = window.zeExtractSizes ? window.zeExtractSizes(product) : ['XS', 'S', 'M', 'L', 'XL'];
         selectedSize = sizes[0] || 'M';
+        const styles = extractStyles(product);
+        selectedStyle = styles[0]?.label || '';
 
         const mode = String(product.selling_mode || 'pre_order').toLowerCase();
         const isUnavailable = mode === 'temporarily_unavailable';
         const isPreorder = window.zeIsPreorderMode ? window.zeIsPreorderMode(mode) : (mode === 'pre_order' || mode === 'preorder');
         const isCustom = mode === 'custom_wear';
-        const modeLabel = window.zeSellingModeLabel ? window.zeSellingModeLabel(mode) : mode;
 
         const globalPre = window.ZE_CMS_DATA?.settings?.preorder_defaults || {};
         const openDate = product.preorder_open_date || globalPre.open_date || globalPre.default_open_date || '2026-12-13';
         const closeDate = product.preorder_close_date || globalPre.close_date || globalPre.default_close_date || '2027-01-13';
         const fulfilText = product.expected_fulfilment_text || globalPre.expected_fulfilment || globalPre.default_fulfilment_text || 'Expected delivery begins February 2027';
 
-        let disclosureHtml = '';
+        let statusDotColor = '#5E9B74';
+        let statusLineText = 'In stock & ready to ship';
         if (isUnavailable) {
-          disclosureHtml = `
-            <div class="ze-preorder-box is-unavailable">
-              <p class="text-xs uppercase tracking-[0.2em] text-[#F7EDE2]/70">Availability</p>
-              <p class="text-sm text-[#F7EDE2]/85 mt-1">This Art Piece is temporarily unavailable while we prepare upcoming runs.</p>
-            </div>
-          `;
+          statusDotColor = '#8E8E8E';
+          statusLineText = 'Temporarily unavailable';
         } else if (isPreorder) {
-          disclosureHtml = `
-            <div class="ze-preorder-box">
-              <p class="text-xs uppercase tracking-[0.2em] text-[#B0646D]">${mode === 'in_stock_and_preorder' ? 'In Stock &amp; Pre-order Open' : 'Pre-order Terms'}</p>
-              <p class="text-sm text-[#F7EDE2] mt-1.5">Window: <strong>${esc(openDate)}</strong> to <strong>${esc(closeDate)}</strong></p>
-              <p class="text-sm text-[#F7EDE2]/85 mt-1">Delivery After Payment: <strong>${esc(fulfilText)}</strong></p>
-              ${product.preorder_notes ? `<p class="text-xs text-[#F7EDE2]/70 mt-2">${esc(product.preorder_notes)}</p>` : ''}
-            </div>
-          `;
+          statusDotColor = '#B0646D';
+          statusLineText = `Pre-order (${openDate} to ${closeDate}) · ${fulfilText}`;
         } else if (isCustom) {
-          disclosureHtml = `
-            <div class="ze-preorder-box">
-              <p class="text-xs uppercase tracking-[0.2em] text-[#B0646D]">Custom wear</p>
-              <p class="text-sm text-[#F7EDE2]/85 mt-1">Cut and fitted to your body measurements. Book a Consultation or add your preferred size to proceed.</p>
-            </div>
-          `;
+          statusDotColor = '#C8A464';
+          statusLineText = 'Custom wear · Made to your measurements';
         }
 
+        const priceNum = Number(product.price || 0);
+        const compareNum = Number(product.compare_at_price || 0);
+        const hasDesc = Boolean(product.description && String(product.description).trim());
         const notes = (product.piece_notes && typeof product.piece_notes === 'object') ? product.piece_notes : {};
-        const hasNotes = Object.values(notes).some(v => v && String(v).trim().length > 0);
 
         container.innerHTML = `
-          <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <div class="lg:col-span-7 space-y-4">
-              <div class="aspect-3/4 bg-[#150C0E] overflow-hidden border border-[#F7EDE2]/10">
-                <img id="mainImage" src="${esc(mainImg)}" onerror="this.src='${fallback}'"
-                     class="w-full h-full object-cover transition-transform duration-700" alt="${esc(displayTitle)}">
+          <div class="grid md:grid-cols-12 gap-0 md:gap-10 lg:gap-14 items-start">
+            <!-- Gallery -->
+            <div class="md:col-span-6 lg:col-span-7">
+              <div id="pdpGalleryTrack" class="ze-pdp-gallery">
+                ${galleryImages.map((src, idx) => `
+                  <div class="ze-pdp-slide">
+                    <img src="${esc(src)}" onerror="this.onerror=null;this.src='${fallback}'" alt="${esc(displayTitle)}${galleryImages.length > 1 ? ` view ${idx + 1}` : ''}">
+                  </div>
+                `).join('')}
               </div>
-              ${imgs.length > 1 ? `
-              <div class="flex gap-4 overflow-x-auto pb-2">
-                ${imgs.map(img => {
-                  const safeThumb = window.zeSafeImg ? window.zeSafeImg(img) : img;
-                  return `
-                    <button type="button" onclick="document.getElementById('mainImage').src='${esc(safeThumb)}'"
-                            class="w-20 h-24 flex-shrink-0 overflow-hidden border border-[#F7EDE2]/15 hover:border-[#360000] transition-colors">
-                      <img src="${esc(safeThumb)}" onerror="this.src='${fallback}'" class="w-full h-full object-cover" alt="Thumbnail">
-                    </button>
-                  `;
-                }).join('')}
+              ${galleryImages.length > 1 ? `
+              <div id="pdpGalleryProgress" class="ze-pdp-progress" aria-hidden="true">
+                ${galleryImages.map((_, i) => `<span class="${i === 0 ? 'is-active' : ''}"></span>`).join('')}
+              </div>
+              <div class="hidden md:flex gap-3 mt-3 overflow-x-auto pb-1">
+                ${galleryImages.map((src, i) => `
+                  <button type="button" onclick="jumpToSlide(${i})" class="w-16 h-20 rounded-md flex-shrink-0 overflow-hidden border border-[#F7EDE2]/15 hover:border-[#F7EDE2]/60 transition-colors">
+                    <img src="${esc(src)}" onerror="this.onerror=null;this.src='${fallback}'" class="w-full h-full object-cover" alt="View ${i + 1}">
+                  </button>
+                `).join('')}
               </div>` : ''}
             </div>
 
-            <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-7">
+            <!-- Minimal Purchase Details -->
+            <div class="ze-pdp-body md:col-span-6 lg:col-span-5 md:sticky md:top-24 space-y-5">
               <div>
-                <div class="flex flex-wrap items-center gap-3">
-                  ${product.palette_slug
-                    ? `<a href="palettes.html?palette=${encodeURIComponent(product.palette_slug)}" class="eyebrow hover:text-[#F7EDE2]">${esc(product.palette_name || 'Palette')}</a>`
-                    : `<span class="eyebrow">${esc(product.category || 'Art Piece')}</span>`}
-                  <span class="text-[#F7EDE2]/30">·</span>
-                  <span class="text-[0.68rem] uppercase tracking-[0.2em] text-[#B0646D]">${esc(modeLabel)}</span>
+                <div class="flex items-start justify-between gap-3">
+                  <h1 class="text-2xl sm:text-3xl font-medium tracking-tight text-[#F7EDE2] leading-tight">${esc(displayTitle)}</h1>
+                  ${isPreorder ? `<span class="shrink-0 text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded bg-[#360000] text-[#F7EDE2] border border-[#F7EDE2]/15 mt-1">Pre-Order</span>` : ''}
                 </div>
-                <h1 class="font-serif text-4xl md:text-5xl font-light mt-3 mb-4 text-[#F7EDE2]">${esc(displayTitle)}</h1>
-                <div class="flex flex-wrap items-baseline gap-4">
-                  <span class="text-2xl font-light text-[#F7EDE2]">₦${Number(product.price || 0).toLocaleString()}</span>
-                  ${isPreorder && product.compare_at_price && Number(product.compare_at_price) > Number(product.price || 0)
-                    ? `<span class="text-xs uppercase tracking-[0.16em] text-[#B0646D]">Pre-Order Price (${Math.round(((Number(product.compare_at_price) - Number(product.price || 0)) / Number(product.compare_at_price)) * 100)}% Off)</span><span class="text-base text-[#F7EDE2]/50 line-through">₦${Number(product.compare_at_price).toLocaleString()}</span>`
-                    : (product.compare_at_price ? `<span class="text-base text-[#F7EDE2]/50 line-through">₦${Number(product.compare_at_price).toLocaleString()}</span>` : '')}
+                <div class="flex flex-wrap items-baseline gap-2.5 mt-1.5">
+                  <span class="text-xl sm:text-2xl font-semibold text-[#F7EDE2]">₦${priceNum.toLocaleString()}</span>
+                  ${compareNum > priceNum ? `<span class="text-sm text-[#F7EDE2]/45 line-through">₦${compareNum.toLocaleString()}</span>` : ''}
+                </div>
+                <p class="flex items-center gap-2 text-xs text-[#F7EDE2]/75 mt-2.5">
+                  <span class="w-2 h-2 rounded-full shrink-0" style="background:${statusDotColor};"></span>
+                  <span>${esc(statusLineText)}</span>
+                </p>
+                ${isPreorder && product.preorder_notes ? `<p class="text-xs text-[#F7EDE2]/60 mt-1 pl-4">${esc(product.preorder_notes)}</p>` : ''}
+              </div>
+
+              ${styles.length > 0 ? `
+              <div class="pt-4 border-t border-[#F7EDE2]/10">
+                <p class="text-xs text-[#F7EDE2]/70 mb-2.5">Style: <strong id="selectedStyleLabel" class="text-[#F7EDE2] font-medium">${esc(selectedStyle)}</strong></p>
+                <div class="flex flex-wrap gap-2">
+                  ${styles.map((s, idx) => `
+                    <button type="button" data-style-val="${esc(s.label)}" data-style-img="${esc(s.image)}" onclick="selectStyle(this)"
+                      class="ze-pdp-style-pill ${idx === 0 ? 'is-active' : ''}">
+                      <span class="w-3 h-3 rounded-full border border-[#F7EDE2]/35" style="background:${s.hex};"></span>
+                      <span>${esc(s.label)}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>` : ''}
+
+              <div class="pt-4 border-t border-[#F7EDE2]/10">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span class="text-xs text-[#F7EDE2]/70">Size</span>
+                  <div class="flex items-center gap-3 text-[11px]">
+                    <button type="button" onclick="useMyMeasurements()" class="text-[#F7EDE2]/80 hover:text-[#F7EDE2] underline underline-offset-2">Use my measurements</button>
+                    <button type="button" onclick="openPieceNotesModal()" class="text-[#B0646D] hover:text-[#F7EDE2] underline underline-offset-2">Piece Notes &amp; Care</button>
+                  </div>
+                </div>
+                <div id="sizeRecommendationBanner" class="hidden mb-3 p-2.5 rounded-md border border-[#360000]/60 bg-[#360000]/20 text-xs text-[#F7EDE2]"></div>
+                <div id="quickMeasDrawer" class="hidden mb-3 p-3.5 rounded-md border border-[#F7EDE2]/15 bg-[#150C0E] space-y-2.5">
+                  <p class="text-[11px] uppercase tracking-[0.14em] text-[#B0646D]">Measurements for Size Suggestion</p>
+                  <div class="grid grid-cols-4 gap-2 text-xs">
+                    <select id="qmUnit" class="bg-[#0E0708] border border-[#F7EDE2]/20 px-2 py-1.5 text-[#F7EDE2]"><option value="cm">cm</option><option value="in">in</option></select>
+                    <input type="number" id="qmBust" placeholder="Bust" class="bg-[#0E0708] border border-[#F7EDE2]/20 px-2 py-1.5 text-[#F7EDE2]">
+                    <input type="number" id="qmWaist" placeholder="Waist" class="bg-[#0E0708] border border-[#F7EDE2]/20 px-2 py-1.5 text-[#F7EDE2]">
+                    <input type="number" id="qmHips" placeholder="Hips" class="bg-[#0E0708] border border-[#F7EDE2]/20 px-2 py-1.5 text-[#F7EDE2]">
+                  </div>
+                  <div class="flex items-center justify-between gap-3">
+                    <a href="account.html#measurements" class="text-[11px] text-[#F7EDE2]/65 underline">Save in Account</a>
+                    <button type="button" onclick="submitQuickMeasurements()" class="btn-outline btn-xs">Suggest Size</button>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${sizes.map((size, idx) => `
+                    <button type="button" data-size-val="${esc(size)}" onclick="selectSize(this)"
+                      class="size-btn ze-pdp-size-btn ${idx === 0 ? 'is-active' : ''}">
+                      ${esc(size)}
+                    </button>
+                  `).join('')}
                 </div>
               </div>
 
-              <div class="lede border-t border-[#F7EDE2]/15 pt-6">
-                <p>${esc(product.description || 'An expressive Zë Art Piece designed with care for movement, proportion, and daily wearability.')}</p>
+              <div class="flex items-center gap-3 pt-1">
+                <div class="ze-pdp-qty" aria-label="Quantity">
+                  <button type="button" onclick="updateQty(-1)" aria-label="Decrease quantity">−</button>
+                  <input type="number" id="qty" value="1" min="1" readonly aria-label="Selected quantity">
+                  <button type="button" onclick="updateQty(1)" aria-label="Increase quantity">+</button>
+                </div>
+                ${isUnavailable
+                  ? `<button type="button" disabled class="flex-1 btn-outline opacity-50 cursor-not-allowed" style="border-radius:8px;">Unavailable</button>`
+                  : `<button type="button" onclick="addConfiguredToCart()" class="flex-1 btn-primary" style="border-radius:8px;">Add to Bag</button>`
+                }
               </div>
 
-              ${disclosureHtml}
+              ${isUnavailable ? '' : `
+              <button type="button" onclick="buyNowConfigured()" class="w-full btn-outline btn-sm" style="border-radius:8px;">
+                Buy Now &middot; Checkout
+              </button>`}
 
-              <div class="space-y-6 border-t border-[#F7EDE2]/15 pt-6">
-                <div>
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <label class="block eyebrow">Select Size</label>
-                    <div class="flex flex-wrap items-center gap-3">
-                      <button type="button" onclick="useMyMeasurements()" class="text-[0.68rem] uppercase tracking-[0.16em] text-[#F7EDE2] border border-[#360000] px-2.5 py-1 hover:bg-[#360000] transition-colors">Use my measurements</button>
-                      <button type="button" onclick="openPieceNotesModal()" class="text-[0.68rem] uppercase tracking-[0.16em] text-[#F7EDE2]/80 hover:text-[#F7EDE2] underline">Piece Notes &amp; Care</button>
-                      <a href="consultations.html" class="text-[0.68rem] uppercase tracking-[0.16em] text-[#B0646D] hover:text-[#F7EDE2] underline">Book Styling</a>
-                    </div>
-                  </div>
-                  <div id="sizeRecommendationBanner" class="hidden mb-3 p-3 border border-[#360000]/60 bg-[#360000]/15 text-xs text-[#F7EDE2]"></div>
-                  <div id="quickMeasDrawer" class="hidden mb-4 p-4 border border-[#F7EDE2]/15 bg-[#150C0E] space-y-3">
-                    <p class="text-xs uppercase tracking-[0.16em] text-[#B0646D]">Enter Measurements for Size Suggestion</p>
-                    <div class="grid grid-cols-4 gap-2 text-xs">
-                      <select id="qmUnit" class="bg-[#0E0708] border border-[#F7EDE2]/20 px-2 py-1.5 text-[#F7EDE2]"><option value="cm">cm</option><option value="in">in</option></select>
-                      <input type="number" id="qmBust" placeholder="Bust" class="bg-[#0E0708] border border-[#F7EDE2]/20 px-2 py-1.5 text-[#F7EDE2]">
-                      <input type="number" id="qmWaist" placeholder="Waist" class="bg-[#0E0708] border border-[#F7EDE2]/20 px-2 py-1.5 text-[#F7EDE2]">
-                      <input type="number" id="qmHips" placeholder="Hips" class="bg-[#0E0708] border border-[#F7EDE2]/20 px-2 py-1.5 text-[#F7EDE2]">
-                    </div>
-                    <div class="flex items-center justify-between gap-3">
-                      <a href="account.html#measurements" class="text-[11px] text-[#F7EDE2]/65 underline">Save permanently in Account</a>
-                      <button type="button" onclick="submitQuickMeasurements()" class="btn-outline btn-xs">Suggest Size</button>
-                    </div>
-                  </div>
-                  <div class="flex flex-wrap gap-3">
-                    ${sizes.map((size, idx) => `
-                      <button type="button" data-size-val="${esc(size)}" onclick="selectSize(this)"
-                        class="size-btn w-12 h-12 border ${idx === 0 ? 'border-[#360000] bg-[#360000] text-[#F7EDE2]' : 'border-[#F7EDE2]/25 text-[#F7EDE2]/75'} flex items-center justify-center hover:border-[#360000] hover:text-[#F7EDE2] transition-colors">
-                        ${esc(size)}
-                      </button>
-                    `).join('')}
-                  </div>
-                </div>
+              ${hasDesc ? `
+              <div class="pt-4 border-t border-[#F7EDE2]/10">
+                <p class="text-sm text-[#F7EDE2]/78 leading-relaxed">${esc(product.description)}</p>
+              </div>` : ''}
 
-                <div>
-                  <label class="block eyebrow mb-3">Quantity</label>
-                  <div class="flex items-center border border-[#F7EDE2]/25 w-36">
-                    <button type="button" onclick="updateQty(-1)" class="px-4 py-3 text-[#F7EDE2]/75 hover:text-[#F7EDE2]">−</button>
-                    <input type="number" id="qty" value="1" min="1" class="w-full text-center bg-transparent border-0 p-0 focus:ring-0 text-[#F7EDE2]" readonly>
-                    <button type="button" onclick="updateQty(1)" class="px-4 py-3 text-[#F7EDE2]/75 hover:text-[#F7EDE2]">+</button>
-                  </div>
-                </div>
-
-                <div class="flex gap-4 pt-2">
-                  ${isUnavailable
-                    ? `<button type="button" disabled class="flex-1 btn-outline opacity-50 cursor-not-allowed">Temporarily Unavailable</button>`
-                    : `<button type="button" onclick="addConfiguredToCart()" class="flex-1 btn-primary">Add to Bag</button>`
-                  }
-                </div>
-              </div>
-
-              <div class="space-y-3 text-xs tracking-wider uppercase text-gray-400 border-t border-[#F7EDE2]/15 pt-6">
-                <div class="flex items-center gap-3">
-                  <span style="color:#B0646D">◆</span>
-                  <span data-ze-delivery-note>Complimentary Abuja delivery over ₦100,000</span>
-                </div>
-                <div class="flex items-center gap-3">
-                  <span style="color:#B0646D">◆</span>
-                  <span>Signature gift note available at checkout</span>
-                </div>
+              <div class="pt-2 text-xs text-[#F7EDE2]/55">
+                <a href="consultations.html" class="hover:text-[#F7EDE2] underline underline-offset-2">Need styling help? Book a Consultation</a>
               </div>
             </div>
           </div>
         `;
 
+        const track = document.getElementById('pdpGalleryTrack');
+        if (track && galleryImages.length > 1) {
+          track.addEventListener('scroll', () => {
+            const idx = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+            setActiveProgress(idx);
+          }, { passive: true });
+        }
+
         populatePieceNotesModal(product, displayTitle, notes, sizes);
-        loadRecommendations(product.category);
+        loadRecommendations(product.id);
       } catch (e) {
         console.error(e);
-        container.innerHTML = '<div class="py-20 text-center"><p class="text-red-400 mb-6">Failed to load Art Piece details.</p><a href="collections.html?category=all" class="btn-outline">Return to Art Pieces</a></div>';
+        container.innerHTML = '<div class="py-20 text-center px-4"><p class="text-[#F7EDE2]/80 mb-5">Failed to load Art Piece details.</p><a href="collections.html" class="btn-outline btn-sm">Back to Shop</a></div>';
       }
     }
 
@@ -423,19 +455,33 @@
       const preTerms = window.zeBuildPreorderTermsText ? window.zeBuildPreorderTermsText(currentProduct, globalPre) : '';
       await window.addToCart(currentProduct.id, currentProduct.title, img, Number(currentProduct.price) || 0, {
         size: selectedSize,
+        color: selectedStyle,
         quantity: count,
         selling_mode: currentProduct.selling_mode || 'in_stock',
         preorder_terms_snapshot: preTerms
       });
     }
 
-    async function loadRecommendations(category) {
+    async function buyNowConfigured() {
+      if (!currentProduct) return;
+      await addConfiguredToCart();
+      window.location.href = 'checkout.html';
+    }
+
+    async function loadRecommendations(currentId) {
       try {
-        const res = await fetch(`${API_ROOT}/api/products?limit=3`);
+        const res = await fetch(`${API_ROOT}/api/products?limit=8`);
         const data = await res.json();
+        const section = document.getElementById('recommendedSection');
         const container = document.getElementById('recommendedProducts');
-        if (data.items && data.items.length > 0 && container) {
-          container.innerHTML = data.items.map(p => window.zeProductCard(p)).join('');
+        const list = (Array.isArray(data.items) ? data.items : [])
+          .filter(p => String(p.id) !== String(currentId))
+          .slice(0, 4);
+        if (list.length > 0 && container && section) {
+          container.innerHTML = list.map(p => window.zeProductCard(p)).join('');
+          section.classList.remove('hidden');
+        } else if (section) {
+          section.classList.add('hidden');
         }
       } catch (e) { console.error(e); }
     }
@@ -449,12 +495,8 @@
     }
 
     function selectSize(btn) {
-      document.querySelectorAll('.size-btn').forEach(b => {
-        b.classList.remove('border-[#360000]', 'bg-[#360000]', 'text-[#F7EDE2]');
-        b.classList.add('border-[#F7EDE2]/25', 'text-[#F7EDE2]/75');
-      });
-      btn.classList.remove('border-[#F7EDE2]/25', 'text-[#F7EDE2]/75');
-      btn.classList.add('border-[#360000]', 'bg-[#360000]', 'text-[#F7EDE2]');
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
       selectedSize = btn.textContent.trim();
     }
 

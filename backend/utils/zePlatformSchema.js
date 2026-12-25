@@ -500,55 +500,23 @@ async function ensureZePlatformSchema(db) {
     );
   }
 
-  // 10. Seed starter Curations if empty
-  const curationCount = await db.get('SELECT COUNT(*) AS c FROM curations');
-  if (parseInt(curationCount?.c || 0, 10) === 0) {
-    const sampleProducts = await db.all('SELECT id, title FROM products ORDER BY id ASC LIMIT 4');
-    const p1 = sampleProducts[0]?.id || null;
-    const p2 = sampleProducts[1]?.id || p1;
-    const p3 = sampleProducts[2]?.id || p1;
-    const p4 = sampleProducts[3]?.id || p2;
-
-    const curationSeeds = [
-      {
-        title: 'Study in Structure',
-        slug: 'study-in-structure',
-        description: 'A styled two-piece curation pairing crisp structure with warm leather accents.',
-        image_url: 'images/greenoxgirlstandingplaceholder.jpeg',
-        hotspots: JSON.stringify([
-          p1 ? { x: 48, y: 36, product_id: p1, label: sampleProducts[0]?.title || 'Upper Art Piece' } : null,
-          p2 ? { x: 54, y: 66, product_id: p2, label: sampleProducts[1]?.title || 'Accent Art Piece' } : null
-        ].filter(Boolean)),
-        display_order: 1
-      },
-      {
-        title: 'Monochrome Form',
-        slug: 'monochrome-form',
-        description: 'Tailored contrast designed for warm Nigerian days and cool evenings.',
-        image_url: 'images/girlblackandwhitesuitplaceholder.jpeg',
-        hotspots: JSON.stringify([
-          p3 ? { x: 46, y: 34, product_id: p3, label: sampleProducts[2]?.title || 'Tailored Top' } : null,
-          p4 ? { x: 52, y: 68, product_id: p4, label: sampleProducts[3]?.title || 'Tailored Trouser' } : null
-        ].filter(Boolean)),
-        display_order: 2
-      }
-    ];
-
-    for (const c of curationSeeds) {
-      await db.run(
-        `INSERT INTO curations (title, slug, description, image_url, hotspots, display_order, is_active)
-         VALUES (?, ?, ?, ?, ?, ?, 1)`,
-        [c.title, c.slug, c.description, c.image_url, c.hotspots, c.display_order]
-      );
-    }
-  }
-
-  // 11. Seed default Nigerian shipping zones once (guarded via site_settings)
+  // 10. Ensure site_settings exists and remove legacy starter Curations once
   await db.exec(`CREATE TABLE IF NOT EXISTS site_settings (
     key VARCHAR(120) PRIMARY KEY,
     value TEXT,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
   );`);
+
+  const starterCurationsCleaned = await db.get("SELECT value FROM site_settings WHERE key = 'starter_curations_cleaned'");
+  if (!starterCurationsCleaned) {
+    await db.run("DELETE FROM curations WHERE slug IN ('study-in-structure', 'monochrome-form')");
+    await db.run(
+      `INSERT INTO site_settings (key, value) VALUES ('starter_curations_cleaned', '1')
+       ON CONFLICT (key) DO UPDATE SET value = '1', updated_at = CURRENT_TIMESTAMP`
+    );
+  }
+
+  // 11. Seed default Nigerian shipping zones once (guarded via site_settings)
   const shipSeeded = await db.get("SELECT value FROM site_settings WHERE key = 'shipping_rates_seeded'");
   const shipCount = await db.get('SELECT COUNT(*) AS c FROM shipping_rates');
   if (!shipSeeded && parseInt(shipCount?.c || 0, 10) === 0) {
