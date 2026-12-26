@@ -106,6 +106,8 @@ async function computeOrderQuote(db, { items = [], state_or_zone = 'Abuja (FCT)'
   // Discount code evaluation
   let discountAmount = 0;
   let appliedDiscountCode = null;
+  let appliedDiscountType = null;
+  let appliedDiscountValue = 0;
   let discountError = null;
   const cleanCode = String(discount_code || '').trim().toUpperCase();
   if (cleanCode) {
@@ -114,19 +116,22 @@ async function computeOrderQuote(db, { items = [], state_or_zone = 'Abuja (FCT)'
       [cleanCode]
     );
     if (!codeRow) {
-      discountError = 'Discount code not found or inactive.';
+      discountError = 'Promo code not found or inactive.';
     } else if (!isDateActive(codeRow.starts_at, codeRow.ends_at)) {
-      discountError = 'This discount code has expired or is not yet active.';
+      discountError = 'This promo code has expired or is not yet active.';
     } else if (codeRow.max_uses && Number(codeRow.used_count || 0) >= Number(codeRow.max_uses)) {
-      discountError = 'This discount code has reached its usage limit.';
+      discountError = 'This promo code has reached its usage limit.';
     } else if (subtotal < Number(codeRow.min_order || 0)) {
       discountError = `Minimum order of ₦${Number(codeRow.min_order).toLocaleString()} required for ${cleanCode}.`;
     } else {
       appliedDiscountCode = codeRow.code;
-      if (codeRow.type === 'percent') {
-        discountAmount = Math.round((subtotal * Number(codeRow.value || 0)) / 100);
+      appliedDiscountType = codeRow.type === 'fixed' ? 'fixed' : 'percent';
+      appliedDiscountValue = Number(codeRow.value || 0);
+      if (appliedDiscountType === 'percent') {
+        const clampedPct = Math.min(100, Math.max(0, appliedDiscountValue));
+        discountAmount = Math.min(subtotal, Math.max(0, Math.round((subtotal * clampedPct) / 100)));
       } else {
-        discountAmount = Math.min(subtotal, Number(codeRow.value || 0));
+        discountAmount = Math.min(subtotal, Math.max(0, appliedDiscountValue));
       }
     }
   }
@@ -156,6 +161,8 @@ async function computeOrderQuote(db, { items = [], state_or_zone = 'Abuja (FCT)'
     free_delivery_applied: freeDeliveryApplied,
     estimated_days: matchedRate?.estimated_days || '2-5 business days',
     discount_code: appliedDiscountCode,
+    discount_type: appliedDiscountType,
+    discount_value: appliedDiscountValue,
     discount_amount: discountAmount,
     discount_error: discountError,
     ze_credit_available: zeCreditAvailable,

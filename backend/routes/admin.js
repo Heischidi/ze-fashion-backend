@@ -1494,18 +1494,31 @@ router.post('/discount-codes', requireRole('operations', 'finance', 'content'), 
     const db = await getDb();
     await ensureZePlatformSchema(db);
     const { code, type, value, min_order, max_uses, starts_at, ends_at, is_active } = req.body;
-    if (!code || value === undefined) return res.status(400).json({ error: 'Code and value are required' });
-    const upper = String(code).trim().toUpperCase();
+    const upper = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
+    if (!upper) return res.status(400).json({ error: 'Promo code is required' });
+    const normType = type === 'fixed' ? 'fixed' : 'percent';
+    const numValue = Number(value);
+    if (!Number.isFinite(numValue) || numValue <= 0) {
+      return res.status(400).json({ error: 'Discount value must be greater than 0' });
+    }
+    if (normType === 'percent' && numValue > 100) {
+      return res.status(400).json({ error: 'Percentage must be between 1 and 100' });
+    }
+    const duplicate = await db.get('SELECT id FROM discount_codes WHERE UPPER(code) = ?', [upper]);
+    if (duplicate) {
+      return res.status(409).json({ error: `Promo code "${upper}" already exists` });
+    }
     const insertRes = await db.run(
       `INSERT INTO discount_codes (code, type, value, min_order, max_uses, starts_at, ends_at, is_active)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
-      [upper, type === 'fixed' ? 'fixed' : 'percent', Number(value), Number(min_order || 0), max_uses ? Number(max_uses) : null, starts_at || null, ends_at || null, is_active === 0 ? 0 : 1]
+      [upper, normType, numValue, Number(min_order || 0), max_uses ? Number(max_uses) : null, starts_at || null, ends_at || null, is_active === 0 ? 0 : 1]
     );
-    await logAudit(db, req.user, 'CREATE_DISCOUNT_CODE', 'discount_code', insertRes.lastID, { code: upper });
-    res.json({ success: true, id: insertRes.lastID });
+    await logAudit(db, req.user, 'CREATE_DISCOUNT_CODE', 'discount_code', insertRes.lastID, { code: upper, type: normType, value: numValue });
+    res.json({ success: true, id: insertRes.lastID, code: upper });
   } catch (e) {
     console.error('Create discount code error:', e);
-    res.status(500).json({ error: 'Failed to create discount code (may already exist)' });
+    if (e.code === '23505') return res.status(409).json({ error: 'This promo code already exists' });
+    res.status(500).json({ error: 'Failed to create promo code' });
   }
 });
 
@@ -1513,13 +1526,31 @@ router.put('/discount-codes/:id', requireRole('operations', 'finance', 'content'
   try {
     const db = await getDb();
     const existing = await db.get('SELECT * FROM discount_codes WHERE id = ?', [req.params.id]);
-    if (!existing) return res.status(404).json({ error: 'Discount code not found' });
+    if (!existing) return res.status(404).json({ error: 'Promo code not found' });
+    const nextCode = req.body.code !== undefined
+      ? String(req.body.code || '').trim().toUpperCase().replace(/\s+/g, '')
+      : existing.code;
+    if (!nextCode) return res.status(400).json({ error: 'Promo code cannot be empty' });
+    const nextType = req.body.type !== undefined
+      ? (req.body.type === 'fixed' ? 'fixed' : 'percent')
+      : existing.type;
+    const nextValue = req.body.value !== undefined ? Number(req.body.value) : Number(existing.value);
+    if (!Number.isFinite(nextValue) || nextValue <= 0) {
+      return res.status(400).json({ error: 'Discount value must be greater than 0' });
+    }
+    if (nextType === 'percent' && nextValue > 100) {
+      return res.status(400).json({ error: 'Percentage must be between 1 and 100' });
+    }
+    if (nextCode !== existing.code) {
+      const duplicate = await db.get('SELECT id FROM discount_codes WHERE UPPER(code) = ? AND id != ?', [nextCode, existing.id]);
+      if (duplicate) return res.status(409).json({ error: `Promo code "${nextCode}" already exists` });
+    }
     await db.run(
       `UPDATE discount_codes SET code = ?, type = ?, value = ?, min_order = ?, max_uses = ?, starts_at = ?, ends_at = ?, is_active = ? WHERE id = ?`,
       [
-        req.body.code ? String(req.body.code).trim().toUpperCase() : existing.code,
-        req.body.type || existing.type,
-        req.body.value !== undefined ? Number(req.body.value) : existing.value,
+        nextCode,
+        nextType,
+        nextValue,
         req.body.min_order !== undefined ? Number(req.body.min_order) : existing.min_order,
         req.body.max_uses !== undefined ? (req.body.max_uses ? Number(req.body.max_uses) : null) : existing.max_uses,
         req.body.starts_at !== undefined ? (req.body.starts_at || null) : existing.starts_at,
@@ -1528,10 +1559,11 @@ router.put('/discount-codes/:id', requireRole('operations', 'finance', 'content'
         existing.id
       ]
     );
-    await logAudit(db, req.user, 'UPDATE_DISCOUNT_CODE', 'discount_code', existing.id, null);
+    await logAudit(db, req.user, 'UPDATE_DISCOUNT_CODE', 'discount_code', existing.id, { code: nextCode, type: nextType, value: nextValue });
     res.json({ success: true });
   } catch (e) {
-    res.status(500).json({ error: 'Failed to update discount code' });
+    if (e.code === '23505') return res.status(409).json({ error: 'This promo code already exists' });
+    res.status(500).json({ error: 'Failed to update promo code' });
   }
 });
 

@@ -142,23 +142,7 @@
     <!-- ZE:HEADER END -->
 
     <main>
-        <section class="page-hero" data-media-bg="all_banners_bg">
-            <div class="container-wide">
-                <div class="breadcrumb">
-                    <a href="index.html">Home</a>
-                    <span>/</span>
-                    <a href="cart.html">Shopping Bag</a>
-                    <span>/</span>
-                    <span>Checkout</span>
-                </div>
-                <span class="eyebrow">Order Placement</span>
-                <h1 class="section-title">Checkout</h1>
-                <p class="lede">Review pre-order timelines, delivery calculation by weight and location, gifting
-                    preferences, and Paystack settlement. Check out with an account or as a guest.</p>
-            </div>
-        </section>
-
-        <section class="section">
+        <section style="padding-top: calc(var(--header-h) + 1.15rem); padding-bottom: 3.5rem;">
             <div class="container-wide">
                 <form id="checkoutForm" class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                     <div class="lg:col-span-7 space-y-8">
@@ -279,14 +263,17 @@
                         <div id="orderSummary"
                             class="space-y-4 max-h-96 overflow-y-auto pr-1 border-b border-[#F7EDE2]/15 pb-6"></div>
 
-                        <!-- Discount Code -->
+                        <!-- Promo / Discount Code -->
                         <div class="py-5 border-b border-[#F7EDE2]/15 space-y-2">
-                            <label for="discountCodeInput" class="ze-field-label">Discount Code</label>
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="discountCodeInput" class="ze-field-label">Promo / Discount Code</label>
+                                <button type="button" id="clearDiscountBtn" class="hidden text-[11px] uppercase tracking-[0.14em] text-[#B0646D] hover:text-[#F7EDE2] underline">Remove</button>
+                            </div>
                             <div class="flex gap-2">
-                                <input type="text" id="discountCodeInput" placeholder="Enter code"
-                                    class="ze-input py-2! text-xs uppercase">
+                                <input type="text" id="discountCodeInput" placeholder="Enter promo code"
+                                    class="ze-input py-2 text-xs uppercase">
                                 <button type="button" id="applyDiscountBtn"
-                                    class="btn-outline py-2! px-4! text-xs! whitespace-nowrap">Apply</button>
+                                    class="btn-outline btn-sm whitespace-nowrap">Apply</button>
                             </div>
                             <p id="discountStatusMsg" class="text-xs text-[#B0646D] hidden"></p>
                         </div>
@@ -312,7 +299,7 @@
                                 <span id="summaryDelivery">₦0</span>
                             </div>
                             <div id="summaryDiscountRow" class="hidden justify-between text-[#B0646D]">
-                                <span>Discount</span>
+                                <span id="summaryDiscountLabel">Discount</span>
                                 <span id="summaryDiscount">-₦0</span>
                             </div>
                         </div>
@@ -517,18 +504,32 @@
 
                     const discMsg = document.getElementById('discountStatusMsg');
                     const discRow = document.getElementById('summaryDiscountRow');
+                    const discLabel = document.getElementById('summaryDiscountLabel');
+                    const clearDiscBtn = document.getElementById('clearDiscountBtn');
                     if (q.discount_error) {
                         discMsg.textContent = q.discount_error;
-                        discMsg.classList.remove('hidden');
+                        discMsg.classList.remove('hidden', 'text-green-400');
+                        discMsg.classList.add('text-[#B0646D]');
                         discRow.classList.add('hidden');
+                        discRow.classList.remove('flex');
+                        clearDiscBtn?.classList.remove('hidden');
                     } else if (q.discount_code && q.discount_amount > 0) {
-                        discMsg.textContent = `Applied ${q.discount_code}`;
-                        discMsg.classList.remove('hidden');
+                        const pctText = q.discount_type === 'percent' && q.discount_value
+                            ? `${Number(q.discount_value)}% off`
+                            : 'promo applied';
+                        discMsg.textContent = `Applied ${q.discount_code} (${pctText}) — you saved ₦${Number(q.discount_amount).toLocaleString('en-NG')}`;
+                        discMsg.classList.remove('hidden', 'text-[#B0646D]');
+                        discMsg.classList.add('text-green-400');
+                        if (discLabel) discLabel.textContent = `Promo (${q.discount_code}${q.discount_type === 'percent' && q.discount_value ? ` · ${Number(q.discount_value)}% off` : ''})`;
                         discRow.classList.remove('hidden');
+                        discRow.classList.add('flex');
                         document.getElementById('summaryDiscount').textContent = '-₦' + Number(q.discount_amount).toLocaleString('en-NG');
+                        clearDiscBtn?.classList.remove('hidden');
                     } else {
                         discMsg.classList.add('hidden');
                         discRow.classList.add('hidden');
+                        discRow.classList.remove('flex');
+                        clearDiscBtn?.classList.add('hidden');
                     }
 
                     const credRow = document.getElementById('zeCreditRow');
@@ -563,7 +564,20 @@
             document.getElementById('stateZone')?.addEventListener('change', refreshQuote);
             document.getElementById('useZeCreditChk')?.addEventListener('change', refreshQuote);
             document.getElementById('applyDiscountBtn')?.addEventListener('click', () => {
-                activeDiscountCode = document.getElementById('discountCodeInput').value.trim().toUpperCase();
+                activeDiscountCode = document.getElementById('discountCodeInput').value.trim().toUpperCase().replace(/\s+/g, '');
+                refreshQuote();
+            });
+            document.getElementById('discountCodeInput')?.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    activeDiscountCode = e.target.value.trim().toUpperCase().replace(/\s+/g, '');
+                    refreshQuote();
+                }
+            });
+            document.getElementById('clearDiscountBtn')?.addEventListener('click', () => {
+                activeDiscountCode = '';
+                const inp = document.getElementById('discountCodeInput');
+                if (inp) inp.value = '';
                 refreshQuote();
             });
 

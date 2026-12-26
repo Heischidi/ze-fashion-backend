@@ -299,27 +299,83 @@
         }
     }
 
+    function syncDiscountTypeUI() {
+        const typeEl = document.getElementById('dcType');
+        const labelEl = document.getElementById('dcValueLabel');
+        const valEl = document.getElementById('dcValue');
+        if (!typeEl || !valEl) return;
+        if (typeEl.value === 'percent') {
+            if (labelEl) labelEl.textContent = 'Percentage Off (%)';
+            valEl.setAttribute('max', '100');
+            valEl.setAttribute('min', '1');
+            valEl.placeholder = 'e.g. 15';
+        } else {
+            if (labelEl) labelEl.textContent = 'Fixed Amount Off (₦)';
+            valEl.removeAttribute('max');
+            valEl.setAttribute('min', '1');
+            valEl.placeholder = 'e.g. 5000';
+        }
+    }
+
+    document.getElementById('dcType')?.addEventListener('change', syncDiscountTypeUI);
+
     function renderDiscounts() {
         const tbody = document.getElementById('discountsTableBody');
         if (!tbody) return;
         if (!adminDiscounts.length) {
-            tbody.innerHTML = '<tr><td colspan="6" class="px-5 py-6 text-center text-[#F7EDE2]/55">No discount codes yet.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="6" class="px-5 py-6 text-center text-[#F7EDE2]/55">No promo codes yet. Click “+ Create Promo Code” to add one.</td></tr>';
             return;
         }
-        tbody.innerHTML = adminDiscounts.map(d => `
+        tbody.innerHTML = adminDiscounts.map(d => {
+            const isActive = Number(d.is_active) === 1;
+            const codeSafe = escHtml(d.code);
+            const valueLabel = d.type === 'percent' ? `${Number(d.value)}% OFF` : `₦${Number(d.value).toLocaleString()} OFF`;
+            return `
             <tr class="hover:bg-[#360000]/10">
-                <td class="px-5 py-3 font-medium text-[#F7EDE2]">${escHtml(d.code)}</td>
-                <td class="px-5 py-3">${d.type === 'percent' ? `${Number(d.value)}%` : `₦${Number(d.value).toLocaleString()}`}</td>
+                <td class="px-5 py-3 font-medium text-[#F7EDE2] whitespace-nowrap">
+                    <span class="font-mono tracking-wider">${codeSafe}</span>
+                    <button type="button" onclick="zeCopyPromoCode('${codeSafe}')" class="ml-2 text-[10px] uppercase tracking-[0.12em] text-[#B0646D] hover:text-[#F7EDE2] underline">Copy</button>
+                </td>
+                <td class="px-5 py-3 font-medium text-[#F7EDE2]">${valueLabel}</td>
                 <td class="px-5 py-3">₦${Number(d.min_order || 0).toLocaleString()}</td>
                 <td class="px-5 py-3">${d.used_count || 0} / ${d.max_uses || '∞'}</td>
-                <td class="px-5 py-3">${Number(d.is_active) === 1 ? 'Active' : 'Paused'}</td>
+                <td class="px-5 py-3">
+                    <span class="text-[11px] uppercase tracking-[0.12em] ${isActive ? 'text-green-400' : 'text-[#F7EDE2]/45'}">${isActive ? 'Active' : 'Paused'}</span>
+                </td>
                 <td class="px-5 py-3 space-x-2 whitespace-nowrap">
+                    <button type="button" onclick="zeToggleDiscountActive(${d.id}, ${isActive ? 0 : 1})" class="px-2 py-0.5 border border-[#F7EDE2]/25 text-[11px] uppercase">${isActive ? 'Pause' : 'Activate'}</button>
                     <button type="button" onclick="zeEditDiscount(${d.id})" class="text-xs underline">Edit</button>
                     <button type="button" onclick="zeDeleteDiscount(${d.id})" class="text-xs text-[#B0646D]">Delete</button>
                 </td>
-            </tr>
-        `).join('');
+            </tr>`;
+        }).join('');
     }
+
+    window.zeCopyPromoCode = function (code) {
+        if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(code).then(() => showToast(`Copied promo code ${code}`)).catch(() => showToast(code));
+        } else {
+            showToast(code);
+        }
+    };
+
+    window.zeToggleDiscountActive = async function (id, nextActive) {
+        try {
+            const res = await fetch(`${API_ROOT}/api/admin/discount-codes/${id}`, {
+                method: 'PUT',
+                cache: 'no-store',
+                headers: headersJson,
+                body: JSON.stringify({ is_active: nextActive ? 1 : 0 })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) return showToast(data.error || 'Could not update promo code status', true);
+            showToast(nextActive ? 'Promo code activated' : 'Promo code paused');
+            await loadPromoOpsAdmin();
+        } catch (err) {
+            console.error(err);
+            showToast('Network error updating promo code', true);
+        }
+    };
 
     function renderShipping() {
         const tbody = document.getElementById('shippingTableBody');
@@ -370,7 +426,11 @@
     document.getElementById('addDiscountBtn')?.addEventListener('click', () => {
         document.getElementById('discountForm').reset();
         document.getElementById('dcId').value = '';
+        document.getElementById('dcType').value = 'percent';
         document.getElementById('dcActive').checked = true;
+        const t = document.getElementById('discountModalTitle');
+        if (t) t.textContent = 'Create Promo Code';
+        syncDiscountTypeUI();
         const m = document.getElementById('discountModal');
         m.classList.remove('hidden');
         m.classList.add('flex');
@@ -388,13 +448,16 @@
         document.getElementById('dcStart').value = d.starts_at ? String(d.starts_at).slice(0, 10) : '';
         document.getElementById('dcEnd').value = d.ends_at ? String(d.ends_at).slice(0, 10) : '';
         document.getElementById('dcActive').checked = Number(d.is_active) === 1;
+        const t = document.getElementById('discountModalTitle');
+        if (t) t.textContent = 'Edit Promo Code';
+        syncDiscountTypeUI();
         const m = document.getElementById('discountModal');
         m.classList.remove('hidden');
         m.classList.add('flex');
     };
 
     window.zeDeleteDiscount = async function (id) {
-        if (!confirm('Delete this discount code?')) return;
+        if (!confirm('Delete this promo code?')) return;
         try {
             const res = await fetch(`${API_ROOT}/api/admin/discount-codes/${id}`, {
                 method: 'DELETE',
@@ -402,22 +465,30 @@
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             const data = await res.json().catch(() => ({}));
-            if (!res.ok) return showToast(data.error || 'Could not delete discount code', true);
-            showToast('Discount code deleted');
+            if (!res.ok) return showToast(data.error || 'Could not delete promo code', true);
+            showToast('Promo code deleted');
             await loadPromoOpsAdmin();
         } catch (err) {
             console.error(err);
-            showToast('Network error deleting discount code', true);
+            showToast('Network error deleting promo code', true);
         }
     };
 
     document.getElementById('discountForm')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const id = document.getElementById('dcId').value;
+        const type = document.getElementById('dcType').value;
+        const val = Number(document.getElementById('dcValue').value);
+        if (!Number.isFinite(val) || val <= 0) {
+            return showToast('Enter a discount value greater than 0', true);
+        }
+        if (type === 'percent' && val > 100) {
+            return showToast('Percentage must be between 1 and 100', true);
+        }
         const payload = {
-            code: document.getElementById('dcCode').value.trim().toUpperCase(),
-            type: document.getElementById('dcType').value,
-            value: Number(document.getElementById('dcValue').value),
+            code: document.getElementById('dcCode').value.trim().toUpperCase().replace(/\s+/g, ''),
+            type,
+            value: val,
             min_order: Number(document.getElementById('dcMinOrder').value || 0),
             max_uses: document.getElementById('dcMaxUses').value ? Number(document.getElementById('dcMaxUses').value) : null,
             starts_at: document.getElementById('dcStart').value || null,
@@ -432,14 +503,14 @@
                 body: JSON.stringify(payload)
             });
             const data = await res.json().catch(() => ({}));
-            if (!res.ok) return showToast(data.error || 'Could not save discount code', true);
-            showToast('Discount code saved');
+            if (!res.ok) return showToast(data.error || 'Could not save promo code', true);
+            showToast(id ? 'Promo code updated' : `Promo code ${payload.code} created`);
             document.getElementById('discountModal').classList.add('hidden');
             document.getElementById('discountModal').classList.remove('flex');
             await loadPromoOpsAdmin();
         } catch (err) {
             console.error(err);
-            showToast('Network error saving discount code', true);
+            showToast('Network error saving promo code', true);
         }
     });
 

@@ -774,8 +774,8 @@ a {
   z-index: 5;
   display: flex;
   align-items: flex-end;
-  justify-content: center;
-  text-align: center;
+  justify-content: flex-start;
+  text-align: left;
   max-width: 1440px;
   margin: 0 auto;
   padding: calc(var(--header-h) + 1.5rem) 1.25rem 4.75rem;
@@ -786,11 +786,11 @@ a {
 .hero-slide__content .slide-content {
   width: 100%;
   max-width: min(40rem, 100%);
-  margin: 0 auto;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
   will-change: transform;
 }
 
@@ -1146,6 +1146,14 @@ a {
 
 .theme-cream .btn-outline::before { background: var(--burgundy); }
 .theme-cream .btn-outline:hover { color: var(--cream) !important; border-color: var(--burgundy); }
+
+.theme-cream .zp-card { color: var(--noir); }
+.theme-cream .zp-card__title { color: var(--noir) !important; }
+.theme-cream .zp-card__price { color: var(--burgundy); }
+.theme-cream .zp-card__price s { color: rgba(14, 7, 8, 0.45); }
+.theme-cream .zp-card__cat { color: rgba(14, 7, 8, 0.58); }
+.theme-cream .zp-swatch { border-color: rgba(14, 7, 8, 0.25); }
+.theme-cream .zp-swatch-more { color: rgba(14, 7, 8, 0.6); }
 
 /* Burgundy theme */
 .theme-burgundy {

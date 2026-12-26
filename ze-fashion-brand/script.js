@@ -732,7 +732,7 @@ function applySiteMedia(media) {
       heroSlider.innerHTML = slides.map((s, idx) => {
         const bgUrl = zeSafeMediaUrl(s.image_url);
         const mediaStyle = bgUrl ? `background-image:url('${bgUrl.replace(/'/g, '%27')}')` : 'background: radial-gradient(circle at 75% 30%, rgba(54, 0, 0,0.45), #0E0708 70%)';
-        const alignCls = idx % 2 === 1 ? 'hero-slide--left' : 'hero-slide--center';
+        const alignCls = 'hero-slide--left';
         const ctaLabel = s.cta_text || 'Shop Now';
         const ctaHref = s.cta_href || 'collections.html?category=all';
         const HeadingTag = idx === 0 ? 'h1' : 'h2';
@@ -757,7 +757,7 @@ function applySiteMedia(media) {
       }
     } else {
       heroSlider.innerHTML = `
-        <div class="hero-slide hero-slide--center active">
+        <div class="hero-slide hero-slide--left active">
           <div class="hero-slide__media" style="background: radial-gradient(ellipse at 70% 25%, rgba(54, 0, 0,0.55), #0E0708 72%)"></div>
           <div class="hero-slide__shade"></div>
           <div class="hero-slide__content">

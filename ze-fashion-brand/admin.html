@@ -503,12 +503,11 @@
                                                 redemptions</p>
                                         </div>
 
-                                        <!-- Discount Codes -->
+                                        <!-- Promo Codes -->
                                         <div>
-                                            <div class="flex justify-between items-center mb-4">
-                                                <h2 class="text-2xl font-serif text-[#F7EDE2]">Discount Codes</h2>
-                                                <button type="button" id="addDiscountBtn" class="btn-primary">+ Add
-                                                    Discount Code</button>
+                                            <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+                                                <h2 class="text-2xl font-serif text-[#F7EDE2]">Promo Codes</h2>
+                                                <button type="button" id="addDiscountBtn" class="btn-primary btn-sm">+ Create Promo Code</button>
                                             </div>
                                             <div class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-x-auto">
                                                 <table class="w-full text-left text-sm">
@@ -1744,42 +1743,63 @@
         </div>
     </div>
 
-    <!-- Discount Code Modal -->
+    <!-- Promo Code Modal -->
     <div id="discountModal"
         class="fixed inset-0 bg-[#0E0708]/85 hidden items-center justify-center z-50 backdrop-blur-sm p-4">
         <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-6 max-w-md w-full mx-auto">
-            <h2 class="text-2xl font-serif text-[#F7EDE2] mb-4">Discount Code</h2>
+            <h2 id="discountModalTitle" class="text-2xl font-serif text-[#F7EDE2] mb-4">Create Promo Code</h2>
             <form id="discountForm" class="space-y-3">
                 <input type="hidden" id="dcId">
-                <input type="text" id="dcCode" required placeholder="ZEWELCOME10"
-                    class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] uppercase">
-                <div class="grid grid-cols-2 gap-3">
-                    <select id="dcType" class="px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
-                        <option value="percent">Percent (%)</option>
-                        <option value="fixed">Fixed Naira (₦)</option>
-                    </select>
-                    <input type="number" id="dcValue" required placeholder="10"
-                        class="px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                <div>
+                    <label for="dcCode" class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/70 mb-1">Promo Code</label>
+                    <input type="text" id="dcCode" required placeholder="e.g. ZE15"
+                        class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] uppercase">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
-                    <input type="number" id="dcMinOrder" placeholder="Min order (₦)"
-                        class="px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
-                    <input type="number" id="dcMaxUses" placeholder="Max uses (optional)"
-                        class="px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    <div>
+                        <label for="dcType" class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/70 mb-1">Discount Type</label>
+                        <select id="dcType" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                            <option value="percent">Percentage (%)</option>
+                            <option value="fixed">Fixed Naira (₦)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="dcValue" id="dcValueLabel" class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/70 mb-1">Percentage Off (%)</label>
+                        <input type="number" id="dcValue" required min="1" max="100" step="any" placeholder="e.g. 15"
+                            class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="dcMinOrder" class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/70 mb-1">Min Order (₦, optional)</label>
+                        <input type="number" id="dcMinOrder" min="0" placeholder="0"
+                            class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    </div>
+                    <div>
+                        <label for="dcMaxUses" class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/70 mb-1">Max Uses (optional)</label>
+                        <input type="number" id="dcMaxUses" min="1" placeholder="Unlimited"
+                            class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3 text-xs">
-                    <input type="date" id="dcStart"
-                        class="px-2 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
-                    <input type="date" id="dcEnd"
-                        class="px-2 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    <div>
+                        <label for="dcStart" class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/70 mb-1">Start Date (optional)</label>
+                        <input type="date" id="dcStart"
+                            class="w-full px-2 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    </div>
+                    <div>
+                        <label for="dcEnd" class="block text-[11px] uppercase tracking-[0.15em] text-[#F7EDE2]/70 mb-1">Expiry Date (optional)</label>
+                        <input type="date" id="dcEnd"
+                            class="w-full px-2 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2]">
+                    </div>
                 </div>
-                <label class="flex items-center gap-2 text-sm text-[#F7EDE2]/80"><input type="checkbox" id="dcActive"
-                        checked class="accent-[#360000]"> Active</label>
+                <label class="flex items-center gap-2 text-xs text-[#F7EDE2]/80 pt-1"><input type="checkbox" id="dcActive"
+                        checked class="accent-[#360000]"> Active — customers can apply this code at checkout</label>
                 <div class="flex gap-3 pt-2">
                     <button type="button"
                         onclick="document.getElementById('discountModal').classList.add('hidden');document.getElementById('discountModal').classList.remove('flex');"
                         class="flex-1 px-4 py-2 border border-[#F7EDE2]/25 text-[#F7EDE2]">Cancel</button>
-                    <button type="submit" class="flex-1 btn-primary">Save Code</button>
+                    <button type="submit" class="flex-1 btn-primary">Save Promo Code</button>
                 </div>
             </form>
         </div>
