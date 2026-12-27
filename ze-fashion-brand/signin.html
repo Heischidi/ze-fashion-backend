@@ -187,6 +187,7 @@
 
       <div class="flex items-center justify-center px-6 py-16 md:px-14 lg:px-20 bg-[#0E0708]">
         <div class="w-full max-w-md">
+          <div id="authNotice" class="hidden mb-6 p-4 border border-[#B0646D]/60 bg-[#360000]/25 text-xs text-[#F7EDE2] leading-relaxed"></div>
           <div id="signInContainer">
             <span class="eyebrow">Welcome Back</span>
             <h2 class="font-serif text-4xl text-[#F7EDE2] font-normal mt-1 mb-2">Client Sign In</h2>
@@ -224,6 +225,7 @@
             <p class="text-sm text-[#F7EDE2]/70 text-center mt-8">
               New to ZË?
               <button type="button" id="showSignUp"
+                onclick="document.getElementById('signInContainer').classList.add('hidden');document.getElementById('signUpContainer').classList.remove('hidden');"
                 class="text-[#F7EDE2] underline underline-offset-4 ml-1 hover:text-[#F7EDE2]/80">
                 Create Client Account
               </button>
@@ -272,6 +274,7 @@
             <p class="text-sm text-[#F7EDE2]/70 text-center mt-8">
               Already registered?
               <button type="button" id="showSignIn"
+                onclick="document.getElementById('signUpContainer').classList.add('hidden');document.getElementById('signInContainer').classList.remove('hidden');"
                 class="text-[#F7EDE2] underline underline-offset-4 ml-1 hover:text-[#F7EDE2]/80">
                 Sign In
               </button>
@@ -352,6 +355,26 @@
       document.querySelectorAll('.google-oauth-link').forEach((link) => {
         link.href = `${apiRoot}/api/auth/google`;
       });
+
+      const signInContainer = document.getElementById('signInContainer');
+      const signUpContainer = document.getElementById('signUpContainer');
+      const authNotice = document.getElementById('authNotice');
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'signup') {
+        signInContainer?.classList.add('hidden');
+        signUpContainer?.classList.remove('hidden');
+      }
+
+      const authErr = params.get('auth_error');
+      if (authErr && authNotice) {
+        const msgMap = {
+          google_not_configured: 'Google Sign-In is not configured yet on the server. Please sign in with email and password or create an account below.',
+          google_failed: 'Google Sign-In could not be completed. Please try again or continue with email and password.'
+        };
+        authNotice.textContent = msgMap[authErr] || 'Authentication could not be completed. Please try again.';
+        authNotice.classList.remove('hidden');
+      }
     });
   </script>
 </body>

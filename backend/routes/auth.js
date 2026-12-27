@@ -13,66 +13,92 @@ const passport = require('passport');
 
 // Register
 router.post('/register', async (req, res) => {
-    const { name, email, password } = req.body;
-    if (!email || !password) return res.status(400).json({ error: 'Email and password required' });
+    const cleanName = String(req.body.name || '').trim();
+    const cleanEmail = String(req.body.email || '').trim().toLowerCase();
+    const rawPassword = String(req.body.password || '');
 
-    const hashed = bcrypt.hashSync(password, 10);
+    if (!cleanEmail || !rawPassword) {
+        return res.status(400).json({ error: 'Email and password are required.' });
+    }
+    if (rawPassword.length < 6) {
+        return res.status(400).json({ error: 'Password must be at least 6 characters.' });
+    }
+
+    const hashed = bcrypt.hashSync(rawPassword, 10);
     const verificationToken = crypto.randomBytes(32).toString('hex');
 
     try {
         const db = await getDb();
+        const existing = await db.get('SELECT id FROM users WHERE LOWER(email) = LOWER(?)', [cleanEmail]);
+        if (existing) {
+            return res.status(400).json({ error: 'This email is already registered. Please sign in instead.' });
+        }
+
         const result = await db.run(
-            'INSERT INTO users (name, email, password_hash, is_verified, verification_token) VALUES (?,?,?,?,?) RETURNING id',
-            [name || '', email, hashed, 1, verificationToken] // Auto-verify: is_verified = 1
+            `INSERT INTO users (name, email, password_hash, is_verified, verification_token, role)
+             VALUES (?, ?, ?, 1, ?, 'customer') RETURNING id`,
+            [cleanName || cleanEmail.split('@')[0], cleanEmail, hashed, verificationToken]
         );
-        const user = { id: result.lastID, name: name || '', email, role: 'customer' };
+        const user = {
+            id: result.lastID,
+            name: cleanName || cleanEmail.split('@')[0],
+            email: cleanEmail,
+            role: 'customer'
+        };
+        const token = jwt.sign({ id: user.id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '7d' });
 
-        // Generate dynamic link based on current request host (works for localhost and production)
-        const protocol = req.protocol;
-        const host = req.get('host');
-        const verificationLink = `${protocol}://${host}/api/auth/verify?token=${verificationToken}`;
-
-        // Send verification email (Optional now, but good to keep logic if SMTP is added later)
-        // await sendVerificationEmail(email, verificationLink); 
-
-        // For DEV/DEMO purposes: Return the link in the response
         res.json({
-            message: 'Registration successful.',
-            devLink: verificationLink
+            message: 'Account created successfully.',
+            token,
+            user
         });
     } catch (e) {
-        if (e.code === '23505' || e.message.includes('duplicate key value')) {
-            return res.status(400).json({ error: 'Email already registered' });
+        if (e.code === '23505' || String(e.message || '').includes('duplicate key value')) {
+            return res.status(400).json({ error: 'This email is already registered.' });
         }
-        console.error(e);
-        res.status(500).json({ error: 'Database error' });
+        console.error('Register error:', e);
+        res.status(500).json({ error: 'Database error while creating account.' });
     }
 });
 
 // Login
 router.post('/login', async (req, res) => {
-    const { email, password } = req.body;
-    if (!email || !password) return res.status(400).json({ error: 'Email and password required' });
+    const cleanEmail = String(req.body.email || '').trim().toLowerCase();
+    const rawPassword = String(req.body.password || '');
+    if (!cleanEmail || !rawPassword) {
+        return res.status(400).json({ error: 'Email and password are required.' });
+    }
 
     try {
         const db = await getDb();
-        const user = await db.get('SELECT * FROM users WHERE email = ?', [email]);
-        if (!user) return res.status(400).json({ error: 'Invalid credentials' });
+        const user = await db.get('SELECT * FROM users WHERE LOWER(email) = LOWER(?)', [cleanEmail]);
+        if (!user) return res.status(400).json({ error: 'Invalid email or password.' });
 
-        const valid = bcrypt.compareSync(password, user.password_hash);
-        if (!valid) return res.status(400).json({ error: 'Invalid credentials' });
+        if (!user.password_hash) {
+            return res.status(400).json({ error: 'This account uses Google Sign-In. Please click Continue with Google.' });
+        }
 
-        // Check verification status - DISABLED for now to allow login without SMTP
-        // if (user.is_verified === 0) {
-        //     return res.status(403).json({ error: 'Please verify your email address before logging in.' });
-        // }
+        const valid = bcrypt.compareSync(rawPassword, user.password_hash);
+        if (!valid) return res.status(400).json({ error: 'Invalid email or password.' });
 
-        const token = jwt.sign({ id: user.id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '7d' });
-        res.json({ token, user: { id: user.id, name: user.name, email: user.email, role: user.role } });
+        const safeUser = {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            role: user.role || 'customer',
+            avatar: user.avatar || null
+        };
+        const token = jwt.sign({ id: safeUser.id, email: safeUser.email, role: safeUser.role }, JWT_SECRET, { expiresIn: '7d' });
+        res.json({ token, user: safeUser });
     } catch (e) {
-        console.error(e);
+        console.error('Login error:', e);
         res.status(500).json({ error: 'Auth error' });
     }
+});
+
+// Provider availability check
+router.get('/providers', (req, res) => {
+    res.json({ google: Boolean(passport.isGoogleConfigured) });
 });
 
 // Verify Email
@@ -90,7 +116,6 @@ router.get('/verify', async (req, res) => {
 
         await db.run('UPDATE users SET is_verified = 1, verification_token = NULL WHERE id = ?', [user.id]);
 
-        // Redirect to frontend success page
         res.redirect(`${FRONTEND_URL}/verify-email.html?status=success`);
     } catch (e) {
         console.error(e);
@@ -98,19 +123,37 @@ router.get('/verify', async (req, res) => {
     }
 });
 
-// Google Auth Routes
-router.get('/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
-
-router.get('/google/callback',
-    passport.authenticate('google', { failureRedirect: `${FRONTEND_URL}/signin.html` }),
-    (req, res) => {
-        // Successful authentication
-        const user = req.user;
-        const token = jwt.sign({ id: user.id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '7d' });
-
-        // Redirect to frontend with token
-        res.redirect(`${FRONTEND_URL}/index.html?token=${token}&user=${encodeURIComponent(JSON.stringify(user))}`);
+// Google Auth Routes (stateless JWT redirect — no fragile cross-site session cookies)
+router.get('/google', (req, res, next) => {
+    if (!passport.isGoogleConfigured) {
+        return res.redirect(`${FRONTEND_URL}/signin.html?auth_error=google_not_configured`);
     }
-);
+    return passport.authenticate('google', { scope: ['profile', 'email'], session: false })(req, res, next);
+});
+
+router.get('/google/callback', (req, res, next) => {
+    if (!passport.isGoogleConfigured) {
+        return res.redirect(`${FRONTEND_URL}/signin.html?auth_error=google_not_configured`);
+    }
+    return passport.authenticate('google', { session: false }, (err, user) => {
+        if (err || !user) {
+            console.error('Google OAuth callback error:', err ? err.message : 'No user returned');
+            return res.redirect(`${FRONTEND_URL}/signin.html?auth_error=google_failed`);
+        }
+        const safeUser = {
+            id: user.id,
+            name: user.name || '',
+            email: user.email,
+            role: user.role || 'customer',
+            avatar: user.avatar || null
+        };
+        const token = jwt.sign(
+            { id: safeUser.id, email: safeUser.email, role: safeUser.role },
+            JWT_SECRET,
+            { expiresIn: '7d' }
+        );
+        return res.redirect(`${FRONTEND_URL}/index.html?token=${encodeURIComponent(token)}&user=${encodeURIComponent(JSON.stringify(safeUser))}`);
+    })(req, res, next);
+});
 
 module.exports = router;

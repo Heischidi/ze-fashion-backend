@@ -618,11 +618,18 @@ const userStr = urlParams.get('user');
 
 if (googleToken && userStr) {
   try {
-    const user = JSON.parse(decodeURIComponent(userStr));
+    let user;
+    try {
+      user = JSON.parse(userStr);
+    } catch (_) {
+      user = JSON.parse(decodeURIComponent(userStr));
+    }
     sessionStorage.setItem('ze_token', googleToken);
     sessionStorage.setItem('ze_user', JSON.stringify(user));
     window.history.replaceState({}, document.title, window.location.pathname);
-    window.location.href = 'index.html';
+    if (!window.location.pathname.endsWith('index.html') && window.location.pathname !== '/') {
+      window.location.href = 'index.html';
+    }
   } catch (e) {
     console.error('Error parsing user data', e);
   }
@@ -1604,13 +1611,48 @@ if (window.location.pathname.match(/(men|women|kids)\.html/)) {
     });
   }
 
+  const signInContainerEl = document.getElementById('signInContainer');
+  const signUpContainerEl = document.getElementById('signUpContainer');
+  const showSignUpBtn = document.getElementById('showSignUp');
+  const showSignInBtn = document.getElementById('showSignIn');
+  if (showSignUpBtn && !showSignUpBtn.dataset.bound) {
+    showSignUpBtn.dataset.bound = '1';
+    showSignUpBtn.addEventListener('click', () => {
+      signInContainerEl?.classList.add('hidden');
+      signUpContainerEl?.classList.remove('hidden');
+    });
+  }
+  if (showSignInBtn && !showSignInBtn.dataset.bound) {
+    showSignInBtn.dataset.bound = '1';
+    showSignInBtn.addEventListener('click', () => {
+      signUpContainerEl?.classList.add('hidden');
+      signInContainerEl?.classList.remove('hidden');
+    });
+  }
+
   const signUpForm = document.getElementById('signUpForm');
   if (signUpForm) {
     signUpForm.addEventListener('submit', async function (e) {
       e.preventDefault();
       const name = document.getElementById('signup-name').value.trim();
-      const email = document.getElementById('signup-email').value.trim();
+      const email = document.getElementById('signup-email').value.trim().toLowerCase();
       const password = document.getElementById('signup-password').value;
+
+      if (!name || !email || !password) {
+        showToast('Please fill in your name, email, and password.', true);
+        return;
+      }
+      if (password.length < 6) {
+        showToast('Password must be at least 6 characters.', true);
+        return;
+      }
+
+      const submitBtn = signUpForm.querySelector('button[type="submit"]');
+      const originalLabel = submitBtn ? submitBtn.textContent : 'Join ZË';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Creating Account...';
+      }
 
       try {
         const res = await fetch(API_ROOT + '/api/auth/register', {
@@ -1618,42 +1660,37 @@ if (window.location.pathname.match(/(men|women|kids)\.html/)) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email, password })
         });
-        const data = await res.json();
-        if (!res.ok) { showToast(data.error || 'Sign up failed'); return; }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          showToast(data.error || 'Could not create account.', true);
+          return;
+        }
 
-        showToast(data.message || 'Account created. Please verify your email.');
+        if (data.token && data.user) {
+          sessionStorage.setItem('ze_token', data.token);
+          sessionStorage.setItem('ze_user', JSON.stringify(data.user));
+          showToast('Account created! Welcome to Zë');
+          await syncCart();
+          const redirectTarget = new URLSearchParams(window.location.search).get('redirect');
+          setTimeout(() => {
+            window.location.href = redirectTarget || 'account.html';
+          }, 700);
+          return;
+        }
 
-        if (data.devLink) {
-          const linkContainer = document.createElement('div');
-          linkContainer.className = 'mt-4 p-5 bg-[#150C0E] border border-[#360000] text-center';
-          linkContainer.innerHTML = `
-            <p class="text-[#F7EDE2] font-serif text-lg mb-2">Verification Link (Demo Mode)</p>
-            <a href="${data.devLink}" target="_blank" class="block w-full break-all text-[#D99B9F] hover:text-[#F7EDE2] underline p-3 bg-[#0E0708]/70 text-sm">
-              Click to Verify Account
-            </a>
-            <p class="text-xs text-gray-400 mt-3">Open this link to activate your account.</p>
-          `;
-
-          signUpForm.innerHTML = '';
-          signUpForm.appendChild(linkContainer);
-
-          const backBtn = document.createElement('button');
-          backBtn.type = 'button';
-          backBtn.className = 'mt-4 w-full text-center text-gray-400 hover:text-white text-xs uppercase tracking-[0.2em] underline';
-          backBtn.textContent = 'Back to Sign In';
-          backBtn.onclick = () => location.reload();
-          signUpForm.appendChild(backBtn);
-        } else {
-          const signInContainer = document.getElementById('signInContainer');
-          const signUpContainer = document.getElementById('signUpContainer');
-          if (signInContainer && signUpContainer) {
-            signUpContainer.classList.add('hidden');
-            signInContainer.classList.remove('hidden');
-          }
+        showToast(data.message || 'Account created. You can now sign in.');
+        if (signInContainerEl && signUpContainerEl) {
+          signUpContainerEl.classList.add('hidden');
+          signInContainerEl.classList.remove('hidden');
         }
       } catch (err) {
         console.error(err);
-        showToast('Sign up error');
+        showToast('Network error while creating account.', true);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalLabel;
+        }
       }
     });
   }

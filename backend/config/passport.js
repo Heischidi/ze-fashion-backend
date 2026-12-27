@@ -1,6 +1,10 @@
 const passport = require('passport');
 const GoogleStrategy = require('passport-google-oauth20').Strategy;
 const { getDb } = require('../db');
+const { ensureZePlatformSchema } = require('../utils/zePlatformSchema');
+
+const isGoogleConfigured = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+passport.isGoogleConfigured = isGoogleConfigured;
 
 passport.serializeUser((user, done) => {
     done(null, user.id);
@@ -9,65 +13,80 @@ passport.serializeUser((user, done) => {
 passport.deserializeUser(async (id, done) => {
     try {
         const db = await getDb();
-        const user = await db.get('SELECT * FROM users WHERE id = ?', [id]);
+        const user = await db.get('SELECT id, name, email, role, avatar, google_id FROM users WHERE id = ?', [id]);
         done(null, user);
     } catch (err) {
         done(err, null);
     }
 });
 
-if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
+if (isGoogleConfigured) {
     passport.use(new GoogleStrategy({
         clientID: process.env.GOOGLE_CLIENT_ID,
         clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-        callbackURL: "/api/auth/google/callback"
+        callbackURL: process.env.GOOGLE_CALLBACK_URL || '/api/auth/google/callback',
+        proxy: true
     }, async (accessToken, refreshToken, profile, done) => {
         try {
             const db = await getDb();
+            await ensureZePlatformSchema(db);
 
-            // Check if user exists
+            const email = String(profile.emails?.[0]?.value || '').trim().toLowerCase();
+            if (!email) {
+                return done(new Error('Google account did not return an email address.'), null);
+            }
+            const photo = profile.photos?.[0]?.value || null;
+            const displayName = String(profile.displayName || '').trim() || email.split('@')[0];
+
+            // 1. Match by google_id
             let user = await db.get('SELECT * FROM users WHERE google_id = ?', [profile.id]);
-
             if (user) {
-                return done(null, user);
+                return done(null, {
+                    id: user.id,
+                    name: user.name || displayName,
+                    email: user.email,
+                    role: user.role || 'customer',
+                    avatar: user.avatar || photo
+                });
             }
 
-            // Check if email exists (link account)
-            const email = profile.emails[0].value;
-            user = await db.get('SELECT * FROM users WHERE email = ?', [email]);
-
+            // 2. Match by email (link existing account)
+            user = await db.get('SELECT * FROM users WHERE LOWER(email) = LOWER(?)', [email]);
             if (user) {
-                // Update existing user with google_id and avatar
-                await db.run('UPDATE users SET google_id = ?, avatar = ? WHERE id = ?',
-                    [profile.id, profile.photos[0].value, user.id]);
-                user.google_id = profile.id;
-                user.avatar = profile.photos[0].value;
-                return done(null, user);
+                await db.run(
+                    'UPDATE users SET google_id = ?, avatar = COALESCE(?, avatar), is_verified = 1 WHERE id = ?',
+                    [profile.id, photo, user.id]
+                );
+                return done(null, {
+                    id: user.id,
+                    name: user.name || displayName,
+                    email: user.email,
+                    role: user.role || 'customer',
+                    avatar: photo || user.avatar || null
+                });
             }
 
-            // Create new user
+            // 3. Create new customer account
             const result = await db.run(
-                'INSERT INTO users (name, email, google_id, avatar, is_verified) VALUES (?, ?, ?, ?, 1)',
-                [profile.displayName, email, profile.id, profile.photos[0].value]
+                `INSERT INTO users (name, email, google_id, avatar, is_verified, role)
+                 VALUES (?, ?, ?, ?, 1, 'customer') RETURNING id`,
+                [displayName, email, profile.id, photo]
             );
 
-            user = {
+            return done(null, {
                 id: result.lastID,
-                name: profile.displayName,
-                email: email,
-                google_id: profile.id,
-                avatar: profile.photos[0].value,
-                role: 'customer'
-            };
-
-            done(null, user);
-
+                name: displayName,
+                email,
+                role: 'customer',
+                avatar: photo
+            });
         } catch (err) {
-            done(err, null);
+            console.error('Google OAuth strategy error:', err);
+            return done(err, null);
         }
     }));
 } else {
-    console.warn("GOOGLE_CLIENT_ID or GOOGLE_CLIENT_SECRET missing. Google Auth disabled.");
+    console.warn('GOOGLE_CLIENT_ID or GOOGLE_CLIENT_SECRET missing. Google Auth disabled.');
 }
 
 module.exports = passport;

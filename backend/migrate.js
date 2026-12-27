@@ -21,11 +21,18 @@ async function seed() {
     password_hash TEXT,
     name TEXT,
     google_id TEXT,
+    avatar TEXT,
     is_verified INTEGER DEFAULT 0,
     verification_token TEXT,
     role VARCHAR(50) DEFAULT 'customer',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
   );`);
+  try {
+    await db.exec(`ALTER TABLE users ADD COLUMN IF NOT EXISTS google_id TEXT;`);
+    await db.exec(`ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar TEXT;`);
+  } catch (e) {
+    console.log("Users schema update skipped: " + e.message);
+  }
 
   // 2. Categories
   await db.exec(`CREATE TABLE IF NOT EXISTS categories (

@@ -137,6 +137,8 @@ function safeJsonParse(raw, fallback) {
 
 async function ensureZePlatformSchema(db) {
   // 1. Extend users table
+  await db.exec(`ALTER TABLE users ADD COLUMN IF NOT EXISTS google_id TEXT;`);
+  await db.exec(`ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar TEXT;`);
   await db.exec(`ALTER TABLE users ADD COLUMN IF NOT EXISTS phone TEXT;`);
   await db.exec(`ALTER TABLE users ADD COLUMN IF NOT EXISTS measurements TEXT;`);
   await db.exec(`ALTER TABLE users ADD COLUMN IF NOT EXISTS ze_credit_balance DECIMAL(12, 2) DEFAULT 0;`);
