@@ -59,6 +59,8 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 
 body {
@@ -68,9 +70,18 @@ body {
   font-weight: 400;
   font-size: 0.96rem;
   letter-spacing: 0.01em;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+.ze-lock-y {
+  overflow-x: hidden;
+  max-width: 100%;
+  touch-action: pan-y;
+  overscroll-behavior-x: none;
 }
 
 ::selection {
@@ -1538,6 +1549,14 @@ select:focus {
 }
 
 select option { background: var(--noir); color: var(--cream); }
+
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([readonly]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
 
 label { letter-spacing: 0.04em; }
 
