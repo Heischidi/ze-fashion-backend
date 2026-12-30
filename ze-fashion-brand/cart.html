@@ -240,7 +240,7 @@
             </div>
         </section>
 
-        <section class="section theme-cream">
+        <section id="bagRecommendationsSection" class="section theme-cream hidden">
             <div class="container-wide">
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 md:mb-8">
                     <div>
@@ -319,44 +319,13 @@
             const LEGACY_CART_KEY = 'ze_cart_v1';
             const FALLBACK_IMG = 'images/greenoxgirlstandingplaceholder.jpeg';
 
-            const CURATED_PAIRINGS = [
-                {
-                    id: 'atelier-leather-tote',
-                    title: 'Zë Structured Leather Tote',
-                    name: 'Zë Structured Leather Tote',
-                    price: 185000,
-                    category: 'Leather Goods',
-                    image: 'images/leatherbagdisplayplaceholder.jpeg',
-                    image_url: 'images/leatherbagdisplayplaceholder.jpeg'
-                },
-                {
-                    id: 'noir-scarf-coffret',
-                    title: 'Printed Silk Twill Scarf Coffret',
-                    name: 'Printed Silk Twill Scarf Coffret',
-                    price: 68000,
-                    category: 'Silk & Accents',
-                    image: 'images/scarfsinboxcloseupplaceholder.jpeg',
-                    image_url: 'images/scarfsinboxcloseupplaceholder.jpeg'
-                },
-                {
-                    id: 'gilded-collar-drop',
-                    title: 'Sculpted Gold Architectural Drop',
-                    name: 'Sculpted Gold Architectural Drop',
-                    price: 94000,
-                    category: 'Fine Objects',
-                    image: 'images/jewelrycloseupgoldplaceholder.jpeg',
-                    image_url: 'images/jewelrycloseupgoldplaceholder.jpeg'
-                },
-                {
-                    id: 'velvet-noir-extrait',
-                    title: 'Contrast 03 Signature Extrait',
-                    name: 'Contrast 03 Signature Extrait',
-                    price: 145000,
-                    category: 'Parfum',
-                    image: 'images/islandperfumeplaceholder.jpeg',
-                    image_url: 'images/islandperfumeplaceholder.jpeg'
-                }
-            ];
+            const RESOLVE_API = () => (
+                typeof API_ROOT !== 'undefined' && API_ROOT
+                    ? API_ROOT
+                    : (window.API_ROOT || ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:4000' : 'https://ze-fashion-backend.onrender.com'))
+            );
+
+            let liveCatalogProducts = null;
 
             function readCart() {
                 try {
@@ -491,16 +460,42 @@
                 }
             }
 
-            function renderRecommendations() {
+            async function renderRecommendations() {
+                const section = document.getElementById('bagRecommendationsSection');
                 const recGrid = document.getElementById('bagRecommendations');
-                if (!recGrid) return;
+                if (!recGrid || !section) return;
 
-                recGrid.innerHTML = CURATED_PAIRINGS.map((p) => {
+                if (liveCatalogProducts === null) {
+                    try {
+                        const res = await fetch(`${RESOLVE_API()}/api/products?limit=12`);
+                        if (!res.ok) throw new Error('Failed to load recommendations');
+                        const data = await res.json();
+                        liveCatalogProducts = Array.isArray(data.items) ? data.items : (Array.isArray(data) ? data : []);
+                    } catch (err) {
+                        console.error('Bag recommendations error:', err);
+                        liveCatalogProducts = [];
+                    }
+                }
+
+                const inBagIds = new Set(readCart().map((it) => String(it.id)));
+                const suggestions = liveCatalogProducts
+                    .filter((p) => p && p.id !== undefined && !inBagIds.has(String(p.id)))
+                    .slice(0, 4);
+
+                if (!suggestions.length) {
+                    recGrid.innerHTML = '';
+                    section.classList.add('hidden');
+                    return;
+                }
+
+                recGrid.innerHTML = suggestions.map((p) => {
                     if (typeof window.zeProductCard === 'function') {
                         return window.zeProductCard(p);
                     }
-                    const cardTitle = p.title || p.name;
-                    const cardImg = p.image || p.image_url || FALLBACK_IMG;
+                    const cardTitle = p.title || p.name || 'Art Piece';
+                    const rawImg = (Array.isArray(p.images) && p.images[0]) || p.image || p.image_url || FALLBACK_IMG;
+                    const cardImg = typeof window.zeSafeImg === 'function' ? window.zeSafeImg(rawImg) : rawImg;
+                    const cardCat = p.palette_name || p.category_name || p.category || 'Art Piece';
                     return `
                         <article class="zp-card">
                             <a href="product.html?id=${encodeURIComponent(p.id)}" class="zp-card__media">
@@ -511,7 +506,7 @@
                                     <a href="product.html?id=${encodeURIComponent(p.id)}" class="block">
                                         <h3 class="zp-card__title">${cardTitle}</h3>
                                     </a>
-                                    <span class="zp-card__cat">${p.category}</span>
+                                    <span class="zp-card__cat">${cardCat}</span>
                                 </div>
                                 <div class="zp-card__price">${formatNaira(p.price)}</div>
                             </div>
@@ -519,35 +514,13 @@
                     `;
                 }).join('');
 
-                recGrid.querySelectorAll('[data-quick-add]').forEach((btn) => {
-                    btn.addEventListener('click', () => {
-                        const prod = CURATED_PAIRINGS.find((x) => x.id === btn.dataset.quickAdd);
-                        if (!prod) return;
-                        const cart = readCart();
-                        const existing = cart.find((c) => String(c.id) === String(prod.id));
-                        if (existing) {
-                            existing.quantity = (Number(existing.quantity) || 1) + 1;
-                        } else {
-                            cart.push({
-                                id: prod.id,
-                                title: prod.title || prod.name,
-                                name: prod.name || prod.title,
-                                price: prod.price,
-                                image: prod.image || prod.image_url,
-                                quantity: 1,
-                                size: 'One Size'
-                            });
-                        }
-                        saveCart(cart);
-                        renderCart();
-                        if (typeof window.showToast === 'function') {
-                            window.showToast(`${prod.title || prod.name} added to bag`);
-                        }
-                    });
-                });
+                section.classList.remove('hidden');
             }
 
-            window.addEventListener('ze:cart-updated', renderCart);
+            window.addEventListener('ze:cart-updated', () => {
+                renderCart();
+                renderRecommendations();
+            });
 
             document.addEventListener('DOMContentLoaded', () => {
                 const container = document.getElementById('cartItemsContainer');

@@ -113,9 +113,12 @@
 
     <!-- Recommendations (hidden when no other Art Pieces exist) -->
     <div id="recommendedSection" class="hidden mt-14 px-4 md:px-0 border-t border-[#F7EDE2]/12 pt-10">
-      <div class="flex items-center justify-between mb-6">
-        <h2 class="text-sm uppercase tracking-[0.18em] text-[#F7EDE2]/85">More Art Pieces</h2>
-        <a href="collections.html" class="text-xs uppercase tracking-[0.16em] text-[#F7EDE2]/65 hover:text-[#F7EDE2] underline underline-offset-4">View All</a>
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="eyebrow">Curated Suggestions</span>
+          <h2 class="font-serif text-2xl sm:text-3xl text-[#F7EDE2] font-normal mt-1">You May Also Like</h2>
+        </div>
+        <a href="collections.html" class="text-xs uppercase tracking-[0.16em] text-[#F7EDE2]/65 hover:text-[#F7EDE2] underline underline-offset-4 shrink-0">View All</a>
       </div>
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-6 md:gap-x-6" id="recommendedProducts"></div>
     </div>
@@ -199,6 +202,12 @@
 
   <script src="script.js"></script>
   <script>
+    const RESOLVE_API = () => (
+      typeof API_ROOT !== 'undefined' && API_ROOT
+        ? API_ROOT
+        : (window.API_ROOT || ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:4000' : 'https://ze-fashion-backend.onrender.com'))
+    );
+
     let currentProduct = null;
     let selectedSize = 'M';
     let selectedStyle = '';
@@ -267,8 +276,23 @@
       }
 
       try {
-        const res = await fetch(`${API_ROOT}/api/products/${encodeURIComponent(id)}`);
-        if (!res.ok) throw new Error('Art Piece not found');
+        const apiRoot = RESOLVE_API();
+        const url = `${apiRoot}/api/products/${encodeURIComponent(id)}`;
+        let res;
+        try {
+          res = await fetch(url);
+          if (res.status >= 500) throw new Error(`HTTP ${res.status}`);
+        } catch (firstErr) {
+          await new Promise(r => setTimeout(r, 1500));
+          res = await fetch(url);
+        }
+
+        if (res.status === 404) {
+          container.innerHTML = '<div class="py-20 text-center px-4"><p class="text-[#F7EDE2]/80 mb-5">This Art Piece is no longer available.</p><a href="collections.html" class="btn-outline btn-sm">Shop Art Pieces</a></div>';
+          loadRecommendations({ id });
+          return;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
         const product = await res.json();
         currentProduct = product;
@@ -437,10 +461,11 @@
         }
 
         populatePieceNotesModal(product, displayTitle, notes, sizes);
-        loadRecommendations(product.id);
+        loadRecommendations(product);
       } catch (e) {
         console.error(e);
-        container.innerHTML = '<div class="py-20 text-center px-4"><p class="text-[#F7EDE2]/80 mb-5">Failed to load Art Piece details.</p><a href="collections.html" class="btn-outline btn-sm">Back to Shop</a></div>';
+        container.innerHTML = '<div class="py-20 text-center px-4"><p class="text-[#F7EDE2]/80 mb-5">Could not load Art Piece details right now.</p><div class="flex flex-wrap items-center justify-center gap-3"><button type="button" onclick="loadProduct()" class="btn-primary btn-sm">Try Again</button><a href="collections.html" class="btn-outline btn-sm">Back to Shop</a></div></div>';
+        loadRecommendations({ id });
       }
     }
 
@@ -468,14 +493,23 @@
       window.location.href = 'checkout.html';
     }
 
-    async function loadRecommendations(currentId) {
+    async function loadRecommendations(current) {
       try {
-        const res = await fetch(`${API_ROOT}/api/products?limit=8`);
+        const res = await fetch(`${RESOLVE_API()}/api/products?limit=16`);
         const data = await res.json();
         const section = document.getElementById('recommendedSection');
         const container = document.getElementById('recommendedProducts');
-        const list = (Array.isArray(data.items) ? data.items : [])
-          .filter(p => String(p.id) !== String(currentId))
+        const items = Array.isArray(data.items) ? data.items : (Array.isArray(data) ? data : []);
+        const currentId = String(current?.id ?? '');
+        const score = (p) => {
+          let s = 0;
+          if (current?.palette_id && String(p.palette_id) === String(current.palette_id)) s += 2;
+          if (current?.category_id && String(p.category_id) === String(current.category_id)) s += 1;
+          return s;
+        };
+        const list = items
+          .filter(p => String(p.id) !== currentId)
+          .sort((a, b) => score(b) - score(a))
           .slice(0, 4);
         if (list.length > 0 && container && section) {
           container.innerHTML = list.map(p => window.zeProductCard(p)).join('');
@@ -518,7 +552,7 @@
         return;
       }
       try {
-        const res = await fetch(`${API_ROOT}/api/products/${encodeURIComponent(currentProduct.id)}/recommend-size`, {
+        const res = await fetch(`${RESOLVE_API()}/api/products/${encodeURIComponent(currentProduct.id)}/recommend-size`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -549,7 +583,7 @@
         }
       };
       try {
-        const res = await fetch(`${API_ROOT}/api/products/${encodeURIComponent(currentProduct.id)}/recommend-size`, {
+        const res = await fetch(`${RESOLVE_API()}/api/products/${encodeURIComponent(currentProduct.id)}/recommend-size`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
