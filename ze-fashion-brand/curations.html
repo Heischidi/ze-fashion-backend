@@ -232,6 +232,7 @@
               const isUnavailable = mode === 'temporarily_unavailable' || mode === 'not_for_sale';
               const preTerms = window.zeBuildPreorderTermsText ? window.zeBuildPreorderTermsText(p, globalPre) : '';
               const modeLabel = window.zeSellingModeLabel ? window.zeSellingModeLabel(mode) : mode;
+              const { price, compareAt, hasSlash } = window.zeResolvePrice ? window.zeResolvePrice(p) : { price: Number(p.price || 0), compareAt: Number(p.compare_at_price || 0), hasSlash: Number(p.compare_at_price || 0) > Number(p.price || 0) };
 
               return `
                 <div class="ze-curation-piece ${i === 0 ? 'is-active' : ''}" data-pin-idx="${i}">
@@ -245,7 +246,10 @@
                           <span class="text-[0.65rem] uppercase tracking-[0.2em] text-[#B0646D]">0${i + 1} · ${esc(modeLabel)}</span>
                           <h4 class="font-serif text-xl text-[#F7EDE2] mt-0.5"><a href="product.html?id=${encodeURIComponent(p.id)}" class="hover:text-[#D99B9F]">${esc(p.title)}</a></h4>
                         </div>
-                        <span class="font-sans text-sm text-[#F7EDE2] whitespace-nowrap">₦${Number(p.price || 0).toLocaleString()}</span>
+                        <div class="text-right whitespace-nowrap">
+                          <span class="font-sans text-sm text-[#F7EDE2]">₦${price.toLocaleString()}</span>
+                          ${hasSlash ? `<s class="block text-xs text-[#F7EDE2]/45">₦${compareAt.toLocaleString()}</s>` : ''}
+                        </div>
                       </div>
                       ${preTerms ? `<p class="text-[0.72rem] text-[#F7EDE2]/70 mt-1">${esc(preTerms)}</p>` : ''}
                       <div class="mt-3 flex flex-wrap items-center gap-2">
@@ -310,8 +314,10 @@
           const size = sizeEl ? sizeEl.value : 'M';
           const pImg = window.zeSafeImg ? window.zeSafeImg((p.images && p.images[0]) || p.image) : (p.image || 'images/ze-empty.svg');
           const preTerms = window.zeBuildPreorderTermsText ? window.zeBuildPreorderTermsText(p, globalPre) : '';
-          await window.addToCart(p.id, p.title, pImg, Number(p.price || 0), {
+          const { price, compareAt } = window.zeResolvePrice ? window.zeResolvePrice(p) : { price: Number(p.price || 0), compareAt: Number(p.compare_at_price || 0) };
+          await window.addToCart(p.id, p.title, pImg, price, {
             size,
+            compare_at_price: compareAt,
             selling_mode: p.selling_mode || 'in_stock',
             preorder_terms_snapshot: preTerms
           });

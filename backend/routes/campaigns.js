@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { getDb } = require('../db');
-const { ensureZePlatformSchema, safeJsonParse } = require('../utils/zePlatformSchema');
+const { ensureZePlatformSchema, safeJsonParse, enrichProduct } = require('../utils/zePlatformSchema');
 
 function isCampaignLive(row) {
   if (!row || Number(row.is_active ?? 1) !== 1) return false;
@@ -68,15 +68,10 @@ router.get('/:slug', async (req, res) => {
       : [];
     const products = allProducts
       .filter((pr) => productIdSet.has(Number(pr.id)) || paletteIdSet.has(Number(pr.palette_id)))
-      .map((pr) => {
-        const images = safeJsonParse(pr.images, pr.image_url ? [pr.image_url] : []);
-        return {
-          ...pr,
-          images: Array.isArray(images) ? images : [],
-          sizes: safeJsonParse(pr.sizes, ['XS', 'S', 'M', 'L', 'XL']),
-          variants: safeJsonParse(pr.variants, [])
-        };
-      });
+      .map((pr) => ({
+        ...enrichProduct(pr),
+        sizes: safeJsonParse(pr.sizes, ['XS', 'S', 'M', 'L', 'XL'])
+      }));
 
     let discount = null;
     if (campaign.discount_code) {

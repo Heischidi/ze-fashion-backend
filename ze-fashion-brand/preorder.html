@@ -222,9 +222,7 @@
             const imgs = Array.isArray(p.images) ? p.images : [];
             const rawImg = imgs[0] || p.image || 'images/ze-empty.svg';
             const img = window.zeSafeImg ? window.zeSafeImg(rawImg) : rawImg;
-            const price = Number(p.price || 0);
-            const compareAt = Number(p.compare_at_price || 0);
-            const hasDiscount = compareAt > price && price > 0;
+            const { price, compareAt, hasSlash: hasDiscount } = window.zeResolvePrice ? window.zeResolvePrice(p) : { price: Number(p.price || 0), compareAt: Number(p.compare_at_price || 0), hasSlash: Number(p.compare_at_price || 0) > Number(p.price || 0) };
             const pctOff = hasDiscount ? Math.round(((compareAt - price) / compareAt) * 100) : 0;
             const fulfilText = p.expected_fulfilment_text || 'Expected delivery begins February 2027';
             const preNotes = p.preorder_notes || '';
@@ -255,7 +253,7 @@
                   </div>
                   <div class="flex gap-2 pt-1">
                     <a href="product.html?id=${encodeURIComponent(p.id)}" class="flex-1 text-center py-2.5 border border-[#F7EDE2]/25 text-xs uppercase tracking-[0.16em] text-[#F7EDE2] hover:border-[#F7EDE2]">View Piece</a>
-                    <button type="button" onclick="window.addToCart(${Number(p.id)}, '${safeTitleJs}', '${safeImgJs}', ${price}, { selling_mode: 'pre_order', preorder_terms_snapshot: '${safeTermsJs}' })" class="flex-1 py-2.5 bg-[#360000] hover:bg-[#8E3B46] text-xs uppercase tracking-[0.16em] text-[#F7EDE2]">Pre-Order</button>
+                    <button type="button" onclick="window.addToCart(${Number(p.id)}, '${safeTitleJs}', '${safeImgJs}', ${price}, { selling_mode: 'pre_order', compare_at_price: ${compareAt}, preorder_terms_snapshot: '${safeTermsJs}' })" class="flex-1 py-2.5 bg-[#360000] hover:bg-[#8E3B46] text-xs uppercase tracking-[0.16em] text-[#F7EDE2]">Pre-Order</button>
                   </div>
                 </div>
               </article>

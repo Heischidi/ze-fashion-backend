@@ -26,7 +26,7 @@ const DEFAULT_CONSULTATION_CONFIG = {
 
 const DEFAULT_SPA_CONFIG = {
   enabled: true,
-  threshold: 50000,
+  threshold: 65000,
   location: 'Gwarinpa, Abuja',
   contact_phone: '+234 701 748 3293',
   validity_days: 7
@@ -541,11 +541,66 @@ async function ensureZePlatformSchema(db) {
   await db.run(
     "INSERT INTO site_settings (key, value) VALUES ('shipping_rates_seeded', '1') ON CONFLICT (key) DO UPDATE SET value = '1', updated_at = CURRENT_TIMESTAMP"
   );
+
+  // 12. One-time migration: update complimentary spa threshold to ₦65,000
+  const spa65kMigrated = await db.get("SELECT value FROM site_settings WHERE key = 'spa_threshold_65k_migrated'");
+  if (!spa65kMigrated) {
+    const existingSpa = await db.get("SELECT value FROM store_settings WHERE key = 'spa_config'");
+    const parsedSpa = safeJsonParse(existingSpa?.value, { ...DEFAULT_SPA_CONFIG });
+    const nextSpa = { ...DEFAULT_SPA_CONFIG, ...parsedSpa, threshold: 65000 };
+    await db.run(
+      "INSERT INTO store_settings (key, value) VALUES ('spa_config', ?) ON CONFLICT (key) DO UPDATE SET value = ?, updated_at = CURRENT_TIMESTAMP",
+      [JSON.stringify(nextSpa), JSON.stringify(nextSpa)]
+    );
+    await db.run(
+      "INSERT INTO site_settings (key, value) VALUES ('spa_threshold_65k_migrated', '1') ON CONFLICT (key) DO UPDATE SET value = '1', updated_at = CURRENT_TIMESTAMP"
+    );
+  }
+}
+
+function enrichProduct(p) {
+  if (!p) return null;
+  const images = safeJsonParse(p.images, p.image_url ? [p.image_url] : []);
+  const variants = safeJsonParse(p.variants, []);
+  const piece_notes = safeJsonParse(p.piece_notes, {});
+  const stock = Number(p.stock || 0);
+  const reserved = Number(p.reserved_stock || 0);
+  const available = Math.max(0, stock - reserved);
+  const mode = String(p.selling_mode || 'pre_order').toLowerCase();
+  const isPreorder = ['pre_order', 'preorder', 'in_stock_and_preorder'].includes(mode);
+  const regularPrice = Number(p.price || 0);
+  const preorderPrice = (p.preorder_price !== null && p.preorder_price !== undefined && Number(p.preorder_price) > 0)
+    ? Number(p.preorder_price)
+    : null;
+  const rawCompare = (p.compare_at_price !== null && p.compare_at_price !== undefined && Number(p.compare_at_price) > 0)
+    ? Number(p.compare_at_price)
+    : null;
+  const effectivePrice = (isPreorder && preorderPrice !== null) ? preorderPrice : regularPrice;
+  const candidateCompare = (isPreorder && preorderPrice !== null && preorderPrice < regularPrice)
+    ? Math.max(regularPrice, rawCompare || 0)
+    : rawCompare;
+  const compareAt = (candidateCompare && candidateCompare > effectivePrice) ? candidateCompare : null;
+
+  return {
+    ...p,
+    images: Array.isArray(images) ? images : [],
+    variants: Array.isArray(variants) ? variants : [],
+    piece_notes: (piece_notes && typeof piece_notes === 'object') ? piece_notes : {},
+    selling_mode: p.selling_mode || 'pre_order',
+    is_preorder: isPreorder,
+    regular_price: regularPrice,
+    preorder_price: preorderPrice,
+    price: effectivePrice,
+    compare_at_price: compareAt,
+    stock_level: available,
+    available_stock: available
+  };
 }
 
 module.exports = {
   ensureZePlatformSchema,
   safeJsonParse,
+  enrichProduct,
   DEFAULT_PREORDER_CONFIG,
   DEFAULT_DELIVERY_CONFIG,
   DEFAULT_CONSULTATION_CONFIG,

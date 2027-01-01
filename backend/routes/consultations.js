@@ -3,7 +3,7 @@ const router = express.Router();
 const axios = require('axios');
 const { getDb } = require('../db');
 const { authMiddleware, optionalAuthMiddleware } = require('../utils/rbac');
-const { ensureZePlatformSchema, safeJsonParse } = require('../utils/zePlatformSchema');
+const { ensureZePlatformSchema, safeJsonParse, enrichProduct } = require('../utils/zePlatformSchema');
 const { sendConsultationConfirmationEmail } = require('../utils/email');
 
 const PAYSTACK_SECRET_KEY = process.env.PAYSTACK_SECRET_KEY || 'sk_test_PLACEHOLDER';
@@ -145,12 +145,7 @@ router.get('/my', authMiddleware, async (req, res) => {
         if (!prod) return it;
         return {
           ...it,
-          product: {
-            ...prod,
-            images: safeJsonParse(prod.images, []),
-            variants: safeJsonParse(prod.variants, []),
-            piece_notes: safeJsonParse(prod.piece_notes, {})
-          }
+          product: enrichProduct(prod)
         };
       });
       return { ...sel, items: hydratedItems };

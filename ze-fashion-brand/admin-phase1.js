@@ -558,7 +558,7 @@
                 <div class="grid grid-cols-3 gap-3 items-center">
                     <div>
                         <label class="block text-xs uppercase text-[#F7EDE2]/65 mb-1">Min Spend (₦)</label>
-                        <input type="number" id="setSpaMin" value="${Number(spa.threshold ?? spa.min_spend ?? 50000)}" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                        <input type="number" id="setSpaMin" value="${Number(spa.threshold ?? spa.min_spend ?? 65000)}" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
                     </div>
                     <div>
                         <label class="block text-xs uppercase text-[#F7EDE2]/65 mb-1">Valid Days</label>
@@ -604,7 +604,7 @@
         } else if (key === 'spa_config') {
             value = {
                 enabled: document.getElementById('setSpaEnabled').checked,
-                threshold: Number(document.getElementById('setSpaMin').value || 50000),
+                threshold: Number(document.getElementById('setSpaMin').value || 65000),
                 validity_days: Number(document.getElementById('setSpaDays').value || 7),
                 location: adminSettingsCache.spa_config?.location || 'Gwarinpa, Abuja',
                 contact_phone: document.getElementById('setSpaPhone').value.trim()

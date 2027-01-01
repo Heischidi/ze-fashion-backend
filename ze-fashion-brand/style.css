@@ -253,6 +253,7 @@ a {
 :where(.aspect-3\/4) { aspect-ratio: 3 / 4; }
 :where(.aspect-4\/5) { aspect-ratio: 4 / 5; }
 :where(.aspect-4\/3) { aspect-ratio: 4 / 3; }
+:where(.wrap-break-word) { overflow-wrap: break-word; }
 
 /* Softer, more couture corners */
 .rounded, .rounded-sm, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl,

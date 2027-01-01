@@ -112,6 +112,22 @@ function zeColorToHex(colorName) {
 }
 window.zeColorToHex = zeColorToHex;
 
+window.zeResolvePrice = function (p) {
+  const mode = String(p?.selling_mode || 'pre_order').toLowerCase();
+  const isPre = window.zeIsPreorderMode(mode);
+  const rawPrice = Number(p?.price) || 0;
+  const regPrice = Number(p?.regular_price) || rawPrice;
+  const prePrice = Number(p?.preorder_price) > 0 ? Number(p.preorder_price) : 0;
+  const rawCompare = Number(p?.compare_at_price) > 0 ? Number(p.compare_at_price) : 0;
+  const isAlreadyEnriched = p && p.regular_price !== undefined;
+  const effective = isAlreadyEnriched ? rawPrice : ((isPre && prePrice > 0) ? prePrice : rawPrice);
+  const candidateCompare = (isPre && prePrice > 0 && regPrice > effective)
+    ? Math.max(regPrice, rawCompare)
+    : rawCompare;
+  const compareAt = candidateCompare > effective ? candidateCompare : 0;
+  return { price: effective, compareAt, hasSlash: compareAt > effective && effective > 0 };
+};
+
 window.zeProductCard = function (p, opts = {}) {
   const images = Array.isArray(p.images) && p.images.length > 0
     ? p.images
@@ -124,8 +140,7 @@ window.zeProductCard = function (p, opts = {}) {
   const idLiteral = typeof p.id === 'number'
     ? p.id
     : `'${String(p.id || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
-  const price = Number(p.price) || 0;
-  const compareAt = Number(p.compare_at_price) || 0;
+  const { price, compareAt, hasSlash } = window.zeResolvePrice(p);
   const rawPalette = String(p.palette_name || '').trim();
   const paletteLabel = rawPalette
     ? (/palette/i.test(rawPalette) ? rawPalette : `${rawPalette} Palette`)
@@ -178,7 +193,7 @@ window.zeProductCard = function (p, opts = {}) {
         ${img2 ? `<img src="${img2}" alt="${title}" class="zp-card__alt" loading="lazy" onerror="this.style.display='none'">` : ''}
         ${isUnavailable ? '' : `<button type="button"
           class="zp-card__quick"
-          onclick="event.preventDefault(); event.stopPropagation(); addToCart(${idLiteral}, '${safeTitleJS}', '${img1}', ${price}, { selling_mode: '${sellingMode}' })"
+          onclick="event.preventDefault(); event.stopPropagation(); addToCart(${idLiteral}, '${safeTitleJS}', '${img1}', ${price}, { selling_mode: '${sellingMode}', compare_at_price: ${compareAt} })"
           aria-label="Add ${title} to bag">
           <span class="label">Quick Add</span>
           <span class="plus">+</span>
@@ -190,7 +205,7 @@ window.zeProductCard = function (p, opts = {}) {
         </a>
         <div class="zp-card__price">
           ₦${price.toLocaleString()}
-          ${compareAt > price ? `<s>₦${compareAt.toLocaleString()}</s>` : ''}
+          ${hasSlash ? `<s>₦${compareAt.toLocaleString()}</s>` : ''}
         </div>
         <div class="zp-card__meta">
           ${swatchesHTML}
@@ -563,6 +578,7 @@ window.addToCart = async function (id, title, image, price, extra = {}) {
   const colorVal = extra?.color || '';
   const sellingMode = extra?.selling_mode || 'in_stock';
   const preorderSnapshot = extra?.preorder_terms_snapshot || '';
+  const compareAtVal = Number(extra?.compare_at_price) > Number(price) ? Number(extra.compare_at_price) : null;
 
   const existing = cart.find(item =>
     String(item.id) === String(id) &&
@@ -571,6 +587,9 @@ window.addToCart = async function (id, title, image, price, extra = {}) {
   );
   if (existing) {
     existing.quantity = (existing.quantity || 1) + qtyToAdd;
+    existing.price = Number(price) || existing.price;
+    if (compareAtVal) existing.compare_at_price = compareAtVal;
+    else delete existing.compare_at_price;
     if (preorderSnapshot && !existing.preorder_terms_snapshot) {
       existing.preorder_terms_snapshot = preorderSnapshot;
     }
@@ -582,6 +601,7 @@ window.addToCart = async function (id, title, image, price, extra = {}) {
       image: safeImage,
       price: price,
       quantity: qtyToAdd,
+      ...(compareAtVal ? { compare_at_price: compareAtVal } : {}),
       ...(sizeVal ? { size: sizeVal } : {}),
       ...(colorVal ? { color: colorVal } : {}),
       ...(sellingMode ? { selling_mode: sellingMode } : {}),
@@ -930,9 +950,9 @@ function applyZeCms(cms) {
     }
   });
   document.querySelectorAll('[data-ze-spa-note]').forEach(el => {
-    const spaThreshold = spa.threshold ?? spa.min_spend ?? 50000;
+    const spaThreshold = spa.threshold ?? spa.min_spend ?? 65000;
     if (spa.enabled) {
-      el.textContent = spa.note || `Orders over ₦${Number(spaThreshold).toLocaleString()} include one complimentary spa session in ${spa.location || 'Gwarinpa, Abuja'}.`;
+      el.textContent = spa.note || `Complimentary spa service for orders over ₦${Number(spaThreshold).toLocaleString()} (${spa.location || 'Gwarinpa, Abuja'}).`;
     } else {
       el.textContent = '';
     }

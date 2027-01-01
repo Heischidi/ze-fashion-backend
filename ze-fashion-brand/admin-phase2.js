@@ -254,7 +254,7 @@
     let adminSpa = [];
     let adminSpaConfig = {
         enabled: true,
-        threshold: 50000,
+        threshold: 65000,
         location: 'Gwarinpa, Abuja',
         contact_phone: '+234 701 748 3293',
         validity_days: 7
@@ -264,7 +264,7 @@
         const el = document.getElementById('spaRulesSummary');
         if (!el) return;
         const status = adminSpaConfig.enabled ? 'Active' : 'Paused';
-        el.textContent = `${status} · Orders ≥ ₦${Number(adminSpaConfig.threshold || 50000).toLocaleString()} · ${adminSpaConfig.location || 'Gwarinpa, Abuja'} · Valid ${Number(adminSpaConfig.validity_days || 7)} days · ${adminSpaConfig.contact_phone || '+234 701 748 3293'}`;
+        el.textContent = `${status} · Orders ≥ ₦${Number(adminSpaConfig.threshold || 65000).toLocaleString()} · ${adminSpaConfig.location || 'Gwarinpa, Abuja'} · Valid ${Number(adminSpaConfig.validity_days || 7)} days · ${adminSpaConfig.contact_phone || '+234 701 748 3293'}`;
     }
 
     async function loadPromoOpsAdmin() {
@@ -667,7 +667,7 @@
 
     document.getElementById('editSpaRulesBtn')?.addEventListener('click', () => {
         document.getElementById('spaRuleEnabled').checked = Boolean(adminSpaConfig.enabled);
-        document.getElementById('spaRuleThreshold').value = Number(adminSpaConfig.threshold || 50000);
+        document.getElementById('spaRuleThreshold').value = Number(adminSpaConfig.threshold || 65000);
         document.getElementById('spaRuleValidityDays').value = Number(adminSpaConfig.validity_days || 7);
         document.getElementById('spaRuleLocation').value = adminSpaConfig.location || 'Gwarinpa, Abuja';
         document.getElementById('spaRulePhone').value = adminSpaConfig.contact_phone || '+234 701 748 3293';
@@ -680,7 +680,7 @@
         e.preventDefault();
         const nextConfig = {
             enabled: document.getElementById('spaRuleEnabled').checked,
-            threshold: Number(document.getElementById('spaRuleThreshold').value || 50000),
+            threshold: Number(document.getElementById('spaRuleThreshold').value || 65000),
             validity_days: Number(document.getElementById('spaRuleValidityDays').value || 7),
             location: document.getElementById('spaRuleLocation').value.trim() || 'Gwarinpa, Abuja',
             contact_phone: document.getElementById('spaRulePhone').value.trim() || '+234 701 748 3293'

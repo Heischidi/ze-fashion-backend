@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const axios = require('axios');
 const { getDb } = require('../db');
 const { authMiddleware, optionalAuthMiddleware } = require('../utils/rbac');
-const { ensureZePlatformSchema, safeJsonParse } = require('../utils/zePlatformSchema');
+const { ensureZePlatformSchema, safeJsonParse, enrichProduct } = require('../utils/zePlatformSchema');
 const { sendGiftNotification, sendSpaEntitlementEmail, sendOrderConfirmationEmail } = require('../utils/email');
 const { upload, storeUploadedFile } = require('../utils/mediaStorage');
 
@@ -41,11 +41,12 @@ async function computeOrderQuote(db, { items = [], state_or_zone = 'Abuja (FCT)'
   for (const it of safeItems) {
     const qty = Math.max(1, Number(it.quantity) || 1);
     const dbProd = /^\d+$/.test(String(it.id || '')) ? productMap.get(Number(it.id)) : null;
-    const mode = String(dbProd?.selling_mode || it.selling_mode || 'pre_order').toLowerCase();
-    const isPreorderActive = ['pre_order', 'preorder', 'in_stock_and_preorder'].includes(mode);
-    const unitPrice = dbProd
-      ? ((isPreorderActive && Number(dbProd.preorder_price || 0) > 0) ? Number(dbProd.preorder_price) : Number(dbProd.price || 0))
-      : (Number(it.price) || 0);
+    const enriched = dbProd ? enrichProduct(dbProd) : null;
+    const mode = String(enriched?.selling_mode || it.selling_mode || 'pre_order').toLowerCase();
+    const unitPrice = enriched ? Number(enriched.price || 0) : (Number(it.price) || 0);
+    const compareAtPrice = (enriched && enriched.compare_at_price)
+      ? Number(enriched.compare_at_price)
+      : (Number(it.compare_at_price) > unitPrice ? Number(it.compare_at_price) : null);
     const weightKg = dbProd ? Number(dbProd.weight_kg || 0.5) : (Number(it.weight_kg) || 0.5);
 
     subtotal += unitPrice * qty;
@@ -65,6 +66,7 @@ async function computeOrderQuote(db, { items = [], state_or_zone = 'Abuja (FCT)'
       title: dbProd?.title || it.title || it.name || 'Zë Art Piece',
       name: dbProd?.title || it.name || it.title || 'Zë Art Piece',
       price: unitPrice,
+      compare_at_price: compareAtPrice,
       quantity: qty,
       weight_kg: weightKg,
       selling_mode: mode,
@@ -150,7 +152,7 @@ async function computeOrderQuote(db, { items = [], state_or_zone = 'Abuja (FCT)'
   }
 
   const total = Math.max(0, netBeforeCredit - zeCreditApplied);
-  const spaThreshold = Number(spaCfg.threshold ?? 50000);
+  const spaThreshold = Number(spaCfg.threshold ?? 65000);
   const spaEligible = Boolean(spaCfg.enabled !== false && subtotal > spaThreshold);
 
   return {

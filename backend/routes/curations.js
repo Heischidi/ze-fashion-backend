@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { getDb } = require('../db');
-const { safeJsonParse } = require('../utils/zePlatformSchema');
+const { safeJsonParse, enrichProduct } = require('../utils/zePlatformSchema');
 
 async function hydrateCurations(db, rows) {
   const allProducts = await db.all(
@@ -12,13 +12,7 @@ async function hydrateCurations(db, rows) {
   );
   const byId = new Map();
   for (const prod of allProducts) {
-    byId.set(String(prod.id), {
-      ...prod,
-      images: safeJsonParse(prod.images, []),
-      variants: safeJsonParse(prod.variants, []),
-      piece_notes: safeJsonParse(prod.piece_notes, {}),
-      available_stock: Math.max(0, Number(prod.stock || 0) - Number(prod.reserved_stock || 0))
-    });
+    byId.set(String(prod.id), enrichProduct(prod));
   }
 
   return rows.map(row => {

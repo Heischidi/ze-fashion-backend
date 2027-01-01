@@ -119,21 +119,21 @@
             <span class="eyebrow text-[#B0646D]">Your Styling Profile</span>
             <div class="space-y-2 border-b border-[#F7EDE2]/12 pb-4 min-w-0">
               <p class="text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/65">Saved Body Measurements</p>
-              <div id="profileMeasurementsBox" class="text-sm text-[#F7EDE2]/85 break-words">Checking your profile...</div>
+              <div id="profileMeasurementsBox" class="text-sm text-[#F7EDE2]/85 wrap-break-word">Checking your profile...</div>
             </div>
             <div class="space-y-2 min-w-0">
               <p class="text-xs uppercase tracking-[0.18em] text-[#F7EDE2]/65">Undertone &amp; Colour Palette Notes</p>
-              <div id="profileConsultationBox" class="text-sm text-[#F7EDE2]/85 break-words">Sign in to connect consultation records.</div>
+              <div id="profileConsultationBox" class="text-sm text-[#F7EDE2]/85 wrap-break-word">Sign in to connect consultation records.</div>
             </div>
           </div>
 
           <div class="p-5 sm:p-6 border border-[#F7EDE2]/15 bg-[#14090B] space-y-3 min-w-0">
             <span class="eyebrow">Try Asking</span>
             <div class="flex flex-col gap-2.5 text-left min-w-0">
-              <button type="button" class="assistant-chip w-full break-words text-left text-xs px-3.5 py-2.5 border border-[#F7EDE2]/20 hover:border-[#360000] hover:bg-[#360000]/20 text-[#F7EDE2]/85 transition-colors">What Art Pieces work best for warm, humid Abuja weather?</button>
-              <button type="button" class="assistant-chip w-full break-words text-left text-xs px-3.5 py-2.5 border border-[#F7EDE2]/20 hover:border-[#360000] hover:bg-[#360000]/20 text-[#F7EDE2]/85 transition-colors">What size fits my saved measurements best?</button>
-              <button type="button" class="assistant-chip w-full break-words text-left text-xs px-3.5 py-2.5 border border-[#F7EDE2]/20 hover:border-[#360000] hover:bg-[#360000]/20 text-[#F7EDE2]/85 transition-colors">Suggest burgundy or warm cream tones for evening wear</button>
-              <button type="button" class="assistant-chip w-full break-words text-left text-xs px-3.5 py-2.5 border border-[#F7EDE2]/20 hover:border-[#360000] hover:bg-[#360000]/20 text-[#F7EDE2]/85 transition-colors">When does Pre-order open and when does delivery begin?</button>
+              <button type="button" class="assistant-chip w-full wrap-break-word text-left text-xs px-3.5 py-2.5 border border-[#F7EDE2]/20 hover:border-[#360000] hover:bg-[#360000]/20 text-[#F7EDE2]/85 transition-colors">What Art Pieces work best for warm, humid Abuja weather?</button>
+              <button type="button" class="assistant-chip w-full wrap-break-word text-left text-xs px-3.5 py-2.5 border border-[#F7EDE2]/20 hover:border-[#360000] hover:bg-[#360000]/20 text-[#F7EDE2]/85 transition-colors">What size fits my saved measurements best?</button>
+              <button type="button" class="assistant-chip w-full wrap-break-word text-left text-xs px-3.5 py-2.5 border border-[#F7EDE2]/20 hover:border-[#360000] hover:bg-[#360000]/20 text-[#F7EDE2]/85 transition-colors">Suggest burgundy or warm cream tones for evening wear</button>
+              <button type="button" class="assistant-chip w-full wrap-break-word text-left text-xs px-3.5 py-2.5 border border-[#F7EDE2]/20 hover:border-[#360000] hover:bg-[#360000]/20 text-[#F7EDE2]/85 transition-colors">When does Pre-order open and when does delivery begin?</button>
             </div>
           </div>
         </aside>
@@ -148,7 +148,7 @@
             <a href="consultations.html" class="shrink-0 text-[11px] uppercase tracking-[0.16em] border border-[#F7EDE2]/25 px-3 py-1.5 text-[#F7EDE2] hover:bg-[#360000] transition-colors">Book Consultation</a>
           </div>
 
-          <div id="assistantMessages" class="p-4 sm:p-6 space-y-4 sm:space-y-5 min-h-[260px] lg:min-h-[380px] lg:max-h-[560px] lg:overflow-y-auto overflow-x-hidden overscroll-y-contain break-words">
+          <div id="assistantMessages" class="p-4 sm:p-6 space-y-4 sm:space-y-5 min-h-[260px] lg:min-h-[380px] lg:max-h-[560px] lg:overflow-y-auto overflow-x-hidden overscroll-y-contain wrap-break-word">
             <div class="p-4 border border-[#F7EDE2]/12 bg-[#0E0708]/70 text-sm text-[#F7EDE2]/85 leading-relaxed">
               Welcome to the Zë Style Assistant. Ask about fabric feel in Nigerian heat or harmattan, washing &amp; care instructions, pre-order timing, or Art Pieces suited to your fit and colour preferences.
             </div>
@@ -246,27 +246,29 @@
       function appendBubble(role, text, recs = []) {
         const wrap = document.createElement('div');
         if (role === 'user') {
-          wrap.className = 'ml-auto w-fit max-w-full sm:max-w-xl p-3.5 sm:p-4 bg-[#360000]/35 border border-[#360000] text-sm text-[#F7EDE2] break-words';
+          wrap.className = 'ml-auto w-fit max-w-full sm:max-w-xl p-3.5 sm:p-4 bg-[#360000]/35 border border-[#360000] text-sm text-[#F7EDE2] wrap-break-word';
           wrap.textContent = text;
         } else {
           wrap.className = 'space-y-4 min-w-0';
           const formatted = esc(text).replace(/\n/g, '<br>');
-          let html = `<div class="p-3.5 sm:p-4 border border-[#F7EDE2]/15 bg-[#0E0708]/85 text-sm text-[#F7EDE2]/90 leading-relaxed break-words">${formatted}</div>`;
+          let html = `<div class="p-3.5 sm:p-4 border border-[#F7EDE2]/15 bg-[#0E0708]/85 text-sm text-[#F7EDE2]/90 leading-relaxed wrap-break-word">${formatted}</div>`;
           if (Array.isArray(recs) && recs.length) {
             html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">` + recs.map((r) => {
               const img = window.zeSafeImg ? window.zeSafeImg(r.image) : (r.image || 'images/ze-empty.svg');
               const sizeParam = r.suggested_size ? `, size: '${esc(r.suggested_size).replace(/'/g, "\\'")}'` : '';
+              const rPrice = Number(r.price || 0);
+              const rCompare = Number(r.compare_at_price || 0);
               return `
                 <div class="border border-[#F7EDE2]/15 bg-[#0E0708] p-3 flex gap-3 items-start min-w-0 overflow-hidden">
                   <img src="${esc(img)}" alt="${esc(r.title)}" class="w-16 h-20 object-cover shrink-0" onerror="this.src='images/ze-empty.svg'">
                   <div class="flex-1 min-w-0 space-y-1">
                     <span class="text-[10px] uppercase tracking-[0.16em] text-[#B0646D] block">${esc(r.palette_name)}</span>
                     <a href="product.html?id=${r.id}" class="font-serif text-base text-[#F7EDE2] hover:text-[#B0646D] block truncate">${esc(r.title)}</a>
-                    <p class="text-xs text-[#F7EDE2]/75">₦${Number(r.price || 0).toLocaleString('en-NG')}</p>
+                    <p class="text-xs text-[#F7EDE2]/80">₦${rPrice.toLocaleString('en-NG')}${rCompare > rPrice ? ` <s class="text-[#F7EDE2]/45 ml-1">₦${rCompare.toLocaleString('en-NG')}</s>` : ''}</p>
                     ${r.suggested_size ? `<p class="text-[10px] uppercase tracking-[0.14em] text-emerald-300">Suggested size: ${esc(r.suggested_size)}</p>` : ''}
                     <div class="pt-1.5 flex flex-wrap gap-2">
                       <a href="product.html?id=${r.id}" class="text-[10px] uppercase tracking-[0.14em] border border-[#F7EDE2]/25 px-2 py-1 text-[#F7EDE2]">View Piece</a>
-                      <button type="button" onclick="window.addToCart(${r.id}, '${esc(r.title).replace(/'/g, "\\'")}', '${esc(img).replace(/'/g, "\\'")}', ${Number(r.price || 0)}, { selling_mode: '${esc(r.selling_mode || 'pre_order')}'${sizeParam} })" class="text-[10px] uppercase tracking-[0.14em] bg-[#360000] hover:bg-[#8E3B46] px-2.5 py-1 text-[#F7EDE2]">Add</button>
+                      <button type="button" onclick="window.addToCart(${r.id}, '${esc(r.title).replace(/'/g, "\\'")}', '${esc(img).replace(/'/g, "\\'")}', ${rPrice}, { selling_mode: '${esc(r.selling_mode || 'pre_order')}', compare_at_price: ${rCompare}${sizeParam} })" class="text-[10px] uppercase tracking-[0.14em] bg-[#360000] hover:bg-[#8E3B46] px-2.5 py-1 text-[#F7EDE2]">Add</button>
                     </div>
                   </div>
                 </div>

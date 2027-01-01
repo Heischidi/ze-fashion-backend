@@ -3,7 +3,7 @@ const router = express.Router();
 const axios = require('axios');
 const { getDb } = require('../db');
 const { optionalAuthMiddleware } = require('../utils/rbac');
-const { ensureZePlatformSchema, safeJsonParse } = require('../utils/zePlatformSchema');
+const { ensureZePlatformSchema, safeJsonParse, enrichProduct } = require('../utils/zePlatformSchema');
 
 const DEFAULT_SIZE_CHART_CM = [
   { size: 'XS', bust: 82, waist: 64, hips: 89 },
@@ -163,8 +163,9 @@ function scoreArtPieces(promptText, profile, products) {
 
 function formatRecommendationCard(entry, measurements) {
   const { product, notes } = entry;
-  const images = safeJsonParse(product.images, product.image_url ? [product.image_url] : []);
-  const variants = safeJsonParse(product.variants, []);
+  const enriched = enrichProduct(product);
+  const images = enriched.images;
+  const variants = enriched.variants;
   const availableSizes = [...new Set(
     variants.map((v) => (typeof v === 'string' ? v : v?.size)).filter(Boolean)
   )];
@@ -177,16 +178,17 @@ function formatRecommendationCard(entry, measurements) {
   const storyNote = notes.story || '';
 
   return {
-    id: product.id,
-    title: product.title,
-    description: product.description || '',
-    price: Number(product.price || 0),
-    image: (Array.isArray(images) && images[0]) || product.image_url || 'images/ze-empty.svg',
-    palette_name: product.palette_name || 'Zë Palette',
-    selling_mode: product.selling_mode || 'pre_order',
-    preorder_open_date: product.preorder_open_date || '',
-    preorder_close_date: product.preorder_close_date || '',
-    expected_fulfilment_text: product.expected_fulfilment_text || '',
+    id: enriched.id,
+    title: enriched.title,
+    description: enriched.description || '',
+    price: Number(enriched.price || 0),
+    compare_at_price: enriched.compare_at_price || null,
+    image: (Array.isArray(images) && images[0]) || enriched.image_url || 'images/ze-empty.svg',
+    palette_name: enriched.palette_name || 'Zë Palette',
+    selling_mode: enriched.selling_mode || 'pre_order',
+    preorder_open_date: enriched.preorder_open_date || '',
+    preorder_close_date: enriched.preorder_close_date || '',
+    expected_fulfilment_text: enriched.expected_fulfilment_text || '',
     available_sizes: availableSizes,
     suggested_size: sizeMatch ? sizeMatch.size : null,
     size_confidence: sizeMatch ? sizeMatch.confidence : null,
@@ -290,9 +292,15 @@ function buildGroundedReply(prompt, profile, cards, settings) {
     parts.push(msg);
   }
 
+  const formatCardPrice = (card) => {
+    const p = Number(card?.price || 0);
+    const c = Number(card?.compare_at_price || 0);
+    return c > p ? `₦${p.toLocaleString('en-NG')} (down from ₦${c.toLocaleString('en-NG')})` : `₦${p.toLocaleString('en-NG')}`;
+  };
+
   if (asksPriceOrPreorder) {
     if (focusPiece) {
-      const priceText = `₦${Number(focusPiece.price || 0).toLocaleString('en-NG')}`;
+      const priceText = formatCardPrice(focusPiece);
       const mode = String(focusPiece.selling_mode || 'pre_order').toLowerCase();
       if (['pre_order', 'preorder', 'in_stock_and_preorder'].includes(mode)) {
         const openD = focusPiece.preorder_open_date || preorder.open_date || '2026-12-13';
@@ -347,10 +355,10 @@ function buildGroundedReply(prompt, profile, cards, settings) {
     if (isGreeting) {
       parts.push(`Hi! Ask me about any Art Piece — whether it works in heat or cold Harmattan evenings, how to layer or wash it, sizing, or pre-order delivery dates.`);
     } else if (mentioned) {
-      const priceText = `₦${Number(mentioned.price || 0).toLocaleString('en-NG')}`;
+      const priceText = formatCardPrice(mentioned);
       parts.push(`${mentioned.title} (${priceText}, ${mentioned.palette_name}): ${mentioned.description || 'Ask me if it suits heat or cold weather, how to wash it, how to style it, or what size fits you best.'}`);
     } else if (cards.length) {
-      const names = cards.slice(0, 3).map((c) => `${c.title} (₦${Number(c.price || 0).toLocaleString('en-NG')})`).join(', ');
+      const names = cards.slice(0, 3).map((c) => `${c.title} (${formatCardPrice(c)})`).join(', ');
       parts.push(`I didn't catch the specific question — feel free to ask about weather, layering, care, sizing, or delivery for any Art Piece. Current highlights: ${names}.`);
     } else {
       parts.push(`Browse our Palettes and Art Pieces, or ask me about fit, weather suitability, care, or delivery dates.`);

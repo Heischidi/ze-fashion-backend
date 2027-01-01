@@ -310,6 +310,7 @@
             const isPreorder = window.zeIsPreorderMode ? window.zeIsPreorderMode(p.selling_mode) : p.selling_mode === 'pre_order';
             const mainPrice = Number(p.price) || 0;
             const prePrice = p.preorder_price ? Number(p.preorder_price) : 0;
+            const cmpPrice = p.compare_at_price ? Number(p.compare_at_price) : 0;
             const stock = Number(p.stock || 0);
             const reserved = Number(p.reserved_stock || 0);
             const lowThresh = Number(p.low_stock_threshold ?? 3);
@@ -317,8 +318,9 @@
 
             const priceCellHtml = (isPreorder && prePrice > 0)
                 ? `<div class="font-medium text-[#F7EDE2]">₦${prePrice.toLocaleString()} <span class="text-[10px] uppercase tracking-[0.14em] text-[#B0646D] ml-1">Pre-Order</span></div>
-                   <div class="text-xs text-[#F7EDE2]/45 line-through">₦${mainPrice.toLocaleString()}</div>`
+                   <div class="text-xs text-[#F7EDE2]/45 line-through">₦${Math.max(mainPrice, cmpPrice).toLocaleString()}</div>`
                 : `<div class="font-medium text-[#F7EDE2]">₦${mainPrice.toLocaleString()}</div>
+                   ${cmpPrice > mainPrice ? `<div class="text-xs text-[#F7EDE2]/45 line-through">₦${cmpPrice.toLocaleString()}</div>` : ''}
                    ${prePrice > 0 ? `<div class="text-[11px] text-[#F7EDE2]/45">Saved Pre-Order: ₦${prePrice.toLocaleString()}</div>` : ''}`;
 
             return `

@@ -310,6 +310,7 @@
             document.getElementById('campProductsGrid').innerHTML = products.map((p) => {
               const pImg = window.zeSafeImg ? window.zeSafeImg((p.images && p.images[0]) || p.image_url) : (p.image_url || 'images/ze-empty.svg');
               const modeLabel = window.zeSellingModeLabel ? window.zeSellingModeLabel(p.selling_mode) : 'Art Piece';
+              const { price, compareAt, hasSlash } = window.zeResolvePrice ? window.zeResolvePrice(p) : { price: Number(p.price || 0), compareAt: Number(p.compare_at_price || 0), hasSlash: Number(p.compare_at_price || 0) > Number(p.price || 0) };
               return `
                 <div class="zp-card group">
                   <a href="product.html?id=${p.id}" class="zp-card__media block">
@@ -318,10 +319,10 @@
                   </a>
                   <div class="pt-4 space-y-1.5">
                     <a href="product.html?id=${p.id}" class="font-serif text-lg text-[#F7EDE2] hover:text-[#B0646D] transition-colors block">${esc(p.title)}</a>
-                    <p class="text-sm text-[#F7EDE2]/80">₦${Number(p.price || 0).toLocaleString('en-NG')}</p>
+                    <p class="text-sm text-[#F7EDE2]/85">₦${price.toLocaleString('en-NG')}${hasSlash ? ` <s class="text-xs text-[#F7EDE2]/45 ml-1.5">₦${compareAt.toLocaleString('en-NG')}</s>` : ''}</p>
                     <div class="pt-2 flex gap-2">
                       <a href="product.html?id=${p.id}" class="flex-1 text-center py-2 border border-[#F7EDE2]/25 text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2] hover:border-[#F7EDE2]">View Piece</a>
-                      <button type="button" onclick="window.addToCart(${p.id}, '${esc(p.title).replace(/'/g, "\\'")}', '${esc(pImg).replace(/'/g, "\\'")}', ${Number(p.price || 0)}, { selling_mode: '${esc(p.selling_mode || 'pre_order')}' })" class="px-3 py-2 bg-[#360000] hover:bg-[#8E3B46] text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]">Add</button>
+                      <button type="button" onclick="window.addToCart(${p.id}, '${esc(p.title).replace(/'/g, "\\'")}', '${esc(pImg).replace(/'/g, "\\'")}', ${price}, { selling_mode: '${esc(p.selling_mode || 'pre_order')}', compare_at_price: ${compareAt} })" class="px-3 py-2 bg-[#360000] hover:bg-[#8E3B46] text-[11px] uppercase tracking-[0.16em] text-[#F7EDE2]">Add</button>
                     </div>
                   </div>
                 </div>

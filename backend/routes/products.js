@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { getDb } = require('../db');
-const { safeJsonParse } = require('../utils/zePlatformSchema');
+const { safeJsonParse, enrichProduct } = require('../utils/zePlatformSchema');
 const { optionalAuthMiddleware } = require('../utils/rbac');
 
 const DEFAULT_SIZE_CHART_CM = [
@@ -12,40 +12,6 @@ const DEFAULT_SIZE_CHART_CM = [
   { size: 'XL', bust: 108, waist: 90, hips: 115 },
   { size: 'XXL', bust: 116, waist: 98, hips: 123 }
 ];
-
-function enrichProduct(p) {
-  const images = safeJsonParse(p.images, []);
-  const variants = safeJsonParse(p.variants, []);
-  const piece_notes = safeJsonParse(p.piece_notes, {});
-  const stock = Number(p.stock || 0);
-  const reserved = Number(p.reserved_stock || 0);
-  const available = Math.max(0, stock - reserved);
-  const mode = String(p.selling_mode || 'pre_order').toLowerCase();
-  const isPreorder = ['pre_order', 'preorder', 'in_stock_and_preorder'].includes(mode);
-  const regularPrice = Number(p.price || 0);
-  const preorderPrice = (p.preorder_price !== null && p.preorder_price !== undefined && Number(p.preorder_price) > 0)
-    ? Number(p.preorder_price)
-    : null;
-  const effectivePrice = (isPreorder && preorderPrice !== null) ? preorderPrice : regularPrice;
-  const compareAt = (isPreorder && preorderPrice !== null && preorderPrice < regularPrice)
-    ? regularPrice
-    : (p.compare_at_price ? Number(p.compare_at_price) : null);
-
-  return {
-    ...p,
-    images,
-    variants,
-    piece_notes,
-    selling_mode: p.selling_mode || 'pre_order',
-    is_preorder: isPreorder,
-    regular_price: regularPrice,
-    preorder_price: preorderPrice,
-    price: effectivePrice,
-    compare_at_price: compareAt,
-    stock_level: available,
-    available_stock: available
-  };
-}
 
 // Get Art Pieces (PLP)
 router.get('/', async (req, res) => {

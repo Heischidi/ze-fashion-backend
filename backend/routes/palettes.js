@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { getDb } = require('../db');
-const { safeJsonParse } = require('../utils/zePlatformSchema');
+const { safeJsonParse, enrichProduct } = require('../utils/zePlatformSchema');
 
 function formatPalette(row) {
   if (!row) return null;
@@ -59,13 +59,7 @@ router.get('/:slug', async (req, res) => {
       ORDER BY pr.created_at DESC, pr.id DESC
     `, [palette.id]);
 
-    const parsedPieces = pieces.map(p => ({
-      ...p,
-      images: safeJsonParse(p.images, []),
-      variants: safeJsonParse(p.variants, []),
-      piece_notes: safeJsonParse(p.piece_notes, {}),
-      available_stock: Math.max(0, Number(p.stock || 0) - Number(p.reserved_stock || 0))
-    }));
+    const parsedPieces = pieces.map(enrichProduct);
 
     res.json({
       palette: formatPalette(palette),
