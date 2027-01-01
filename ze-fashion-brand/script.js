@@ -59,7 +59,7 @@ window.zeBuildPreorderTermsText = function (product, globalPreorder) {
 };
 
 // Fallback image helper (safe relative path that always exists)
-const ZE_FALLBACK_IMG = 'images/greenoxgirlstandingplaceholder.jpeg';
+const ZE_FALLBACK_IMG = 'images/ze-empty.svg';
 
 function zeSafeImg(src) {
   if (!src || src === '/images/placeholder.png' || src === 'images/placeholder.png') {
@@ -784,10 +784,12 @@ function applySiteMedia(media) {
   }
 
   // 5. Homepage Lookbook Teaser Grid (first 4 lookbook items)
+  const homeLookbookSection = document.getElementById('homeLookbookSection');
   const homeLookbookGrid = document.getElementById('homeLookbookGrid');
   if (homeLookbookGrid && Array.isArray(media.lookbook)) {
     const previewLooks = media.lookbook.slice(0, 4);
     if (previewLooks.length > 0) {
+      homeLookbookSection?.classList.remove('hidden');
       homeLookbookGrid.innerHTML = previewLooks.map((item, i) => {
         const url = zeSafeMediaUrl(item.image_url) || ZE_FALLBACK_IMG;
         const offsetCls = i % 2 === 1 ? ' md:mt-20' : '';
@@ -799,7 +801,8 @@ function applySiteMedia(media) {
         `;
       }).join('');
     } else {
-      homeLookbookGrid.innerHTML = '<p class="col-span-full text-center text-[#F7EDE2]/60 py-12 font-serif italic text-xl">Lookbook curation in preparation.</p>';
+      homeLookbookGrid.innerHTML = '';
+      homeLookbookSection?.classList.add('hidden');
     }
   }
 
@@ -839,17 +842,20 @@ function applySiteMedia(media) {
   }
 
   // 7. Lookbook Page Still Life Grid
+  const lookbookStillSection = document.getElementById('lookbookStillSection');
   const lookbookStillGrid = document.getElementById('lookbookStillGrid');
   if (lookbookStillGrid && Array.isArray(media.lookbook_still)) {
     const stills = media.lookbook_still;
     if (stills.length > 0) {
+      lookbookStillSection?.classList.remove('hidden');
       lookbookStillGrid.innerHTML = stills.map((item, idx) => {
         const url = zeSafeMediaUrl(item.image_url) || ZE_FALLBACK_IMG;
         const staggerCls = idx % 2 === 1 ? ' md:mt-14' : '';
         return `<div class="tile aspect-3/4${staggerCls} reveal is-visible"><img src="${url}" alt="${zeEscapeHtml(item.alt_text || item.title || 'Still life detail')}" loading="lazy"></div>`;
       }).join('');
     } else {
-      lookbookStillGrid.innerHTML = '<p class="col-span-full text-center text-[#360000]/70 py-10 font-serif italic text-xl">Still life selection is empty.</p>';
+      lookbookStillGrid.innerHTML = '';
+      lookbookStillSection?.classList.add('hidden');
     }
   }
 }
@@ -1831,7 +1837,7 @@ if (window.location.pathname.match(/(men|women|kids)\.html/)) {
             <div class="container-wide py-12 md:py-16 grid lg:grid-cols-12 gap-8 items-center">
               <div class="lg:col-span-5">
                 <a href="campaign.html?slug=${encodeURIComponent(c.slug)}" class="block tile aspect-4/5">
-                  <img src="${esc(img)}" alt="${esc(c.name)}" loading="lazy" onerror="this.src='images/greenoxgirlstandingplaceholder.jpeg'">
+                  <img src="${esc(img)}" alt="${esc(c.name)}" loading="lazy" onerror="this.onerror=null;this.src='images/ze-empty.svg'">
                 </a>
               </div>
               <div class="lg:col-span-7 space-y-5">

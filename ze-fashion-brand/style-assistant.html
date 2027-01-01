@@ -254,11 +254,11 @@
           let html = `<div class="p-3.5 sm:p-4 border border-[#F7EDE2]/15 bg-[#0E0708]/85 text-sm text-[#F7EDE2]/90 leading-relaxed break-words">${formatted}</div>`;
           if (Array.isArray(recs) && recs.length) {
             html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 min-w-0">` + recs.map((r) => {
-              const img = window.zeSafeImg ? window.zeSafeImg(r.image) : (r.image || 'images/greenoxgirlstandingplaceholder.jpeg');
+              const img = window.zeSafeImg ? window.zeSafeImg(r.image) : (r.image || 'images/ze-empty.svg');
               const sizeParam = r.suggested_size ? `, size: '${esc(r.suggested_size).replace(/'/g, "\\'")}'` : '';
               return `
                 <div class="border border-[#F7EDE2]/15 bg-[#0E0708] p-3 flex gap-3 items-start min-w-0 overflow-hidden">
-                  <img src="${esc(img)}" alt="${esc(r.title)}" class="w-16 h-20 object-cover shrink-0" onerror="this.src='images/greenoxgirlstandingplaceholder.jpeg'">
+                  <img src="${esc(img)}" alt="${esc(r.title)}" class="w-16 h-20 object-cover shrink-0" onerror="this.src='images/ze-empty.svg'">
                   <div class="flex-1 min-w-0 space-y-1">
                     <span class="text-[10px] uppercase tracking-[0.16em] text-[#B0646D] block">${esc(r.palette_name)}</span>
                     <a href="product.html?id=${r.id}" class="font-serif text-base text-[#F7EDE2] hover:text-[#B0646D] block truncate">${esc(r.title)}</a>

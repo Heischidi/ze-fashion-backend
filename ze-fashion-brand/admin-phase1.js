@@ -101,7 +101,7 @@
                 return;
             }
             grid.innerHTML = adminPalettesCache.map(pal => {
-                const img = window.zeSafeImg ? window.zeSafeImg(pal.hero_image) : (pal.hero_image || 'images/greenoxgirlstandingplaceholder.jpeg');
+                const img = window.zeSafeImg ? window.zeSafeImg(pal.hero_image) : (pal.hero_image || 'images/ze-empty.svg');
                 return `
                     <article class="bg-[#14090B] border border-[#F7EDE2]/14 overflow-hidden flex flex-col">
                         <div class="h-48 bg-[#0E0708] overflow-hidden relative">
@@ -355,8 +355,8 @@
         addCurationBtn.addEventListener('click', () => {
             curationForm.reset();
             document.getElementById('curationId').value = '';
-            document.getElementById('curationImageUrlInput').value = 'images/greenoxgirlstandingplaceholder.jpeg';
-            curPreviewImg.src = 'images/greenoxgirlstandingplaceholder.jpeg';
+            document.getElementById('curationImageUrlInput').value = '';
+            curPreviewImg.src = 'images/ze-empty.svg';
             document.getElementById('curationOrderInput').value = '1';
             document.getElementById('curationActiveInput').checked = true;
             draftHotspots = [];
@@ -378,7 +378,7 @@
         document.getElementById('curationOrderInput').value = cur.display_order ?? 1;
         document.getElementById('curationActiveInput').checked = Number(cur.is_active) === 1;
         document.getElementById('curationImageUrlInput').value = cur.image_url || '';
-        curPreviewImg.src = (window.zeSafeImg ? window.zeSafeImg(cur.image_url) : cur.image_url) || 'images/greenoxgirlstandingplaceholder.jpeg';
+        curPreviewImg.src = (window.zeSafeImg ? window.zeSafeImg(cur.image_url) : cur.image_url) || 'images/ze-empty.svg';
         draftHotspots = Array.isArray(cur.hotspots) ? cur.hotspots.map(h => ({ ...h })) : [];
         renderHotspotEditor();
         document.getElementById('curationModalTitle').textContent = `Edit Curation · ${cur.title}`;

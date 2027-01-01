@@ -226,7 +226,7 @@
                   </div>
                 `;
               }
-              const pImg = window.zeSafeImg ? window.zeSafeImg((p.images && p.images[0]) || p.image) : (p.image || 'images/greenoxgirlstandingplaceholder.jpeg');
+              const pImg = window.zeSafeImg ? window.zeSafeImg((p.images && p.images[0]) || p.image) : (p.image || 'images/ze-empty.svg');
               const sizes = window.zeExtractSizes ? window.zeExtractSizes(p) : ['XS', 'S', 'M', 'L', 'XL'];
               const mode = String(p.selling_mode || 'pre_order').toLowerCase();
               const isUnavailable = mode === 'temporarily_unavailable' || mode === 'not_for_sale';
@@ -237,7 +237,7 @@
                 <div class="ze-curation-piece ${i === 0 ? 'is-active' : ''}" data-pin-idx="${i}">
                   <div class="flex gap-4">
                     <a href="product.html?id=${encodeURIComponent(p.id)}" class="w-20 h-24 shrink-0 overflow-hidden bg-[#1E1215]">
-                      <img src="${esc(pImg)}" alt="${esc(p.title)}" class="w-full h-full object-cover" onerror="this.src='images/greenoxgirlstandingplaceholder.jpeg'" />
+                      <img src="${esc(pImg)}" alt="${esc(p.title)}" class="w-full h-full object-cover" onerror="this.src='images/ze-empty.svg'" />
                     </a>
                     <div class="flex-1 min-w-0">
                       <div class="flex items-start justify-between gap-2">
@@ -270,7 +270,7 @@
           <div class="grid lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-6">
               <div class="ze-hotspots-stage" style="border-radius: 10px;">
-                <img src="${esc(imgUrl)}" alt="${esc(curation.title)}" onerror="this.src='images/greenoxgirlstandingplaceholder.jpeg'" />
+                <img src="${esc(imgUrl)}" alt="${esc(curation.title)}" onerror="this.src='images/ze-empty.svg'" />
                 ${pinsHtml}
               </div>
             </div>
@@ -308,7 +308,7 @@
           if (['temporarily_unavailable', 'not_for_sale'].includes(p.selling_mode)) return false;
           const sizeEl = container.querySelector(`.curation-size-select[data-pin-idx="${idx}"]`);
           const size = sizeEl ? sizeEl.value : 'M';
-          const pImg = window.zeSafeImg ? window.zeSafeImg((p.images && p.images[0]) || p.image) : (p.image || 'images/greenoxgirlstandingplaceholder.jpeg');
+          const pImg = window.zeSafeImg ? window.zeSafeImg((p.images && p.images[0]) || p.image) : (p.image || 'images/ze-empty.svg');
           const preTerms = window.zeBuildPreorderTermsText ? window.zeBuildPreorderTermsText(p, globalPre) : '';
           await window.addToCart(p.id, p.title, pImg, Number(p.price || 0), {
             size,

@@ -261,12 +261,12 @@
           document.getElementById('campDescription').textContent = c.description || 'Featured Palettes and Art Pieces presented by Zë.';
           const dates = [c.start_date, c.end_date].filter(Boolean).join(' to ');
           if (dates) document.getElementById('campDates').textContent = `Campaign Window · ${dates}`;
-          const img = window.zeSafeImg ? window.zeSafeImg(c.banner_image) : (c.banner_image || 'images/greenoxgirlstandingplaceholder.jpeg');
+          const img = window.zeSafeImg ? window.zeSafeImg(c.banner_image) : (c.banner_image || 'images/ze-empty.svg');
           const campBannerImg = document.getElementById('campBannerImg');
           campBannerImg.onload = () => campBannerImg.classList.remove('opacity-0');
           campBannerImg.onerror = () => {
             campBannerImg.onerror = null;
-            campBannerImg.src = 'images/greenoxgirlstandingplaceholder.jpeg';
+            campBannerImg.src = 'images/ze-empty.svg';
             campBannerImg.classList.remove('opacity-0');
           };
           campBannerImg.src = img;
@@ -287,7 +287,7 @@
           if (palettes.length) {
             document.getElementById('campPalettesBlock').classList.remove('hidden');
             document.getElementById('campPalettesGrid').innerHTML = palettes.map((pal) => {
-              const pImg = window.zeSafeImg ? window.zeSafeImg(pal.hero_image) : (pal.hero_image || 'images/greenoxgirlstandingplaceholder.jpeg');
+              const pImg = window.zeSafeImg ? window.zeSafeImg(pal.hero_image) : (pal.hero_image || 'images/ze-empty.svg');
               return `
                 <a href="palettes.html?palette=${encodeURIComponent(pal.slug)}" class="tile aspect-3/4 block">
                   <img src="${esc(pImg)}" alt="${esc(pal.name)}" loading="lazy">
@@ -308,12 +308,12 @@
           if (products.length) {
             document.getElementById('campProductsBlock').classList.remove('hidden');
             document.getElementById('campProductsGrid').innerHTML = products.map((p) => {
-              const pImg = window.zeSafeImg ? window.zeSafeImg((p.images && p.images[0]) || p.image_url) : (p.image_url || 'images/greenoxgirlstandingplaceholder.jpeg');
+              const pImg = window.zeSafeImg ? window.zeSafeImg((p.images && p.images[0]) || p.image_url) : (p.image_url || 'images/ze-empty.svg');
               const modeLabel = window.zeSellingModeLabel ? window.zeSellingModeLabel(p.selling_mode) : 'Art Piece';
               return `
                 <div class="zp-card group">
                   <a href="product.html?id=${p.id}" class="zp-card__media block">
-                    <img src="${esc(pImg)}" alt="${esc(p.title)}" loading="lazy" onerror="this.src='images/greenoxgirlstandingplaceholder.jpeg'">
+                    <img src="${esc(pImg)}" alt="${esc(p.title)}" loading="lazy" onerror="this.src='images/ze-empty.svg'">
                     <span class="zp-badge">${esc(modeLabel)}</span>
                   </a>
                   <div class="pt-4 space-y-1.5">

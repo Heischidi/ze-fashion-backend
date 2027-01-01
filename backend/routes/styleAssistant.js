@@ -181,7 +181,7 @@ function formatRecommendationCard(entry, measurements) {
     title: product.title,
     description: product.description || '',
     price: Number(product.price || 0),
-    image: (Array.isArray(images) && images[0]) || product.image_url || 'images/greenoxgirlstandingplaceholder.jpeg',
+    image: (Array.isArray(images) && images[0]) || product.image_url || 'images/ze-empty.svg',
     palette_name: product.palette_name || 'Zë Palette',
     selling_mode: product.selling_mode || 'pre_order',
     preorder_open_date: product.preorder_open_date || '',

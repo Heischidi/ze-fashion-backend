@@ -67,7 +67,7 @@ async function sendVerificationEmail(email, verificationLink) {
 
 async function sendGiftNotification(to, giftMessage, senderName, items) {
     const safeItems = Array.isArray(items) ? items : [];
-    const fallbackThumb = `${FRONTEND_URL}/images/greenoxgirlstandingplaceholder.jpeg`;
+    const fallbackThumb = `${FRONTEND_URL}/images/ze-empty.svg`;
     const itemsHtml = safeItems.map(item => `
         <div style="border-bottom: 1px solid #E4D3C1; padding: 12px 0; display: flex; align-items: center;">
             <img src="${item.image || item.image_url || fallbackThumb}" style="width: 60px; height: 72px; object-fit: cover; margin-right: 15px;">

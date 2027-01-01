@@ -222,7 +222,7 @@
                     : (window.API_ROOT || ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') ? 'http://localhost:4000' : 'https://ze-fashion-backend.onrender.com'))
             );
 
-            const FALLBACK_IMG = 'images/greenoxgirlstandingplaceholder.jpeg';
+            const FALLBACK_IMG = 'images/ze-empty.svg';
             const container = document.getElementById('ordersContainer');
             const token = sessionStorage.getItem('ze_token');
             const urlToken = new URLSearchParams(window.location.search).get('token');

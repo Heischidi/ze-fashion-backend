@@ -304,7 +304,7 @@
         const displayTitle = product.title || product.name || 'Art Piece';
         document.title = `${displayTitle} — Zë`;
 
-        const fallback = 'images/greenoxgirlstandingplaceholder.jpeg';
+        const fallback = 'images/ze-empty.svg';
         const rawImgs = (Array.isArray(product.images) && product.images.length) ? product.images : [product.image || fallback];
         galleryImages = rawImgs.map(img => window.zeSafeImg ? window.zeSafeImg(img) : (img || fallback));
         const sizes = window.zeExtractSizes ? window.zeExtractSizes(product) : ['XS', 'S', 'M', 'L', 'XL'];
@@ -478,7 +478,7 @@
       if (!currentProduct) return;
       const qtyInput = document.getElementById('qty');
       const count = qtyInput ? Math.max(1, parseInt(qtyInput.value, 10) || 1) : 1;
-      const fallback = 'images/greenoxgirlstandingplaceholder.jpeg';
+      const fallback = 'images/ze-empty.svg';
       const imgs = (Array.isArray(currentProduct.images) && currentProduct.images.length) ? currentProduct.images : [currentProduct.image || fallback];
       const img = window.zeSafeImg ? window.zeSafeImg(imgs[0]) : (imgs[0] || fallback);
       const globalPre = window.ZE_CMS_DATA?.settings?.preorder_defaults || {};

@@ -304,7 +304,7 @@
         }
 
         tbody.innerHTML = displayProducts.map(p => {
-            const img = p.images && p.images.length > 0 ? p.images[0] : (p.image || 'images/greenoxgirlstandingplaceholder.jpeg');
+            const img = p.images && p.images.length > 0 ? p.images[0] : (p.image || 'images/ze-empty.svg');
             const categoryName = categoryMap[p.category_id] || p.category || 'Uncategorized';
             const modeLabel = window.zeSellingModeLabel ? window.zeSellingModeLabel(p.selling_mode) : (p.selling_mode || 'In Stock');
             const isPreorder = window.zeIsPreorderMode ? window.zeIsPreorderMode(p.selling_mode) : p.selling_mode === 'pre_order';
@@ -966,7 +966,7 @@
         const itemsContainer = document.getElementById('modalOrderItems');
         itemsContainer.innerHTML = (order.items || []).map(item => `
             <div class="flex items-center gap-4 bg-[#0E0708] border border-[#F7EDE2]/12 p-3">
-                <img src="${item.image || item.image_url || 'images/greenoxgirlstandingplaceholder.jpeg'}" class="w-12 h-12 object-cover">
+                <img src="${item.image || item.image_url || 'images/ze-empty.svg'}" class="w-12 h-12 object-cover">
                 <div class="flex-1">
                     <p class="text-[#F7EDE2] text-sm font-medium">${item.title || item.name || 'Art Piece'}</p>
                     <p class="text-[#F7EDE2]/60 text-xs">Qty: ${item.quantity || 1}</p>

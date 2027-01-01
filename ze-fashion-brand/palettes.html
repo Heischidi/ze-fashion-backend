@@ -284,11 +284,11 @@
               return;
             }
             overviewEl.innerHTML = items.map((pal, idx) => {
-              const img = window.zeSafeImg ? window.zeSafeImg(pal.hero_image) : (pal.hero_image || 'images/greenoxgirlstandingplaceholder.jpeg');
+              const img = window.zeSafeImg ? window.zeSafeImg(pal.hero_image) : (pal.hero_image || 'images/ze-empty.svg');
               const count = Number(pal.piece_count || 0);
               return `
                 <a href="palettes.html?palette=${encodeURIComponent(pal.slug)}" class="tile aspect-3/4 block reveal is-visible">
-                  <img src="${esc(img)}" alt="${esc(pal.name)}" loading="lazy" onerror="this.src='images/greenoxgirlstandingplaceholder.jpeg'" />
+                  <img src="${esc(img)}" alt="${esc(pal.name)}" loading="lazy" onerror="this.src='images/ze-empty.svg'" />
                   <div class="tile__shade"></div>
                   <div class="tile__label">
                     <div>
@@ -341,7 +341,7 @@
             heroImg.onload = () => heroImg.classList.remove('opacity-0');
             heroImg.onerror = () => {
               heroImg.onerror = null;
-              heroImg.src = 'images/greenoxgirlstandingplaceholder.jpeg';
+              heroImg.src = 'images/ze-empty.svg';
               heroImg.classList.remove('opacity-0');
             };
             heroImg.src = resolvedImg;

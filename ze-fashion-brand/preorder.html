@@ -220,7 +220,7 @@
 
           grid.innerHTML = items.map((p) => {
             const imgs = Array.isArray(p.images) ? p.images : [];
-            const rawImg = imgs[0] || p.image || 'images/greenoxgirlstandingplaceholder.jpeg';
+            const rawImg = imgs[0] || p.image || 'images/ze-empty.svg';
             const img = window.zeSafeImg ? window.zeSafeImg(rawImg) : rawImg;
             const price = Number(p.price || 0);
             const compareAt = Number(p.compare_at_price || 0);
@@ -235,7 +235,7 @@
             return `
               <article class="border border-[#F7EDE2]/14 bg-[#14090B] flex flex-col">
                 <a href="product.html?id=${encodeURIComponent(p.id)}" class="block relative aspect-3/4 overflow-hidden bg-[#0E0708]">
-                  <img src="${esc(img)}" alt="${esc(p.title)}" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy" onerror="this.src='images/greenoxgirlstandingplaceholder.jpeg'">
+                  <img src="${esc(img)}" alt="${esc(p.title)}" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy" onerror="this.src='images/ze-empty.svg'">
                   <span class="absolute top-3 left-3 px-2.5 py-1 bg-[#360000] text-[#F7EDE2] text-[10px] uppercase tracking-[0.18em]">Pre-Order</span>
                   ${hasDiscount ? `<span class="absolute top-3 right-3 px-2.5 py-1 bg-[#F7EDE2] text-[#0E0708] text-[10px] uppercase tracking-[0.16em] font-medium">Save ${pctOff}%</span>` : ''}
                 </a>
