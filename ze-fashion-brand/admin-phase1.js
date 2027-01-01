@@ -472,13 +472,106 @@
         }
     }
 
+    function toDatetimeLocalValue(isoStr) {
+        const d = isoStr ? new Date(isoStr) : new Date('2027-01-06T01:00:00+01:00');
+        if (isNaN(d.getTime())) return '2027-01-06T01:00';
+        const pad = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    window.zeSetCsPreset = function (days) {
+        const el = document.getElementById('setCsLaunchAt');
+        if (!el) return;
+        const target = new Date(Date.now() + (Number(days) * 86400000));
+        el.value = toDatetimeLocalValue(target.toISOString());
+        showToast(`Countdown set to +${days === 1 ? '24 hours' : days + ' days'} — click Save Launch Gate to apply`);
+    };
+
+    window.zeCopyPreviewLink = function () {
+        const code = (document.getElementById('setCsPasscode')?.value || '').trim();
+        if (!code) {
+            showToast('Enter a preview passcode first', true);
+            return;
+        }
+        const url = `https://www.houseofze.com/?preview=${encodeURIComponent(code)}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(() => showToast('Preview link copied')).catch(() => showToast(url));
+        } else {
+            showToast(url);
+        }
+    };
+
     function renderSettingsAdmin(container) {
         const pre = adminSettingsCache.preorder_defaults || {};
         const consult = adminSettingsCache.consultation_config || {};
         const delivery = adminSettingsCache.delivery_config || {};
         const spa = adminSettingsCache.spa_config || {};
+        const cs = adminSettingsCache.coming_soon_config || {};
+        const csEnabled = cs.enabled !== false;
+        const csLaunchLocal = toDatetimeLocalValue(cs.launch_at || '2027-01-06T01:00:00+01:00');
+        const csHeadline = cs.headline || 'Zë will be here soon';
+        const csSubtitle = cs.subtitle || 'Our new online home is being prepared. Art Pieces, Palettes, and personal styling arrive shortly.';
+        const csPasscode = cs.preview_passcode || 'ZE-STUDIO-2027';
+        const csAutoOpen = Boolean(cs.auto_open_on_zero);
 
         container.innerHTML = `
+            <form class="lg:col-span-2 bg-[#14090B] border border-[#561216]/70 p-6 space-y-5" onsubmit="zeSaveSetting(event, 'coming_soon_config')">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#F7EDE2]/12 pb-4">
+                    <div>
+                        <h3 class="font-serif text-2xl text-[#F7EDE2]">Launch Countdown &amp; Coming Soon Gate</h3>
+                        <p class="text-xs text-[#F7EDE2]/60 mt-1">Lock the public storefront behind the countdown page while you edit and preview in private.</p>
+                    </div>
+                    <span class="px-3 py-1 text-[10px] uppercase tracking-[0.2em] border ${csEnabled ? 'bg-[#360000]/70 border-[#A85E63] text-[#F7EDE2]' : 'bg-emerald-950/60 border-emerald-500/60 text-emerald-200'}">
+                        ${csEnabled ? 'LOCKED TO PUBLIC' : 'LIVE / OPEN'}
+                    </span>
+                </div>
+
+                <label class="flex items-center gap-2.5 text-sm text-[#F7EDE2] cursor-pointer">
+                    <input type="checkbox" id="setCsEnabled" ${csEnabled ? 'checked' : ''} class="accent-[#360000]">
+                    <span>Lock storefront behind Coming Soon page</span>
+                </label>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.14em] text-[#F7EDE2]/65 mb-1.5">Launch Date &amp; Time</label>
+                        <input type="datetime-local" id="setCsLaunchAt" value="${escHtml(csLaunchLocal)}" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <button type="button" onclick="zeSetCsPreset(4)" class="px-3 py-1 text-[11px] uppercase tracking-[0.12em] border border-[#F7EDE2]/22 text-[#F7EDE2]/80 hover:border-[#F7EDE2] transition-colors">+4 Days from now</button>
+                            <button type="button" onclick="zeSetCsPreset(1)" class="px-3 py-1 text-[11px] uppercase tracking-[0.12em] border border-[#F7EDE2]/22 text-[#F7EDE2]/80 hover:border-[#F7EDE2] transition-colors">+24 Hours</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.14em] text-[#F7EDE2]/65 mb-1.5">Private Preview Passcode</label>
+                        <div class="flex items-stretch gap-2">
+                            <input type="text" id="setCsPasscode" value="${escHtml(csPasscode)}" placeholder="e.g. ZE-STUDIO-2027" class="flex-1 px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                            <button type="button" onclick="zeCopyPreviewLink()" class="px-3 py-2 text-[11px] uppercase tracking-[0.12em] border border-[#F7EDE2]/25 text-[#F7EDE2] hover:bg-[#360000] hover:border-[#561216] transition-colors whitespace-nowrap">Copy Preview Link</button>
+                        </div>
+                        <p class="text-[11px] text-[#F7EDE2]/50 mt-1.5">Changing the passcode signs out anyone using the old preview link.</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.14em] text-[#F7EDE2]/65 mb-1.5">Headline</label>
+                        <input type="text" id="setCsHeadline" value="${escHtml(csHeadline)}" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-[0.14em] text-[#F7EDE2]/65 mb-1.5">Subtitle</label>
+                        <input type="text" id="setCsSubtitle" value="${escHtml(csSubtitle)}" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#0E0708] text-[#F7EDE2] text-sm">
+                    </div>
+                </div>
+
+                <label class="flex items-center gap-2.5 text-sm text-[#F7EDE2]/80 cursor-pointer">
+                    <input type="checkbox" id="setCsAutoOpen" ${csAutoOpen ? 'checked' : ''} class="accent-[#360000]">
+                    <span>Automatically open store when countdown hits zero</span>
+                </label>
+
+                <div class="flex flex-wrap items-center gap-4 pt-1">
+                    <button type="submit" class="btn-primary btn-sm">Save Launch Gate</button>
+                    <a href="coming-soon.html" target="_blank" rel="noopener" class="text-xs uppercase tracking-[0.14em] text-[#D8A3A7] hover:text-[#F7EDE2] underline underline-offset-4">Preview Coming Soon Page &nearr;</a>
+                </div>
+            </form>
+
             <form class="bg-[#14090B] border border-[#F7EDE2]/14 p-6 space-y-4" onsubmit="zeSaveSetting(event, 'preorder_defaults')">
                 <h3 class="font-serif text-2xl text-[#F7EDE2]">Launch Pre-order Defaults</h3>
                 <div class="grid grid-cols-2 gap-3">
@@ -609,6 +702,26 @@
                 location: adminSettingsCache.spa_config?.location || 'Gwarinpa, Abuja',
                 contact_phone: document.getElementById('setSpaPhone').value.trim()
             };
+        } else if (key === 'coming_soon_config') {
+            const rawLocalDt = document.getElementById('setCsLaunchAt').value;
+            const parsedDate = rawLocalDt ? new Date(rawLocalDt) : new Date('2027-01-06T01:00:00+01:00');
+            if (isNaN(parsedDate.getTime())) {
+                showToast('Please pick a valid launch date and time', true);
+                return;
+            }
+            const passcodeVal = document.getElementById('setCsPasscode').value.trim();
+            if (!passcodeVal) {
+                showToast('Preview passcode cannot be empty', true);
+                return;
+            }
+            value = {
+                enabled: document.getElementById('setCsEnabled').checked,
+                launch_at: parsedDate.toISOString(),
+                headline: document.getElementById('setCsHeadline').value.trim() || 'Zë will be here soon',
+                subtitle: document.getElementById('setCsSubtitle').value.trim() || 'Our new online home is being prepared. Art Pieces, Palettes, and personal styling arrive shortly.',
+                preview_passcode: passcodeVal,
+                auto_open_on_zero: document.getElementById('setCsAutoOpen').checked
+            };
         }
 
         try {
@@ -620,6 +733,11 @@
             if (!res.ok) throw new Error('Failed to save setting');
             adminSettingsCache[key] = value;
             clearCmsStorefrontCache();
+            if (key === 'coming_soon_config') {
+                try { sessionStorage.removeItem('ze_launch_gate_open'); } catch (_) {}
+                const setContainer = document.getElementById('settingsAdminContainer');
+                if (setContainer) renderSettingsAdmin(setContainer);
+            }
             showToast('Store setting updated');
         } catch (err) {
             showToast(err.message || 'Save failed', true);

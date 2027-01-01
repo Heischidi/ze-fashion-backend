@@ -12,6 +12,10 @@
         return;
     }
 
+    try {
+        localStorage.setItem('ze_launch_preview', JSON.stringify({ mode: 'staff', ts: Date.now() }));
+    } catch (_) {}
+
     // Update User Name
     const adminUserSpan = document.getElementById('adminUser');
     if (adminUserSpan) {
@@ -27,6 +31,10 @@
                 sessionStorage.removeItem('ze_token');
                 sessionStorage.removeItem('ze_user');
                 localStorage.removeItem('ze_cart_v1');
+                try {
+                    localStorage.removeItem('ze_launch_preview');
+                    sessionStorage.removeItem('ze_launch_gate_open');
+                } catch (_) {}
                 showToast('Signed out');
                 setTimeout(() => window.location.href = 'index.html', 500);
             }

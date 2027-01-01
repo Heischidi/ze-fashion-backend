@@ -32,6 +32,15 @@ const DEFAULT_SPA_CONFIG = {
   validity_days: 7
 };
 
+const DEFAULT_COMING_SOON_CONFIG = {
+  enabled: true,
+  launch_at: '2027-01-06T01:00:00+01:00',
+  headline: 'Zë will be here soon',
+  subtitle: 'Our new online home is being prepared. Art Pieces, Palettes, and personal styling arrive shortly.',
+  auto_open_on_zero: false,
+  preview_passcode: 'ZE-STUDIO-2027'
+};
+
 const DEFAULT_CMS_BLOCKS = [
   {
     key: 'our_story',
@@ -446,7 +455,8 @@ async function ensureZePlatformSchema(db) {
     ['preorder_defaults', DEFAULT_PREORDER_CONFIG],
     ['delivery_config', DEFAULT_DELIVERY_CONFIG],
     ['consultation_config', DEFAULT_CONSULTATION_CONFIG],
-    ['spa_config', DEFAULT_SPA_CONFIG]
+    ['spa_config', DEFAULT_SPA_CONFIG],
+    ['coming_soon_config', DEFAULT_COMING_SOON_CONFIG]
   ];
   for (const [key, val] of settingsSeed) {
     const existing = await db.get('SELECT key FROM store_settings WHERE key = ?', [key]);
@@ -556,6 +566,15 @@ async function ensureZePlatformSchema(db) {
       "INSERT INTO site_settings (key, value) VALUES ('spa_threshold_65k_migrated', '1') ON CONFLICT (key) DO UPDATE SET value = '1', updated_at = CURRENT_TIMESTAMP"
     );
   }
+
+  // 13. Ensure waitlist_subscribers table exists for launch early-access signups
+  await db.exec(`CREATE TABLE IF NOT EXISTS waitlist_subscribers (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    name VARCHAR(255),
+    ticket_id VARCHAR(32),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  );`);
 }
 
 function enrichProduct(p) {
@@ -604,5 +623,6 @@ module.exports = {
   DEFAULT_PREORDER_CONFIG,
   DEFAULT_DELIVERY_CONFIG,
   DEFAULT_CONSULTATION_CONFIG,
-  DEFAULT_SPA_CONFIG
+  DEFAULT_SPA_CONFIG,
+  DEFAULT_COMING_SOON_CONFIG
 };

@@ -646,6 +646,9 @@ if (googleToken && userStr) {
     }
     sessionStorage.setItem('ze_token', googleToken);
     sessionStorage.setItem('ze_user', JSON.stringify(user));
+    if (window.zeIsStaffRole && window.zeIsStaffRole(user?.role)) {
+      try { localStorage.setItem('ze_launch_preview', JSON.stringify({ mode: 'staff', ts: Date.now() })); } catch (_) {}
+    }
     window.history.replaceState({}, document.title, window.location.pathname);
     if (!window.location.pathname.endsWith('index.html') && window.location.pathname !== '/') {
       window.location.href = 'index.html';
@@ -1619,6 +1622,9 @@ if (window.location.pathname.match(/(men|women|kids)\.html/)) {
 
         sessionStorage.setItem('ze_token', data.token);
         sessionStorage.setItem('ze_user', JSON.stringify(data.user || {}));
+        if (window.zeIsStaffRole && window.zeIsStaffRole(data.user?.role)) {
+          try { localStorage.setItem('ze_launch_preview', JSON.stringify({ mode: 'staff', ts: Date.now() })); } catch (_) {}
+        }
         showToast('Signed in successfully');
         await syncCart();
 
@@ -1728,6 +1734,10 @@ if (window.location.pathname.match(/(men|women|kids)\.html/)) {
         sessionStorage.removeItem('ze_token');
         sessionStorage.removeItem('ze_user');
         localStorage.removeItem('ze_cart_v2');
+        try {
+          localStorage.removeItem('ze_launch_preview');
+          sessionStorage.removeItem('ze_launch_gate_open');
+        } catch (_) {}
         showToast('Signed out');
         setTimeout(() => window.location.href = 'index.html', 500);
       }
