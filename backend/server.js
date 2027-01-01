@@ -17,12 +17,14 @@ const session = require('express-session');
 const passport = require('./config/passport');
 
 const allowedOrigins = [
+  'https://houseofze.com',
+  'https://www.houseofze.com',
   'https://ze-fashion-backend.vercel.app',
   'http://localhost:5500',
   'http://127.0.0.1:5500',
   'http://localhost:3000',
   'http://127.0.0.1:3000',
-  process.env.FRONTEND_URL
+  process.env.FRONTEND_URL ? process.env.FRONTEND_URL.replace(/\/$/, '') : ''
 ].filter(Boolean);
 
 app.use(cors({
