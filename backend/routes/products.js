@@ -5,13 +5,23 @@ const { safeJsonParse, enrichProduct } = require('../utils/zePlatformSchema');
 const { optionalAuthMiddleware } = require('../utils/rbac');
 
 const DEFAULT_SIZE_CHART_CM = [
-  { size: 'XS', bust: 82, waist: 64, hips: 89 },
-  { size: 'S', bust: 87, waist: 69, hips: 94 },
-  { size: 'M', bust: 93, waist: 75, hips: 100 },
-  { size: 'L', bust: 100, waist: 82, hips: 107 },
-  { size: 'XL', bust: 108, waist: 90, hips: 115 },
-  { size: 'XXL', bust: 116, waist: 98, hips: 123 }
+  { size: 'XS', bust: 84, waist: 64, hips: 89 },
+  { size: 'S', bust: 88, waist: 68, hips: 93 },
+  { size: 'M', bust: 92, waist: 72, hips: 97 },
+  { size: 'L', bust: 98, waist: 78, hips: 103 },
+  { size: 'XL', bust: 104, waist: 84, hips: 109 },
+  { size: 'XXL', bust: 110, waist: 90, hips: 115 }
 ];
+
+function parseMeasureMidpoint(val) {
+  if (val === null || val === undefined || val === '') return 0;
+  if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+  const s = String(val).trim();
+  const rangeMatch = s.match(/^(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)$/);
+  if (rangeMatch) return (Number(rangeMatch[1]) + Number(rangeMatch[2])) / 2;
+  const num = Number(s);
+  return Number.isFinite(num) ? num : 0;
+}
 
 // Get Art Pieces (PLP)
 router.get('/', async (req, res) => {
@@ -221,9 +231,12 @@ router.post('/:id/recommend-size', optionalAuthMiddleware, async (req, res) => {
     for (const row of chart) {
       let diff = 0;
       let dims = 0;
-      if (upper > 0 && row.bust) { diff += Math.abs(upper - Number(row.bust)); dims++; }
-      if (waist > 0 && row.waist) { diff += Math.abs(waist - Number(row.waist)); dims++; }
-      if (hips > 0 && row.hips) { diff += Math.abs(hips - Number(row.hips)); dims++; }
+      const rBust = parseMeasureMidpoint(row.bust);
+      const rWaist = parseMeasureMidpoint(row.waist);
+      const rHips = parseMeasureMidpoint(row.hips);
+      if (upper > 0 && rBust > 0) { diff += Math.abs(upper - rBust); dims++; }
+      if (waist > 0 && rWaist > 0) { diff += Math.abs(waist - rWaist); dims++; }
+      if (hips > 0 && rHips > 0) { diff += Math.abs(hips - rHips); dims++; }
       const avg = dims > 0 ? diff / dims : Infinity;
       if (avg < bestScore) {
         bestScore = avg;

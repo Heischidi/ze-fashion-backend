@@ -575,6 +575,11 @@
             document.getElementById('pnUndertone').value = notes.colour_undertone_notes || '';
             document.getElementById('pnCare').value = notes.care_instructions || '';
             document.getElementById('pnFabric').value = notes.fabric_specs || '';
+            if (typeof renderAdminSizeGuideRows === 'function') {
+                const sgTypeEl = document.getElementById('sgGarmentType');
+                if (sgTypeEl) sgTypeEl.value = notes.size_guide?.garment_type || 'tops';
+                renderAdminSizeGuideRows(notes.size_guide || null, false);
+            }
 
             currentProductExistingImages = Array.isArray(product.images) ? [...product.images] : (product.image ? [product.image] : []);
             renderProductImageGallery();
@@ -634,6 +639,11 @@
             document.getElementById('productLowStockThreshold').value = '3';
             document.getElementById('productSizes').value = 'XS, S, M, L, XL';
             document.getElementById('productNewArrival').checked = false;
+            if (typeof renderAdminSizeGuideRows === 'function') {
+                const sgTypeEl = document.getElementById('sgGarmentType');
+                if (sgTypeEl) sgTypeEl.value = 'tops';
+                renderAdminSizeGuideRows(null, false);
+            }
             currentProductExistingImages = [];
             renderProductImageGallery();
             document.getElementById('modalTitle').textContent = 'Add New Art Piece';
@@ -666,6 +676,124 @@
             }
         });
     }
+
+    // Size Guide — Per-Product Measurement Editor Helpers
+    const ZE_SG_DEFAULT_TOPS = {
+        XS: { chest: '84', length: '58.5', waist: '61' },
+        S: { chest: '88', length: '59.5', waist: '65' },
+        M: { chest: '92', length: '60.5', waist: '69' },
+        L: { chest: '98', length: '62', waist: '75' },
+        XL: { chest: '104', length: '63.5', waist: '81' },
+        XXL: { chest: '110', length: '65', waist: '87' }
+    };
+    const ZE_SG_DEFAULT_BOTTOMS = {
+        XS: { waist: '62', hips: '90', length: '98' },
+        S: { waist: '66', hips: '94', length: '100' },
+        M: { waist: '70', hips: '98', length: '102' },
+        L: { waist: '76', hips: '104', length: '104' },
+        XL: { waist: '82', hips: '110', length: '105' },
+        XXL: { waist: '88', hips: '116', length: '106' }
+    };
+
+    function syncAdminSizeGuideVisibility() {
+        const type = document.getElementById('sgGarmentType')?.value || 'tops';
+        const topsWrap = document.getElementById('sgTopsWrap');
+        const botsWrap = document.getElementById('sgBottomsWrap');
+        if (topsWrap) topsWrap.classList.toggle('hidden', type === 'bottoms');
+        if (botsWrap) botsWrap.classList.toggle('hidden', type === 'tops');
+    }
+
+    function readCurrentSgRows(tbodyId, fields) {
+        const map = {};
+        const tbody = document.getElementById(tbodyId);
+        if (!tbody) return map;
+        tbody.querySelectorAll('tr[data-sg-size]').forEach(tr => {
+            const sz = tr.dataset.sgSize;
+            const entry = {};
+            fields.forEach(f => {
+                const inp = tr.querySelector(`input[data-sg-field="${f}"]`);
+                entry[f] = inp ? inp.value.trim() : '';
+            });
+            map[sz] = entry;
+        });
+        return map;
+    }
+
+    function renderAdminSizeGuideRows(existingGuide, useDefaults = false) {
+        const sizesInput = document.getElementById('productSizes');
+        const topsBody = document.getElementById('sgTopsBody');
+        const botsBody = document.getElementById('sgBottomsBody');
+        if (!topsBody || !botsBody) return;
+
+        const rawSizes = (sizesInput?.value || 'XS, S, M, L, XL')
+            .split(',').map(s => s.trim()).filter(Boolean);
+        const sizes = rawSizes.length ? [...new Set(rawSizes)] : ['XS', 'S', 'M', 'L', 'XL'];
+
+        const prevTops = existingGuide?.tops
+            ? existingGuide.tops
+            : (existingGuide === undefined ? readCurrentSgRows('sgTopsBody', ['chest', 'length', 'waist']) : {});
+        const prevBots = existingGuide?.bottoms
+            ? existingGuide.bottoms
+            : (existingGuide === undefined ? readCurrentSgRows('sgBottomsBody', ['waist', 'hips', 'length']) : {});
+
+        topsBody.innerHTML = sizes.map(sz => {
+            const key = sz.toUpperCase();
+            const def = ZE_SG_DEFAULT_TOPS[key] || {};
+            const cur = prevTops[sz] || prevTops[key] || {};
+            const chest = useDefaults ? (def.chest || '') : (cur.chest ?? '');
+            const length = useDefaults ? (def.length || '') : (cur.length ?? '');
+            const waist = useDefaults ? (def.waist || '') : (cur.waist ?? '');
+            const safeSz = escMediaHtml(sz);
+            return `
+                <tr data-sg-size="${safeSz}">
+                    <td class="px-2.5 py-1.5 font-medium text-[#F7EDE2]">${safeSz}</td>
+                    <td class="px-2 py-1.5"><input type="text" data-sg-field="chest" value="${escMediaHtml(chest)}" placeholder="${def.chest || '—'}" class="w-full px-2 py-1 border border-[#F7EDE2]/15 bg-[#14090B] text-[#F7EDE2] text-xs"></td>
+                    <td class="px-2 py-1.5"><input type="text" data-sg-field="length" value="${escMediaHtml(length)}" placeholder="${def.length || '—'}" class="w-full px-2 py-1 border border-[#F7EDE2]/15 bg-[#14090B] text-[#F7EDE2] text-xs"></td>
+                    <td class="px-2 py-1.5"><input type="text" data-sg-field="waist" value="${escMediaHtml(waist)}" placeholder="${def.waist || '—'}" class="w-full px-2 py-1 border border-[#F7EDE2]/15 bg-[#14090B] text-[#F7EDE2] text-xs"></td>
+                </tr>`;
+        }).join('');
+
+        botsBody.innerHTML = sizes.map(sz => {
+            const key = sz.toUpperCase();
+            const def = ZE_SG_DEFAULT_BOTTOMS[key] || {};
+            const cur = prevBots[sz] || prevBots[key] || {};
+            const waist = useDefaults ? (def.waist || '') : (cur.waist ?? '');
+            const hips = useDefaults ? (def.hips || '') : (cur.hips ?? '');
+            const length = useDefaults ? (def.length || '') : (cur.length ?? '');
+            const safeSz = escMediaHtml(sz);
+            return `
+                <tr data-sg-size="${safeSz}">
+                    <td class="px-2.5 py-1.5 font-medium text-[#F7EDE2]">${safeSz}</td>
+                    <td class="px-2 py-1.5"><input type="text" data-sg-field="waist" value="${escMediaHtml(waist)}" placeholder="${def.waist || '—'}" class="w-full px-2 py-1 border border-[#F7EDE2]/15 bg-[#14090B] text-[#F7EDE2] text-xs"></td>
+                    <td class="px-2 py-1.5"><input type="text" data-sg-field="hips" value="${escMediaHtml(hips)}" placeholder="${def.hips || '—'}" class="w-full px-2 py-1 border border-[#F7EDE2]/15 bg-[#14090B] text-[#F7EDE2] text-xs"></td>
+                    <td class="px-2 py-1.5"><input type="text" data-sg-field="length" value="${escMediaHtml(length)}" placeholder="${def.length || '—'}" class="w-full px-2 py-1 border border-[#F7EDE2]/15 bg-[#14090B] text-[#F7EDE2] text-xs"></td>
+                </tr>`;
+        }).join('');
+
+        syncAdminSizeGuideVisibility();
+    }
+
+    function collectAdminSizeGuide() {
+        const type = document.getElementById('sgGarmentType')?.value || 'tops';
+        const rawTops = readCurrentSgRows('sgTopsBody', ['chest', 'length', 'waist']);
+        const rawBots = readCurrentSgRows('sgBottomsBody', ['waist', 'hips', 'length']);
+        const hasValue = (map) => Object.values(map).some(row => Object.values(row).some(v => String(v || '').trim() !== ''));
+        const includeTops = type !== 'bottoms' && hasValue(rawTops);
+        const includeBots = type !== 'tops' && hasValue(rawBots);
+        if (!includeTops && !includeBots) return null;
+        return {
+            garment_type: type,
+            unit: 'cm',
+            tops: includeTops ? rawTops : {},
+            bottoms: includeBots ? rawBots : {}
+        };
+    }
+
+    document.getElementById('sgGarmentType')?.addEventListener('change', syncAdminSizeGuideVisibility);
+    document.getElementById('productSizes')?.addEventListener('input', () => renderAdminSizeGuideRows(undefined, false));
+    document.getElementById('productSizes')?.addEventListener('change', () => renderAdminSizeGuideRows(undefined, false));
+    document.getElementById('sgFillDefaultsBtn')?.addEventListener('click', () => renderAdminSizeGuideRows(null, true));
+    renderAdminSizeGuideRows(null, false);
 
     const productSellingModeEl = document.getElementById('productSellingMode');
     const productPreorderToggleEl = document.getElementById('productPreorderToggle');
@@ -719,7 +847,8 @@
                     nigerian_weather: document.getElementById('pnWeather').value.trim(),
                     colour_undertone_notes: document.getElementById('pnUndertone').value.trim(),
                     care_instructions: document.getElementById('pnCare').value.trim(),
-                    fabric_specs: document.getElementById('pnFabric').value.trim()
+                    fabric_specs: document.getElementById('pnFabric').value.trim(),
+                    size_guide: collectAdminSizeGuide()
                 }));
                 formData.append('existing_images', JSON.stringify(currentProductExistingImages));
 

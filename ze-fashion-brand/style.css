@@ -3053,3 +3053,220 @@ body.page-admin {
   font-size: 0.9rem;
   color: var(--cream);
 }
+
+/* ---------------------------------------------------------------------
+   Interactive Visual Size Guide Modal (.ze-sg-*)
+   --------------------------------------------------------------------- */
+.ze-sg-pill {
+  min-width: 44px;
+  height: 36px;
+  padding: 0 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(247, 237, 226, 0.22);
+  background: transparent;
+  color: rgba(247, 237, 226, 0.8);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ze-sg-pill:hover {
+  border-color: rgba(247, 237, 226, 0.55);
+  color: var(--cream);
+}
+
+.ze-sg-pill.is-active {
+  background: var(--burgundy);
+  border-color: var(--cream);
+  color: var(--cream);
+}
+
+.ze-sg-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 9999px;
+  border: 1px solid rgba(247, 237, 226, 0.2);
+  background: var(--noir);
+}
+
+.ze-sg-seg button {
+  padding: 0.28rem 0.8rem;
+  border-radius: 9999px;
+  border: 0;
+  background: transparent;
+  color: rgba(247, 237, 226, 0.65);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ze-sg-seg button.is-active {
+  background: var(--cream);
+  color: var(--noir);
+}
+
+.ze-sg-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  border-bottom: 1px solid rgba(247, 237, 226, 0.14);
+}
+
+.ze-sg-tab {
+  position: relative;
+  padding: 0.75rem 0.25rem;
+  border: 0;
+  background: transparent;
+  color: rgba(247, 237, 226, 0.55);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.ze-sg-tab:hover {
+  color: var(--cream);
+}
+
+.ze-sg-tab.is-active {
+  color: var(--cream);
+}
+
+.ze-sg-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--cream);
+}
+
+.ze-sg-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid rgba(247, 237, 226, 0.12);
+  border-radius: 8px;
+}
+
+.ze-sg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  min-width: 440px;
+}
+
+.ze-sg-table th,
+.ze-sg-table td {
+  padding: 0.72rem 0.75rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(247, 237, 226, 0.08);
+  white-space: nowrap;
+}
+
+.ze-sg-table thead th {
+  background: #1C1013;
+  color: rgba(247, 237, 226, 0.78);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.ze-sg-table th:first-child,
+.ze-sg-table td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #1A0E11;
+  font-weight: 500;
+  color: var(--cream);
+  border-right: 1px solid rgba(247, 237, 226, 0.08);
+}
+
+.ze-sg-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.ze-sg-table tbody tr:hover td {
+  background: rgba(247, 237, 226, 0.05);
+}
+
+.ze-sg-table tbody tr.is-active td {
+  background: rgba(176, 100, 109, 0.24);
+  color: var(--cream);
+  font-weight: 500;
+}
+
+.ze-sg-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ze-sg-diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: center;
+  justify-items: center;
+  padding: 0.75rem 0.5rem;
+  background: #1A0F12;
+  border: 1px solid rgba(247, 237, 226, 0.1);
+  border-radius: 10px;
+}
+
+@media (max-width: 480px) {
+  .ze-sg-diagram-grid {
+    gap: 0.35rem;
+    padding: 0.5rem 0.25rem;
+  }
+}
+
+.ze-sg-callout-pill {
+  fill: #14090B;
+  stroke: #D6985B;
+  stroke-width: 1.3;
+}
+
+.ze-sg-callout-text {
+  fill: #F7EDE2;
+  font-size: 9.5px;
+  font-weight: 600;
+  font-family: var(--font-text);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.ze-sg-guide-line {
+  fill: none;
+  stroke: #D6985B;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+}
+
+.ze-sg-guide-dashed {
+  fill: none;
+  stroke: #D6985B;
+  stroke-width: 1;
+  stroke-dasharray: 2.5 2.5;
+  opacity: 0.7;
+}
+
+.ze-sg-outline {
+  fill: none;
+  stroke: rgba(247, 237, 226, 0.6);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ze-sg-garment-fill {
+  fill: rgba(247, 237, 226, 0.04);
+  stroke: rgba(247, 237, 226, 0.6);
+  stroke-width: 1.15;
+  stroke-linejoin: round;
+}

@@ -187,12 +187,12 @@
         <div class="section-head">
           <div class="reveal">
             <span class="eyebrow eyebrow--line">Palettes</span>
-            <h2 class="section-title mt-5">Bodies of <em>Work</em></h2>
+            <h2 id="homePalettesHeading" class="section-title mt-5">Two bodies of <em>Work</em></h2>
           </div>
           <a href="palettes.html" class="link-line reveal reveal-d1">All Palettes <span class="arrow">→</span></a>
         </div>
 
-        <div id="homePalettesGrid" class="grid md:grid-cols-3 gap-4 md:gap-6">
+        <div id="homePalettesGrid" class="grid md:grid-cols-2 gap-4 md:gap-6">
           <div class="aspect-3/4 bg-[#150C0E] animate-pulse"></div>
           <div class="aspect-3/4 bg-[#150C0E] animate-pulse"></div>
         </div>
@@ -401,7 +401,17 @@
       try {
         const res = await fetch(`${API_BASE}/api/palettes`);
         const data = await res.json();
+        const totalCount = Array.isArray(data.items) ? data.items.length : 0;
         const palettes = Array.isArray(data.items) ? data.items.slice(0, 3) : [];
+        const headingEl = document.getElementById('homePalettesHeading');
+        if (headingEl && totalCount > 0) {
+          const labels = {
+            1: 'One body of <em>Work</em>',
+            2: 'Two bodies of <em>Work</em>',
+            3: 'Three bodies of <em>Work</em>'
+          };
+          headingEl.innerHTML = labels[totalCount] || 'Bodies of <em>Work</em>';
+        }
         if (grid && palettes.length > 0) {
           grid.classList.toggle('md:grid-cols-2', palettes.length === 2);
           grid.classList.toggle('md:grid-cols-3', palettes.length !== 2);

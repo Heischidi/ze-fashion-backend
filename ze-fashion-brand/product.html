@@ -166,6 +166,111 @@
         </div>
       </div>
     </div>
+
+    <!-- Interactive Visual Size Guide Modal -->
+    <div id="sizeGuideModal" onclick="if (event.target === this) closeSizeGuideModal()"
+      class="fixed inset-0 bg-[#0E0708]/85 backdrop-blur-sm hidden items-center justify-center z-50 p-3 sm:p-4" role="dialog"
+      aria-modal="true" aria-labelledby="sizeGuideModalHeading">
+      <div class="bg-[#14090B] border border-[#F7EDE2]/20 p-4 sm:p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl space-y-5">
+        <!-- Header -->
+        <div class="flex items-center justify-between gap-3 pb-3 border-b border-[#F7EDE2]/15">
+          <div>
+            <span class="eyebrow">Measurements &amp; Fit</span>
+            <h2 id="sizeGuideModalHeading" class="font-serif text-2xl sm:text-3xl text-[#F7EDE2] mt-0.5">Size Guide</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="ze-sg-seg" role="group" aria-label="Measurement unit">
+              <button type="button" id="sgUnitCmBtn" class="is-active" onclick="setSizeGuideUnit('cm')">CM</button>
+              <button type="button" id="sgUnitInBtn" onclick="setSizeGuideUnit('in')">IN</button>
+            </div>
+            <button type="button" onclick="closeSizeGuideModal()" aria-label="Close Size Guide"
+              class="text-[#F7EDE2]/65 hover:text-[#F7EDE2] text-2xl leading-none px-1">&times;</button>
+          </div>
+        </div>
+
+        <!-- Size selector pills -->
+        <div id="sgSizePills" class="flex flex-wrap items-center gap-2"></div>
+
+        <!-- Live SVG Body & Garment Diagram -->
+        <div id="sgDiagramStage" class="ze-sg-diagram-grid"></div>
+
+        <!-- Disclaimer + How to measure -->
+        <div class="space-y-2">
+          <p class="text-[11px] text-[#F7EDE2]/65 leading-relaxed">
+            The data is measured manually and may have minor discrepancies. Depending on your body type and dressing habits, the above sizes are for reference only.
+            <button type="button" id="sgHowToToggle" onclick="toggleSgHowTo()" class="text-[#F7EDE2] underline underline-offset-2 ml-1">How to measure &rsaquo;</button>
+          </p>
+          <div id="sgHowToPanel" class="hidden p-3.5 border border-[#F7EDE2]/12 bg-[#0E0708]/75 grid sm:grid-cols-2 gap-4 text-xs text-[#F7EDE2]/78 leading-relaxed">
+            <div class="space-y-1.5">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-[#B0646D]">How to measure body</p>
+              <p><strong class="text-[#F7EDE2]">Bust:</strong> Measure around the fullest part of your chest, keeping the tape level.</p>
+              <p><strong class="text-[#F7EDE2]">Waist:</strong> Measure around the narrowest part of your natural waistline.</p>
+              <p><strong class="text-[#F7EDE2]">Hips:</strong> Stand with feet together and measure around the fullest part of your hips.</p>
+              <p><strong class="text-[#F7EDE2]">Height:</strong> Measure straight from the top of your head to the floor without shoes.</p>
+            </div>
+            <div class="space-y-1.5">
+              <p class="text-[10px] uppercase tracking-[0.16em] text-[#B0646D]">How to measure product</p>
+              <p><strong class="text-[#F7EDE2]">Chest:</strong> Lay flat and measure straight across 1 inch below the armholes, then double.</p>
+              <p><strong class="text-[#F7EDE2]">Waist:</strong> Lay flat across the waistband or waist seam, then double.</p>
+              <p><strong class="text-[#F7EDE2]">Hips:</strong> Measure straight across the widest hip point of the garment, then double.</p>
+              <p><strong class="text-[#F7EDE2]">Length:</strong> From the highest shoulder point (tops) or waistband (bottoms) to the bottom hem.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart Tabs -->
+        <div class="ze-sg-tabs" role="tablist">
+          <button type="button" id="sgTabBody" class="ze-sg-tab is-active" role="tab" aria-selected="true" onclick="setSizeGuideTab('body')">Body chart</button>
+          <button type="button" id="sgTabProduct" class="ze-sg-tab" role="tab" aria-selected="false" onclick="setSizeGuideTab('product')">Product chart</button>
+        </div>
+
+        <!-- Body Chart Pane -->
+        <div id="sgPaneBody" class="space-y-2">
+          <div class="ze-sg-table-wrap">
+            <table class="ze-sg-table" aria-label="Body measurements chart">
+              <thead>
+                <tr>
+                  <th>Label Size</th>
+                  <th>
+                    <button type="button" id="sgRegionToggle" onclick="toggleSgRegion()" class="inline-flex items-center gap-1 hover:text-[#F7EDE2] underline underline-offset-2">
+                      US &#9662;
+                    </button>
+                  </th>
+                  <th>Bust (<span class="sg-unit-lbl">cm</span>)</th>
+                  <th>Waist (<span class="sg-unit-lbl">cm</span>)</th>
+                  <th>Hips (<span class="sg-unit-lbl">cm</span>)</th>
+                  <th>Height (<span class="sg-unit-lbl">cm</span>)</th>
+                </tr>
+              </thead>
+              <tbody id="sgBodyTableRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Product Chart Pane -->
+        <div id="sgPaneProduct" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span id="sgProductSourceNote" class="text-[11px] text-[#F7EDE2]/60"></span>
+            <div class="ze-sg-seg" role="group" aria-label="Product chart category">
+              <button type="button" id="sgTypeTopsBtn" class="is-active" onclick="setSizeGuideProductType('tops')">Tops</button>
+              <button type="button" id="sgTypeBottomsBtn" onclick="setSizeGuideProductType('bottoms')">Bottoms</button>
+            </div>
+          </div>
+          <div class="ze-sg-table-wrap">
+            <table class="ze-sg-table" aria-label="Product measurements chart">
+              <thead id="sgProductTableHead"></thead>
+              <tbody id="sgProductTableRows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="pt-4 border-t border-[#F7EDE2]/12 flex flex-wrap items-center justify-between gap-3">
+          <button type="button" id="sgApplySizeBtn" onclick="applySizeFromGuide()" class="btn-primary btn-sm">Select Size M</button>
+          <button type="button" onclick="closeSizeGuideModal()" class="btn-outline btn-sm">Close</button>
+        </div>
+      </div>
+    </div>
   </main>
 
   <!-- ZE:FOOTER START -->
@@ -441,6 +546,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                   <span class="text-xs text-[#F7EDE2]/70">Size</span>
                   <div class="flex items-center gap-3 text-[11px]">
+                    <button type="button" onclick="openSizeGuideModal()" class="text-[#F7EDE2] hover:text-[#D99B9F] underline underline-offset-2 font-medium">Size Guide</button>
                     <button type="button" onclick="useMyMeasurements()" class="text-[#F7EDE2]/80 hover:text-[#F7EDE2] underline underline-offset-2">Use my measurements</button>
                     <button type="button" onclick="openPieceNotesModal()" class="text-[#B0646D] hover:text-[#F7EDE2] underline underline-offset-2">Piece Notes &amp; Care</button>
                   </div>
@@ -750,8 +856,333 @@
       document.body.style.overflow = '';
     }
 
+    // -----------------------------------------------------------------
+    // Interactive Visual Size Guide
+    // -----------------------------------------------------------------
+    const ZE_BODY_CHART_CM = [
+      { size: 'XS', us: '2', uk: '6', bust: '82-86', waist: '62-66', hips: '87-91', height: '160-165' },
+      { size: 'S', us: '4', uk: '8', bust: '86-90', waist: '66-70', hips: '91-95', height: '165-170' },
+      { size: 'M', us: '6', uk: '10', bust: '90-94', waist: '70-74', hips: '95-99', height: '170-175' },
+      { size: 'L', us: '8/10', uk: '12/14', bust: '95-101', waist: '75-81', hips: '100-106', height: '175-180' },
+      { size: 'XL', us: '12', uk: '16', bust: '101-107', waist: '81-87', hips: '106-112', height: '175-180' },
+      { size: 'XXL', us: '14', uk: '18', bust: '107-113', waist: '87-93', hips: '112-118', height: '180-185' }
+    ];
+    const ZE_REF_TOPS_CM = {
+      XS: { chest: '84', length: '58.5', waist: '61' },
+      S: { chest: '88', length: '59.5', waist: '65' },
+      M: { chest: '92', length: '60.5', waist: '69' },
+      L: { chest: '98', length: '62', waist: '75' },
+      XL: { chest: '104', length: '63.5', waist: '81' },
+      XXL: { chest: '110', length: '65', waist: '87' }
+    };
+    const ZE_REF_BOTTOMS_CM = {
+      XS: { waist: '62', hips: '90', length: '98' },
+      S: { waist: '66', hips: '94', length: '100' },
+      M: { waist: '70', hips: '98', length: '102' },
+      L: { waist: '76', hips: '104', length: '104' },
+      XL: { waist: '82', hips: '110', length: '105' },
+      XXL: { waist: '88', hips: '116', length: '106' }
+    };
+
+    const sgState = {
+      unit: 'cm',
+      region: 'us',
+      tab: 'body',
+      productType: 'tops',
+      activeSize: 'M'
+    };
+
+    function formatMeasure(raw, unit) {
+      const s = String(raw ?? '').trim();
+      if (!s) return '—';
+      if (unit !== 'in') return s;
+      const convert = (numStr) => {
+        const n = Number(numStr);
+        if (!Number.isFinite(n)) return numStr;
+        return (n / 2.54).toFixed(1).replace(/\.0$/, '');
+      };
+      const range = s.match(/^(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)$/);
+      if (range) return `${convert(range[1])}-${convert(range[2])}`;
+      return convert(s);
+    }
+
+    function getSgAvailableSizes() {
+      const extracted = currentProduct && window.zeExtractSizes ? window.zeExtractSizes(currentProduct) : [];
+      if (extracted.length) return extracted;
+      return ZE_BODY_CHART_CM.map(r => r.size);
+    }
+
+    function getSgProductGuide() {
+      const notes = (currentProduct?.piece_notes && typeof currentProduct.piece_notes === 'object') ? currentProduct.piece_notes : {};
+      return (notes.size_guide && typeof notes.size_guide === 'object') ? notes.size_guide : null;
+    }
+
+    function getSgRowValues(size, kind) {
+      const key = String(size || '').toUpperCase();
+      const guide = getSgProductGuide();
+      if (kind === 'body') {
+        return ZE_BODY_CHART_CM.find(r => r.size === key) || { size, us: '—', uk: '—', bust: '—', waist: '—', hips: '—', height: '—' };
+      }
+      if (kind === 'tops') {
+        const customMap = guide?.tops || {};
+        const custom = customMap[size] || customMap[key] || {};
+        const ref = ZE_REF_TOPS_CM[key] || {};
+        return {
+          chest: custom.chest || ref.chest || '',
+          length: custom.length || ref.length || '',
+          waist: custom.waist || ref.waist || '',
+          isCustom: Boolean(custom.chest || custom.length || custom.waist)
+        };
+      }
+      const customMap = guide?.bottoms || {};
+      const custom = customMap[size] || customMap[key] || {};
+      const ref = ZE_REF_BOTTOMS_CM[key] || {};
+      return {
+        waist: custom.waist || ref.waist || '',
+        hips: custom.hips || ref.hips || '',
+        length: custom.length || ref.length || '',
+        isCustom: Boolean(custom.waist || custom.hips || custom.length)
+      };
+    }
+
+    function renderSgDiagrams() {
+      const stage = document.getElementById('sgDiagramStage');
+      if (!stage) return;
+      const body = getSgRowValues(sgState.activeSize, 'body');
+      const prod = getSgRowValues(sgState.activeSize, sgState.productType);
+      const u = sgState.unit;
+      const bustLbl = formatMeasure(body.bust, u);
+      const waistLbl = formatMeasure(body.waist, u);
+      const hipsLbl = formatMeasure(body.hips, u);
+      const heightLbl = formatMeasure(body.height, u);
+
+      const bodySvg = `
+        <svg viewBox="0 0 185 210" class="w-full max-w-[185px] h-auto" aria-label="Body measurement diagram for size ${esc(sgState.activeSize)}">
+          <line x1="138" y1="22" x2="138" y2="195" class="ze-sg-guide-line" />
+          <line x1="94" y1="22" x2="142" y2="22" class="ze-sg-guide-dashed" />
+          <line x1="98" y1="195" x2="142" y2="195" class="ze-sg-guide-dashed" />
+          <ellipse cx="78" cy="36" rx="10" ry="12.5" class="ze-sg-outline" />
+          <circle cx="78" cy="21" r="4.5" class="ze-sg-outline" />
+          <path d="M74 48 L74 54 L59 60 C55 62 54 67 55 75 L57 104 L54 114 L58 115 L62 84 L64 78 L66 95 C64 102 60 112 62 126 L65 158 L66 193 L72 193 L76 146 L78 130 L80 146 L84 193 L90 193 L91 158 L94 126 C96 112 92 102 90 95 L92 78 L94 84 L98 115 L102 114 L99 104 L101 75 C102 67 101 62 97 60 L82 54 L82 48" class="ze-sg-outline" />
+          <ellipse cx="78" cy="79" rx="17.5" ry="5" class="ze-sg-guide-line" />
+          <ellipse cx="78" cy="100" rx="14.5" ry="4.5" class="ze-sg-guide-line" />
+          <ellipse cx="78" cy="117" rx="18.5" ry="5" class="ze-sg-guide-line" />
+          <rect x="54" y="70" width="48" height="17" rx="8.5" class="ze-sg-callout-pill" />
+          <text x="78" y="78.5" class="ze-sg-callout-text">${esc(bustLbl)}</text>
+          <rect x="54" y="91" width="48" height="17" rx="8.5" class="ze-sg-callout-pill" />
+          <text x="78" y="99.5" class="ze-sg-callout-text">${esc(waistLbl)}</text>
+          <rect x="52" y="109" width="52" height="17" rx="8.5" class="ze-sg-callout-pill" />
+          <text x="78" y="117.5" class="ze-sg-callout-text">${esc(hipsLbl)}</text>
+          <rect x="113" y="101" width="56" height="18" rx="9" class="ze-sg-callout-pill" />
+          <text x="141" y="110" class="ze-sg-callout-text">${esc(heightLbl)}</text>
+        </svg>`;
+
+      let garmentSvg = '';
+      if (sgState.productType === 'bottoms') {
+        const bWaist = formatMeasure(prod.waist, u);
+        const bHips = formatMeasure(prod.hips, u);
+        const bLen = formatMeasure(prod.length, u);
+        garmentSvg = `
+          <svg viewBox="0 0 185 210" class="w-full max-w-[185px] h-auto" aria-label="Bottoms measurement diagram for size ${esc(sgState.activeSize)}">
+            <line x1="138" y1="36" x2="138" y2="186" class="ze-sg-guide-line" />
+            <line x1="108" y1="36" x2="142" y2="36" class="ze-sg-guide-dashed" />
+            <line x1="112" y1="186" x2="142" y2="186" class="ze-sg-guide-dashed" />
+            <path d="M52 36 L104 36 L112 92 L108 186 L84 186 L78 104 L72 186 L48 186 L44 92 Z" class="ze-sg-garment-fill" />
+            <line x1="52" y1="45" x2="104" y2="45" class="ze-sg-outline" />
+            <line x1="52" y1="40" x2="104" y2="40" class="ze-sg-guide-line" />
+            <line x1="46" y1="88" x2="110" y2="88" class="ze-sg-guide-line" />
+            <rect x="57" y="31" width="42" height="17" rx="8.5" class="ze-sg-callout-pill" />
+            <text x="78" y="39.5" class="ze-sg-callout-text">${esc(bWaist)}</text>
+            <rect x="55" y="79" width="46" height="17" rx="8.5" class="ze-sg-callout-pill" />
+            <text x="78" y="87.5" class="ze-sg-callout-text">${esc(bHips)}</text>
+            <rect x="115" y="102" width="46" height="18" rx="9" class="ze-sg-callout-pill" />
+            <text x="138" y="111" class="ze-sg-callout-text">${esc(bLen)}</text>
+            <text x="78" y="201" fill="rgba(247,237,226,0.55)" font-size="9" text-anchor="middle" font-family="var(--font-text)">Bottoms (${esc(u)})</text>
+          </svg>`;
+      } else {
+        const tChest = formatMeasure(prod.chest, u);
+        const tWaist = formatMeasure(prod.waist, u);
+        const tLen = formatMeasure(prod.length, u);
+        garmentSvg = `
+          <svg viewBox="0 0 185 210" class="w-full max-w-[185px] h-auto" aria-label="Garment measurement diagram for size ${esc(sgState.activeSize)}">
+            <line x1="138" y1="40" x2="138" y2="178" class="ze-sg-guide-line" />
+            <line x1="94" y1="40" x2="142" y2="40" class="ze-sg-guide-dashed" />
+            <line x1="104" y1="178" x2="142" y2="178" class="ze-sg-guide-dashed" />
+            <path d="M62 41 C68 48 88 48 94 41 L118 53 L110 73 L100 69 L98 102 C104 126 105 152 103 176 C90 181 66 181 53 176 C51 152 52 126 58 102 L56 69 L46 73 L38 53 Z" class="ze-sg-garment-fill" />
+            <ellipse cx="78" cy="79" rx="22" ry="5" class="ze-sg-guide-line" />
+            <ellipse cx="78" cy="107" rx="19" ry="4.5" class="ze-sg-guide-line" />
+            <rect x="57" y="70" width="42" height="17" rx="8.5" class="ze-sg-callout-pill" />
+            <text x="78" y="78.5" class="ze-sg-callout-text">${esc(tChest)}</text>
+            <rect x="57" y="98" width="42" height="17" rx="8.5" class="ze-sg-callout-pill" />
+            <text x="78" y="106.5" class="ze-sg-callout-text">${esc(tWaist)}</text>
+            <rect x="115" y="100" width="46" height="18" rx="9" class="ze-sg-callout-pill" />
+            <text x="138" y="109" class="ze-sg-callout-text">${esc(tLen)}</text>
+            <text x="78" y="201" fill="rgba(247,237,226,0.55)" font-size="9" text-anchor="middle" font-family="var(--font-text)">Tops / Dress (${esc(u)})</text>
+          </svg>`;
+      }
+
+      stage.innerHTML = bodySvg + garmentSvg;
+    }
+
+    function renderSizeGuide() {
+      const sizes = getSgAvailableSizes();
+      if (!sizes.includes(sgState.activeSize)) {
+        sgState.activeSize = sizes[0] || 'M';
+      }
+
+      document.getElementById('sgUnitCmBtn')?.classList.toggle('is-active', sgState.unit === 'cm');
+      document.getElementById('sgUnitInBtn')?.classList.toggle('is-active', sgState.unit === 'in');
+      document.querySelectorAll('.sg-unit-lbl').forEach(el => { el.textContent = sgState.unit; });
+
+      const pillsEl = document.getElementById('sgSizePills');
+      if (pillsEl) {
+        pillsEl.innerHTML = sizes.map(sz => `
+          <button type="button" class="ze-sg-pill ${sgState.activeSize === sz ? 'is-active' : ''}" onclick="setSizeGuideSize('${esc(sz).replace(/'/g, "\\'")}')">${esc(sz)}</button>
+        `).join('');
+      }
+
+      const isBody = sgState.tab === 'body';
+      document.getElementById('sgTabBody')?.classList.toggle('is-active', isBody);
+      document.getElementById('sgTabProduct')?.classList.toggle('is-active', !isBody);
+      document.getElementById('sgTabBody')?.setAttribute('aria-selected', String(isBody));
+      document.getElementById('sgTabProduct')?.setAttribute('aria-selected', String(!isBody));
+      document.getElementById('sgPaneBody')?.classList.toggle('hidden', !isBody);
+      document.getElementById('sgPaneProduct')?.classList.toggle('hidden', isBody);
+
+      const regBtn = document.getElementById('sgRegionToggle');
+      if (regBtn) regBtn.innerHTML = `${sgState.region.toUpperCase()} &#9662;`;
+
+      const bodyRowsEl = document.getElementById('sgBodyTableRows');
+      if (bodyRowsEl) {
+        bodyRowsEl.innerHTML = sizes.map(sz => {
+          const r = getSgRowValues(sz, 'body');
+          const regVal = sgState.region === 'uk' ? r.uk : r.us;
+          return `
+            <tr class="${sgState.activeSize === sz ? 'is-active' : ''}" onclick="setSizeGuideSize('${esc(sz).replace(/'/g, "\\'")}')">
+              <td>${esc(sz)}</td>
+              <td>${esc(regVal || '—')}</td>
+              <td>${esc(formatMeasure(r.bust, sgState.unit))}</td>
+              <td>${esc(formatMeasure(r.waist, sgState.unit))}</td>
+              <td>${esc(formatMeasure(r.hips, sgState.unit))}</td>
+              <td>${esc(formatMeasure(r.height, sgState.unit))}</td>
+            </tr>`;
+        }).join('');
+      }
+
+      document.getElementById('sgTypeTopsBtn')?.classList.toggle('is-active', sgState.productType === 'tops');
+      document.getElementById('sgTypeBottomsBtn')?.classList.toggle('is-active', sgState.productType === 'bottoms');
+      const pHead = document.getElementById('sgProductTableHead');
+      const pRows = document.getElementById('sgProductTableRows');
+      const pNote = document.getElementById('sgProductSourceNote');
+      const isBottoms = sgState.productType === 'bottoms';
+      let anyCustom = false;
+
+      if (pHead) {
+        pHead.innerHTML = isBottoms
+          ? `<tr><th>Label Size</th><th>${sgState.region.toUpperCase()}</th><th>Waist (${sgState.unit})</th><th>Hips (${sgState.unit})</th><th>Length (${sgState.unit})</th></tr>`
+          : `<tr><th>Label Size</th><th>${sgState.region.toUpperCase()}</th><th>Chest (${sgState.unit})</th><th>Length (${sgState.unit})</th><th>Waist (${sgState.unit})</th></tr>`;
+      }
+
+      if (pRows) {
+        pRows.innerHTML = sizes.map(sz => {
+          const body = getSgRowValues(sz, 'body');
+          const prod = getSgRowValues(sz, sgState.productType);
+          if (prod.isCustom) anyCustom = true;
+          const regVal = sgState.region === 'uk' ? body.uk : body.us;
+          if (isBottoms) {
+            return `
+              <tr class="${sgState.activeSize === sz ? 'is-active' : ''}" onclick="setSizeGuideSize('${esc(sz).replace(/'/g, "\\'")}')">
+                <td>${esc(sz)}</td>
+                <td>${esc(regVal || '—')}</td>
+                <td>${esc(formatMeasure(prod.waist, sgState.unit))}</td>
+                <td>${esc(formatMeasure(prod.hips, sgState.unit))}</td>
+                <td>${esc(formatMeasure(prod.length, sgState.unit))}</td>
+              </tr>`;
+          }
+          return `
+            <tr class="${sgState.activeSize === sz ? 'is-active' : ''}" onclick="setSizeGuideSize('${esc(sz).replace(/'/g, "\\'")}')">
+              <td>${esc(sz)}</td>
+              <td>${esc(regVal || '—')}</td>
+              <td>${esc(formatMeasure(prod.chest, sgState.unit))}</td>
+              <td>${esc(formatMeasure(prod.length, sgState.unit))}</td>
+              <td>${esc(formatMeasure(prod.waist, sgState.unit))}</td>
+            </tr>`;
+        }).join('');
+      }
+
+      if (pNote) {
+        pNote.textContent = anyCustom
+          ? 'Garment measurements provided for this Art Piece.'
+          : 'Standard Zë reference garment measurements.';
+      }
+
+      renderSgDiagrams();
+      const applyBtn = document.getElementById('sgApplySizeBtn');
+      if (applyBtn) applyBtn.textContent = `Select Size ${sgState.activeSize}`;
+    }
+
+    function openSizeGuideModal() {
+      const modal = document.getElementById('sizeGuideModal');
+      if (!modal) return;
+      const guide = getSgProductGuide();
+      sgState.activeSize = selectedSize || getSgAvailableSizes()[0] || 'M';
+      if (guide?.garment_type === 'bottoms') sgState.productType = 'bottoms';
+      else sgState.productType = 'tops';
+      renderSizeGuide();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSizeGuideModal() {
+      const modal = document.getElementById('sizeGuideModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function setSizeGuideUnit(unit) {
+      sgState.unit = unit === 'in' ? 'in' : 'cm';
+      renderSizeGuide();
+    }
+
+    function setSizeGuideTab(tab) {
+      sgState.tab = tab === 'product' ? 'product' : 'body';
+      renderSizeGuide();
+    }
+
+    function setSizeGuideProductType(type) {
+      sgState.productType = type === 'bottoms' ? 'bottoms' : 'tops';
+      renderSizeGuide();
+    }
+
+    function setSizeGuideSize(size) {
+      sgState.activeSize = size;
+      renderSizeGuide();
+    }
+
+    function toggleSgRegion() {
+      sgState.region = sgState.region === 'us' ? 'uk' : 'us';
+      renderSizeGuide();
+    }
+
+    function toggleSgHowTo() {
+      document.getElementById('sgHowToPanel')?.classList.toggle('hidden');
+    }
+
+    function applySizeFromGuide() {
+      const matchBtn = document.querySelector(`.size-btn[data-size-val="${CSS.escape(String(sgState.activeSize))}"]`);
+      if (matchBtn) selectSize(matchBtn);
+      else selectedSize = sgState.activeSize;
+      closeSizeGuideModal();
+    }
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closePieceNotesModal();
+      if (e.key === 'Escape') {
+        closePieceNotesModal();
+        closeSizeGuideModal();
+      }
     });
 
     loadProduct();

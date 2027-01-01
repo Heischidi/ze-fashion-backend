@@ -1221,6 +1221,63 @@
                     </div>
                 </div>
 
+                <!-- Size Guide — Product Measurements -->
+                <div class="p-4 border border-[#F7EDE2]/15 bg-[#0E0708]/70 space-y-3">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <span class="text-[0.68rem] uppercase tracking-[0.2em] text-[#B0646D]">Size Guide &mdash; Product Measurements (cm)</span>
+                            <p class="text-[11px] text-[#F7EDE2]/60 mt-0.5">Enter garment measurements for each size in cm. Customers see these alongside the standard Body Measurements chart when clicking Size Guide.</p>
+                        </div>
+                        <button type="button" id="sgFillDefaultsBtn"
+                            class="px-3 py-1.5 border border-[#F7EDE2]/25 text-[10px] uppercase tracking-[0.14em] text-[#F7EDE2] hover:bg-[#360000]/30 transition-colors">
+                            Load Standard Defaults
+                        </button>
+                    </div>
+
+                    <div class="max-w-xs">
+                        <label for="sgGarmentType" class="block text-[10px] uppercase tracking-[0.15em] text-[#F7EDE2]/70 mb-1">Garment Type</label>
+                        <select id="sgGarmentType" class="w-full px-3 py-2 border border-[#F7EDE2]/20 bg-[#14090B] text-[#F7EDE2] text-xs">
+                            <option value="tops">Tops / Dress</option>
+                            <option value="bottoms">Bottoms</option>
+                            <option value="both">Two-Piece (Tops &amp; Bottoms)</option>
+                        </select>
+                    </div>
+
+                    <div id="sgTopsWrap" class="space-y-1.5">
+                        <p class="text-[10px] uppercase tracking-[0.15em] text-[#F7EDE2]/70">Tops / Dress Measurements (cm)</p>
+                        <div class="overflow-x-auto border border-[#F7EDE2]/12">
+                            <table class="w-full text-xs text-left">
+                                <thead class="bg-[#14090B] text-[#F7EDE2]/70 uppercase text-[10px] tracking-[0.12em]">
+                                    <tr>
+                                        <th class="px-2.5 py-2">Size</th>
+                                        <th class="px-2.5 py-2">Chest (cm)</th>
+                                        <th class="px-2.5 py-2">Length (cm)</th>
+                                        <th class="px-2.5 py-2">Waist (cm)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sgTopsBody" class="divide-y divide-[#F7EDE2]/10"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="sgBottomsWrap" class="hidden space-y-1.5">
+                        <p class="text-[10px] uppercase tracking-[0.15em] text-[#F7EDE2]/70">Bottoms Measurements (cm)</p>
+                        <div class="overflow-x-auto border border-[#F7EDE2]/12">
+                            <table class="w-full text-xs text-left">
+                                <thead class="bg-[#14090B] text-[#F7EDE2]/70 uppercase text-[10px] tracking-[0.12em]">
+                                    <tr>
+                                        <th class="px-2.5 py-2">Size</th>
+                                        <th class="px-2.5 py-2">Waist (cm)</th>
+                                        <th class="px-2.5 py-2">Hips (cm)</th>
+                                        <th class="px-2.5 py-2">Length (cm)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sgBottomsBody" class="divide-y divide-[#F7EDE2]/10"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="flex items-center space-x-3 py-1">
                     <input type="checkbox" id="productNewArrival"
                         class="border-[#F7EDE2]/25 bg-[#0E0708] accent-[#360000] w-5 h-5">
